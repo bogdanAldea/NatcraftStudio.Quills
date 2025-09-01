@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="MediatR" Version="13.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\Common\NatcraftStudio.SharedKernel\NatcraftStudio.SharedKernel.csproj" />
+      <ProjectReference Include="..\..\Identity\NatcraftStudio.Identity.Contracts\NatcraftStudio.Identity.Contracts.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.Quills.Contracts\NatcraftStudio.Quills.Contracts.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.Quills.Domain\NatcraftStudio.Quills.Domain.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Features\Campaigns\Cache_CheckCampaignProgressSession\" />
+      <Folder Include="Features\Campaigns\Cache_ClearCampaignProgressSession\" />
+      <Folder Include="Features\Campaigns\Campaign_CreateCampaign\" />
+      <Folder Include="Features\Campaigns\Campaign_EditCampaign\" />
+      <Folder Include="Features\Campaigns\Campaign_GetCampaigns\" />
+      <Folder Include="Features\Campaigns\Invitation_ResendCampaignInvitation\" />
+    </ItemGroup>
+
+</Project>
