@@ -11,20 +11,17 @@ using NatcraftStudio.SharedKernel.Core.Services.ProgressCache;
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Cache_CacheCampaignSettings;
 
 public class CacheCampaignSettingHandler
-    : BaseCampaignCacheHandler<CacheCampaignSettingsCommand, CampaignStepCode, CampaignProgressModel, CampaignCacheResponse>
+    : BaseCampaignCacheHandler<CacheCampaignSettingsCommand>
 {
     public CacheCampaignSettingHandler(
         BaseProgressCacheService<CampaignStepCode, CampaignProgressModel> 
             cache, IQuillsConverter converter) : base(cache, converter) {}
 
     protected override CampaignStepCode CurrentlySavingStep => CampaignStepCode.Settings;
-    protected override EnumVerboseRequired<CampaignStepCode>[] SupportedSteps => Campaign.Steps;
-    protected override CampaignCacheResponse MapToResponse(CampaignProgressModel progress)
-    {
-        return _converter.From(progress);
-    }
 
-    protected override void HandleStepSaveProcess(CampaignProgressModel progress, CacheCampaignSettingsCommand request)
+    protected override void HandleStepSaveProcess(
+        CampaignProgressModel progress, 
+        CacheCampaignSettingsCommand request)
     {
         progress.Publication = _converter.FromPublication(request.Publication);
         progress.Mode = _converter.FromMode(request.Mode);

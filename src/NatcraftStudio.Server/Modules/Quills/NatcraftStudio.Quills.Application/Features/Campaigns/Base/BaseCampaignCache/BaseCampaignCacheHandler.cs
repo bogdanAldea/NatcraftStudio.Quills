@@ -1,4 +1,8 @@
 ﻿using NatcraftStudio.Quills.Application.Interfaces.Converters;
+using NatcraftStudio.Quills.Contracts.Campaigns.Responses;
+using NatcraftStudio.Quills.Domain.CacheModels.Campaigns;
+using NatcraftStudio.Quills.Domain.Entities.Campaigns;
+using NatcraftStudio.Quills.Domain.Enums.Campaigns;
 using NatcraftStudio.SharedKernel.Core.Base;
 using NatcraftStudio.SharedKernel.Core.CQRS;
 using NatcraftStudio.SharedKernel.Core.Patterns.Results;
@@ -6,36 +10,37 @@ using NatcraftStudio.SharedKernel.Core.Services.ProgressCache;
 
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Base.BaseCampaignCache;
 
-public abstract class BaseCampaignCacheHandler<TCommand, TStep, TProgress, TResponse>
-    : IBaseCommandHandler<TCommand, TResponse>
-    where TCommand : IBaseCommand<TResponse> 
-    where TProgress : BaseProgressModel<TStep> 
-    where TStep : Enum
+public abstract class BaseCampaignCacheHandler<TCommand>
+    : IBaseCommandHandler<TCommand, CampaignCacheResponse>
+    where TCommand : IBaseCommand<CampaignCacheResponse>
 {
-    protected readonly BaseProgressCacheService<TStep, TProgress> _cache;
+    protected readonly BaseProgressCacheService<CampaignStepCode, CampaignProgressModel> _cache;
     protected readonly IQuillsConverter _converter;
 
     protected BaseCampaignCacheHandler(
-        BaseProgressCacheService<TStep, TProgress> cache, 
+        BaseProgressCacheService<CampaignStepCode, CampaignProgressModel> cache, 
         IQuillsConverter converter)
     {
         _cache = cache;
         _converter = converter;
     }
 
-    protected abstract TStep CurrentlySavingStep { get; }
-    
-    protected abstract EnumVerboseRequired<TStep>[] SupportedSteps { get; }
-    
-    protected abstract TResponse MapToResponse(TProgress progress);
+    protected abstract CampaignStepCode CurrentlySavingStep { get; }
+
+    protected EnumVerboseRequired<CampaignStepCode>[] SupportedSteps => Campaign.Steps;
+
+    protected CampaignCacheResponse MapToResponse(CampaignProgressModel progress)
+    {
+        return _converter.From(progress);
+    }
     
     protected abstract void HandleStepSaveProcess(
-        TProgress progress,
+        CampaignProgressModel progress,
         TCommand request);
     
-    public async Task<Result<TResponse>> Handle(TCommand request, CancellationToken cancellationToken)
+    public async Task<Result<CampaignCacheResponse>> Handle(TCommand request, CancellationToken cancellationToken)
     {
-        TProgress? progress = await GetProgressModel();
+        CampaignProgressModel? progress = await GetProgressModel();
         
         if (progress is null)
             return HandleNotFoundProgress();
@@ -45,24 +50,24 @@ public abstract class BaseCampaignCacheHandler<TCommand, TStep, TProgress, TResp
         return await HandleSavedStepResult(progress);
     }
     
-    private async Task<TProgress?> GetProgressModel()
+    private async Task<CampaignProgressModel?> GetProgressModel()
     {
         return await _cache.GetAsync();
     }
     
-    private Result<TResponse> HandleNotFoundProgress()
+    private Result<CampaignCacheResponse> HandleNotFoundProgress()
     {
-        return Result<TResponse>
+        return Result<CampaignCacheResponse>
             .Failure(Error.NotFoundError("Progress could not be found"));
     }
     
-    private void RegisterCompletedStep(TProgress progress)
+    private void RegisterCompletedStep(CampaignProgressModel progress)
     {
         if (!progress.CompletedSteps.Contains(CurrentlySavingStep))
             progress.CompletedSteps.Add(CurrentlySavingStep);
     }
     
-    private void CheckHasProgressBeenCompleted(TProgress progress)
+    private void CheckHasProgressBeenCompleted(CampaignProgressModel progress)
     {
         var requiredStepValues = SupportedSteps
             .Where(step => step.IsRequired)
@@ -71,12 +76,12 @@ public abstract class BaseCampaignCacheHandler<TCommand, TStep, TProgress, TResp
         progress.IsComplete = requiredStepValues.All(step => progress.CompletedSteps.Contains(step));
     }
     
-    private async Task<Result<TResponse>> HandleSavedStepResult(TProgress progress)
+    private async Task<Result<CampaignCacheResponse>> HandleSavedStepResult(CampaignProgressModel progress)
     {
         await _cache.SetAsync(progress);
 
-        TResponse response = MapToResponse(progress);
+        CampaignCacheResponse response = MapToResponse(progress);
         
-        return Result<TResponse>.Success(response);
+        return Result<CampaignCacheResponse>.Success(response);
     }
 }

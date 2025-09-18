@@ -10,7 +10,7 @@ public class CacheCampaignSettingsEndpoint : BaseQuillsEndpointWithRequest<Cache
     {
     }
 
-    protected override string Route => "settings";
+    protected override string Route => "cache-settings";
 
     protected override void Method(string route) => Post(route);
 

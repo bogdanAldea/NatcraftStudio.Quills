@@ -17,13 +17,4 @@
       <ProjectReference Include="..\NatcraftStudio.Quills.Domain\NatcraftStudio.Quills.Domain.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Features\Campaigns\Cache_CheckCampaignProgressSession\" />
-      <Folder Include="Features\Campaigns\Cache_ClearCampaignProgressSession\" />
-      <Folder Include="Features\Campaigns\Campaign_CreateCampaign\" />
-      <Folder Include="Features\Campaigns\Campaign_EditCampaign\" />
-      <Folder Include="Features\Campaigns\Campaign_GetCampaigns\" />
-      <Folder Include="Features\Campaigns\Invitation_ResendCampaignInvitation\" />
-    </ItemGroup>
-
 </Project>

@@ -15,6 +15,8 @@ public static class SwaggerConfiguration
 
     private static void SetIdentityDocument(DocumentOptions options)
     {
+        options.ShortSchemaNames = true;
+        
         options.DocumentSettings = s =>
         {
             s.DocumentName = "Identity";
@@ -27,6 +29,8 @@ public static class SwaggerConfiguration
 
     private static void SetQuillsDocument(DocumentOptions options)
     {
+        options.ShortSchemaNames = true;
+        
         options.DocumentSettings = s =>
         {
             s.DocumentName = "Quills";

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
 using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 using NatcraftStudio.SharedKernel.Core.Identifiers;
@@ -26,6 +27,16 @@ public class QuillsDbContext : AbstractDbContext, IQuillsDbContext
             .Include(campaign => campaign.Invites)
             .SingleOrDefaultAsync(campaign => campaign.Id == id);
     }
+
+    public async Task<Campaign> CreateNewCampaign(Campaign campaign, CancellationToken cancellationToken)
+    {
+        EntityEntry<Campaign> createdCampaign = await Campaigns.AddAsync(campaign, cancellationToken);
+
+        await Save(cancellationToken);
+        
+        return createdCampaign.Entity;
+    }
+
 
     public async Task Save(CancellationToken cancellationToken)
     {

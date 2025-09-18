@@ -9,5 +9,7 @@ public interface IQuillsDbContext
     
     public Task<Campaign?> GetCampaignByIdWithInvitesAsync(CampaignId id);
 
+    Task<Campaign> CreateNewCampaign(Campaign campaign, CancellationToken cancellationToken);
+    
     public Task Save(CancellationToken cancellationToken);
 }

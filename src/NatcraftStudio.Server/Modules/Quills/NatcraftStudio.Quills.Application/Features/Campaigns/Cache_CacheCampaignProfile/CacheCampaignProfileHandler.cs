@@ -10,7 +10,7 @@ using NatcraftStudio.SharedKernel.Core.Services.ProgressCache;
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Cache_CacheCampaignProfile;
 
 public class CacheCampaignProfileHandler
-    : BaseCampaignCacheHandler<CacheCampaignProfileCommand, CampaignStepCode, CampaignProgressModel, CampaignCacheResponse>
+    : BaseCampaignCacheHandler<CacheCampaignProfileCommand>
 {
     public CacheCampaignProfileHandler(
         BaseProgressCacheService<CampaignStepCode, CampaignProgressModel> cache, 
@@ -18,14 +18,9 @@ public class CacheCampaignProfileHandler
 
     protected override CampaignStepCode CurrentlySavingStep => CampaignStepCode.Profile;
     
-    protected override EnumVerboseRequired<CampaignStepCode>[] SupportedSteps => Campaign.Steps;
-    
-    protected override CampaignCacheResponse MapToResponse(CampaignProgressModel progress)
-    {
-        return _converter.From(progress);
-    }
-
-    protected override void HandleStepSaveProcess(CampaignProgressModel progress, CacheCampaignProfileCommand request)
+    protected override void HandleStepSaveProcess(
+        CampaignProgressModel progress, 
+        CacheCampaignProfileCommand request)
     {
         progress.Title = request.Title;
         progress.Synopsys = request.Synopsys;

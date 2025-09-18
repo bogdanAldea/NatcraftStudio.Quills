@@ -10,7 +10,7 @@ public class CacheCampaignProfileEndpoint : BaseQuillsEndpointWithRequest<CacheC
     {
     }
 
-    protected override string Route => "profile";
+    protected override string Route => "cache-profile";
 
     protected override void Method(string route) => Post(route);
 

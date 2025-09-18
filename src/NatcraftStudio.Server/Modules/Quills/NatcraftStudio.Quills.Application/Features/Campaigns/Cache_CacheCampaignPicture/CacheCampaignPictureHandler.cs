@@ -12,7 +12,7 @@ using NatcraftStudio.SharedKernel.Core.Services.ProgressCache;
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Cache_CacheCampaignPicture;
 
 public class CacheCampaignPictureHandler
-    : BaseCampaignCacheHandler<CacheCampaignPictureCommand, CampaignStepCode, CampaignProgressModel, CampaignCacheResponse>
+    : BaseCampaignCacheHandler<CacheCampaignPictureCommand>
 {
     private readonly IFileStorage _fileStorage;
     
@@ -25,14 +25,9 @@ public class CacheCampaignPictureHandler
 
     protected override CampaignStepCode CurrentlySavingStep => CampaignStepCode.Picture;
     
-    protected override EnumVerboseRequired<CampaignStepCode>[] SupportedSteps => Campaign.Steps;
-    
-    protected override CampaignCacheResponse MapToResponse(CampaignProgressModel progress)
-    {
-        return _converter.From(progress);
-    }
-
-    protected override void HandleStepSaveProcess(CampaignProgressModel progress, CacheCampaignPictureCommand request)
+    protected override void HandleStepSaveProcess(
+        CampaignProgressModel progress, 
+        CacheCampaignPictureCommand request)
     {
         var filename = $"campaigns/{Guid.NewGuid()}";
         var blob = _fileStorage.Prepare(request.File.Stream, filename, request.File.ContentType);

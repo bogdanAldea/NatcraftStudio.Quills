@@ -9,7 +9,23 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="73324082-cb56-451a-a916-b4b8b1fbd4a1" name="Changes" comment="" />
+    <list default="true" id="73324082-cb56-451a-a916-b4b8b1fbd4a1" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/identity-swagger-doc.json" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/identity-swagger-doc.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Registrars/SwaggerRegistrar.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Registrars/SwaggerRegistrar.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Base/BaseCampaignCache/BaseCampaignCacheHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Base/BaseCampaignCache/BaseCampaignCacheHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignPicture/CacheCampaignPictureHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignPicture/CacheCampaignPictureHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignProfile/CacheCampaignProfileHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignProfile/CacheCampaignProfileHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignSettings/CacheCampaignSettingHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignSettings/CacheCampaignSettingHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Context/IQuillsDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Context/IQuillsDbContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/NatcraftStudio.Quills.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/NatcraftStudio.Quills.Application.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/Context/QuillsDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/Context/QuillsDbContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignProfileEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignProfileEndpoint.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignSettingsEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignSettingsEndpoint.cs" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -18,22 +34,27 @@
   <component name="DpaMonitoringSettings">
     <option name="firstShow" value="false" />
   </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/12f8d680aa1c5ae78dc1fb7cf8212be01e323372dbe3b9b87360e27c58936a/IRequest.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/8e8f9ddcb63388d2e45b98318d18ffab4b8ff70bb96f4be811656627df87767/Endpoint.Send.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/ae61cca2772ca119c4c1cdd75d19352efda95ef5f6d1f806cb343484277e1e7/Endpoint.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/f9342fb513b7b524925c79d9822cd3ecaf072c50231aa3b469875f4c2cdf/IdentityDbContext.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/bogdan.aldea/Desktop/Projects/NatcraftStudio/src/NatcraftStudio.Server/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/bogdan.aldea/Desktop/Projects/NatcraftStudio/src/NatcraftStudio.Server/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Contracts/BlobResult.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Interfaces/IFileStorage.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Roles/Role.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Endpoints/VerifyLoggedInUserEndpoint.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Converters/IQuillsConverter.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 6
 }</component>
   <component name="ProjectId" id="30u6Z1EkEwfhOIAFWRQjQogrcpJ" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -46,6 +67,7 @@
     &quot;.NET Project.NacraftStudio.Api.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -91,6 +113,7 @@
       </method>
     </configuration>
   </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="73324082-cb56-451a-a916-b4b8b1fbd4a1" name="Changes" comment="" />
@@ -117,32 +140,18 @@
       <workItem from="1756542220510" duration="1858000" />
       <workItem from="1756544113522" duration="13000" />
       <workItem from="1756733373148" duration="3240000" />
+      <workItem from="1756795916709" duration="8248000" />
+      <workItem from="1756809764285" duration="131000" />
+      <workItem from="1756809921651" duration="42000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
-          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
-          <option name="timeStamp" value="1" />
-        </breakpoint>
-        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
-          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
-          <option name="timeStamp" value="2" />
-        </breakpoint>
-        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
-          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
-          <option name="timeStamp" value="3" />
-        </breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>

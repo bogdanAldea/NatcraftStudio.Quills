@@ -16,7 +16,7 @@ var builder = WebApplication
 builder.Services
     .AddQuillsModuleRegistration(builder.Configuration)
     .RegisterIdentityModuleRegistration(builder.Configuration);
-    
+
 builder.Services.AddFastEndpoints();
     
 var app = builder.Build();
