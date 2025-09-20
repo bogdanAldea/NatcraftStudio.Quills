@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ILink, LinkRenderTemplate, LinkResult, TopbarLink } from '@shared/natcraft-ui';
 import { Observable } from 'rxjs';
 import { TOPBAR_FACADE } from '../toolbars.tokens';
-import { IToolbarFacadeService, ITopbarViewModel, ISidebarViewModel } from '../toolbars.types';
+import { IToolbarFacadeService, ITopbarViewModel } from '../toolbars.types';
 import { CommonModule } from '@angular/common';
 
 @Component({
