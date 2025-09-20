@@ -1,0 +1,23 @@
+<lib-spinner />
+
+<div class="app-shell-container flex as-row">
+    <div class="app-shell-navigation-container">
+        <lib-sidebar />
+    </div>
+    <div class="app-shell-asset-image-container">
+        <lib-picturebar />
+    </div>
+    <div class="app-shell-content-container flex as-column">
+        <div class="app-shell-content-topbar-container flex as-row">
+            <lib-topbar />
+        </div>
+        <div class="app-shell-content-routing-container flex as-row">
+            <div class="inner-infobar-container">
+                <lib-infobar />
+            </div>
+            <div class="inner-content-container">
+                <router-outlet />
+            </div>
+        </div>
+    </div>
+</div>

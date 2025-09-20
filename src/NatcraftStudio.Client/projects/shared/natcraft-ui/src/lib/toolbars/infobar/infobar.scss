@@ -1,0 +1,11 @@
+@use "00_index" as *;
+@use "style" as *;
+
+.lib-shared-infobar-container {
+    height: 100%;
+    background-color: $dark-500;
+    border-top-left-radius: 16px;
+    border-right: 1px solid #424242;
+    width: 300px;
+    display: flow-root;
+}

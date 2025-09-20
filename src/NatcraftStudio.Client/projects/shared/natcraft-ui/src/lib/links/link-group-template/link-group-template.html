@@ -1,0 +1,10 @@
+<div class="lib-shared-link-group-template flex as-column">
+    <small class="group-label">{{linkGroup.label}}</small>    
+
+    <div class="links-container flex as-column">
+        @for (link of linkGroup.links; track link.id) {
+            <lib-sidebar-link [link]="link" />
+        }
+    </div>   
+
+</div>

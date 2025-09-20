@@ -1,0 +1,57 @@
+@use "00_index" as *;
+@use "style" as *;
+
+.lib-shared-topbar-container {
+    height: 60px;
+    width: 100%;
+    padding: 0 24px;
+
+    .breadcrumbs-container {
+        width: inherit;
+        height: inherit;
+    }
+
+    .links-account-container {
+        width: inherit;
+        height: inherit;
+        gap: 24px;
+
+        .links-container {
+            gap: 24px
+        }
+
+        .account-container {
+            height: fit-content;
+            gap: 8px;
+
+            .initials-container {
+                transition: ease-in-out 0.4s;
+                border: 1px solid $neutral-600;
+                border-radius: 4px;
+                height: 32px;
+                width: 32px;
+
+                .initials-info-text {
+                    font-size: 14px;
+                    font-weight: bold;
+                    color: $bronze-light;
+                }
+            }
+
+            .name-email-container {
+                line-height: 12px;
+                color: $neutral-400;
+
+                .name-info-text {
+                    font-size: 14px;
+                    font-weight: bold;
+                }
+
+                .email-info-text {
+                    font-size: 12px;
+                    font-weight: 400;
+                }
+            }
+        }
+    }
+}

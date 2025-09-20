@@ -1,0 +1,41 @@
+@use "00_index" as *;
+@use "style" as *;
+
+.link-shared-router-link {
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid transparent;
+    transition: ease-in-out 0.4s;
+
+    .link-icon {
+        color: $neutral-400;
+        font-size: 14px;
+    }
+
+    .link-label {
+        color: white;
+        font-size: 12px;
+    }
+
+    &:hover,
+    &.active {
+        cursor: pointer;
+        transition: ease-in-out 0.4s;
+        background-color: $dark-400;
+        border: 1px solid $neutral-600;
+        border-radius: 4px;
+
+        .link-icon {
+            background: linear-gradient(to right, $bronze-dark 0%, $bronze-light 50%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            transition: ease-in-out 0.4s;
+        }
+
+        .link-label {
+            color: $bronze-light;
+            transition: ease-in-out 0.4s;
+        }
+    }
+}

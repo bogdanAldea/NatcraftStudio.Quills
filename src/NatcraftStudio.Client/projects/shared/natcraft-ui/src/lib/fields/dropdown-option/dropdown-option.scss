@@ -1,0 +1,16 @@
+@use "00_index" as *;
+@use "style" as *;
+
+.lib-shared-dropdown-option-container {
+    padding: 8px;
+    border-radius: 4px;
+    color: white;
+    font-size: 14px;
+
+    &.selected,
+    &:hover {
+        background-color: $dark-400;
+        color: white;
+        cursor: pointer;
+    }
+}

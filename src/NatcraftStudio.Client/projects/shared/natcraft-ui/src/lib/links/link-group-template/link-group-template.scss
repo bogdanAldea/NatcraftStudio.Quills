@@ -1,0 +1,16 @@
+@use "00_index" as *;
+@use "style" as *;
+
+.lib-shared-link-group-template {
+    gap: 16px;
+
+    .group-label {
+        font-size: 10px;
+        font-weight: 500;
+        color: $neutral-500;
+    }
+
+    .links-container {
+        gap: 16px;
+    }
+}

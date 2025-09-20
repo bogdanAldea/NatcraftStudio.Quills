@@ -1,0 +1,18 @@
+<!-- <p>sidebar new works!</p> -->
+
+@if (viewModel | async; as model) {
+  <div class="lib-shared-sidebar-container flex as-column to-x-center to-y-between">
+      <div class="sidebar-logo-container">
+          <i class="app-logo-icon" [ngClass]="model.systemApp.logoShort"></i>
+      </div>
+      <div class="sidebar-links-container flex as-column to-y-between">
+          @for (group of model.linkGroups; track trackGroup(group) ) {
+              <lib-link-group-template [linkGroup]="group" />
+          }
+      </div>
+      <div class="sidebar-menu-container">
+          <i [ngClass]="model.footerLink?.icon" (click)="model.footerLink?.toDestination()"></i>
+      </div>
+  </div>
+}
+

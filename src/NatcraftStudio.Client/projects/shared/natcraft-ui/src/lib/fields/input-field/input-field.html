@@ -1,0 +1,42 @@
+<div class="lib-shared-input-field-container">
+    <ng-container *ngTemplateOutlet="templates[template]; context: {
+        value: value,
+        disabled: disabled,
+        placeholder: placeholder,
+        onInput: handleInput.bind(this),
+        onBlur: handleBlur.bind(this)}"></ng-container>
+</div>
+
+<ng-template #input
+    let-value="value"
+    let-disabled="disabled"
+    let-placeholder="placeholder"
+    let-onInput="onInput"
+    let-onBlur="onBlur">
+    
+    <input 
+        id="input"
+        class="default-input"
+        [value]="value"
+        [disabled]="disabled"
+        [placeholder]="placeholder"
+        (input)="onInput($event)"
+        (blur)="onBlur()">
+</ng-template>
+
+<ng-template #textarea
+    let-value="value"
+    let-disabled="disabled"
+    let-placeholder="placeholder"
+    let-onInput="onInput"
+    let-onBlur="onBlur">
+
+    <textarea
+        id="textarea"
+        class="default-input"
+        [value]="value"
+        [disabled]="disabled"
+        [placeholder]="placeholder"
+        (input)="onInput($event)"
+        (blur)="onBlur()"></textarea>
+</ng-template>

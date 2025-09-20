@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using NatcraftStudio.Quills.Application.Converter;
 using NatcraftStudio.Quills.Application.Features.Campaigns;
 using NatcraftStudio.Quills.Application.Features.Campaigns.Campaign_GetCampaignRequirements;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
@@ -20,7 +21,8 @@ public static class QuillsModuleRegistration
     {
         services
             .AddInternalServices()
-            .AddDbContexts(configuration);
+            .AddDbContexts(configuration)
+            .AddConverters();
         
         return services;
     }
@@ -52,9 +54,9 @@ public static class QuillsModuleRegistration
         return services;
     }
 
-    private static IServiceCollection AddConverters(IServiceCollection services)
+    private static IServiceCollection AddConverters(this IServiceCollection services)
     {
-        services.AddScoped<IQuillsConverter, IQuillsConverter>();
+        services.AddScoped<IQuillsConverter, QuillsConverter>();
         
         return services;
     }

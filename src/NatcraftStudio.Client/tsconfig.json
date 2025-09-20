@@ -1,0 +1,85 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "paths": {
+      "@shared/natcraft-ui": ["./projects/shared/natcraft-ui/src/public-api"],
+      "@shared/natcraft-auth": ["./projects/shared/natcraft-auth/src/public-api"],
+      "@shared/natcraft-util": ["./projects/shared/natcraft-util/src/public-api"],
+      "natcraft-auth": [
+        "./dist/natcraft-auth"
+      ],
+      "natcraft-ui": [
+        "./dist/natcraft-ui",
+      ],
+      "natcraft-util": [
+        "./dist/natcraft-util"
+      ],
+      "shared-ui": [
+        "./dist/shared-ui"
+      ]
+    },
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "typeCheckHostBindings": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/shell/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/shell/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/quills/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/quills/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/anvils/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/anvils/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/codex/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/codex/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/shared/natcraft-auth/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/shared/natcraft-auth/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/shared/natcraft-ui/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/shared/natcraft-ui/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/shared/natcraft-util/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/shared/natcraft-util/tsconfig.spec.json"
+    }
+  ]
+}
