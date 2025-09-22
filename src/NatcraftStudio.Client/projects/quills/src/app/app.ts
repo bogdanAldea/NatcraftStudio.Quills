@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, Data, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { IToolbarFacadeService, ISidebarViewModel, SIDEBAR_FACADE, ITopbarViewModel, TOPBAR_FACADE, IPicturebarViewModel, PICTUREBAR_FACADE, RouteParamStore, ExecutableLink, NavigationSystemService, RouteContext, NavigationalIconLink, ILinkGroup, ILink, LinkResult, Spinner, SpinnerService, FieldTemplate, InputField, DropdownField } from '@shared/natcraft-ui';
+import { IToolbarFacadeService, ISidebarViewModel, SIDEBAR_FACADE, ITopbarViewModel, TOPBAR_FACADE, IPicturebarViewModel, PICTUREBAR_FACADE, RouteParamStore, ExecutableLink, NavigationSystemService, RouteContext, NavigationalIconLink, ILinkGroup, ILink, LinkResult, Spinner, SpinnerService, FieldTemplate, InputField, DropdownField, Infobar } from '@shared/natcraft-ui';
 import { SystemApps } from '@shared/natcraft-util';
 import { filter } from 'rxjs';
 import { CampaignNavigationContext, MainNavigationContext } from '../config/quills.contexts';
@@ -11,10 +11,9 @@ import { Matcher } from './app.matchers';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, RouterModule, FieldTemplate, InputField, ReactiveFormsModule, DropdownField],
+  imports: [CommonModule, RouterModule, ReactiveFormsModule, Infobar],
   templateUrl: './app.html',
   styleUrl: './app.scss',
-
 })
 export class App {
   protected readonly title = signal('quills');
@@ -54,7 +53,7 @@ export class App {
     this._setRouteParamsToStore(params);
 
     const routeContext = this._getRouteContext(
-      params, route.snapshot.data, this.router.url
+      params, route, this.router.url
     )
 
     this._setNavigationSystemContexts(routeContext);
@@ -76,6 +75,7 @@ export class App {
     const allParams: Record<string, any> = {};
 
     let current: ActivatedRouteSnapshot | null = snapshot;
+
     while (current) {
       Object.assign(allParams, current.params);
       current = current.firstChild!;
@@ -90,11 +90,11 @@ export class App {
     this.routeParams.factionId.set(params['factionId'] ?? null);
   }
 
-  private _getRouteContext(params: Record<string, any>, data: Data, url:string)
+  private _getRouteContext(params: Record<string, any>, route: ActivatedRoute, url:string)
     : RouteContext {
     return {
       url: url,
-      data: data,
+      route: route,
       params: params,
       query: params
     }

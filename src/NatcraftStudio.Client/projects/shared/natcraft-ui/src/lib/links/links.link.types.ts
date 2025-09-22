@@ -1,7 +1,7 @@
 import { Type } from "@angular/core";
 import { UrlTree } from "@angular/router";
 
-export type NavigationalLinkResult = string | readonly string[] | UrlTree;
+export type NavigationalLinkResult = string | readonly any[] | UrlTree | null | undefined;
 
 export type ExecutableLinkResult = void;
 
@@ -11,6 +11,7 @@ export interface BaseLinkData {
     readonly id: string;
     readonly label: string;
     readonly icon: string;
+    readonly description?: string;
 }
 
 export interface BaseNavigationalLinkData extends BaseLinkData {
@@ -28,6 +29,7 @@ export interface IIconLink {
 export interface IBaseLink<TResult> {
     readonly id: string;
     readonly label: string;
+    readonly description?: string;
 
     toDestination(): TResult;
     getType(): Type<IBaseLink<TResult>>;
@@ -41,6 +43,7 @@ export class NavigationalIconLink implements ILink<NavigationalLinkResult> {
     readonly label: string;
     readonly route: string;
     readonly icon: string;
+    readonly description?: string;
 
     constructor(data: BaseNavigationalLinkData)
     {
@@ -48,6 +51,7 @@ export class NavigationalIconLink implements ILink<NavigationalLinkResult> {
         this.label = data.label;
         this.route = data.route;
         this.icon = data.icon;
+        this.description = data.description;
     }
 
     getRoute(): string {

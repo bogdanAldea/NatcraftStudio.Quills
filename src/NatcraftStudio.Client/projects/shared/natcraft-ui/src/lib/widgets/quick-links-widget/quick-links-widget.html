@@ -1,0 +1,9 @@
+<section class="shared-quick-links-widget-container flex as-column">
+    <nav class="quick-links-nav-container flex as-column">
+        @for(link of links; track link) {
+            <lib-link-render-template [link]="link" >
+                  <lib-infobar-quick-link [link]="link"/>
+            </lib-link-render-template>
+        }
+    </nav>
+</section>

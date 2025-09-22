@@ -1,0 +1,11 @@
+@use "00_index" as *;
+@use "style" as *;
+
+.shared-quick-links-widget-container {
+    gap: 8px;
+    padding: 16px;
+
+    .quick-links-nav-container {
+        gap: 16px;
+    }
+}

@@ -10,11 +10,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="73324082-cb56-451a-a916-b4b8b1fbd4a1" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/app/app.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/app/app.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/app/app.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/app/app.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-list-page/campaign-list-page.spec.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/shared/pages/default-shell-page/default-shell-page.spec.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/shared/pages/default-shell-page/default-shell-page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/shared/pages/default-shell-page/default-shell-page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/links/links.navigation.context.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/links/links.navigation.context.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/toolbars/infobar/infobar.html" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/toolbars/infobar/infobar.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/toolbars/infobar/infobar.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/toolbars/infobar/infobar.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/toolbars/infobar/infobar.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/toolbars/infobar/infobar.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/app/app.html" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/app/app.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/app/app.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/app/app.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/app/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/app/app.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Integration/Registrars/QuillsModuleRegistration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Integration/Registrars/QuillsModuleRegistration.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,20 +34,25 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$/../.." value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "bogdanAldea"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;bogdanAldea&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/bogdanAldea/NatcraftStudio.git",
-    "accountId": "22b4498d-ddea-4631-9f52-8fdf334ecad6"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/bogdanAldea/NatcraftStudio.git&quot;,
+    &quot;accountId&quot;: &quot;22b4498d-ddea-4631-9f52-8fdf334ecad6&quot;
   }
-}]]></component>
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/ce37be1a06b16c6faa02038d2cc477dd3bca5b217ceeb41c5f2ad45c1bf9/ServiceProvider.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Contracts/BlobResult.cs" root0="FORCE_HIGHLIGHTING" />
@@ -60,29 +74,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Launch Settings Profile.NacraftStudio.Api: http (1).executor": "Run",
-    ".NET Launch Settings Profile.NacraftStudio.Api: https.executor": "Run",
-    ".NET Launch Settings Profile.NatcraftStudio.Https.executor": "Debug",
-    ".NET Project.NacraftStudio.Api.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Launch Settings Profile.NacraftStudio.Api: http (1).executor&quot;: &quot;Run&quot;,
+    &quot;.NET Launch Settings Profile.NacraftStudio.Api: https.executor&quot;: &quot;Run&quot;,
+    &quot;.NET Launch Settings Profile.NatcraftStudio.Https.executor&quot;: &quot;Debug&quot;,
+    &quot;.NET Project.NacraftStudio.Api.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;dev/new&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "sqlserver.localdb"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;sqlserver.localdb&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected=".NET Launch Settings Profile.NatcraftStudio.Https">
     <configuration name="NacraftStudio.Api: http" type="LaunchSettings" factoryName=".NET Launch Settings Profile">
       <option name="LAUNCH_PROFILE_PROJECT_FILE_PATH" value="$PROJECT_DIR$/Common/NacraftStudio.Api/NacraftStudio.Api.csproj" />
@@ -145,8 +159,18 @@
       <workItem from="1756795916709" duration="8248000" />
       <workItem from="1756809764285" duration="131000" />
       <workItem from="1756809921651" duration="42000" />
-      <workItem from="1758366686168" duration="764000" />
+      <workItem from="1758366686168" duration="2846000" />
+      <workItem from="1758526797488" duration="54000" />
     </task>
+    <task id="LOCAL-00001" summary="Refactor structure with new client">
+      <option name="closed" value="true" />
+      <created>1758367975073</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1758367975073</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -156,5 +180,8 @@
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="Push new changes" />
+    <MESSAGE value="Refactor structure with new client" />
+    <option name="LAST_COMMIT_MESSAGE" value="Refactor structure with new client" />
   </component>
 </project>

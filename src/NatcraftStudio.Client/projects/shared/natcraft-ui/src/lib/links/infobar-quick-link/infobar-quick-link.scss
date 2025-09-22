@@ -1,0 +1,36 @@
+ @use "00_index" as *;
+@use "style" as *;
+
+.infobar-quick-link-container {
+    .quick-link-label-icon {
+        gap: 8px;
+
+        .link-icon {
+            color: #595959;
+            font-size: 12px;
+        }
+
+        .link-label {
+            color: #ACA7A9;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    }
+
+    .quick-link-description {
+        color: #747474;
+        font-size: 12px;
+    }
+
+    &:hover {
+            cursor: pointer;
+
+            .quick-link-label-icon .link-label {
+                color: $bronze-light;
+            }
+        }
+}
+ 
+
+
+           

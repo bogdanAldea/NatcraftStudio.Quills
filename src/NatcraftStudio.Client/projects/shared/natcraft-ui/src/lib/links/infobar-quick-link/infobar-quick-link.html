@@ -1,0 +1,21 @@
+@if(link) {
+    <div class="infobar-quick-link-container">
+        <div class="quick-link-label-icon flex as-row to-y-center">
+            <i 
+            class="link-icon" 
+            [ngClass]="link.icon">
+            </i>
+
+            <span 
+            class="link-label">
+            {{link.label}}
+            </span>
+        </div>
+
+        <div class="quick-link-description">
+            <p>{{link.description}}</p>
+        </div>
+    </div>
+
+    
+}

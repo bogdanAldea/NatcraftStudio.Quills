@@ -1,9 +1,6 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { ExecutableLink, Infobar, IPicturebarViewModel, ISidebarViewModel, IToolbarFacadeService, ITopbarViewModel, Picturebar, PICTUREBAR_FACADE, PictureBarFacadeService, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, Spinner, SpinnerService, Topbar, TOPBAR_FACADE, TopBarFacadeService } from '@shared/natcraft-ui';
-import { SystemApp, SystemApps } from '@shared/natcraft-util';
-import { filter, startWith, map } from 'rxjs';
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { Infobar, Picturebar, PICTUREBAR_FACADE, PictureBarFacadeService, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, Spinner, SpinnerService, Topbar, TOPBAR_FACADE, TopBarFacadeService } from '@shared/natcraft-ui';
 
 @Component({
   selector: 'app-root',

@@ -9,3 +9,4 @@ export * from './link-render-template/link-render-template';
 export * from './link-group-template/link-group-template';
 export * from './sidebar-link/sidebar-link';
 export * from './topbar-link/topbar-link';
+export * from './infobar-quick-link/infobar-quick-link';

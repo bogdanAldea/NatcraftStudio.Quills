@@ -1,3 +1,5 @@
 <div class="lib-shared-infobar-container">
-
+    <ng-container *ngFor="let w of svc.getWidgets(); trackBy: track">
+    <ng-container *ngComponentOutlet="w.component; inputs: w.inputs"></ng-container>
+    </ng-container>
 </div>

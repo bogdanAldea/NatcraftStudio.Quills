@@ -1,10 +1,11 @@
+import { ActivatedRoute } from "@angular/router";
 import { LinkGroup } from "./links.group.types";
 import { ILink, LinkResult } from "./links.link.types";
 
 export interface RouteContext {
     url: string;
     params: Record<string, any>;
-    data:   Record<string, any>;
+    route: ActivatedRoute;
     query:  Record<string, any>;
 }
 
@@ -20,7 +21,7 @@ export abstract class BaseNavigationContext {
     }
 
     protected getData<T>(key: string): T | undefined {
-        return this.routeContext.data[key];
+        return this.routeContext.route.snapshot.data[key];
     }
 
     abstract isActive(): boolean;
