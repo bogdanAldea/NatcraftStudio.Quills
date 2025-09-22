@@ -66,6 +66,13 @@ export const QuillsLinkGroups: ILinkGroup<ILink<LinkResult>>[] = [
                 icon: "icon-envelope-add-outlined",
                 route: "invites",
             }),
+
+            new NavigationalIconLink({
+                id: "0071d6f3-ec30-4261-9066-bdffe25726fc",
+                label: "Edit",
+                icon: "icon-envelope-add-outlined",
+                route: "edit",
+            }),
         ],
         "Campaign",
         1,
@@ -99,7 +106,7 @@ export const QuillsLinkGroups: ILinkGroup<ILink<LinkResult>>[] = [
             new NavigationalIconLink({
                 id: "f113a806-8dde-4f83-8c67-0cb8a47d7292",
                 label: "Artefacts",
-                icon: "icon-artefact-add-outlined",
+                icon: "icon-artefact-outlined",
                 route: "artefacts",
             }),
         ],
