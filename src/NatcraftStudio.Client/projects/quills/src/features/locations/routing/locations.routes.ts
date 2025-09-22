@@ -10,20 +10,16 @@ export const LOCATIONS_ROUTES: Route[] = [
         path: 'new',
         loadComponent: () => import('../pages/locations-add-edit-page/locations-add-edit-page').then(page => page.LocationsAddEditPage)
     },
+]
+
+export const LOCATIONS_DETAIL_ROUTES: Route[] = [
+    {
+        path: 'entries',
+        loadComponent: () => import('../pages/locations-entries-page/locations-entries-page').then(page => page.LocationsEntriesPage)
+    },
 
     {
-        path: ':locationId',
-        loadComponent: () => import('../../../shared/pages/asset-shell-page/asset-shell-page').then(page => page.AssetShellPage),
-        children: [
-            {
-                path: 'entries',
-                loadComponent: () => import('../pages/locations-entries-page/locations-entries-page').then(page => page.LocationsEntriesPage)
-            },
-
-            {
-                path: 'edit',
-                loadComponent: () => import('../pages/locations-add-edit-page/locations-add-edit-page').then(page => page.LocationsAddEditPage)
-            },
-        ]
-    }
+        path: 'edit',
+        loadComponent: () => import('../pages/locations-add-edit-page/locations-add-edit-page').then(page => page.LocationsAddEditPage)
+    },
 ]

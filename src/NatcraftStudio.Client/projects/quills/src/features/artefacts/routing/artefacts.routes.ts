@@ -10,20 +10,16 @@ export const ARTEFACTS_ROUTES: Route[] = [
         path: 'new',
         loadComponent: () => import('../pages/artefacts-add-edit-page/artefacts-add-edit-page').then(page => page.ArtefactsAddEditPage)
     },
+]
+
+export const ARTEFACT_DETAIL_ROUTES: Route[] = [
+    {
+        path: 'entries',
+        loadComponent: () => import('../pages/artefacts-entries-page/artefacts-entries-page').then(page => page.ArtefactsEntriesPage)
+    },
 
     {
-        path: ':artefactsId',
-        loadComponent: () => import('../../../shared/pages/asset-shell-page/asset-shell-page').then(page => page.AssetShellPage),
-        children: [
-            {
-                path: 'entries',
-                loadComponent: () => import('../pages/artefacts-entries-page/artefacts-entries-page').then(page => page.ArtefactsEntriesPage)
-            },
-
-            {
-                path: 'edit',
-                loadComponent: () => import('../pages/artefacts-add-edit-page/artefacts-add-edit-page').then(page => page.ArtefactsAddEditPage)
-            },
-        ]
-    }
+        path: 'edit',
+        loadComponent: () => import('../pages/artefacts-add-edit-page/artefacts-add-edit-page').then(page => page.ArtefactsAddEditPage)
+    },
 ]
