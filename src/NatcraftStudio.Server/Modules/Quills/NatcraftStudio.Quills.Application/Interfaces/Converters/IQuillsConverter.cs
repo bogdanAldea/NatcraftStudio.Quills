@@ -9,7 +9,7 @@ namespace NatcraftStudio.Quills.Application.Interfaces.Converters;
 
 public interface IQuillsConverter
 {
-    IVerbose<int> FromPublicationDomain(IVerbose<PublicationSettingCode> publication);
+    IntVerbose FromPublicationDomain(IVerbose<PublicationSettingCode> publication);
 
     IntVerbose FromModeDomain(IVerbose<CampaignModeCode> mode);
     

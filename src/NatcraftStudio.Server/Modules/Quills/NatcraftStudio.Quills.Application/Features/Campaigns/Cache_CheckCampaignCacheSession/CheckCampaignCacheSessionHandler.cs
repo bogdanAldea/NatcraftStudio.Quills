@@ -26,7 +26,7 @@ public class CheckCampaignCacheSessionHandler : IBaseQueryHandler<CheckCampaignC
     {
         CampaignProgressModel? progress = await _cache.GetAsync();
 
-        CampaignCacheResponse mapped = _converter.From(progress);
+        CampaignCacheResponse? mapped = progress is not null ? _converter.From(progress) : null;
         
         return Result<CampaignCacheResponse?>.Success(mapped);
     }

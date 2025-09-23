@@ -217,8 +217,70 @@ export class QuillsApiClient {
     /**
      * @return Success
      */
-    getCampaignRequirements(): Observable<CampaignRequirementsResponse> {
-        let url_ = this.baseUrl + "/requirements";
+    checkCampaignCacheSessionEndpoint(): Observable<CampaignCacheResponse> {
+        let url_ = this.baseUrl + "/campaigns/check-cache-session";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCheckCampaignCacheSessionEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCheckCampaignCacheSessionEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<CampaignCacheResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<CampaignCacheResponse>;
+        }));
+    }
+
+    protected processCheckCampaignCacheSessionEndpoint(response: HttpResponseBase): Observable<CampaignCacheResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = CampaignCacheResponse.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<CampaignCacheResponse>(null as any);
+    }
+
+    /**
+     * @param campaignId (optional) 
+     * @return Success
+     */
+    getCampaignRequirements(campaignId: CampaignId | null | undefined): Observable<CampaignRequirementsResponse> {
+        let url_ = this.baseUrl + "/requirements?";
+        if (campaignId !== undefined && campaignId !== null)
+            url_ += "campaignId=" + encodeURIComponent("" + campaignId) + "&";
         url_ = url_.replace(/[?&]$/, "");
 
         let options_ : any = {
@@ -339,6 +401,65 @@ export class QuillsApiClient {
         }
         return _observableOf<PagedCampaignDto>(null as any);
     }
+
+    /**
+     * @return Success
+     */
+    startCampaignCacheSession(): Observable<CampaignCacheResponse> {
+        let url_ = this.baseUrl + "/start-cache-session";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processStartCampaignCacheSession(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processStartCampaignCacheSession(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<CampaignCacheResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<CampaignCacheResponse>;
+        }));
+    }
+
+    protected processStartCampaignCacheSession(response: HttpResponseBase): Observable<CampaignCacheResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = CampaignCacheResponse.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<CampaignCacheResponse>(null as any);
+    }
 }
 
 export class CampaignCacheResponse implements ICampaignCacheResponse {
@@ -348,6 +469,8 @@ export class CampaignCacheResponse implements ICampaignCacheResponse {
     tags!: string[];
     mode!: IVerboseOfInt32 | undefined;
     publication!: IVerboseOfInt32 | undefined;
+    completedSteps!: IntVerbose[];
+    requiredSteps!: IntVerbose[];
 
     constructor(data?: ICampaignCacheResponse) {
         if (data) {
@@ -370,6 +493,16 @@ export class CampaignCacheResponse implements ICampaignCacheResponse {
             }
             this.mode = _data["mode"] ? IVerboseOfInt32.fromJS(_data["mode"]) : undefined as any;
             this.publication = _data["publication"] ? IVerboseOfInt32.fromJS(_data["publication"]) : undefined as any;
+            if (Array.isArray(_data["completedSteps"])) {
+                this.completedSteps = [] as any;
+                for (let item of _data["completedSteps"])
+                    this.completedSteps!.push(IntVerbose.fromJS(item));
+            }
+            if (Array.isArray(_data["requiredSteps"])) {
+                this.requiredSteps = [] as any;
+                for (let item of _data["requiredSteps"])
+                    this.requiredSteps!.push(IntVerbose.fromJS(item));
+            }
         }
     }
 
@@ -392,6 +525,16 @@ export class CampaignCacheResponse implements ICampaignCacheResponse {
         }
         data["mode"] = this.mode ? this.mode.toJSON() : undefined as any;
         data["publication"] = this.publication ? this.publication.toJSON() : undefined as any;
+        if (Array.isArray(this.completedSteps)) {
+            data["completedSteps"] = [];
+            for (let item of this.completedSteps)
+                data["completedSteps"].push(item ? item.toJSON() : undefined as any);
+        }
+        if (Array.isArray(this.requiredSteps)) {
+            data["requiredSteps"] = [];
+            for (let item of this.requiredSteps)
+                data["requiredSteps"].push(item ? item.toJSON() : undefined as any);
+        }
         return data;
     }
 }
@@ -403,6 +546,8 @@ export interface ICampaignCacheResponse {
     tags: string[];
     mode: IVerboseOfInt32 | undefined;
     publication: IVerboseOfInt32 | undefined;
+    completedSteps: IntVerbose[];
+    requiredSteps: IntVerbose[];
 }
 
 export class PreparedBlob implements IPreparedBlob {
@@ -554,6 +699,46 @@ export abstract class IVerboseOfInt32 implements IIVerboseOfInt32 {
 }
 
 export interface IIVerboseOfInt32 {
+    name: string;
+    value: number;
+}
+
+export class IntVerbose implements IIntVerbose {
+    name!: string;
+    value!: number;
+
+    constructor(data?: IIntVerbose) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.name = _data["name"];
+            this.value = _data["value"];
+        }
+    }
+
+    static fromJS(data: any): IntVerbose {
+        data = typeof data === 'object' ? data : {};
+        let result = new IntVerbose();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["name"] = this.name;
+        data["value"] = this.value;
+        return data;
+    }
+}
+
+export interface IIntVerbose {
     name: string;
     value: number;
 }
@@ -2966,7 +3151,7 @@ export class CampaignRequirementsResponse implements ICampaignRequirementsRespon
     synopsisRequirement!: StringPropertyRequirement;
     themesRequirement!: StringPropertyRequirement;
     pictureRequirement!: StringPropertyRequirement;
-    publicationRequirement!: CollectionPropertyRequirementOfPublicationSettingCode;
+    publicationRequirement!: CollectionPropertyRequirementOfIntVerbose;
 
     constructor(data?: ICampaignRequirementsResponse) {
         if (data) {
@@ -2983,7 +3168,7 @@ export class CampaignRequirementsResponse implements ICampaignRequirementsRespon
             this.synopsisRequirement = _data["synopsisRequirement"] ? StringPropertyRequirement.fromJS(_data["synopsisRequirement"]) : undefined as any;
             this.themesRequirement = _data["themesRequirement"] ? StringPropertyRequirement.fromJS(_data["themesRequirement"]) : undefined as any;
             this.pictureRequirement = _data["pictureRequirement"] ? StringPropertyRequirement.fromJS(_data["pictureRequirement"]) : undefined as any;
-            this.publicationRequirement = _data["publicationRequirement"] ? CollectionPropertyRequirementOfPublicationSettingCode.fromJS(_data["publicationRequirement"]) : undefined as any;
+            this.publicationRequirement = _data["publicationRequirement"] ? CollectionPropertyRequirementOfIntVerbose.fromJS(_data["publicationRequirement"]) : undefined as any;
         }
     }
 
@@ -3010,7 +3195,7 @@ export interface ICampaignRequirementsResponse {
     synopsisRequirement: StringPropertyRequirement;
     themesRequirement: StringPropertyRequirement;
     pictureRequirement: StringPropertyRequirement;
-    publicationRequirement: CollectionPropertyRequirementOfPublicationSettingCode;
+    publicationRequirement: CollectionPropertyRequirementOfIntVerbose;
 }
 
 export class AbstractPropertyRequirementOfStringPropertyRequirementAndString implements IAbstractPropertyRequirementOfStringPropertyRequirementAndString {
@@ -3170,11 +3355,11 @@ export interface IRequirementOfBoolean {
     errorMessage: string;
 }
 
-export class AbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode implements IAbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode {
+export class AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose implements IAbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
     isRequired!: RequirementOfBoolean;
     isDisabled!: RequirementOfBoolean;
 
-    constructor(data?: IAbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode) {
+    constructor(data?: IAbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose) {
         if (data) {
             for (var property in data) {
                 if (data.hasOwnProperty(property))
@@ -3190,9 +3375,9 @@ export class AbstractPropertyRequirementOfCollectionPropertyRequirementOfPublica
         }
     }
 
-    static fromJS(data: any): AbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode {
+    static fromJS(data: any): AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
         data = typeof data === 'object' ? data : {};
-        let result = new AbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode();
+        let result = new AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose();
         result.init(data);
         return result;
     }
@@ -3205,15 +3390,15 @@ export class AbstractPropertyRequirementOfCollectionPropertyRequirementOfPublica
     }
 }
 
-export interface IAbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode {
+export interface IAbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
     isRequired: RequirementOfBoolean;
     isDisabled: RequirementOfBoolean;
 }
 
-export class CollectionPropertyRequirementOfPublicationSettingCode extends AbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode implements ICollectionPropertyRequirementOfPublicationSettingCode {
-    options!: PublicationSettingCode[];
+export class CollectionPropertyRequirementOfIntVerbose extends AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose implements ICollectionPropertyRequirementOfIntVerbose {
+    options!: IntVerbose[];
 
-    constructor(data?: ICollectionPropertyRequirementOfPublicationSettingCode) {
+    constructor(data?: ICollectionPropertyRequirementOfIntVerbose) {
         super(data);
     }
 
@@ -3223,14 +3408,14 @@ export class CollectionPropertyRequirementOfPublicationSettingCode extends Abstr
             if (Array.isArray(_data["options"])) {
                 this.options = [] as any;
                 for (let item of _data["options"])
-                    this.options!.push(item);
+                    this.options!.push(IntVerbose.fromJS(item));
             }
         }
     }
 
-    static override fromJS(data: any): CollectionPropertyRequirementOfPublicationSettingCode {
+    static override fromJS(data: any): CollectionPropertyRequirementOfIntVerbose {
         data = typeof data === 'object' ? data : {};
-        let result = new CollectionPropertyRequirementOfPublicationSettingCode();
+        let result = new CollectionPropertyRequirementOfIntVerbose();
         result.init(data);
         return result;
     }
@@ -3240,20 +3425,81 @@ export class CollectionPropertyRequirementOfPublicationSettingCode extends Abstr
         if (Array.isArray(this.options)) {
             data["options"] = [];
             for (let item of this.options)
-                data["options"].push(item);
+                data["options"].push(item ? item.toJSON() : undefined as any);
         }
         super.toJSON(data);
         return data;
     }
 }
 
-export interface ICollectionPropertyRequirementOfPublicationSettingCode extends IAbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode {
-    options: PublicationSettingCode[];
+export interface ICollectionPropertyRequirementOfIntVerbose extends IAbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
+    options: IntVerbose[];
 }
 
-export enum PublicationSettingCode {
-    Published = 0,
-    Draft = 1,
+export class GetCampaignRequirementsQuery implements IGetCampaignRequirementsQuery {
+
+    constructor(data?: IGetCampaignRequirementsQuery) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+    }
+
+    static fromJS(data: any): GetCampaignRequirementsQuery {
+        data = typeof data === 'object' ? data : {};
+        let result = new GetCampaignRequirementsQuery();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        return data;
+    }
+}
+
+export interface IGetCampaignRequirementsQuery {
+}
+
+export class CampaignId implements ICampaignId {
+    value!: string;
+
+    constructor(data?: ICampaignId) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.value = _data["value"];
+        }
+    }
+
+    static fromJS(data: any): CampaignId {
+        data = typeof data === 'object' ? data : {};
+        let result = new CampaignId();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["value"] = this.value;
+        return data;
+    }
+}
+
+export interface ICampaignId {
+    value: string;
 }
 
 export class PagedResultOfCampaignDto implements IPagedResultOfCampaignDto {

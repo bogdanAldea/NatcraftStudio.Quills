@@ -6,7 +6,7 @@ using NatcraftStudio.SharedKernel.Core.Identifiers;
 
 namespace NatcraftStudio.Quills.Endpoints;
 
-public class GetCampaignRequirements : BaseQuillsEndpointWithRequest<Guid?, CampaignRequirementsResponse>
+public class GetCampaignRequirements : BaseQuillsEndpointWithRequest<GetCampaignRequirementsQuery, CampaignRequirementsResponse>
 {
     public GetCampaignRequirements(IMediator mediator) : base(mediator) { }
     
@@ -15,14 +15,10 @@ public class GetCampaignRequirements : BaseQuillsEndpointWithRequest<Guid?, Camp
     protected override void Method(string route) => Get(route);
     
 
-    public override async Task HandleAsync(Guid? req, CancellationToken ct)
+    public override async Task HandleAsync(GetCampaignRequirementsQuery req, CancellationToken ct)
     {
-        var command = new GetCampaignRequirementsQuery
-        {
-            CampaignId = req is not null ? new CampaignId((Guid)req) : null
-        };
-        
-        var result = await _mediator.Send(command, ct);
+       
+        var result = await _mediator.Send(req, ct);
         
         if (result.IsSuccess)
             await Send.OkAsync(result.Payload.Value, ct);

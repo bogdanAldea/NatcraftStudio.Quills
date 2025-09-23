@@ -4,7 +4,7 @@ using NatcraftStudio.SharedKernel.Core.Services.UserSession;
 
 namespace NatcraftStudio.SharedKernel.Core.Services.ProgressCache;
 
-public abstract class BaseProgressCacheService<TStepCode, TModel> where TModel : BaseProgressModel<TStepCode>
+public abstract class BaseProgressCacheService<TStepCode, TModel> where TModel : BaseProgressModel<TStepCode> where TStepCode : Enum
 {
     private readonly IJsonMapperService _jsonMapperService;
     private readonly ICacheService _cache;

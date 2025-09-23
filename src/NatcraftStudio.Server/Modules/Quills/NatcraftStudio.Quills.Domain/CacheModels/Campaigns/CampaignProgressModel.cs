@@ -13,11 +13,11 @@ public record CampaignProgressModel : BaseProgressModel<CampaignStepCode>, ICamp
     
     public string? Synopsys { get; set; }
     
-    public PreparedBlob Picture { get; set; }
+    public PreparedBlob? Picture { get; set; }
 
-    public IReadOnlyCollection<string> Tags { get; set; }
+    public IReadOnlyCollection<string>? Tags { get; set; }
     
-    public EnumVerbose<CampaignModeCode> Mode { get; set; }
+    public EnumVerbose<CampaignModeCode>? Mode { get; set; }
     
-    public EnumVerbose<PublicationSettingCode> Publication { get; set; }
+    public EnumVerbose<PublicationSettingCode>? Publication { get; set; }
 };

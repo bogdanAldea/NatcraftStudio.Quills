@@ -1,0 +1,26 @@
+<div class="lib-shared-creator-step-info-widget flex as-column">
+    <div class="progress-container flex as-column">
+        <h5 class="creator-title heading default-heading">{{ viewModel.progress.title }}</h5>
+        <p class="progress-description">{{ viewModel.progress.description }}</p>
+        <div class="progress-bar-container flex as-row">
+            <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="viewModel.progress.percent"></div>
+            </div>
+
+            <span class="progress-value">{{ viewModel.progress.percent }} %</span>
+        </div>
+    </div>
+
+    <div class="steps-container flex as-column">
+        @for(step of viewModel.steps; track step) {
+            <div class="step-progress-info-container flex as-column">
+                <h4 class="step-title heading default-heading">{{ step.name}}</h4>
+                <p class="step-required-description">This step is required and must be completed before submitting the result.</p>
+                <div class="step-completion-flag flex as-row">
+                    <i class="icon-checkmark-outlined"></i>
+                    <span>{{ step.isCompleted ? 'Completed' : 'Pending' }}</span>
+                </div>
+            </div>
+        }
+    </div>
+</div>

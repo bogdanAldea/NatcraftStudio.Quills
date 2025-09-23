@@ -1,5 +1,5 @@
 import { inject, Injectable } from "@angular/core";
-import { QuillsApiClient, PagedResultOfCampaignDto } from "@shared/natcraft-auth";
+import { QuillsApiClient, PagedResultOfCampaignDto, CampaignRequirementsResponse, CampaignCacheResponse, CampaignId } from "@shared/natcraft-auth";
 import { Observable, shareReplay } from "rxjs";
 
 @Injectable({providedIn: 'root'})
@@ -17,5 +17,17 @@ export class CampaignProxy {
     }
     
     return this._campaigns$;
+    }
+
+    getCampaignRequirements(id?: string): Observable<CampaignRequirementsResponse> {
+        return this.client.getCampaignRequirements(null);
+    }
+
+    startCampaignCache(): Observable<CampaignCacheResponse> {
+        return this.client.startCampaignCacheSession();
+    }
+
+    checkCampaignCache(): Observable<CampaignCacheResponse> {
+        return this.client.checkCampaignCacheSessionEndpoint();
     }
 }

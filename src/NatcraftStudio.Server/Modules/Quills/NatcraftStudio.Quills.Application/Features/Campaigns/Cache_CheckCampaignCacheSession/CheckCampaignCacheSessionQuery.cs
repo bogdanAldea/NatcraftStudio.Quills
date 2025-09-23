@@ -4,5 +4,4 @@ using NatcraftStudio.SharedKernel.Core.Services.ProgressCache;
 
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Cache_CheckCampaignCacheSession;
 
-public record CheckCampaignCacheSessionQuery 
-    : BaseProgressRequest, IBaseQuery<CampaignCacheResponse?> {}
+public record CheckCampaignCacheSessionQuery : IBaseQuery<CampaignCacheResponse?> {}

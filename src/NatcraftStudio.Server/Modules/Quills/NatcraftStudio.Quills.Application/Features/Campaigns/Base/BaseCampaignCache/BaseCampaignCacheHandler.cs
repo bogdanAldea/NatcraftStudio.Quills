@@ -27,9 +27,9 @@ public abstract class BaseCampaignCacheHandler<TCommand>
 
     protected abstract CampaignStepCode CurrentlySavingStep { get; }
 
-    protected EnumVerboseRequired<CampaignStepCode>[] SupportedSteps => Campaign.Steps;
+    private EnumVerboseRequired<CampaignStepCode>[] SupportedSteps => Campaign.Steps;
 
-    protected CampaignCacheResponse MapToResponse(CampaignProgressModel progress)
+    private CampaignCacheResponse MapToResponse(CampaignProgressModel progress)
     {
         return _converter.From(progress);
     }
@@ -63,8 +63,11 @@ public abstract class BaseCampaignCacheHandler<TCommand>
     
     private void RegisterCompletedStep(CampaignProgressModel progress)
     {
-        if (!progress.CompletedSteps.Contains(CurrentlySavingStep))
-            progress.CompletedSteps.Add(CurrentlySavingStep);
+        if (progress.CompletedSteps.All(x => x.Value != CurrentlySavingStep))
+        {
+            progress.CompletedSteps.Add(progress.RequiredSteps
+                .Single(x => x.Value == CurrentlySavingStep));
+        }
     }
     
     private void CheckHasProgressBeenCompleted(CampaignProgressModel progress)
@@ -73,7 +76,8 @@ public abstract class BaseCampaignCacheHandler<TCommand>
             .Where(step => step.IsRequired)
             .Select(step => step.Value).ToHashSet();
 
-        progress.IsComplete = requiredStepValues.All(step => progress.CompletedSteps.Contains(step));
+        progress.IsComplete = requiredStepValues.All(step => progress.CompletedSteps
+            .Any(x => x.Value == CurrentlySavingStep));
     }
     
     private async Task<Result<CampaignCacheResponse>> HandleSavedStepResult(CampaignProgressModel progress)

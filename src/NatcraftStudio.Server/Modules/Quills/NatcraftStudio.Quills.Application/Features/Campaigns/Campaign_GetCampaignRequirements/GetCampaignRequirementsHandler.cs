@@ -1,9 +1,12 @@
 ﻿using NatcraftStudio.Identity.Contracts;
 using NatcraftStudio.Identity.Contracts.Responses;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
+using NatcraftStudio.Quills.Application.Interfaces.Converters;
 using NatcraftStudio.Quills.Contracts.Campaigns.Requests;
 using NatcraftStudio.Quills.Domain.Common.Validation.RuleConstants;
 using NatcraftStudio.Quills.Domain.Common.Validation.RuleFailureMessages;
+using NatcraftStudio.Quills.Domain.Entities.Campaigns;
+using NatcraftStudio.SharedKernel.Core.Base;
 using NatcraftStudio.SharedKernel.Core.CQRS;
 using NatcraftStudio.SharedKernel.Core.Enums;
 using NatcraftStudio.SharedKernel.Core.Patterns.Results;
@@ -15,11 +18,13 @@ public class GetCampaignRequirementsHandler : IBaseQueryHandler<GetCampaignRequi
 {
     private readonly IQuillsDbContext _context;
     private readonly IIdentityPublicApi _identityPublicApi;
+    private readonly IQuillsConverter _quillsConverter;
 
-    public GetCampaignRequirementsHandler(IQuillsDbContext context, IIdentityPublicApi identityPublicApi)
+    public GetCampaignRequirementsHandler(IQuillsDbContext context, IIdentityPublicApi identityPublicApi, IQuillsConverter quillsConverter)
     {
         _context = context;
         _identityPublicApi = identityPublicApi;
+        _quillsConverter = quillsConverter;
     }
 
     public async Task<Result<CampaignRequirementsResponse>> Handle(GetCampaignRequirementsQuery request, CancellationToken cancellationToken)
@@ -63,13 +68,21 @@ public class GetCampaignRequirementsHandler : IBaseQueryHandler<GetCampaignRequi
                 RuleFailureMessages.CampaignPictureIsRequired)
             .Disabled(false);
 
+        var publicationCodes = BaseSettings.PublicationCodes
+            .Select(_quillsConverter.FromPublicationDomain)
+            .ToList();
+
+        var publicationRequirement = new CollectionPropertyRequirement<IntVerbose>()
+            .Required(RuleFailureMessages.CampaignPublicationIsRequired)
+            .WithOptions(publicationCodes);
+
         var requirements = new CampaignRequirementsResponse
         {
             TitleRequirement = titleRequirement,
             SynopsisRequirement = synopsisRequirement,
             ThemesRequirement = tagsRequirement,
             PictureRequirement = picturesRequirement,
-            PublicationRequirement = new CollectionPropertyRequirement<PublicationSettingCode>()
+            PublicationRequirement = publicationRequirement
         };
 
         return Result<CampaignRequirementsResponse>.Success(requirements);

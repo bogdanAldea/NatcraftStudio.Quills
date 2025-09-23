@@ -1,5 +1,5 @@
 import { FormBuilder, FormGroup } from "@angular/forms";
-import { CampaignCacheResponse, CampaignRequirementsResponse, IVerboseOfInt32, CollectionPropertyRequirementOfPublicationSettingCode as PublicationCode } from "@shared/natcraft-auth";
+import { CampaignCacheResponse, CampaignRequirementsResponse, IVerboseOfInt32, CollectionPropertyRequirementOfIntVerbose as PublicationCode } from "@shared/natcraft-auth";
 import { CollectionControl, StringControl } from "@shared/natcraft-ui";
 
 export class CampaignProfileForm extends FormGroup {

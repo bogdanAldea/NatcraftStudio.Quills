@@ -16,4 +16,8 @@ public record CampaignCacheResponse
     public IVerbose<int>? Mode { get; set; }
     
     public IVerbose<int>? Publication { get; set; }
+    
+    public List<IntVerbose> CompletedSteps { get; init; } = new List<IntVerbose>();
+    
+    public List<IntVerbose> RequiredSteps { get; init; } = new List<IntVerbose>();
 }

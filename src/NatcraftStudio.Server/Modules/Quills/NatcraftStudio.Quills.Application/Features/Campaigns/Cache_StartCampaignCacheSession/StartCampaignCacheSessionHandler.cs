@@ -1,7 +1,9 @@
 ﻿using NatcraftStudio.Quills.Application.Interfaces.Converters;
 using NatcraftStudio.Quills.Contracts.Campaigns.Responses;
 using NatcraftStudio.Quills.Domain.CacheModels.Campaigns;
+using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 using NatcraftStudio.Quills.Domain.Enums.Campaigns;
+using NatcraftStudio.SharedKernel.Core.Base;
 using NatcraftStudio.SharedKernel.Core.CQRS;
 using NatcraftStudio.SharedKernel.Core.Patterns.Results;
 using NatcraftStudio.SharedKernel.Core.Services.ProgressCache;
@@ -28,7 +30,8 @@ public class StartCampaignCacheSessionHandler : IBaseCommandHandler<StartCampaig
             SessionId = Guid.NewGuid().ToString(),
             ValidatingStep = CampaignStepCode.Profile,
             NextStep = CampaignStepCode.Profile,
-            CompletedSteps = new List<CampaignStepCode>(),
+            CompletedSteps = new List<EnumVerbose<CampaignStepCode>>(),
+            RequiredSteps = Campaign.Steps.Where(step => step.Value != CampaignStepCode.None).ToList(),
             IsComplete = false
         };
 

@@ -9,7 +9,7 @@ namespace NatcraftStudio.Quills.Application.Converter;
 
 public class QuillsConverter : IQuillsConverter
 {
-    public IVerbose<int> FromPublicationDomain(IVerbose<PublicationSettingCode> publication)
+    public IntVerbose FromPublicationDomain(IVerbose<PublicationSettingCode> publication)
     {
         return new IntVerbose
         {
@@ -24,6 +24,15 @@ public class QuillsConverter : IQuillsConverter
         {
             Name = mode.Name,
             Value = (int)mode.Value
+        };
+    }
+
+    public IntVerbose FromStepDomain(IVerbose<CampaignStepCode> step)
+    {
+        return new IntVerbose
+        {
+            Name = step.Name,
+            Value = (int)step.Value
         };
     }
 
@@ -52,9 +61,11 @@ public class QuillsConverter : IQuillsConverter
             Title = model.Title,
             Synopsys = model.Synopsys,
             Picture = model.Picture,
-            Tags = model.Tags,
-            Mode = FromModeDomain(model.Mode),
-            Publication = FromPublicationDomain(model.Publication),
+            Tags = model.Tags ?? [],
+            Mode = model.Mode != null ? FromModeDomain(model.Mode) : null,
+            Publication = model.Publication != null ? FromPublicationDomain(model.Publication) : null,
+            CompletedSteps = model.CompletedSteps.Select(FromStepDomain).ToList(),
+            RequiredSteps = model.RequiredSteps.Select(FromStepDomain).ToList(),
         };
     }
 }
