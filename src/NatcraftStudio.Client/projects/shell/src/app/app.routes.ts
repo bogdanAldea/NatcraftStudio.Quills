@@ -13,7 +13,12 @@ export const routes: Routes = [
     path: 'quills',
     data: { systemApp: SystemApps.Quills, systemAppId: SystemAppIds.QuillsId },
     canActivate: [authenticationGuard],
-    loadComponent: () => import('../../../quills/src/app/app').then(page => page.App),
+    loadComponent: () =>
+      loadRemoteModule({
+        type: 'module',
+        remoteEntry: 'http://localhost:4201/remoteEntry.js',
+        exposedModule: './Component',             
+      }).then(m => m.App),
     loadChildren: () =>
       loadRemoteModule({
         type: 'module',

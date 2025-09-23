@@ -5,7 +5,7 @@ module.exports = withModuleFederationPlugin({
   name: 'quills',
 
   exposes: {
-    './Component': '/src/app/app.routes.ts',
+    './Component': '/src/app/app.exports.ts',
   },
 
   shared: {

@@ -1,13 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, ActivatedRouteSnapshot, Data, NavigationEnd, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, ActivatedRouteSnapshot, NavigationEnd, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { IToolbarFacadeService, ISidebarViewModel, SIDEBAR_FACADE, ITopbarViewModel, TOPBAR_FACADE, IPicturebarViewModel, PICTUREBAR_FACADE, RouteParamStore, ExecutableLink, NavigationSystemService, RouteContext, NavigationalIconLink, ILinkGroup, ILink, LinkResult, Spinner, SpinnerService, FieldTemplate, InputField, DropdownField, Infobar } from '@shared/natcraft-ui';
+import { IToolbarFacadeService, ISidebarViewModel, SIDEBAR_FACADE, ITopbarViewModel, TOPBAR_FACADE, IPicturebarViewModel, PICTUREBAR_FACADE, RouteParamStore, ExecutableLink, NavigationSystemService, RouteContext, NavigationalIconLink, SpinnerService, Infobar } from '@shared/natcraft-ui';
 import { SystemApps } from '@shared/natcraft-util';
 import { filter } from 'rxjs';
 import { CampaignNavigationContext, MainNavigationContext } from '../config/quills.contexts';
 import { AuthenticationManagerService } from '@shared/natcraft-auth';
-import { FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Matcher } from './app.matchers';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
@@ -37,6 +36,7 @@ export class App {
     private authenticationService: AuthenticationManagerService) {}
 
   ngOnInit() {
+
     this.spinner.hide();
     this.handleRouteChange();
 
