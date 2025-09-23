@@ -4,7 +4,7 @@ import { Infobar, Picturebar, PICTUREBAR_FACADE, PictureBarFacadeService, Sideba
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Sidebar, Topbar, Picturebar, Infobar, Spinner],
+  imports: [RouterOutlet, Sidebar, Topbar, Picturebar, Spinner],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   providers: [
@@ -18,9 +18,6 @@ import { Infobar, Picturebar, PICTUREBAR_FACADE, PictureBarFacadeService, Sideba
 })
 export class App {
   protected readonly title = signal('shell');
-
-  private readonly router = inject(Router);
-  private readonly rootRoute = inject(ActivatedRoute);
   private readonly spinner = inject(SpinnerService);
 
   ngOnInit() {

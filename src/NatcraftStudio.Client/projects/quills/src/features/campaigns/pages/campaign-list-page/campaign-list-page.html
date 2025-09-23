@@ -1,5 +1,17 @@
-@if (pagedCampaigns | async; as model) {
-    <div>
-        <p>campaign-list-page works!</p>
+@if (pagedCampaigns | async; as campaigns) {
+    <div class="campaigns-list-page-container">
+        @if(campaigns.results?.length === 0) {
+            <div class="campaigns-empty-message-container flex as-column to-y-center to-x-center">
+                <div class="message-container flex as-column to-y-center to-x-center">
+                    <p class="campaigns-empty-message">
+                        It looks like you haven’t created any campaigns yet. Campaigns help you organize and manage your activities, so everything stays on track in one place.
+                    </p>
+                    <p class="campaigns-empty-message">
+                        To begin, create your first campaign — you’ll be able to define its details, set it up the way you want, and start working right away.
+                    </p>
+                </div>
+                <lib-button label="Create" icon="icon-add-outlined"/>
+            </div>
+        }
     </div>
 }

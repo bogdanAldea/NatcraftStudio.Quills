@@ -1,0 +1,18 @@
+@use "00_index" as *;
+@use "style" as *;
+
+.campaigns-list-page-container {
+    width: 100%;
+    height: 100%;
+
+    .campaigns-empty-message-container  {
+        width: 100%;
+        height: 100%;
+        gap: 8px;
+
+        .campaigns-empty-message {
+            color: $neutral-400;
+            font-size: 14px;
+        }
+    }
+}

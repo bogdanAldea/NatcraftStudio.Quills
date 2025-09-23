@@ -36,7 +36,6 @@ export class App {
     private authenticationService: AuthenticationManagerService) {}
 
   ngOnInit() {
-
     this.spinner.hide();
     this.handleRouteChange();
 
