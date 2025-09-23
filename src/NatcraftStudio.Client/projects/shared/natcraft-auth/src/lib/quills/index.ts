@@ -342,12 +342,12 @@ export class QuillsApiClient {
 }
 
 export class CampaignCacheResponse implements ICampaignCacheResponse {
-    title?: string;
-    synopsys?: string | undefined;
-    picture?: PreparedBlob | undefined;
-    tags?: string[];
-    mode?: IVerboseOfInt32 | undefined;
-    publication?: IVerboseOfInt32 | undefined;
+    title!: string;
+    synopsys!: string | undefined;
+    picture!: PreparedBlob | undefined;
+    tags!: string[];
+    mode!: IVerboseOfInt32 | undefined;
+    publication!: IVerboseOfInt32 | undefined;
 
     constructor(data?: ICampaignCacheResponse) {
         if (data) {
@@ -397,19 +397,19 @@ export class CampaignCacheResponse implements ICampaignCacheResponse {
 }
 
 export interface ICampaignCacheResponse {
-    title?: string;
-    synopsys?: string | undefined;
-    picture?: PreparedBlob | undefined;
-    tags?: string[];
-    mode?: IVerboseOfInt32 | undefined;
-    publication?: IVerboseOfInt32 | undefined;
+    title: string;
+    synopsys: string | undefined;
+    picture: PreparedBlob | undefined;
+    tags: string[];
+    mode: IVerboseOfInt32 | undefined;
+    publication: IVerboseOfInt32 | undefined;
 }
 
 export class PreparedBlob implements IPreparedBlob {
-    path?: string;
-    fileName?: string;
-    contentType?: string;
-    content?: Stream;
+    path!: string;
+    fileName!: string;
+    contentType!: string;
+    content!: Stream;
 
     constructor(data?: IPreparedBlob) {
         if (data) {
@@ -447,10 +447,10 @@ export class PreparedBlob implements IPreparedBlob {
 }
 
 export interface IPreparedBlob {
-    path?: string;
-    fileName?: string;
-    contentType?: string;
-    content?: Stream;
+    path: string;
+    fileName: string;
+    contentType: string;
+    content: Stream;
 }
 
 export abstract class MarshalByRefObject implements IMarshalByRefObject {
@@ -482,9 +482,9 @@ export interface IMarshalByRefObject {
 }
 
 export abstract class Stream extends MarshalByRefObject implements IStream {
-    canTimeout?: boolean;
-    readTimeout?: number;
-    writeTimeout?: number;
+    canTimeout!: boolean;
+    readTimeout!: number;
+    writeTimeout!: number;
 
     constructor(data?: IStream) {
         super(data);
@@ -515,14 +515,14 @@ export abstract class Stream extends MarshalByRefObject implements IStream {
 }
 
 export interface IStream extends IMarshalByRefObject {
-    canTimeout?: boolean;
-    readTimeout?: number;
-    writeTimeout?: number;
+    canTimeout: boolean;
+    readTimeout: number;
+    writeTimeout: number;
 }
 
 export abstract class IVerboseOfInt32 implements IIVerboseOfInt32 {
-    name?: string;
-    value?: number;
+    name!: string;
+    value!: number;
 
     constructor(data?: IIVerboseOfInt32) {
         if (data) {
@@ -554,8 +554,8 @@ export abstract class IVerboseOfInt32 implements IIVerboseOfInt32 {
 }
 
 export interface IIVerboseOfInt32 {
-    name?: string;
-    value?: number;
+    name: string;
+    value: number;
 }
 
 /** the base class all fast endpoints inherit from */
@@ -591,9 +591,9 @@ export interface IBaseEndpoint {
 /** use this base class for defining endpoints that use both request and response dtos. */
 export abstract class EndpointOfCacheCampaignPictureEndpointAndCampaignCacheResponse extends BaseEndpoint implements IEndpointOfCacheCampaignPictureEndpointAndCampaignCacheResponse {
     /** the response object that is serialized to the response stream. */
-    response?: CampaignCacheResponse | undefined;
+    response!: CampaignCacheResponse | undefined;
     /** get or set whether the response has started. you'd only use this if you're writing to the response stream by yourself. */
-    responseStarted?: boolean;
+    responseStarted!: boolean;
 
     constructor(data?: IEndpointOfCacheCampaignPictureEndpointAndCampaignCacheResponse) {
         super(data);
@@ -624,9 +624,9 @@ export abstract class EndpointOfCacheCampaignPictureEndpointAndCampaignCacheResp
 /** use this base class for defining endpoints that use both request and response dtos. */
 export interface IEndpointOfCacheCampaignPictureEndpointAndCampaignCacheResponse extends IBaseEndpoint {
     /** the response object that is serialized to the response stream. */
-    response?: CampaignCacheResponse | undefined;
+    response: CampaignCacheResponse | undefined;
     /** get or set whether the response has started. you'd only use this if you're writing to the response stream by yourself. */
-    responseStarted?: boolean;
+    responseStarted: boolean;
 }
 
 export abstract class BaseQuillsEndpointWithRequestOfCacheCampaignPictureEndpointAndCampaignCacheResponse extends EndpointOfCacheCampaignPictureEndpointAndCampaignCacheResponse implements IBaseQuillsEndpointWithRequestOfCacheCampaignPictureEndpointAndCampaignCacheResponse {
@@ -682,9 +682,9 @@ export interface ICacheCampaignPictureEndpoint extends IBaseQuillsEndpointWithRe
 }
 
 export class ClaimsPrincipal implements IClaimsPrincipal {
-    claims?: Claim[];
-    identities?: ClaimsIdentity[];
-    identity?: IIdentity | undefined;
+    claims!: Claim[];
+    identities!: ClaimsIdentity[];
+    identity!: IIdentity | undefined;
 
     constructor(data?: IClaimsPrincipal) {
         if (data) {
@@ -736,19 +736,19 @@ export class ClaimsPrincipal implements IClaimsPrincipal {
 }
 
 export interface IClaimsPrincipal {
-    claims?: Claim[];
-    identities?: ClaimsIdentity[];
-    identity?: IIdentity | undefined;
+    claims: Claim[];
+    identities: ClaimsIdentity[];
+    identity: IIdentity | undefined;
 }
 
 export class Claim implements IClaim {
-    issuer?: string;
-    originalIssuer?: string;
-    properties?: { [key: string]: string; };
-    subject?: ClaimsIdentity | undefined;
-    type?: string;
-    value?: string;
-    valueType?: string;
+    issuer!: string;
+    originalIssuer!: string;
+    properties!: { [key: string]: string; };
+    subject!: ClaimsIdentity | undefined;
+    type!: string;
+    value!: string;
+    valueType!: string;
 
     constructor(data?: IClaim) {
         if (data) {
@@ -804,25 +804,25 @@ export class Claim implements IClaim {
 }
 
 export interface IClaim {
-    issuer?: string;
-    originalIssuer?: string;
-    properties?: { [key: string]: string; };
-    subject?: ClaimsIdentity | undefined;
-    type?: string;
-    value?: string;
-    valueType?: string;
+    issuer: string;
+    originalIssuer: string;
+    properties: { [key: string]: string; };
+    subject: ClaimsIdentity | undefined;
+    type: string;
+    value: string;
+    valueType: string;
 }
 
 export class ClaimsIdentity implements IClaimsIdentity {
-    authenticationType?: string | undefined;
-    isAuthenticated?: boolean;
-    actor?: ClaimsIdentity | undefined;
-    bootstrapContext?: any | undefined;
-    claims?: Claim[];
-    label?: string | undefined;
-    name?: string | undefined;
-    nameClaimType?: string;
-    roleClaimType?: string;
+    authenticationType!: string | undefined;
+    isAuthenticated!: boolean;
+    actor!: ClaimsIdentity | undefined;
+    bootstrapContext!: any | undefined;
+    claims!: Claim[];
+    label!: string | undefined;
+    name!: string | undefined;
+    nameClaimType!: string;
+    roleClaimType!: string;
 
     constructor(data?: IClaimsIdentity) {
         if (data) {
@@ -878,21 +878,21 @@ export class ClaimsIdentity implements IClaimsIdentity {
 }
 
 export interface IClaimsIdentity {
-    authenticationType?: string | undefined;
-    isAuthenticated?: boolean;
-    actor?: ClaimsIdentity | undefined;
-    bootstrapContext?: any | undefined;
-    claims?: Claim[];
-    label?: string | undefined;
-    name?: string | undefined;
-    nameClaimType?: string;
-    roleClaimType?: string;
+    authenticationType: string | undefined;
+    isAuthenticated: boolean;
+    actor: ClaimsIdentity | undefined;
+    bootstrapContext: any | undefined;
+    claims: Claim[];
+    label: string | undefined;
+    name: string | undefined;
+    nameClaimType: string;
+    roleClaimType: string;
 }
 
 export abstract class IIdentity implements IIIdentity {
-    name?: string | undefined;
-    authenticationType?: string | undefined;
-    isAuthenticated?: boolean;
+    name!: string | undefined;
+    authenticationType!: string | undefined;
+    isAuthenticated!: boolean;
 
     constructor(data?: IIIdentity) {
         if (data) {
@@ -926,9 +926,9 @@ export abstract class IIdentity implements IIIdentity {
 }
 
 export interface IIIdentity {
-    name?: string | undefined;
-    authenticationType?: string | undefined;
-    isAuthenticated?: boolean;
+    name: string | undefined;
+    authenticationType: string | undefined;
+    isAuthenticated: boolean;
 }
 
 /** Represents a set of key/value application configuration properties. */
@@ -962,8 +962,8 @@ export interface IIConfiguration {
 }
 
 export abstract class IWebHostEnvironment implements IIWebHostEnvironment {
-    webRootPath?: string;
-    webRootFileProvider?: IFileProvider;
+    webRootPath!: string;
+    webRootFileProvider!: IFileProvider;
 
     constructor(data?: IIWebHostEnvironment) {
         if (data) {
@@ -995,8 +995,8 @@ export abstract class IWebHostEnvironment implements IIWebHostEnvironment {
 }
 
 export interface IIWebHostEnvironment {
-    webRootPath?: string;
-    webRootFileProvider?: IFileProvider;
+    webRootPath: string;
+    webRootFileProvider: IFileProvider;
 }
 
 /** A read-only file provider abstraction. */
@@ -1074,40 +1074,40 @@ export enum Http {
 
 /** represents the configuration settings of an endpoint */
 export class EndpointDefinition implements IEndpointDefinition {
-    endpointType?: string;
-    mapperType?: string | undefined;
-    preProcessorsList?: IPreProcessor[];
-    postProcessorsList?: IPostProcessor[];
-    reqDtoType?: string;
-    resDtoType?: string;
-    routes?: string[];
-    securityPolicyName?: string;
-    validatorType?: string | undefined;
-    verbs?: string[];
-    version?: EpVersion;
-    allowAnyPermission?: boolean;
-    allowedPermissions?: string[] | undefined;
-    allowAnyScope?: boolean;
-    allowedScopes?: string[] | undefined;
-    allowAnyClaim?: boolean;
-    allowedClaimTypes?: string[] | undefined;
-    allowedRoles?: string[] | undefined;
-    anonymousVerbs?: string[] | undefined;
-    antiforgeryEnabled?: boolean;
-    authSchemeNames?: string[] | undefined;
-    dontAutoSend?: boolean;
-    dontAutoTagEndpoints?: boolean;
-    dontBindFormData?: boolean;
-    doNotCatchExceptions?: boolean;
-    endpointAttributes?: any[] | undefined;
-    endpointSummary?: EndpointSummary | undefined;
-    endpointTags?: string[] | undefined;
-    formDataContentType?: string | undefined;
-    idempotencyOptions?: IdempotencyOptions | undefined;
-    overriddenRoutePrefix?: string | undefined;
-    preBuiltUserPolicies?: string[] | undefined;
-    policyBuilder?: ActionOfAuthorizationPolicyBuilder | undefined;
-    throwIfValidationFails?: boolean;
+    endpointType!: string;
+    mapperType!: string | undefined;
+    preProcessorsList!: IPreProcessor[];
+    postProcessorsList!: IPostProcessor[];
+    reqDtoType!: string;
+    resDtoType!: string;
+    routes!: string[];
+    securityPolicyName!: string;
+    validatorType!: string | undefined;
+    verbs!: string[];
+    version!: EpVersion;
+    allowAnyPermission!: boolean;
+    allowedPermissions!: string[] | undefined;
+    allowAnyScope!: boolean;
+    allowedScopes!: string[] | undefined;
+    allowAnyClaim!: boolean;
+    allowedClaimTypes!: string[] | undefined;
+    allowedRoles!: string[] | undefined;
+    anonymousVerbs!: string[] | undefined;
+    antiforgeryEnabled!: boolean;
+    authSchemeNames!: string[] | undefined;
+    dontAutoSend!: boolean;
+    dontAutoTagEndpoints!: boolean;
+    dontBindFormData!: boolean;
+    doNotCatchExceptions!: boolean;
+    endpointAttributes!: any[] | undefined;
+    endpointSummary!: EndpointSummary | undefined;
+    endpointTags!: string[] | undefined;
+    formDataContentType!: string | undefined;
+    idempotencyOptions!: IdempotencyOptions | undefined;
+    overriddenRoutePrefix!: string | undefined;
+    preBuiltUserPolicies!: string[] | undefined;
+    policyBuilder!: ActionOfAuthorizationPolicyBuilder | undefined;
+    throwIfValidationFails!: boolean;
 
     constructor(data?: IEndpointDefinition) {
         if (data) {
@@ -1310,40 +1310,40 @@ export class EndpointDefinition implements IEndpointDefinition {
 
 /** represents the configuration settings of an endpoint */
 export interface IEndpointDefinition {
-    endpointType?: string;
-    mapperType?: string | undefined;
-    preProcessorsList?: IPreProcessor[];
-    postProcessorsList?: IPostProcessor[];
-    reqDtoType?: string;
-    resDtoType?: string;
-    routes?: string[];
-    securityPolicyName?: string;
-    validatorType?: string | undefined;
-    verbs?: string[];
-    version?: EpVersion;
-    allowAnyPermission?: boolean;
-    allowedPermissions?: string[] | undefined;
-    allowAnyScope?: boolean;
-    allowedScopes?: string[] | undefined;
-    allowAnyClaim?: boolean;
-    allowedClaimTypes?: string[] | undefined;
-    allowedRoles?: string[] | undefined;
-    anonymousVerbs?: string[] | undefined;
-    antiforgeryEnabled?: boolean;
-    authSchemeNames?: string[] | undefined;
-    dontAutoSend?: boolean;
-    dontAutoTagEndpoints?: boolean;
-    dontBindFormData?: boolean;
-    doNotCatchExceptions?: boolean;
-    endpointAttributes?: any[] | undefined;
-    endpointSummary?: EndpointSummary | undefined;
-    endpointTags?: string[] | undefined;
-    formDataContentType?: string | undefined;
-    idempotencyOptions?: IdempotencyOptions | undefined;
-    overriddenRoutePrefix?: string | undefined;
-    preBuiltUserPolicies?: string[] | undefined;
-    policyBuilder?: ActionOfAuthorizationPolicyBuilder | undefined;
-    throwIfValidationFails?: boolean;
+    endpointType: string;
+    mapperType: string | undefined;
+    preProcessorsList: IPreProcessor[];
+    postProcessorsList: IPostProcessor[];
+    reqDtoType: string;
+    resDtoType: string;
+    routes: string[];
+    securityPolicyName: string;
+    validatorType: string | undefined;
+    verbs: string[];
+    version: EpVersion;
+    allowAnyPermission: boolean;
+    allowedPermissions: string[] | undefined;
+    allowAnyScope: boolean;
+    allowedScopes: string[] | undefined;
+    allowAnyClaim: boolean;
+    allowedClaimTypes: string[] | undefined;
+    allowedRoles: string[] | undefined;
+    anonymousVerbs: string[] | undefined;
+    antiforgeryEnabled: boolean;
+    authSchemeNames: string[] | undefined;
+    dontAutoSend: boolean;
+    dontAutoTagEndpoints: boolean;
+    dontBindFormData: boolean;
+    doNotCatchExceptions: boolean;
+    endpointAttributes: any[] | undefined;
+    endpointSummary: EndpointSummary | undefined;
+    endpointTags: string[] | undefined;
+    formDataContentType: string | undefined;
+    idempotencyOptions: IdempotencyOptions | undefined;
+    overriddenRoutePrefix: string | undefined;
+    preBuiltUserPolicies: string[] | undefined;
+    policyBuilder: ActionOfAuthorizationPolicyBuilder | undefined;
+    throwIfValidationFails: boolean;
 }
 
 /** defines the interface for a pre-processor that can perform asynchronous pre-processing tasks before a request has been handled. */
@@ -1408,9 +1408,9 @@ export interface IIPostProcessor {
 
 /** represents an endpoint version */
 export class EpVersion implements IEpVersion {
-    current?: number;
-    startingReleaseVersion?: number;
-    deprecatedAt?: number;
+    current!: number;
+    startingReleaseVersion!: number;
+    deprecatedAt!: number;
 
     constructor(data?: IEpVersion) {
         if (data) {
@@ -1447,30 +1447,30 @@ export class EpVersion implements IEpVersion {
 
 /** represents an endpoint version */
 export interface IEpVersion {
-    current?: number;
-    startingReleaseVersion?: number;
-    deprecatedAt?: number;
+    current: number;
+    startingReleaseVersion: number;
+    deprecatedAt: number;
 }
 
 /** a class used for providing a textual description about an endpoint for swagger */
 export class EndpointSummary implements IEndpointSummary {
     /** the short summary of the endpoint */
-    summary?: string;
+    summary!: string;
     /** the long description of the endpoint */
-    description?: string;
+    description!: string;
     /** specify multiple request examples by adding to this collection. */
-    requestExamples?: RequestExample[];
+    requestExamples!: RequestExample[];
     /** an example request object to be used in swagger/ openapi.
 multiple examples can be specified by setting this property multiple times or by adding to the RequestExamples collection. */
-    exampleRequest?: any | undefined;
+    exampleRequest!: any | undefined;
     /** the descriptions for endpoint parameters. you can add descriptions for route/query params and request dto properties.
 what you specify here will take precedence over xml comments of dto classes (if they are also specified). */
-    params?: { [key: string]: string; };
+    params!: { [key: string]: string; };
     /** the descriptions of the different responses/ status codes an endpoint can return */
-    responses?: { [key: string]: string; };
+    responses!: { [key: string]: string; };
     /** the response examples for each status code */
-    responseExamples?: { [key: string]: any; };
-    responseHeaders?: ResponseHeader[];
+    responseExamples!: { [key: string]: any; };
+    responseHeaders!: ResponseHeader[];
 
     constructor(data?: IEndpointSummary) {
         if (data) {
@@ -1570,34 +1570,34 @@ what you specify here will take precedence over xml comments of dto classes (if 
 /** a class used for providing a textual description about an endpoint for swagger */
 export interface IEndpointSummary {
     /** the short summary of the endpoint */
-    summary?: string;
+    summary: string;
     /** the long description of the endpoint */
-    description?: string;
+    description: string;
     /** specify multiple request examples by adding to this collection. */
-    requestExamples?: RequestExample[];
+    requestExamples: RequestExample[];
     /** an example request object to be used in swagger/ openapi.
 multiple examples can be specified by setting this property multiple times or by adding to the RequestExamples collection. */
-    exampleRequest?: any | undefined;
+    exampleRequest: any | undefined;
     /** the descriptions for endpoint parameters. you can add descriptions for route/query params and request dto properties.
 what you specify here will take precedence over xml comments of dto classes (if they are also specified). */
-    params?: { [key: string]: string; };
+    params: { [key: string]: string; };
     /** the descriptions of the different responses/ status codes an endpoint can return */
-    responses?: { [key: string]: string; };
+    responses: { [key: string]: string; };
     /** the response examples for each status code */
-    responseExamples?: { [key: string]: any; };
-    responseHeaders?: ResponseHeader[];
+    responseExamples: { [key: string]: any; };
+    responseHeaders: ResponseHeader[];
 }
 
 /** represents a swagger example request analogous to an OpenApiExample */
 export class RequestExample implements IRequestExample {
     /** the summary text of this example request */
-    summary?: string | undefined;
+    summary!: string | undefined;
     /** the description of this example request */
-    description?: string | undefined;
+    description!: string | undefined;
     /** the actual example request object */
-    value?: any;
+    value!: any;
     /** the label/name for this example request */
-    label?: string;
+    label!: string;
 
     constructor(data?: IRequestExample) {
         if (data) {
@@ -1637,21 +1637,21 @@ export class RequestExample implements IRequestExample {
 /** represents a swagger example request analogous to an OpenApiExample */
 export interface IRequestExample {
     /** the summary text of this example request */
-    summary?: string | undefined;
+    summary: string | undefined;
     /** the description of this example request */
-    description?: string | undefined;
+    description: string | undefined;
     /** the actual example request object */
-    value?: any;
+    value: any;
     /** the label/name for this example request */
-    label?: string;
+    label: string;
 }
 
 /** describes a swagger response header for a certain response dto */
 export class ResponseHeader implements IResponseHeader {
     /** description for the header */
-    description?: string | undefined;
+    description!: string | undefined;
     /** an example header value */
-    example?: any | undefined;
+    example!: any | undefined;
 
     constructor(data?: IResponseHeader) {
         if (data) {
@@ -1687,33 +1687,33 @@ export class ResponseHeader implements IResponseHeader {
 /** describes a swagger response header for a certain response dto */
 export interface IResponseHeader {
     /** description for the header */
-    description?: string | undefined;
+    description: string | undefined;
     /** an example header value */
-    example?: any | undefined;
+    example: any | undefined;
 }
 
 /** idempotency settings for an endpoint */
 export class IdempotencyOptions implements IIdempotencyOptions {
     /** the header name that will contain the idempotency key. defaults to Idempotency-Key */
-    headerName?: string;
+    headerName!: string;
     /** any additional headers that should participate in the generation of the cache-key.
 see the source/definition for the list of default additional headers. */
-    additionalHeaders?: string[];
+    additionalHeaders!: string[];
     /** by default, the contents of the request body (form data/json) is taken into consideration when determining the uniqueness of incoming requests even if the
 idempotency-key is the same among them. i.e. if two different requests come in with the same idempotency-key but with different request body content, they
 will be  considered to be unique requests and the endpoint will be executed for each request. */
-    ignoreRequestBody?: boolean;
+    ignoreRequestBody!: boolean;
     /** determines how long the cached responses will remain in the cache store before being evicted.
 defaults to 10 minutes. */
-    cacheDuration?: string;
+    cacheDuration!: string;
     /** by default, the idempotency header will be automatically added to the response headers collection. set false to prevent that from happening. */
-    addHeaderToResponse?: boolean;
+    addHeaderToResponse!: boolean;
     /** the description text for the swagger request header parameter */
-    swaggerHeaderDescription?: string | undefined;
+    swaggerHeaderDescription!: string | undefined;
     /** a function to generate an example value for the swagger request param header */
-    swaggerExampleGenerator?: FuncOfObject | undefined;
+    swaggerExampleGenerator!: FuncOfObject | undefined;
     /** the type/format of the swagger example value */
-    swaggerHeaderType?: string | undefined;
+    swaggerHeaderType!: string | undefined;
 
     constructor(data?: IIdempotencyOptions) {
         if (data) {
@@ -1769,31 +1769,31 @@ defaults to 10 minutes. */
 /** idempotency settings for an endpoint */
 export interface IIdempotencyOptions {
     /** the header name that will contain the idempotency key. defaults to Idempotency-Key */
-    headerName?: string;
+    headerName: string;
     /** any additional headers that should participate in the generation of the cache-key.
 see the source/definition for the list of default additional headers. */
-    additionalHeaders?: string[];
+    additionalHeaders: string[];
     /** by default, the contents of the request body (form data/json) is taken into consideration when determining the uniqueness of incoming requests even if the
 idempotency-key is the same among them. i.e. if two different requests come in with the same idempotency-key but with different request body content, they
 will be  considered to be unique requests and the endpoint will be executed for each request. */
-    ignoreRequestBody?: boolean;
+    ignoreRequestBody: boolean;
     /** determines how long the cached responses will remain in the cache store before being evicted.
 defaults to 10 minutes. */
-    cacheDuration?: string;
+    cacheDuration: string;
     /** by default, the idempotency header will be automatically added to the response headers collection. set false to prevent that from happening. */
-    addHeaderToResponse?: boolean;
+    addHeaderToResponse: boolean;
     /** the description text for the swagger request header parameter */
-    swaggerHeaderDescription?: string | undefined;
+    swaggerHeaderDescription: string | undefined;
     /** a function to generate an example value for the swagger request param header */
-    swaggerExampleGenerator?: FuncOfObject | undefined;
+    swaggerExampleGenerator: FuncOfObject | undefined;
     /** the type/format of the swagger example value */
-    swaggerHeaderType?: string | undefined;
+    swaggerHeaderType: string | undefined;
 }
 
 export abstract class Delegate implements IDelegate {
-    target?: any | undefined;
-    hasSingleTarget?: boolean;
-    method?: MethodInfo;
+    target!: any | undefined;
+    hasSingleTarget!: boolean;
+    method!: MethodInfo;
 
     constructor(data?: IDelegate) {
         if (data) {
@@ -1827,9 +1827,9 @@ export abstract class Delegate implements IDelegate {
 }
 
 export interface IDelegate {
-    target?: any | undefined;
-    hasSingleTarget?: boolean;
-    method?: MethodInfo;
+    target: any | undefined;
+    hasSingleTarget: boolean;
+    method: MethodInfo;
 }
 
 export abstract class MulticastDelegate extends Delegate implements IMulticastDelegate {
@@ -1885,10 +1885,10 @@ export interface IFuncOfObject extends IMulticastDelegate {
 }
 
 export abstract class MemberInfo implements IMemberInfo {
-    module?: Module;
-    customAttributes?: CustomAttributeData[];
-    isCollectible?: boolean;
-    metadataToken?: number;
+    module!: Module;
+    customAttributes!: CustomAttributeData[];
+    isCollectible!: boolean;
+    metadataToken!: number;
 
     constructor(data?: IMemberInfo) {
         if (data) {
@@ -1932,35 +1932,35 @@ export abstract class MemberInfo implements IMemberInfo {
 }
 
 export interface IMemberInfo {
-    module?: Module;
-    customAttributes?: CustomAttributeData[];
-    isCollectible?: boolean;
-    metadataToken?: number;
+    module: Module;
+    customAttributes: CustomAttributeData[];
+    isCollectible: boolean;
+    metadataToken: number;
 }
 
 export abstract class MethodBase extends MemberInfo implements IMethodBase {
-    methodImplementationFlags?: MethodImplAttributes;
-    callingConvention?: CallingConventions;
-    isAbstract?: boolean;
-    isConstructor?: boolean;
-    isFinal?: boolean;
-    isHideBySig?: boolean;
-    isSpecialName?: boolean;
-    isStatic?: boolean;
-    isVirtual?: boolean;
-    isAssembly?: boolean;
-    isFamily?: boolean;
-    isFamilyAndAssembly?: boolean;
-    isFamilyOrAssembly?: boolean;
-    isPrivate?: boolean;
-    isPublic?: boolean;
-    isConstructedGenericMethod?: boolean;
-    isGenericMethod?: boolean;
-    isGenericMethodDefinition?: boolean;
-    containsGenericParameters?: boolean;
-    isSecurityCritical?: boolean;
-    isSecuritySafeCritical?: boolean;
-    isSecurityTransparent?: boolean;
+    methodImplementationFlags!: MethodImplAttributes;
+    callingConvention!: CallingConventions;
+    isAbstract!: boolean;
+    isConstructor!: boolean;
+    isFinal!: boolean;
+    isHideBySig!: boolean;
+    isSpecialName!: boolean;
+    isStatic!: boolean;
+    isVirtual!: boolean;
+    isAssembly!: boolean;
+    isFamily!: boolean;
+    isFamilyAndAssembly!: boolean;
+    isFamilyOrAssembly!: boolean;
+    isPrivate!: boolean;
+    isPublic!: boolean;
+    isConstructedGenericMethod!: boolean;
+    isGenericMethod!: boolean;
+    isGenericMethodDefinition!: boolean;
+    containsGenericParameters!: boolean;
+    isSecurityCritical!: boolean;
+    isSecuritySafeCritical!: boolean;
+    isSecurityTransparent!: boolean;
 
     constructor(data?: IMethodBase) {
         super(data);
@@ -2029,34 +2029,34 @@ export abstract class MethodBase extends MemberInfo implements IMethodBase {
 }
 
 export interface IMethodBase extends IMemberInfo {
-    methodImplementationFlags?: MethodImplAttributes;
-    callingConvention?: CallingConventions;
-    isAbstract?: boolean;
-    isConstructor?: boolean;
-    isFinal?: boolean;
-    isHideBySig?: boolean;
-    isSpecialName?: boolean;
-    isStatic?: boolean;
-    isVirtual?: boolean;
-    isAssembly?: boolean;
-    isFamily?: boolean;
-    isFamilyAndAssembly?: boolean;
-    isFamilyOrAssembly?: boolean;
-    isPrivate?: boolean;
-    isPublic?: boolean;
-    isConstructedGenericMethod?: boolean;
-    isGenericMethod?: boolean;
-    isGenericMethodDefinition?: boolean;
-    containsGenericParameters?: boolean;
-    isSecurityCritical?: boolean;
-    isSecuritySafeCritical?: boolean;
-    isSecurityTransparent?: boolean;
+    methodImplementationFlags: MethodImplAttributes;
+    callingConvention: CallingConventions;
+    isAbstract: boolean;
+    isConstructor: boolean;
+    isFinal: boolean;
+    isHideBySig: boolean;
+    isSpecialName: boolean;
+    isStatic: boolean;
+    isVirtual: boolean;
+    isAssembly: boolean;
+    isFamily: boolean;
+    isFamilyAndAssembly: boolean;
+    isFamilyOrAssembly: boolean;
+    isPrivate: boolean;
+    isPublic: boolean;
+    isConstructedGenericMethod: boolean;
+    isGenericMethod: boolean;
+    isGenericMethodDefinition: boolean;
+    containsGenericParameters: boolean;
+    isSecurityCritical: boolean;
+    isSecuritySafeCritical: boolean;
+    isSecurityTransparent: boolean;
 }
 
 export abstract class MethodInfo extends MethodBase implements IMethodInfo {
-    memberType?: MemberTypes;
-    returnParameter?: ParameterInfo;
-    returnType?: string;
+    memberType!: MemberTypes;
+    returnParameter!: ParameterInfo;
+    returnType!: string;
 
     constructor(data?: IMethodInfo) {
         super(data);
@@ -2087,9 +2087,9 @@ export abstract class MethodInfo extends MethodBase implements IMethodInfo {
 }
 
 export interface IMethodInfo extends IMethodBase {
-    memberType?: MemberTypes;
-    returnParameter?: ParameterInfo;
-    returnType?: string;
+    memberType: MemberTypes;
+    returnParameter: ParameterInfo;
+    returnType: string;
 }
 
 export enum MemberTypes {
@@ -2105,21 +2105,21 @@ export enum MemberTypes {
 }
 
 export class ParameterInfo implements IParameterInfo {
-    attributes?: ParameterAttributes;
-    member?: MemberInfo;
-    name?: string | undefined;
-    parameterType?: string;
-    position?: number;
-    isIn?: boolean;
-    isLcid?: boolean;
-    isOptional?: boolean;
-    isOut?: boolean;
-    isRetval?: boolean;
-    defaultValue?: any | undefined;
-    rawDefaultValue?: any | undefined;
-    hasDefaultValue?: boolean;
-    customAttributes?: CustomAttributeData[];
-    metadataToken?: number;
+    attributes!: ParameterAttributes;
+    member!: MemberInfo;
+    name!: string | undefined;
+    parameterType!: string;
+    position!: number;
+    isIn!: boolean;
+    isLcid!: boolean;
+    isOptional!: boolean;
+    isOut!: boolean;
+    isRetval!: boolean;
+    defaultValue!: any | undefined;
+    rawDefaultValue!: any | undefined;
+    hasDefaultValue!: boolean;
+    customAttributes!: CustomAttributeData[];
+    metadataToken!: number;
 
     constructor(data?: IParameterInfo) {
         if (data) {
@@ -2187,21 +2187,21 @@ export class ParameterInfo implements IParameterInfo {
 }
 
 export interface IParameterInfo {
-    attributes?: ParameterAttributes;
-    member?: MemberInfo;
-    name?: string | undefined;
-    parameterType?: string;
-    position?: number;
-    isIn?: boolean;
-    isLcid?: boolean;
-    isOptional?: boolean;
-    isOut?: boolean;
-    isRetval?: boolean;
-    defaultValue?: any | undefined;
-    rawDefaultValue?: any | undefined;
-    hasDefaultValue?: boolean;
-    customAttributes?: CustomAttributeData[];
-    metadataToken?: number;
+    attributes: ParameterAttributes;
+    member: MemberInfo;
+    name: string | undefined;
+    parameterType: string;
+    position: number;
+    isIn: boolean;
+    isLcid: boolean;
+    isOptional: boolean;
+    isOut: boolean;
+    isRetval: boolean;
+    defaultValue: any | undefined;
+    rawDefaultValue: any | undefined;
+    hasDefaultValue: boolean;
+    customAttributes: CustomAttributeData[];
+    metadataToken: number;
 }
 
 export enum ParameterAttributes {
@@ -2219,15 +2219,15 @@ export enum ParameterAttributes {
 }
 
 export abstract class Module implements IModule {
-    assembly?: Assembly;
-    fullyQualifiedName?: string;
-    name?: string;
-    mdStreamVersion?: number;
-    moduleVersionId?: string;
-    scopeName?: string;
-    moduleHandle?: ModuleHandle;
-    customAttributes?: CustomAttributeData[];
-    metadataToken?: number;
+    assembly!: Assembly;
+    fullyQualifiedName!: string;
+    name!: string;
+    mdStreamVersion!: number;
+    moduleVersionId!: string;
+    scopeName!: string;
+    moduleHandle!: ModuleHandle;
+    customAttributes!: CustomAttributeData[];
+    metadataToken!: number;
 
     constructor(data?: IModule) {
         if (data) {
@@ -2281,36 +2281,36 @@ export abstract class Module implements IModule {
 }
 
 export interface IModule {
-    assembly?: Assembly;
-    fullyQualifiedName?: string;
-    name?: string;
-    mdStreamVersion?: number;
-    moduleVersionId?: string;
-    scopeName?: string;
-    moduleHandle?: ModuleHandle;
-    customAttributes?: CustomAttributeData[];
-    metadataToken?: number;
+    assembly: Assembly;
+    fullyQualifiedName: string;
+    name: string;
+    mdStreamVersion: number;
+    moduleVersionId: string;
+    scopeName: string;
+    moduleHandle: ModuleHandle;
+    customAttributes: CustomAttributeData[];
+    metadataToken: number;
 }
 
 export abstract class Assembly implements IAssembly {
-    definedTypes?: string[];
-    exportedTypes?: string[];
-    codeBase?: string | undefined;
-    entryPoint?: MethodInfo | undefined;
-    fullName?: string | undefined;
-    imageRuntimeVersion?: string;
-    isDynamic?: boolean;
-    location?: string;
-    reflectionOnly?: boolean;
-    isCollectible?: boolean;
-    isFullyTrusted?: boolean;
-    customAttributes?: CustomAttributeData[];
-    escapedCodeBase?: string;
-    manifestModule?: Module;
-    modules?: Module[];
-    globalAssemblyCache?: boolean;
-    hostContext?: number;
-    securityRuleSet?: SecurityRuleSet;
+    definedTypes!: string[];
+    exportedTypes!: string[];
+    codeBase!: string | undefined;
+    entryPoint!: MethodInfo | undefined;
+    fullName!: string | undefined;
+    imageRuntimeVersion!: string;
+    isDynamic!: boolean;
+    location!: string;
+    reflectionOnly!: boolean;
+    isCollectible!: boolean;
+    isFullyTrusted!: boolean;
+    customAttributes!: CustomAttributeData[];
+    escapedCodeBase!: string;
+    manifestModule!: Module;
+    modules!: Module[];
+    globalAssemblyCache!: boolean;
+    hostContext!: number;
+    securityRuleSet!: SecurityRuleSet;
 
     constructor(data?: IAssembly) {
         if (data) {
@@ -2406,31 +2406,31 @@ export abstract class Assembly implements IAssembly {
 }
 
 export interface IAssembly {
-    definedTypes?: string[];
-    exportedTypes?: string[];
-    codeBase?: string | undefined;
-    entryPoint?: MethodInfo | undefined;
-    fullName?: string | undefined;
-    imageRuntimeVersion?: string;
-    isDynamic?: boolean;
-    location?: string;
-    reflectionOnly?: boolean;
-    isCollectible?: boolean;
-    isFullyTrusted?: boolean;
-    customAttributes?: CustomAttributeData[];
-    escapedCodeBase?: string;
-    manifestModule?: Module;
-    modules?: Module[];
-    globalAssemblyCache?: boolean;
-    hostContext?: number;
-    securityRuleSet?: SecurityRuleSet;
+    definedTypes: string[];
+    exportedTypes: string[];
+    codeBase: string | undefined;
+    entryPoint: MethodInfo | undefined;
+    fullName: string | undefined;
+    imageRuntimeVersion: string;
+    isDynamic: boolean;
+    location: string;
+    reflectionOnly: boolean;
+    isCollectible: boolean;
+    isFullyTrusted: boolean;
+    customAttributes: CustomAttributeData[];
+    escapedCodeBase: string;
+    manifestModule: Module;
+    modules: Module[];
+    globalAssemblyCache: boolean;
+    hostContext: number;
+    securityRuleSet: SecurityRuleSet;
 }
 
 export class CustomAttributeData implements ICustomAttributeData {
-    attributeType?: string;
-    constructor_?: ConstructorInfo;
-    constructorArguments?: CustomAttributeTypedArgument[];
-    namedArguments?: CustomAttributeNamedArgument[];
+    attributeType!: string;
+    constructor_!: ConstructorInfo;
+    constructorArguments!: CustomAttributeTypedArgument[];
+    namedArguments!: CustomAttributeNamedArgument[];
 
     constructor(data?: ICustomAttributeData) {
         if (data) {
@@ -2484,14 +2484,14 @@ export class CustomAttributeData implements ICustomAttributeData {
 }
 
 export interface ICustomAttributeData {
-    attributeType?: string;
-    constructor_?: ConstructorInfo;
-    constructorArguments?: CustomAttributeTypedArgument[];
-    namedArguments?: CustomAttributeNamedArgument[];
+    attributeType: string;
+    constructor_: ConstructorInfo;
+    constructorArguments: CustomAttributeTypedArgument[];
+    namedArguments: CustomAttributeNamedArgument[];
 }
 
 export abstract class ConstructorInfo extends MethodBase implements IConstructorInfo {
-    memberType?: MemberTypes;
+    memberType!: MemberTypes;
 
     constructor(data?: IConstructorInfo) {
         super(data);
@@ -2518,7 +2518,7 @@ export abstract class ConstructorInfo extends MethodBase implements IConstructor
 }
 
 export interface IConstructorInfo extends IMethodBase {
-    memberType?: MemberTypes;
+    memberType: MemberTypes;
 }
 
 export enum MethodImplAttributes {
@@ -2550,8 +2550,8 @@ export enum CallingConventions {
 }
 
 export class CustomAttributeTypedArgument implements ICustomAttributeTypedArgument {
-    argumentType?: string;
-    value?: any | undefined;
+    argumentType!: string;
+    value!: any | undefined;
 
     constructor(data?: ICustomAttributeTypedArgument) {
         if (data) {
@@ -2585,15 +2585,15 @@ export class CustomAttributeTypedArgument implements ICustomAttributeTypedArgume
 }
 
 export interface ICustomAttributeTypedArgument {
-    argumentType?: string;
-    value?: any | undefined;
+    argumentType: string;
+    value: any | undefined;
 }
 
 export class CustomAttributeNamedArgument implements ICustomAttributeNamedArgument {
-    memberInfo?: MemberInfo;
-    typedValue?: CustomAttributeTypedArgument;
-    memberName?: string;
-    isField?: boolean;
+    memberInfo!: MemberInfo;
+    typedValue!: CustomAttributeTypedArgument;
+    memberName!: string;
+    isField!: boolean;
 
     constructor(data?: ICustomAttributeNamedArgument) {
         if (data) {
@@ -2631,10 +2631,10 @@ export class CustomAttributeNamedArgument implements ICustomAttributeNamedArgume
 }
 
 export interface ICustomAttributeNamedArgument {
-    memberInfo?: MemberInfo;
-    typedValue?: CustomAttributeTypedArgument;
-    memberName?: string;
-    isField?: boolean;
+    memberInfo: MemberInfo;
+    typedValue: CustomAttributeTypedArgument;
+    memberName: string;
+    isField: boolean;
 }
 
 export enum SecurityRuleSet {
@@ -2644,7 +2644,7 @@ export enum SecurityRuleSet {
 }
 
 export class ModuleHandle implements IModuleHandle {
-    mdStreamVersion?: number;
+    mdStreamVersion!: number;
 
     constructor(data?: IModuleHandle) {
         if (data) {
@@ -2676,7 +2676,7 @@ export class ModuleHandle implements IModuleHandle {
 }
 
 export interface IModuleHandle {
-    mdStreamVersion?: number;
+    mdStreamVersion: number;
 }
 
 export class ActionOfAuthorizationPolicyBuilder extends MulticastDelegate implements IActionOfAuthorizationPolicyBuilder {
@@ -2737,19 +2737,19 @@ export interface IHttpContext {
 /** Defines a validation failure */
 export class ValidationFailure implements IValidationFailure {
     /** The name of the property. */
-    propertyName?: string | undefined;
+    propertyName!: string | undefined;
     /** The error message */
-    errorMessage?: string | undefined;
+    errorMessage!: string | undefined;
     /** The property value that caused the failure. */
-    attemptedValue?: any | undefined;
+    attemptedValue!: any | undefined;
     /** Custom state associated with the failure. */
-    customState?: any | undefined;
+    customState!: any | undefined;
     /** Custom severity level associated with the failure. */
-    severity?: Severity;
+    severity!: Severity;
     /** Gets or sets the error code. */
-    errorCode?: string | undefined;
+    errorCode!: string | undefined;
     /** Gets or sets the formatted message placeholder values. */
-    formattedMessagePlaceholderValues?: { [key: string]: any; } | undefined;
+    formattedMessagePlaceholderValues!: { [key: string]: any; } | undefined;
 
     constructor(data?: IValidationFailure) {
         if (data) {
@@ -2807,19 +2807,19 @@ export class ValidationFailure implements IValidationFailure {
 /** Defines a validation failure */
 export interface IValidationFailure {
     /** The name of the property. */
-    propertyName?: string | undefined;
+    propertyName: string | undefined;
     /** The error message */
-    errorMessage?: string | undefined;
+    errorMessage: string | undefined;
     /** The property value that caused the failure. */
-    attemptedValue?: any | undefined;
+    attemptedValue: any | undefined;
     /** Custom state associated with the failure. */
-    customState?: any | undefined;
+    customState: any | undefined;
     /** Custom severity level associated with the failure. */
-    severity?: Severity;
+    severity: Severity;
     /** Gets or sets the error code. */
-    errorCode?: string | undefined;
+    errorCode: string | undefined;
     /** Gets or sets the formatted message placeholder values. */
-    formattedMessagePlaceholderValues?: { [key: string]: any; } | undefined;
+    formattedMessagePlaceholderValues: { [key: string]: any; } | undefined;
 }
 
 /** Specifies the severity of a rule. */
@@ -2830,8 +2830,8 @@ export enum Severity {
 }
 
 export abstract class BaseProgressRequest implements IBaseProgressRequest {
-    sessionId?: string;
-    action?: ProgressSaveAction;
+    sessionId!: string;
+    action!: ProgressSaveAction;
 
     constructor(data?: IBaseProgressRequest) {
         if (data) {
@@ -2863,13 +2863,13 @@ export abstract class BaseProgressRequest implements IBaseProgressRequest {
 }
 
 export interface IBaseProgressRequest {
-    sessionId?: string;
-    action?: ProgressSaveAction;
+    sessionId: string;
+    action: ProgressSaveAction;
 }
 
 export class CacheCampaignProfileCommand extends BaseProgressRequest implements ICacheCampaignProfileCommand {
     title!: string;
-    synopsys?: string | undefined;
+    synopsys!: string | undefined;
     tags!: string[];
 
     constructor(data?: ICacheCampaignProfileCommand) {
@@ -2915,7 +2915,7 @@ export class CacheCampaignProfileCommand extends BaseProgressRequest implements 
 
 export interface ICacheCampaignProfileCommand extends IBaseProgressRequest {
     title: string;
-    synopsys?: string | undefined;
+    synopsys: string | undefined;
     tags: string[];
 }
 
@@ -2962,11 +2962,11 @@ export interface ICacheCampaignSettingsCommand extends IBaseProgressRequest {
 }
 
 export class CampaignRequirementsResponse implements ICampaignRequirementsResponse {
-    titleRequirement?: StringPropertyRequirement;
-    synopsisRequirement?: StringPropertyRequirement;
-    themesRequirement?: StringPropertyRequirement;
-    pictureRequirement?: StringPropertyRequirement;
-    publicationRequirement?: CollectionPropertyRequirementOfPublicationSettingCode;
+    titleRequirement!: StringPropertyRequirement;
+    synopsisRequirement!: StringPropertyRequirement;
+    themesRequirement!: StringPropertyRequirement;
+    pictureRequirement!: StringPropertyRequirement;
+    publicationRequirement!: CollectionPropertyRequirementOfPublicationSettingCode;
 
     constructor(data?: ICampaignRequirementsResponse) {
         if (data) {
@@ -3006,16 +3006,16 @@ export class CampaignRequirementsResponse implements ICampaignRequirementsRespon
 }
 
 export interface ICampaignRequirementsResponse {
-    titleRequirement?: StringPropertyRequirement;
-    synopsisRequirement?: StringPropertyRequirement;
-    themesRequirement?: StringPropertyRequirement;
-    pictureRequirement?: StringPropertyRequirement;
-    publicationRequirement?: CollectionPropertyRequirementOfPublicationSettingCode;
+    titleRequirement: StringPropertyRequirement;
+    synopsisRequirement: StringPropertyRequirement;
+    themesRequirement: StringPropertyRequirement;
+    pictureRequirement: StringPropertyRequirement;
+    publicationRequirement: CollectionPropertyRequirementOfPublicationSettingCode;
 }
 
 export class AbstractPropertyRequirementOfStringPropertyRequirementAndString implements IAbstractPropertyRequirementOfStringPropertyRequirementAndString {
-    isRequired?: RequirementOfBoolean;
-    isDisabled?: RequirementOfBoolean;
+    isRequired!: RequirementOfBoolean;
+    isDisabled!: RequirementOfBoolean;
 
     constructor(data?: IAbstractPropertyRequirementOfStringPropertyRequirementAndString) {
         if (data) {
@@ -3049,13 +3049,13 @@ export class AbstractPropertyRequirementOfStringPropertyRequirementAndString imp
 }
 
 export interface IAbstractPropertyRequirementOfStringPropertyRequirementAndString {
-    isRequired?: RequirementOfBoolean;
-    isDisabled?: RequirementOfBoolean;
+    isRequired: RequirementOfBoolean;
+    isDisabled: RequirementOfBoolean;
 }
 
 export class StringPropertyRequirement extends AbstractPropertyRequirementOfStringPropertyRequirementAndString implements IStringPropertyRequirement {
-    minimumLength?: RequirementOfInt32;
-    maximumLength?: RequirementOfInt32;
+    minimumLength!: RequirementOfInt32;
+    maximumLength!: RequirementOfInt32;
 
     constructor(data?: IStringPropertyRequirement) {
         super(data);
@@ -3086,13 +3086,13 @@ export class StringPropertyRequirement extends AbstractPropertyRequirementOfStri
 }
 
 export interface IStringPropertyRequirement extends IAbstractPropertyRequirementOfStringPropertyRequirementAndString {
-    minimumLength?: RequirementOfInt32;
-    maximumLength?: RequirementOfInt32;
+    minimumLength: RequirementOfInt32;
+    maximumLength: RequirementOfInt32;
 }
 
 export class RequirementOfInt32 implements IRequirementOfInt32 {
-    value?: number;
-    errorMessage?: string;
+    value!: number;
+    errorMessage!: string;
 
     constructor(data?: IRequirementOfInt32) {
         if (data) {
@@ -3126,13 +3126,13 @@ export class RequirementOfInt32 implements IRequirementOfInt32 {
 }
 
 export interface IRequirementOfInt32 {
-    value?: number;
-    errorMessage?: string;
+    value: number;
+    errorMessage: string;
 }
 
 export class RequirementOfBoolean implements IRequirementOfBoolean {
-    value?: boolean;
-    errorMessage?: string;
+    value!: boolean;
+    errorMessage!: string;
 
     constructor(data?: IRequirementOfBoolean) {
         if (data) {
@@ -3166,13 +3166,13 @@ export class RequirementOfBoolean implements IRequirementOfBoolean {
 }
 
 export interface IRequirementOfBoolean {
-    value?: boolean;
-    errorMessage?: string;
+    value: boolean;
+    errorMessage: string;
 }
 
 export class AbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode implements IAbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode {
-    isRequired?: RequirementOfBoolean;
-    isDisabled?: RequirementOfBoolean;
+    isRequired!: RequirementOfBoolean;
+    isDisabled!: RequirementOfBoolean;
 
     constructor(data?: IAbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode) {
         if (data) {
@@ -3206,12 +3206,12 @@ export class AbstractPropertyRequirementOfCollectionPropertyRequirementOfPublica
 }
 
 export interface IAbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode {
-    isRequired?: RequirementOfBoolean;
-    isDisabled?: RequirementOfBoolean;
+    isRequired: RequirementOfBoolean;
+    isDisabled: RequirementOfBoolean;
 }
 
 export class CollectionPropertyRequirementOfPublicationSettingCode extends AbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode implements ICollectionPropertyRequirementOfPublicationSettingCode {
-    options?: PublicationSettingCode[];
+    options!: PublicationSettingCode[];
 
     constructor(data?: ICollectionPropertyRequirementOfPublicationSettingCode) {
         super(data);
@@ -3248,7 +3248,7 @@ export class CollectionPropertyRequirementOfPublicationSettingCode extends Abstr
 }
 
 export interface ICollectionPropertyRequirementOfPublicationSettingCode extends IAbstractPropertyRequirementOfCollectionPropertyRequirementOfPublicationSettingCodeAndPublicationSettingCode {
-    options?: PublicationSettingCode[];
+    options: PublicationSettingCode[];
 }
 
 export enum PublicationSettingCode {
@@ -3257,11 +3257,11 @@ export enum PublicationSettingCode {
 }
 
 export class PagedResultOfCampaignDto implements IPagedResultOfCampaignDto {
-    totalResultCount?: number;
-    totalPagesCount?: number;
-    pageSize?: number;
-    currentPage?: number;
-    results?: CampaignDto[];
+    totalResultCount!: number;
+    totalPagesCount!: number;
+    pageSize!: number;
+    currentPage!: number;
+    results!: CampaignDto[];
 
     constructor(data?: IPagedResultOfCampaignDto) {
         if (data) {
@@ -3309,11 +3309,11 @@ export class PagedResultOfCampaignDto implements IPagedResultOfCampaignDto {
 }
 
 export interface IPagedResultOfCampaignDto {
-    totalResultCount?: number;
-    totalPagesCount?: number;
-    pageSize?: number;
-    currentPage?: number;
-    results?: CampaignDto[];
+    totalResultCount: number;
+    totalPagesCount: number;
+    pageSize: number;
+    currentPage: number;
+    results: CampaignDto[];
 }
 
 export class PagedCampaignDto extends PagedResultOfCampaignDto implements IPagedCampaignDto {
@@ -3344,8 +3344,8 @@ export interface IPagedCampaignDto extends IPagedResultOfCampaignDto {
 }
 
 export class CampaignDto implements ICampaignDto {
-    id?: string;
-    name?: string;
+    id!: string;
+    name!: string;
 
     constructor(data?: ICampaignDto) {
         if (data) {
@@ -3379,8 +3379,8 @@ export class CampaignDto implements ICampaignDto {
 }
 
 export interface ICampaignDto {
-    id?: string;
-    name?: string;
+    id: string;
+    name: string;
 }
 
 export class PagedRequest implements IPagedRequest {

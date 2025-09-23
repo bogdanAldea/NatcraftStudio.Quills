@@ -26,13 +26,12 @@
         }
 
         .app-shell-content-routing-container {
-            height: 100%;
             background-color: #1f1f1f;
             border-top: 1px solid #424242;
             border-left: 1px solid #424242;
             border-top-left-radius: 16px;
             width: 100%;
-            height: inherit;
+            height: calc(100vh - 60px);
 
             .inner-infobar-container {
                 height: 100%;

@@ -1,0 +1,19 @@
+@use "00_index" as *;
+@use "style" as *;
+
+.campaign-submit-step-container {
+    gap: 24px;
+    width: 700px;
+
+    .step-description-container {
+        gap: 8px;
+    }
+
+    .step-form-container {
+        gap: 16px;
+
+        .control-field-container {
+            width: 100%;
+        }
+    }
+}

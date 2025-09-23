@@ -9,6 +9,7 @@
         width: inherit;
         height: inherit;
         padding: 0 16px;
+        font-size: 14px;
 
         background-color: transparent;
         border: none;
@@ -20,7 +21,6 @@
         }
 
         &::placeholder {
-            font-style: italic;
             color: $neutral-400;
         }
     }
@@ -32,9 +32,9 @@
 #textarea {
     display: block;
     width: 100%;
-    min-height: 100px;       
+    min-height: 200px;       
     height: 100%;          
-    overflow: hidden;       
+    overflow: auto;       
     box-sizing: border-box;
     resize: vertical;
     padding: 8px 16px;

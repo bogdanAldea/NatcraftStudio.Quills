@@ -24,8 +24,8 @@ export abstract class AbstractFormControl<T> extends FormControl {
     protected readonly _controlErrorHandler = new ControlErrorHandler();
     protected readonly _validationRegistryHandler = new ValidationRegistryHandler();
 
-    protected constructor(requirement: AbstractFormRequirement<T>, value: T) {
-        super(requirement.value ?? value)
+    protected constructor(requirement?: AbstractFormRequirement<T>, value?: T) {
+        super(requirement?.value ?? value)
         this.finalizeValidators();
     }
     

@@ -5,10 +5,10 @@ namespace NatcraftStudio.Quills.Contracts.Campaigns.Requests;
 
 public record CampaignRequirementsResponse
 {
-    public required StringPropertyRequirement TitleRequirement { get; init; }
-    public required StringPropertyRequirement SynopsisRequirement { get; init; }
-    public required StringPropertyRequirement ThemesRequirement { get; init; }
-    public required StringPropertyRequirement PictureRequirement { get; init; }
-    public required CollectionPropertyRequirement<PublicationSettingCode> PublicationRequirement { get; init; }
-    
+    public required StringPropertyRequirement TitleRequirement { get; init; } = new();
+    public required StringPropertyRequirement SynopsisRequirement { get; init; } = new();
+    public required StringPropertyRequirement ThemesRequirement { get; init; } = new();
+    public required StringPropertyRequirement PictureRequirement { get; init; } = new();
+    public required CollectionPropertyRequirement<PublicationSettingCode> PublicationRequirement { get; init; } = new();
+
 }
