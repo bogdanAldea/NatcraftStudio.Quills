@@ -12,7 +12,7 @@ import { Observable, throwError as _observableThrow, of as _observableOf } from 
 import { Injectable, Inject, Optional, InjectionToken } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpResponse, HttpResponseBase } from '@angular/common/http';
 
-export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL');
+export const QUILLS_API_BASE_URL = new InjectionToken<string>('QUILLS_API_BASE_URL');
 
 @Injectable()
 export class QuillsApiClient {
@@ -20,7 +20,7 @@ export class QuillsApiClient {
     private baseUrl: string;
     protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
 
-    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
+    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(QUILLS_API_BASE_URL) baseUrl?: string) {
         this.http = http;
         this.baseUrl = baseUrl ?? "";
     }
@@ -271,6 +271,73 @@ export class QuillsApiClient {
             }));
         }
         return _observableOf<CampaignRequirementsResponse>(null as any);
+    }
+
+    /**
+     * @return Success
+     */
+    getCampaignsForPlayerEndpoint(pageSize: number, currentPage: number): Observable<PagedCampaignDto> {
+        let url_ = this.baseUrl + "/?";
+        if (pageSize === undefined || pageSize === null)
+            throw new globalThis.Error("The parameter 'pageSize' must be defined and cannot be null.");
+        else
+            url_ += "pageSize=" + encodeURIComponent("" + pageSize) + "&";
+        if (currentPage === undefined || currentPage === null)
+            throw new globalThis.Error("The parameter 'currentPage' must be defined and cannot be null.");
+        else
+            url_ += "currentPage=" + encodeURIComponent("" + currentPage) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetCampaignsForPlayerEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetCampaignsForPlayerEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<PagedCampaignDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<PagedCampaignDto>;
+        }));
+    }
+
+    protected processGetCampaignsForPlayerEndpoint(response: HttpResponseBase): Observable<PagedCampaignDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = PagedCampaignDto.fromJS(resultData200);
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<PagedCampaignDto>(null as any);
     }
 }
 
@@ -3189,7 +3256,164 @@ export enum PublicationSettingCode {
     Draft = 1,
 }
 
-export class ApiException extends Error {
+export class PagedResultOfCampaignDto implements IPagedResultOfCampaignDto {
+    totalResultCount?: number;
+    totalPagesCount?: number;
+    pageSize?: number;
+    currentPage?: number;
+    results?: CampaignDto[];
+
+    constructor(data?: IPagedResultOfCampaignDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.totalResultCount = _data["totalResultCount"];
+            this.totalPagesCount = _data["totalPagesCount"];
+            this.pageSize = _data["pageSize"];
+            this.currentPage = _data["currentPage"];
+            if (Array.isArray(_data["results"])) {
+                this.results = [] as any;
+                for (let item of _data["results"])
+                    this.results!.push(CampaignDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): PagedResultOfCampaignDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new PagedResultOfCampaignDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["totalResultCount"] = this.totalResultCount;
+        data["totalPagesCount"] = this.totalPagesCount;
+        data["pageSize"] = this.pageSize;
+        data["currentPage"] = this.currentPage;
+        if (Array.isArray(this.results)) {
+            data["results"] = [];
+            for (let item of this.results)
+                data["results"].push(item ? item.toJSON() : undefined as any);
+        }
+        return data;
+    }
+}
+
+export interface IPagedResultOfCampaignDto {
+    totalResultCount?: number;
+    totalPagesCount?: number;
+    pageSize?: number;
+    currentPage?: number;
+    results?: CampaignDto[];
+}
+
+export class PagedCampaignDto extends PagedResultOfCampaignDto implements IPagedCampaignDto {
+
+    constructor(data?: IPagedCampaignDto) {
+        super(data);
+    }
+
+    override init(_data?: any) {
+        super.init(_data);
+    }
+
+    static override fromJS(data: any): PagedCampaignDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new PagedCampaignDto();
+        result.init(data);
+        return result;
+    }
+
+    override toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        super.toJSON(data);
+        return data;
+    }
+}
+
+export interface IPagedCampaignDto extends IPagedResultOfCampaignDto {
+}
+
+export class CampaignDto implements ICampaignDto {
+    id?: string;
+    name?: string;
+
+    constructor(data?: ICampaignDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.id = _data["id"];
+            this.name = _data["name"];
+        }
+    }
+
+    static fromJS(data: any): CampaignDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new CampaignDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["name"] = this.name;
+        return data;
+    }
+}
+
+export interface ICampaignDto {
+    id?: string;
+    name?: string;
+}
+
+export class PagedRequest implements IPagedRequest {
+
+    constructor(data?: IPagedRequest) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+    }
+
+    static fromJS(data: any): PagedRequest {
+        data = typeof data === 'object' ? data : {};
+        let result = new PagedRequest();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        return data;
+    }
+}
+
+export interface IPagedRequest {
+}
+
+export class QuillsApiException extends Error {
     override message: string;
     status: number;
     response: string;
@@ -3206,10 +3430,10 @@ export class ApiException extends Error {
         this.result = result;
     }
 
-    protected isApiException = true;
+    protected isQuillsApiException = true;
 
-    static isApiException(obj: any): obj is ApiException {
-        return obj.isApiException === true;
+    static isQuillsApiException(obj: any): obj is QuillsApiException {
+        return obj.isQuillsApiException === true;
     }
 }
 
@@ -3217,7 +3441,7 @@ function throwException(message: string, status: number, response: string, heade
     if (result !== null && result !== undefined)
         return _observableThrow(result);
     else
-        return _observableThrow(new ApiException(message, status, response, headers, null));
+        return _observableThrow(new QuillsApiException(message, status, response, headers, null));
 }
 
 function blobToText(blob: any): Observable<string> {

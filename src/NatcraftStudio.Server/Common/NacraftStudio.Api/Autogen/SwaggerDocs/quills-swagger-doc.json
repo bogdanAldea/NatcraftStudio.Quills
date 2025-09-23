@@ -148,6 +148,49 @@
           }
         }
       }
+    },
+    "/": {
+      "get": {
+        "operationId": "GetCampaignsForPlayerEndpoint",
+        "parameters": [
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "currentPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedCampaignDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1994,6 +2037,62 @@
             "$ref": "#/components/schemas/RequirementOfBoolean"
           }
         }
+      },
+      "PagedCampaignDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PagedResultOfCampaignDto"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PagedResultOfCampaignDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "totalResultCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPagesCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampaignDto"
+            }
+          }
+        }
+      },
+      "CampaignDto": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "guid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "PagedRequest": {
+        "type": "object",
+        "additionalProperties": false
       }
     },
     "securitySchemes": {

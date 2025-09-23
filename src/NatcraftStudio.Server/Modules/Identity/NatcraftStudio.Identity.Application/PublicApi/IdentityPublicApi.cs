@@ -31,5 +31,23 @@ public class IdentityPublicApi : IIdentityPublicApi
                 Initials = account.Initials,
             }
             : null;
-    }   
+    }
+
+    public async Task<IReadOnlyCollection<PlayerResponse>> GetPlayerProfilesOfAccount(CancellationToken cancellationToken)
+    {
+        var identityId = _sessionService.GetLogInIdentity();
+        
+        var account = await _context.GetAccountByLoginId(identityId, cancellationToken);
+        
+        var players = account.Players
+            .Select(player => new PlayerResponse
+            {
+                Id = player.Id.Value,
+                AccountId = player.AccountId.Value,
+                CampaignId = player.CampaignId.Value,
+            })
+            .ToList();
+        
+        return players;
+    }
 }

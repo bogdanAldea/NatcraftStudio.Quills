@@ -12,7 +12,7 @@ import { Observable, throwError as _observableThrow, of as _observableOf } from 
 import { Injectable, Inject, Optional, InjectionToken } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpResponse, HttpResponseBase } from '@angular/common/http';
 
-export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL');
+export const IDENTITY_API_BASE_URL = new InjectionToken<string>('IDENTITY_API_BASE_URL');
 
 @Injectable()
 export class IdentityApiClient {
@@ -20,7 +20,7 @@ export class IdentityApiClient {
     private baseUrl: string;
     protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
 
-    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
+    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(IDENTITY_API_BASE_URL) baseUrl?: string) {
         this.http = http;
         this.baseUrl = baseUrl ?? "";
     }
@@ -137,7 +137,7 @@ export interface IAccountResponse {
     initials?: string;
 }
 
-export class ApiException extends Error {
+export class IDENTITYApiException extends Error {
     override message: string;
     status: number;
     response: string;
@@ -154,10 +154,10 @@ export class ApiException extends Error {
         this.result = result;
     }
 
-    protected isApiException = true;
+    protected isIDENTITYApiException = true;
 
-    static isApiException(obj: any): obj is ApiException {
-        return obj.isApiException === true;
+    static isIDENTITYApiException(obj: any): obj is IDENTITYApiException {
+        return obj.isIDENTITYApiException === true;
     }
 }
 
@@ -165,7 +165,7 @@ function throwException(message: string, status: number, response: string, heade
     if (result !== null && result !== undefined)
         return _observableThrow(result);
     else
-        return _observableThrow(new ApiException(message, status, response, headers, null));
+        return _observableThrow(new IDENTITYApiException(message, status, response, headers, null));
 }
 
 function blobToText(blob: any): Observable<string> {

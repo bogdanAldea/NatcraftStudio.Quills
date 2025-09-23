@@ -5,9 +5,9 @@ import { routes } from './app.routes';
 import { provideAuth0 } from '@auth0/auth0-angular';
 import { environment } from '../environments/environment';
 
-import { API_BASE_URL, credentialsInterceptor, IdentityApiClient } from '@shared/natcraft-auth';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { spinnerInterceptor } from '@shared/natcraft-ui';
+import { credentialsInterceptor, IDENTITY_API_BASE_URL, IdentityApiClient, QUILLS_API_BASE_URL, QuillsApiClient } from '@shared/natcraft-auth';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -25,15 +25,15 @@ export const appConfig: ApplicationConfig = {
       }
     }),
     {
-      provide: API_BASE_URL,
+      provide: IDENTITY_API_BASE_URL,
       useValue: environment.apiUrl
     },
     IdentityApiClient,
-    // IdentityApiClient,
-    // HttpClient,
-    // {
-    //   provide: IDENTITY_PROXY_TOKEN,
-    //   useClass: IdentityProxy
-    // },
+
+    {
+      provide: QUILLS_API_BASE_URL,
+      useValue: environment.apiUrl
+    },
+    QuillsApiClient
   ]
 };

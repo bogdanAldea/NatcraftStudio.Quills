@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
 import { InfobarService, QuickLinksWidget, NavigationalIconLink } from '@shared/natcraft-ui';
 
 @Component({
   selector: 'app-campaign-shell-page',
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './campaign-shell-page.html',
   styleUrl: './campaign-shell-page.scss'
 })

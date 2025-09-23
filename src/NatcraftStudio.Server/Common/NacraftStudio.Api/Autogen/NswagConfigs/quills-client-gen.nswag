@@ -38,7 +38,7 @@
       "generateOptionalParameters": false,
       "exportTypes": true,
       "wrapDtoExceptions": false,
-      "exceptionClass": "ApiException",
+      "exceptionClass": "QuillsApiException",
       "clientBaseClass": null,
       "wrapResponses": false,
       "wrapResponseMethods": [],
@@ -67,7 +67,7 @@
       "convertConstructorInterfaceData": false,
       "importRequiredTypes": true,
       "useGetBaseUrlMethod": false,
-      "baseUrlTokenName": "API_BASE_URL",
+      "baseUrlTokenName": "QUILLS_API_BASE_URL",
       "queryNullValue": "",
       "useAbortSignal": false,
       "inlineNamedDictionaries": false,
@@ -76,7 +76,7 @@
       "templateDirectory": null,
       "serviceHost": null,
       "serviceSchemes": null,
-      "output": "../../../../../NatcraftStudio.Client/projects/quills/src/data-access/index.ts",
+      "output": "../../../../../NatcraftStudio.Client/projects/shared/natcraft-auth/src/lib/quills/index.ts",
       "newLineBehavior": "Auto"
     }
   }

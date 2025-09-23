@@ -28,6 +28,17 @@ public class QuillsDbContext : AbstractDbContext, IQuillsDbContext
             .SingleOrDefaultAsync(campaign => campaign.Id == id);
     }
 
+    public Task<IQueryable<Campaign>> GetCampaigns(IReadOnlyList<Guid> campaignIds, CancellationToken cancellation)
+    {
+        var convertedCampaignIds = campaignIds
+            .Select(campaignId => new CampaignId(campaignId))
+            .ToList();
+
+        return Task.Run(() => Campaigns
+            .Include(campaign => campaign.Profile)
+            .Where(campaign => convertedCampaignIds.Contains(campaign.Id)), cancellation);
+    }
+
     public async Task<Campaign> CreateNewCampaign(Campaign campaign, CancellationToken cancellationToken)
     {
         EntityEntry<Campaign> createdCampaign = await Campaigns.AddAsync(campaign, cancellationToken);

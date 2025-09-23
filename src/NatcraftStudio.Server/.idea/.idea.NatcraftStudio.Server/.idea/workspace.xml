@@ -10,10 +10,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="73324082-cb56-451a-a916-b4b8b1fbd4a1" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-add-edit-page/campaign-add-edit-page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-add-edit-page/campaign-add-edit-page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/app/app.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/data-access/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/data-access/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-detail-base-page/campaign-detail-base-page.html" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-detail-base-page/campaign-detail-base-page.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-detail-base-page/campaign-detail-base-page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-detail-base-page/campaign-detail-base-page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-list-page/campaign-list-page.html" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-list-page/campaign-list-page.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-list-page/campaign-list-page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-list-page/campaign-list-page.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/shared/pages/default-shell-page/default-shell-page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/shared/pages/default-shell-page/default-shell-page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-shell-page/campaign-shell-page.html" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-shell-page/campaign-shell-page.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-shell-page/campaign-shell-page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-shell-page/campaign-shell-page.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-auth/src/lib/identity/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-auth/src/lib/identity/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/widgets/widgets.index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/widgets/widgets.index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/public-api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/public-api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/app/app.config.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/NswagConfigs/identity-client-gen.nswag" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/NswagConfigs/identity-client-gen.nswag" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/NswagConfigs/quills-client-gen.nswag" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/NswagConfigs/quills-client-gen.nswag" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/PublicApi/IdentityPublicApi.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/PublicApi/IdentityPublicApi.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Contracts/IIdentityPublicApi.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Contracts/IIdentityPublicApi.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignsForPlayer/GetCampaignsForPlayerHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignsForPlayer/GetCampaignsForPlayerHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignsForPlayer/GetCampaignsForPlayerQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignsForPlayer/GetCampaignsForPlayerQuery.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Context/IQuillsDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Context/IQuillsDbContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Responses/CampaignCacheResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Responses/CampaignCacheResponse.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/Context/QuillsDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/Context/QuillsDbContext.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,6 +98,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\JetBrains Rider 2025.1.2\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
   &quot;keyToStringList&quot;: {
@@ -151,7 +171,9 @@
       <workItem from="1756809921651" duration="42000" />
       <workItem from="1758366686168" duration="2846000" />
       <workItem from="1758526797488" duration="646000" />
-      <workItem from="1758540830228" duration="137000" />
+      <workItem from="1758540830228" duration="6052000" />
+      <workItem from="1758608701124" duration="853000" />
+      <workItem from="1758610003573" duration="1461000" />
     </task>
     <task id="LOCAL-00001" summary="Refactor structure with new client">
       <option name="closed" value="true" />

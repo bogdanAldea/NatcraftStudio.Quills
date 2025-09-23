@@ -1,3 +1,10 @@
-﻿namespace NatcraftStudio.Quills.Application.Features.Campaigns.Campaign_GetCampaignsForPlayer;
+﻿using NatcraftStudio.Quills.Contracts.Campaigns.Requests;
+using NatcraftStudio.SharedKernel.Core.CQRS;
+using NatcraftStudio.SharedKernel.Core.Helpers.Pagination;
 
-public record GetCampaignsForPlayerQuery();
+namespace NatcraftStudio.Quills.Application.Features.Campaigns.Campaign_GetCampaignsForPlayer;
+
+public record GetCampaignsForPlayerQuery : IBaseQuery<PagedCampaignDto>
+{
+    public PagedRequest PagedRequest { get; init; }
+}

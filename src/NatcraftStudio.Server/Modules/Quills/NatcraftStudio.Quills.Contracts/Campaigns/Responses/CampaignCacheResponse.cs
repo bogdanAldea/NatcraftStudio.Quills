@@ -1,5 +1,4 @@
 ﻿using NatcraftStudio.SharedKernel.Core.Base;
-using NatcraftStudio.SharedKernel.Core.Enums;
 using NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Contracts;
 
 namespace NatcraftStudio.Quills.Contracts.Campaigns.Responses;
