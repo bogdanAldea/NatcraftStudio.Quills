@@ -1,5 +1,6 @@
 ﻿using FastEndpoints;
 using MediatR;
+using Microsoft.AspNetCore.Http.Headers;
 using NatcraftStudio.Quills.Application.Features.Campaigns;
 using NatcraftStudio.Quills.Contracts.Campaigns.Requests;
 
@@ -18,11 +19,22 @@ public abstract class BaseQuillsEndpointWithRequest<TRequest, TResponse> : Endpo
     
     protected abstract string Route { get; }
     protected abstract void Method(string route);
+    protected virtual string[] Tags { get; set; } = ["Quills"];
+    protected virtual bool ShouldEnableFileUpload => false;
+    protected virtual bool ShouldEnableFormData => false;
+    
+
+    protected virtual void EnableFileUpload()
+    {
+        if (ShouldEnableFileUpload)
+            AllowFileUploads();
+    }
     
     public override void Configure()
     {
         Method(Route);
         AuthSchemes(AuthScheme);
-        Tags(Tag);
+        Tags(Tags);
+        EnableFileUpload();
     }
 }

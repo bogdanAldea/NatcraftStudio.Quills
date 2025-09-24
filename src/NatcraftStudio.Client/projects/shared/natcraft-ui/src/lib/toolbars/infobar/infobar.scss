@@ -8,5 +8,8 @@
     border-right: 1px solid #424242;
     width: 300px;
     display: flow-root;
-    padding: 4px;
+
+    .widget-divider {
+        border:1px solid #6969691a;
+    }
 }

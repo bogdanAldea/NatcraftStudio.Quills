@@ -10,4 +10,5 @@ import { Component, Input } from '@angular/core';
 export class Button {
   @Input() label: string = "";
   @Input() icon?: string = ""
+  @Input() disabled: boolean = false;
 }

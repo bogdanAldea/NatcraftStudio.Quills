@@ -1,33 +1,39 @@
-<div class="campaign-settings-step-container flex as-column">
-    <div class="step-description-container flex as-column">
-        <h3 class="heading default-heading">
-            Campaign Settings
-        </h3>
-        <p class="paragraph default-paragraph medium-size">
-            Configure gameplay details such as campaign mode, difficulty
-            level, and any specific rules or customizations. These options will influence how the campaign plays out.
-        </p>
-    </div>
-
-    <div class="step-form-container flex as-column to-x-center">
-        <div class="control-field-container flex as-column">
-            <lib-field-template>
-                <lib-dropdown-field>
-
-                </lib-dropdown-field>
-            </lib-field-template>
-            
+@if(form) {
+    <form class="campaign-settings-step-container flex as-column" [formGroup]="form">
+        <div class="step-description-container flex as-column">
+            <h3 class="heading default-heading">
+                Campaign Settings
+            </h3>
+            <p class="paragraph default-paragraph medium-size">
+                Configure gameplay details such as campaign mode, difficulty
+                level, and any specific rules or customizations. These options will influence how the campaign plays out.
+            </p>
         </div>
 
-        <div class="control-field-container flex as-column">
-            <lib-field-template>
-                <lib-dropdown-field>
-                    
-                </lib-dropdown-field>
-            </lib-field-template>
-            
-        </div>
+        <div class="step-form-container flex as-column to-x-center">
+            <div class="control-field-container flex as-column">
+                <lib-field-template>
+                    <lib-dropdown-field [items]="requirements!.publicationRequirement!.options" formControlName="publication">
+                        <ng-template #dropdownItem let-item>
+                            {{item.name}}
+                        </ng-template>
+                    </lib-dropdown-field>
+                </lib-field-template>
+                
+            </div>
 
-        <lib-button label="Save"/>
-    </div>
-</div>
+            <div class="control-field-container flex as-column">
+                <lib-field-template>
+                    <lib-dropdown-field [items]="requirements!.publicationRequirement!.options" formControlName="publication">
+                        <ng-template #dropdownItem let-item>
+                            {{item.name}}
+                        </ng-template>
+                    </lib-dropdown-field>
+                </lib-field-template>
+                
+            </div>
+
+            <lib-button label="Save" (click)="save()"/>
+        </div>
+    </form>
+}

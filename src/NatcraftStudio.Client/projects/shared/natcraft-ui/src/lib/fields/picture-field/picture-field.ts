@@ -12,21 +12,18 @@ export class PictureField {
   @Input() 
   form!: FormGroup
 
-  @Output()
-  fileModeHasUploadedImageEvent = new EventEmitter<any>();
-
   pictureAsUrl: string | undefined | null;
 
   ngOnInit() {
-    this.form = new FormGroup({});
+    // this.form = new FormGroup({});
 
-    if (!this.form.contains('file')) {
-      this.form.addControl('file', new FormControl(null));
-    }
+    // if (!this.form.contains('file')) {
+    //   this.form.addControl('file', new FormControl(null));
+    // }
 
-    if (!this.form.contains('url')) {
-      this.form.addControl('url', new FormControl(null));
-    }
+    // if (!this.form.contains('url')) {
+    //   this.form.addControl('url', new FormControl(null));
+    // }
 }
 
   onImagePicked(event: Event) {

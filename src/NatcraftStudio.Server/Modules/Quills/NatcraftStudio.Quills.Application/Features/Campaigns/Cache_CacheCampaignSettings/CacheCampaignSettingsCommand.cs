@@ -9,8 +9,8 @@ namespace NatcraftStudio.Quills.Application.Features.Campaigns.Cache_CacheCampai
 public record CacheCampaignSettingsCommand : BaseProgressRequest, IBaseCommand<CampaignCacheResponse>
 {
     [Required]
-    public required IVerbose<int> Mode { get; set; }
+    public required IntVerbose Mode { get; set; }
     
     [Required]
-    public required IVerbose<int> Publication { get; set; }
+    public required IntVerbose Publication { get; set; }
 }

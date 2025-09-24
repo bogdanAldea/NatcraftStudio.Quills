@@ -1,5 +1,11 @@
 <div class="lib-shared-infobar-container">
-    <ng-container *ngFor="let w of svc.getWidgets(); trackBy: track">
-    <ng-container *ngComponentOutlet="w.component; inputs: w.inputs"></ng-container>
-    </ng-container>
+    @for(model of svc.getWidgets(); track model; let last = $last) {
+        <ng-container>
+            <ng-container *ngComponentOutlet="model.component; inputs: model.inputs"></ng-container>
+
+            @if(!last) {
+                <hr class="widget-divider">
+            }
+        </ng-container>
+    }
 </div>

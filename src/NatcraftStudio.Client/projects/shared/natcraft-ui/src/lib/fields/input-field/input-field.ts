@@ -1,10 +1,10 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { Component, forwardRef, Input, TemplateRef, ViewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
   selector: 'lib-input-field',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, CommonModule],
   templateUrl: './input-field.html',
   styleUrl: './input-field.scss',
   providers: [
@@ -30,12 +30,23 @@ export class InputField implements ControlValueAccessor {
     return { input: this.input, textarea: this.textarea };
   }
 
+  get templateContext() {
+    return {
+      value: this.value,
+      disabled: this.disabled,
+      placeholder: this.placeholder,
+      onInput: this.handleInput.bind(this),
+      onBlur: this.handleBlur.bind(this),
+    };
+  }
+
   get value() {
     return this._value;
   }
 
   set value(value: string) {
     this._value = value;
+    this.onChange(this._value);
   }
 
   writeValue(val: any): void {

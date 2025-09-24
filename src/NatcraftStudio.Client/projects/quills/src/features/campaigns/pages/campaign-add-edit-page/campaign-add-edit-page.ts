@@ -46,6 +46,10 @@ export class CampaignAddEditPage {
     );
   }
 
+  save(progress: Observable<CampaignCacheResponse>): void {
+    this._saveTrigger$.next(progress);
+  }
+
   private _triggerLoad(): Observable<ResourceViewModel<CampaignRequirementsResponse, CampaignCacheResponse>> {
     return this._loadTrigger$.pipe(
       switchMap(() => this._getInitial()),
@@ -54,27 +58,27 @@ export class CampaignAddEditPage {
     )
   }
 
-private _triggerSave(): Observable<ResourceViewModel<CampaignRequirementsResponse, CampaignCacheResponse>> {
-  return this._saveTrigger$.pipe(
-    filter((saveProgress$): saveProgress$ is Observable<CampaignCacheResponse> => !!saveProgress$),
-    switchMap(saveProgress$ =>
-      this.model$.pipe(
-        take(1),
-        switchMap(current => {
-          if (!current) return EMPTY;
-          return saveProgress$.pipe(
-            map(progress => ({
-              ...current,
-              progress,
-            }) as ResourceViewModel<CampaignRequirementsResponse, CampaignCacheResponse>),
-            tap(updated => this._modelSubject.next(updated))
-          );
-        })
-      )
-    ),
-    shareReplay(1)
-  );
-}
+  private _triggerSave(): Observable<ResourceViewModel<CampaignRequirementsResponse, CampaignCacheResponse>> {
+    return this._saveTrigger$.pipe(
+      filter((saveProgress$): saveProgress$ is Observable<CampaignCacheResponse> => !!saveProgress$),
+      switchMap(saveProgress$ =>
+        this.model$.pipe(
+          take(1),
+          switchMap(current => {
+            if (!current) return EMPTY;
+            return saveProgress$.pipe(
+              map(progress => ({
+                ...current,
+                progress,
+              }) as ResourceViewModel<CampaignRequirementsResponse, CampaignCacheResponse>),
+              tap(updated => this._modelSubject.next(updated))
+            );
+          })
+        )
+      ),
+      shareReplay(1)
+    );
+  }
 
   private _getInitial() {
     return forkJoin({

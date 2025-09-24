@@ -25,13 +25,14 @@ public class CacheCampaignPictureHandler
 
     protected override CampaignStepCode CurrentlySavingStep => CampaignStepCode.Picture;
     
-    protected override void HandleStepSaveProcess(
+    protected override async void HandleStepSaveProcess(
         CampaignProgressModel progress, 
         CacheCampaignPictureCommand request)
     {
         var filename = $"campaigns/{Guid.NewGuid()}";
         var blob = _fileStorage.Prepare(request.File.Stream, filename, request.File.ContentType);
-        progress.Picture = blob;
+        var x = await _fileStorage.CommitAsync(blob, CancellationToken.None);
+        progress.Picture = x;
         progress.NextStep = CampaignStepCode.Settings;
     }
 }

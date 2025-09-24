@@ -38,6 +38,8 @@ public static class SwaggerConfiguration
             s.Version = "v1";
         };
         
-        options.EndpointFilter = e => e.EndpointTags?.Contains("Quills") is true;
+        options.EndpointFilter = endpoint =>
+            endpoint.EndpointTags?.Contains("Quills") == true &&
+            endpoint.EndpointTags?.Contains("Ignored") != true;
     }
 }

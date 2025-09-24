@@ -10,27 +10,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="73324082-cb56-451a-a916-b4b8b1fbd4a1" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/forms/campaign.form.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/forms/campaign.form.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-add-edit-page/campaign-add-edit-page.html" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-add-edit-page/campaign-add-edit-page.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-add-edit-page/campaign-add-edit-page.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/pages/campaign-add-edit-page/campaign-add-edit-page.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/proxy/campaign.proxy.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/quills/src/features/campaigns/proxy/campaign.proxy.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-auth/src/lib/quills/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-auth/src/lib/quills/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/fields/dropdown-field/dropdown-field.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/fields/dropdown-field/dropdown-field.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/fields/input-field/input-field.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/fields/input-field/input-field.scss" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/toolbars/infobar/infobar.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/toolbars/infobar/infobar.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/widgets/widgets.index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/widgets/widgets.index.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/NswagConfigs/quills-client-gen.nswag" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/NswagConfigs/quills-client-gen.nswag" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/identity-swagger-doc.json" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/identity-swagger-doc.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Base/BaseSettings.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Base/BaseSettings.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ProgressCache/BaseProgressCacheService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ProgressCache/BaseProgressCacheService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ProgressCache/BaseProgressModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ProgressCache/BaseProgressModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/NacraftStudio.Api.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/NacraftStudio.Api.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Registrars/SwaggerRegistrar.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Registrars/SwaggerRegistrar.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Converter/QuillsConverter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Converter/QuillsConverter.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Base/BaseCampaignCache/BaseCampaignCacheHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Base/BaseCampaignCache/BaseCampaignCacheHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CheckCampaignCacheSession/CheckCampaignCacheSessionHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CheckCampaignCacheSession/CheckCampaignCacheSessionHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CheckCampaignCacheSession/CheckCampaignCacheSessionQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CheckCampaignCacheSession/CheckCampaignCacheSessionQuery.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_StartCampaignCacheSession/StartCampaignCacheSessionHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_StartCampaignCacheSession/StartCampaignCacheSessionHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignRequirements/GetCampaignRequirementsHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignRequirements/GetCampaignRequirementsHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Converters/IQuillsConverter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Converters/IQuillsConverter.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Requests/CampaignRequirementsResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Requests/CampaignRequirementsResponse.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignPicture/CacheCampaignPictureHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignPicture/CacheCampaignPictureHandler.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignSettings/CacheCampaignSettingsCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignSettings/CacheCampaignSettingsCommand.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Responses/CampaignCacheResponse.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Responses/CampaignCacheResponse.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/BuildModel/Campaigns/ICampaignBuildModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/BuildModel/Campaigns/ICampaignBuildModel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/CacheModels/Campaigns/CampaignProgressModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/CacheModels/Campaigns/CampaignProgressModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/GetCampaignRequirements.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/GetCampaignRequirements.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/BaseQuillsEndpointWithRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/BaseQuillsEndpointWithRequest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignPictureEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignPictureEndpoint.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,18 +63,13 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/8c2c9a12f1cbc805df692c2b3af01a4ad5b05344efaca4e9c29e60e571ef71/Endpoint.Setup.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/ce37be1a06b16c6faa02038d2cc477dd3bca5b217ceeb41c5f2ad45c1bf9/ServiceProvider.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Contracts/BlobResult.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Interfaces/IFileStorage.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Roles/Role.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Endpoints/VerifyLoggedInUserEndpoint.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/BBB/Desktop/NatcraftStudio/src/NatcraftStudio.Server/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignProfile/CacheCampaignProfileHandler.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Converters/IQuillsConverter.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/BBB/Desktop/NatcraftStudio/src/NatcraftStudio.Server/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Requests/CampaignRequirementsResponse.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/BBB/Desktop/NatcraftStudio/src/NatcraftStudio.Server/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Responses/CampaignCacheResponse.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/BBB/Desktop/NatcraftStudio/src/NatcraftStudio.Server/Modules/Quills/NatcraftStudio.Quills.Domain/BuildModel/Campaigns/ICampaignBuildModel.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/BBB/Desktop/NatcraftStudio/src/NatcraftStudio.Server/Modules/Quills/NatcraftStudio.Quills.Domain/CacheModels/Campaigns/CampaignProgressModel.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/BBB/Desktop/NatcraftStudio/src/NatcraftStudio.Server/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Campaigns/Campaign.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
@@ -178,7 +175,8 @@
       <workItem from="1758540830228" duration="6052000" />
       <workItem from="1758608701124" duration="853000" />
       <workItem from="1758610003573" duration="6139000" />
-      <workItem from="1758628503694" duration="8359000" />
+      <workItem from="1758628503694" duration="8958000" />
+      <workItem from="1758693476484" duration="20793000" />
     </task>
     <task id="LOCAL-00001" summary="Refactor structure with new client">
       <option name="closed" value="true" />
@@ -226,10 +224,23 @@
               <option value="1655" />
             </startOffsets>
             <endOffsets>
-              <option value="2196" />
+              <option value="2237" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DotNet Breakpoints">
+          <url>file://$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignProfile/CacheCampaignProfileHandler.cs</url>
+          <line>24</line>
+          <properties documentPath="C:\Users\BBB\Desktop\NatcraftStudio\src\NatcraftStudio.Server\Modules\Quills\NatcraftStudio.Quills.Application\Features\Campaigns\Cache_CacheCampaignProfile\CacheCampaignProfileHandler.cs" containingFunctionPresentation="Method 'HandleStepSaveProcess'">
+            <startOffsets>
+              <option value="1106" />
+            </startOffsets>
+            <endOffsets>
+              <option value="1137" />
+            </endOffsets>
+          </properties>
+          <option name="timeStamp" value="6" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

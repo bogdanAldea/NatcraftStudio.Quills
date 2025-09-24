@@ -45,6 +45,7 @@ public abstract class BaseCampaignCacheHandler<TCommand>
         if (progress is null)
             return HandleNotFoundProgress();
         
+        HandleStepSaveProcess(progress, request);
         RegisterCompletedStep(progress);
         
         return await HandleSavedStepResult(progress);

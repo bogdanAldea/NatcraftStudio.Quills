@@ -11,7 +11,7 @@ public interface ICampaignBuildModel
     
     public string? Synopsys { get; set; }
     
-    public PreparedBlob Picture { get; set; }
+    public BlobResult Picture { get; set; }
     
     public IReadOnlyCollection<string> Tags { get; set; }
     

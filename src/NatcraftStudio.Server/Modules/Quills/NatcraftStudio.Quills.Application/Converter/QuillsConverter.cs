@@ -58,6 +58,7 @@ public class QuillsConverter : IQuillsConverter
     {
         return new CampaignCacheResponse
         {
+            SessionId = model.SessionId,
             Title = model.Title,
             Synopsys = model.Synopsys,
             Picture = model.Picture,
