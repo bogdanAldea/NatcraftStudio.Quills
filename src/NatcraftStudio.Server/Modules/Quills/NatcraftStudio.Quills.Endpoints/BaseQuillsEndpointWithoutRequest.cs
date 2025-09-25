@@ -1,6 +1,5 @@
 ﻿using FastEndpoints;
 using MediatR;
-using NatcraftStudio.Quills.Contracts.Campaigns.Requests;
 
 namespace NatcraftStudio.Quills.Endpoints;
 

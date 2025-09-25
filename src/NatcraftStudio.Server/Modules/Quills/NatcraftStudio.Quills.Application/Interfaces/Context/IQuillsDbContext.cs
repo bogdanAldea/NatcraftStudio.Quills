@@ -1,5 +1,5 @@
-﻿using NatcraftStudio.Quills.Domain.Entities.Campaigns;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
+﻿using NatcraftStudio.Quills.Domain.Common;
+using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 
 namespace NatcraftStudio.Quills.Application.Interfaces.Context;
 

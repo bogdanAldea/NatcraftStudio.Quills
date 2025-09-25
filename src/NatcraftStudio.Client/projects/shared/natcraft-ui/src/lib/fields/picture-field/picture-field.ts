@@ -26,6 +26,10 @@ export class PictureField {
     // }
 }
 
+  get picture() {
+    return this.form.get('url')?.value;
+  }
+
   onImagePicked(event: Event) {
     const eventTarget = event.target as HTMLInputElement;
 
@@ -59,8 +63,6 @@ export class PictureField {
 
   private _setPictureAsUrl(reader: FileReader): void {
     this.pictureAsUrl = reader.result as string;
-
-    console.log('saved pic', this.pictureAsUrl, this.form.value)
-    console.log('saved form', this.form.value)
+    this.form.get('url')?.patchValue(this.pictureAsUrl);
   }
 }

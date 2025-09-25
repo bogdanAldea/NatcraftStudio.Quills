@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using NatcraftStudio.Quills.Contracts.Campaigns.Responses;
+using NatcraftStudio.Quills.Application.Contracts.Campaign.Responses;
 using NatcraftStudio.SharedKernel.Core.CQRS;
-using NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Interfaces;
+using NatcraftStudio.SharedKernel.Core.Services.FileProcessor;
 using NatcraftStudio.SharedKernel.Core.Services.ProgressCache;
 
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Cache_CacheCampaignPicture;

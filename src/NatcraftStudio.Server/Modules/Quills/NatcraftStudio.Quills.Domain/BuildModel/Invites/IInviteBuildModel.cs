@@ -1,4 +1,4 @@
-﻿using NatcraftStudio.SharedKernel.Core.Identifiers;
+﻿using NatcraftStudio.Quills.Domain.Common;
 
 namespace NatcraftStudio.Quills.Domain.BuildModel.Invites;
 

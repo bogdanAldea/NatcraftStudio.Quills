@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using NatcraftStudio.Quills.Domain.Common;
 using NatcraftStudio.Quills.Domain.Enums.Invites;
 using NatcraftStudio.SharedKernel.Core.CQRS;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
 
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Base.BaseCampaignInvitation;
 

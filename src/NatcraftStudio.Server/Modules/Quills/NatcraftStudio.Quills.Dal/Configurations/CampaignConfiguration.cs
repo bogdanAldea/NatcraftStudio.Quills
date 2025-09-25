@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using NatcraftStudio.Quills.Domain.Common;
 using NatcraftStudio.Quills.Domain.Entities.Campaigns;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
 using NatcraftStudio.SharedKernel.DataAccess.Extensions;
 
 namespace NatcraftStudio.Quills.Dal.Configurations;

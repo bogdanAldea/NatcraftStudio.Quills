@@ -1,6 +1,4 @@
-﻿using NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Interfaces;
-
-namespace NatcraftStudio.SharedKernel.Core.Services.FileProcessor;
+﻿namespace NatcraftStudio.SharedKernel.Core.Services.FileProcessor;
 
 public class FormFileAdapter : IApplicationFile
 {

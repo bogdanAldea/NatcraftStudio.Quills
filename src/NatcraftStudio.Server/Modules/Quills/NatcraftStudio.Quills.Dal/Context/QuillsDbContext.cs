@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
+using NatcraftStudio.Quills.Domain.Common;
 using NatcraftStudio.Quills.Domain.Entities.Campaigns;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
 using NatcraftStudio.SharedKernel.DataAccess.AbstractContexts;
 
 namespace NatcraftStudio.Quills.Dal.Context;

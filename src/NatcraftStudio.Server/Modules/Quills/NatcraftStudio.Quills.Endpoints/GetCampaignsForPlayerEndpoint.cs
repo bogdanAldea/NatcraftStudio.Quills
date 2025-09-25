@@ -1,6 +1,6 @@
 ﻿using MediatR;
+using NatcraftStudio.Quills.Application.Contracts.Campaign.Responses;
 using NatcraftStudio.Quills.Application.Features.Campaigns.Campaign_GetCampaignsForPlayer;
-using NatcraftStudio.Quills.Contracts.Campaigns.Requests;
 using NatcraftStudio.SharedKernel.Core.Helpers.Pagination;
 
 namespace NatcraftStudio.Quills.Endpoints;

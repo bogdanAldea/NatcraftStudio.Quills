@@ -1,5 +1,5 @@
-﻿using NatcraftStudio.SharedKernel.Core.Base;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
+﻿using NatcraftStudio.Gallery.Domain.Common;
+using NatcraftStudio.SharedKernel.Core.Base;
 
 namespace NatcraftStudio.Gallery.Domain.Pictures;
 

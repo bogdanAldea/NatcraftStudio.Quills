@@ -2,6 +2,7 @@ using FastEndpoints;
 using FastEndpoints.Swagger;
 using NacraftStudio.Api.Registrars;
 using NatcraftStudio.Identity.Integration.Registrars;
+using NatcraftStudio.Infrastructure;
 using NatcraftStudio.Quills.Integration.Registrars;
 
 var builder = WebApplication
@@ -14,6 +15,7 @@ var builder = WebApplication
     .ConfigureSwagger();
     
 builder.Services
+    .AddInfraInternalServices()
     .AddQuillsModuleRegistration(builder.Configuration)
     .RegisterIdentityModuleRegistration(builder.Configuration);
 

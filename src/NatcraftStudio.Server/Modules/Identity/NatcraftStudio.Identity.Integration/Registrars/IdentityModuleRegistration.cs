@@ -6,10 +6,10 @@ using NatcraftStudio.Identity.Application.Converters;
 using NatcraftStudio.Identity.Application.Features;
 using NatcraftStudio.Identity.Application.Interfaces.Context;
 using NatcraftStudio.Identity.Application.Interfaces.Converters;
-using NatcraftStudio.Identity.Application.PublicApi;
-using NatcraftStudio.Identity.Contracts;
+using NatcraftStudio.Identity.Application.InternalContexts;
 using NatcraftStudio.Identity.Dal.Context;
 using NatcraftStudio.Identity.Endpoints;
+using NatcraftStudio.Infrastructure.Internal.IdentityModule;
 
 namespace NatcraftStudio.Identity.Integration.Registrars;
 
@@ -64,7 +64,7 @@ public static class IdentityModuleRegistration
 
     private static IServiceCollection AddPublicApi(this IServiceCollection services)
     {
-        services.AddScoped<IIdentityPublicApi, IdentityPublicApi>();
+        services.AddScoped<IIdentityInternalContext, IdentityInternalContext>();
 
         return services;
     }

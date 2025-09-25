@@ -1,5 +1,5 @@
 ﻿using NatcraftStudio.SharedKernel.Core.Base;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
+using RoleId = NatcraftStudio.Identity.Domain.Common.RoleId;
 
 namespace NatcraftStudio.Identity.Domain.Roles;
 

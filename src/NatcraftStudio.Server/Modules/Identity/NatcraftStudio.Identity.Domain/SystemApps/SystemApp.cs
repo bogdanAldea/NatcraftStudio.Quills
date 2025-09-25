@@ -1,5 +1,5 @@
 ﻿using NatcraftStudio.SharedKernel.Core.Base;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
+using SystemAppId = NatcraftStudio.Identity.Domain.Common.SystemAppId;
 
 namespace NatcraftStudio.Identity.Domain.SystemApps;
 

@@ -1,6 +1,6 @@
-﻿using NatcraftStudio.Quills.Contracts.Campaigns.Requests;
+﻿using NatcraftStudio.Quills.Application.Contracts.Campaign.Responses;
+using NatcraftStudio.Quills.Domain.Common;
 using NatcraftStudio.SharedKernel.Core.CQRS;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
 
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Campaign_GetCampaignRequirements;
 

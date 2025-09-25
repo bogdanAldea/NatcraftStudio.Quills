@@ -11,7 +11,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\NatcraftStudio.Identity.Contracts\NatcraftStudio.Identity.Contracts.csproj" />
+      <ProjectReference Include="..\..\..\Common\NatcraftStudio.Infrastructure\NatcraftStudio.Infrastructure.csproj" />
       <ProjectReference Include="..\NatcraftStudio.Identity.Domain\NatcraftStudio.Identity.Domain.csproj" />
     </ItemGroup>
 

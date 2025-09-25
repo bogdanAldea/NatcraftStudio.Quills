@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NatcraftStudio.Identity.Application.Interfaces.Context;
 using NatcraftStudio.Identity.Domain.Accounts;
+using NatcraftStudio.Identity.Domain.Common;
 using NatcraftStudio.Identity.Domain.Roles;
 using NatcraftStudio.Identity.Domain.SystemApps;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
 using NatcraftStudio.SharedKernel.DataAccess.AbstractContexts;
 
 namespace NatcraftStudio.Identity.Dal.Context;

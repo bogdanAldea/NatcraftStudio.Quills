@@ -1,8 +1,8 @@
 ﻿using NatcraftStudio.Quills.Application.Interfaces.Context;
+using NatcraftStudio.Quills.Domain.Common;
 using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 using NatcraftStudio.Quills.Domain.Enums.Invites;
 using NatcraftStudio.SharedKernel.Core.CQRS;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
 using NatcraftStudio.SharedKernel.Core.Patterns.Results;
 
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Base.BaseCampaignInvitation;

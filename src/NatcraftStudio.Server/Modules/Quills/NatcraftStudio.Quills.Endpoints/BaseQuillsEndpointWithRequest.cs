@@ -2,7 +2,6 @@
 using MediatR;
 using Microsoft.AspNetCore.Http.Headers;
 using NatcraftStudio.Quills.Application.Features.Campaigns;
-using NatcraftStudio.Quills.Contracts.Campaigns.Requests;
 
 namespace NatcraftStudio.Quills.Endpoints;
 

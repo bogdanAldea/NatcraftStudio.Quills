@@ -1,6 +1,6 @@
 ﻿using MediatR;
+using NatcraftStudio.Quills.Application.Contracts.Campaign.Responses;
 using NatcraftStudio.Quills.Application.Features.Campaigns.Cache_CacheCampaignProfile;
-using NatcraftStudio.Quills.Contracts.Campaigns.Responses;
 
 namespace NatcraftStudio.Quills.Endpoints;
 

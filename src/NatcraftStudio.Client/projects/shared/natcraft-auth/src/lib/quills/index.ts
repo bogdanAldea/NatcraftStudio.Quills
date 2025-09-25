@@ -212,7 +212,7 @@ export class QuillsApiClient {
      * @param campaignId (optional) 
      * @return Success
      */
-    getCampaignRequirements(campaignId: CampaignId | null | undefined): Observable<CampaignRequirementsResponse> {
+    getCampaignRequirementsEndpoint(campaignId: CampaignId | null | undefined): Observable<CampaignRequirementsResponse> {
         let url_ = this.baseUrl + "/requirements?";
         if (campaignId !== undefined && campaignId !== null)
             url_ += "campaignId=" + encodeURIComponent("" + campaignId) + "&";
@@ -227,11 +227,11 @@ export class QuillsApiClient {
         };
 
         return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processGetCampaignRequirements(response_);
+            return this.processGetCampaignRequirementsEndpoint(response_);
         })).pipe(_observableCatch((response_: any) => {
             if (response_ instanceof HttpResponseBase) {
                 try {
-                    return this.processGetCampaignRequirements(response_ as any);
+                    return this.processGetCampaignRequirementsEndpoint(response_ as any);
                 } catch (e) {
                     return _observableThrow(e) as any as Observable<CampaignRequirementsResponse>;
                 }
@@ -240,7 +240,7 @@ export class QuillsApiClient {
         }));
     }
 
-    protected processGetCampaignRequirements(response: HttpResponseBase): Observable<CampaignRequirementsResponse> {
+    protected processGetCampaignRequirementsEndpoint(response: HttpResponseBase): Observable<CampaignRequirementsResponse> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -338,7 +338,7 @@ export class QuillsApiClient {
     /**
      * @return Success
      */
-    startCampaignCacheSession(): Observable<CampaignCacheResponse> {
+    startCampaignCacheSessionEndpoint(): Observable<CampaignCacheResponse> {
         let url_ = this.baseUrl + "/start-cache-session";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -351,11 +351,11 @@ export class QuillsApiClient {
         };
 
         return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processStartCampaignCacheSession(response_);
+            return this.processStartCampaignCacheSessionEndpoint(response_);
         })).pipe(_observableCatch((response_: any) => {
             if (response_ instanceof HttpResponseBase) {
                 try {
-                    return this.processStartCampaignCacheSession(response_ as any);
+                    return this.processStartCampaignCacheSessionEndpoint(response_ as any);
                 } catch (e) {
                     return _observableThrow(e) as any as Observable<CampaignCacheResponse>;
                 }
@@ -364,7 +364,7 @@ export class QuillsApiClient {
         }));
     }
 
-    protected processStartCampaignCacheSession(response: HttpResponseBase): Observable<CampaignCacheResponse> {
+    protected processStartCampaignCacheSessionEndpoint(response: HttpResponseBase): Observable<CampaignCacheResponse> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -398,19 +398,12 @@ export interface CampaignCacheResponse {
     sessionId: string;
     title: string;
     synopsys: string | undefined;
-    picture: BlobResult | undefined;
+    picture: string | undefined;
     tags: string[];
     mode: IntVerbose | undefined;
     publication: IntVerbose | undefined;
     completedSteps: IntVerbose[];
     requiredSteps: IntVerbose[];
-}
-
-export interface BlobResult {
-    path: string;
-    url: string;
-    contentType: string;
-    sizeBytes: number;
 }
 
 export interface IntVerbose {
@@ -444,6 +437,7 @@ export interface CampaignRequirementsResponse {
     synopsisRequirement: StringPropertyRequirement;
     themesRequirement: StringPropertyRequirement;
     pictureRequirement: StringPropertyRequirement;
+    modeRequirement: CollectionPropertyRequirementOfIntVerbose;
     publicationRequirement: CollectionPropertyRequirementOfIntVerbose;
 }
 

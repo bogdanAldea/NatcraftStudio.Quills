@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using NatcraftStudio.Identity.Domain.Accounts;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
+using NatcraftStudio.Identity.Domain.Common;
 using NatcraftStudio.SharedKernel.DataAccess.Extensions;
 
 namespace NatcraftStudio.Identity.Dal.Configurations;

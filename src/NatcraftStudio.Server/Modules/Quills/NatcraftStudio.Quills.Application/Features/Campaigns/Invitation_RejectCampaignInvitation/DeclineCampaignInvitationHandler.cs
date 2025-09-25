@@ -1,7 +1,7 @@
 ﻿using NatcraftStudio.Quills.Application.Features.Campaigns.Base.BaseCampaignInvitation;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
+using NatcraftStudio.Quills.Domain.Common;
 using NatcraftStudio.Quills.Domain.Entities.Campaigns;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
 
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Invitation_RejectCampaignInvitation;
 

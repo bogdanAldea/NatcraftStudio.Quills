@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using NatcraftStudio.Quills.Contracts.Campaigns.Responses;
+using NatcraftStudio.Quills.Application.Contracts.Campaign.Responses;
 using NatcraftStudio.Quills.Domain.CacheModels.Campaigns;
 using NatcraftStudio.Quills.Domain.Common.Validation.RuleConstants;
 using NatcraftStudio.SharedKernel.Core.CQRS;

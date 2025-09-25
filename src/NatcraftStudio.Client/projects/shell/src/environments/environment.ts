@@ -15,5 +15,6 @@ export const environment: Environment = {
       scope:"openid profile email",
       redirectUri: window.location.origin
     }
-  }
+  },
+  imageEndpointUrl: "https://localhost:7106"
 };

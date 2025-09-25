@@ -11,7 +11,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Entities\" />
+      <Folder Include="Entities\Mentions\" />
+      <Folder Include="Entities\Notes\" />
     </ItemGroup>
 
 </Project>

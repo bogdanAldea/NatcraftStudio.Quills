@@ -2,6 +2,7 @@
 
 public sealed class LocalStorageOptions
 {
-    public string RootPath { get; set; } = "wwwroot/uploads"; 
-    public string BaseUrl { get; set; } = "/uploads";         
+    public string RootPath { get; init; } = null!;
+    public string BaseUrl { get; init; } = null!;
+    public string Location { get; init; } = null!;
 }

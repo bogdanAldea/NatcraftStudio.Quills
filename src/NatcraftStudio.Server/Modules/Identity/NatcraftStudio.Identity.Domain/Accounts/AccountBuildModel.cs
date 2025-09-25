@@ -1,4 +1,4 @@
-﻿using NatcraftStudio.SharedKernel.Core.Identifiers;
+﻿using NatcraftStudio.Identity.Domain.Common;
 
 namespace NatcraftStudio.Identity.Domain.Accounts;
 

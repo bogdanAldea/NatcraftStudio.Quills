@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Options;
-using NacraftStudio.Api.Services.ImageStorage;
 using NacraftStudio.Api.Services.JsonMapperService;
 using NacraftStudio.Api.Services.UserSession;
+using NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Interfaces;
 using NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Settings;
 using NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Storages;
 using NatcraftStudio.SharedKernel.Core.Services.JsonMapper;

@@ -1,7 +1,8 @@
 ﻿using NatcraftStudio.Quills.Domain.BuildModel.Invites;
 using NatcraftStudio.Quills.Domain.Enums.Invites;
 using NatcraftStudio.SharedKernel.Core.Base;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
+using CampaignId = NatcraftStudio.Quills.Domain.Common.CampaignId;
+using InviteId = NatcraftStudio.Quills.Domain.Common.InviteId;
 
 namespace NatcraftStudio.Quills.Domain.Entities.Invites;
 

@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using NatcraftStudio.Identity.Contracts;
+using NatcraftStudio.Infrastructure.Internal.IdentityModule;
+using NatcraftStudio.Quills.Application.Contracts.Campaign.Responses;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
-using NatcraftStudio.Quills.Contracts.Campaigns.Requests;
 using NatcraftStudio.SharedKernel.Core.CQRS;
 using NatcraftStudio.SharedKernel.Core.Helpers.Pagination;
 using NatcraftStudio.SharedKernel.Core.Patterns.Results;
@@ -12,23 +12,23 @@ namespace NatcraftStudio.Quills.Application.Features.Campaigns.Campaign_GetCampa
 public class GetCampaignsForPlayerHandler : IBaseQueryHandler<GetCampaignsForPlayerQuery, PagedCampaignDto>
 {
     private readonly IQuillsDbContext _quillsContext;
-    private readonly IIdentityPublicApi _identityPublicApi;
+    private readonly IIdentityInternalContext _identityInternalContext;
     private readonly IUserSessionService _userSession;
 
     public GetCampaignsForPlayerHandler(
         IQuillsDbContext quillsContext, 
         IUserSessionService userSession, 
-        IIdentityPublicApi identityPublicApi)
+        IIdentityInternalContext identityInternalContext)
     {
         _quillsContext = quillsContext;
         _userSession = userSession;
-        _identityPublicApi = identityPublicApi;
+        _identityInternalContext = identityInternalContext;
     }
 
     public async Task<Result<PagedCampaignDto>> Handle(GetCampaignsForPlayerQuery request, CancellationToken cancellationToken)
     {
         var playerProfiles = 
-            await _identityPublicApi.GetPlayerProfilesOfAccount(cancellationToken);
+            await _identityInternalContext.GetPlayerProfilesOfAccount(cancellationToken);
         
         var playerIds = 
             playerProfiles

@@ -1,7 +1,7 @@
 ﻿using NatcraftStudio.Identity.Domain.Accounts;
+using NatcraftStudio.Identity.Domain.Common;
 using NatcraftStudio.Identity.Domain.Roles;
 using NatcraftStudio.SharedKernel.Core.Base;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
 
 namespace NatcraftStudio.Identity.Domain.Players;
 

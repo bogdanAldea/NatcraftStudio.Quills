@@ -1,4 +1,4 @@
-﻿namespace NatcraftStudio.SharedKernel.Core.Base;
+﻿namespace NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Contracts;
 
 public enum BlobResultType
 {
@@ -8,8 +8,9 @@ public enum BlobResultType
 
 public class BlobResult
 {
-    public string Path { get; set; }
-    public string Url { get; set; }
-    public string ContentType { get; set; }
-    public long SizeBytes { get; set; }
+    public string Path { get; init; } = null!;
+    public string Url { get; init; } = null!;
+    public string ContentType { get; init; } = null!;
+    public long SizeBytes { get; init; }
+    public string Location { get; init; } = null!;
 }

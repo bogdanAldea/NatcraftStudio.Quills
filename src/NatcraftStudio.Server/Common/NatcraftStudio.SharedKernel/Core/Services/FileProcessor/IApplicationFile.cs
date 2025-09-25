@@ -1,4 +1,4 @@
-﻿namespace NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Interfaces;
+﻿namespace NatcraftStudio.SharedKernel.Core.Services.FileProcessor;
 
 public interface IApplicationFile
 {

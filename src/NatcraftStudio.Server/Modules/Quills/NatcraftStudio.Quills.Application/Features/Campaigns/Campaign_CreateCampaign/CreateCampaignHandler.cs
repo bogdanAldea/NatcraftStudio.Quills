@@ -1,5 +1,5 @@
-﻿using NatcraftStudio.Identity.Contracts;
-using NatcraftStudio.Identity.Contracts.Responses;
+﻿using NatcraftStudio.Infrastructure.Internal.IdentityModule;
+using NatcraftStudio.Infrastructure.Internal.IdentityModule.Responses;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
 using NatcraftStudio.Quills.Domain.CacheModels.Campaigns;
 using NatcraftStudio.Quills.Domain.Entities.Campaigns;
@@ -14,12 +14,12 @@ public class CreateCampaignHandler : IBaseCommandHandler<CreateCampaignCommand, 
 {
     private readonly IQuillsDbContext _context;
     private readonly BaseProgressCacheService<CampaignStepCode, CampaignProgressModel> _cache;
-    private readonly IIdentityPublicApi _identityApi;
+    private readonly IIdentityInternalContext _identityApi;
 
     public CreateCampaignHandler(
         IQuillsDbContext context, 
         BaseProgressCacheService<CampaignStepCode, CampaignProgressModel> cache, 
-        IIdentityPublicApi identityApi)
+        IIdentityInternalContext identityApi)
     {
         _context = context;
         _cache = cache;
@@ -60,7 +60,7 @@ public class CreateCampaignHandler : IBaseCommandHandler<CreateCampaignCommand, 
         return campaign;
     }
     
-    private async Task<AccountResponse?> GetUserAccount(CancellationToken cancellationToken)
+    private async Task<AccountInternalResponse?> GetUserAccount(CancellationToken cancellationToken)
     {
         return await _identityApi.GetAccountOfCurrentUser(cancellationToken);
     }

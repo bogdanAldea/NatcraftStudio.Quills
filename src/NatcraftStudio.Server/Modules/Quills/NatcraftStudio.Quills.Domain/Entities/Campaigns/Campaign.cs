@@ -1,9 +1,10 @@
 ﻿using NatcraftStudio.Quills.Domain.BuildModel.Campaigns;
-using NatcraftStudio.Quills.Domain.Common.Validation.Validators;
 using NatcraftStudio.Quills.Domain.Entities.Invites;
 using NatcraftStudio.Quills.Domain.Enums.Campaigns;
+using NatcraftStudio.Quills.Domain.Validators;
 using NatcraftStudio.SharedKernel.Core.Base;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
+using CampaignId = NatcraftStudio.Quills.Domain.Common.CampaignId;
+using InviteId = NatcraftStudio.Quills.Domain.Common.InviteId;
 
 namespace NatcraftStudio.Quills.Domain.Entities.Campaigns;
 
@@ -17,6 +18,13 @@ public class Campaign : IEntity<CampaignId>
         new EnumVerboseRequired<CampaignStepCode> { Name = "Picture", Value = CampaignStepCode.Picture, IsRequired = true },
         new EnumVerboseRequired<CampaignStepCode> { Name = "Settings", Value = CampaignStepCode.Settings, IsRequired = true },
         new EnumVerboseRequired<CampaignStepCode> { Name = "None", Value = CampaignStepCode.None, IsRequired = false },
+    ];
+
+    public static EnumVerbose<CampaignModeCode>[] Modes =>
+    [
+        new EnumVerbose<CampaignModeCode> { Name = "Campaign Mode", Value = CampaignModeCode.CampaignMode },
+        new EnumVerbose<CampaignModeCode> { Name = "Multi Mode", Value = CampaignModeCode.MultiMode },
+        new EnumVerbose<CampaignModeCode> { Name = "Single", Value = CampaignModeCode.SingleMode }
     ];
     
     public Campaign() {}
@@ -37,7 +45,7 @@ public class Campaign : IEntity<CampaignId>
         {
             Id = new CampaignId(Guid.NewGuid()),
             
-            PictureUrl = "",
+            PictureUrl = model.Picture.Url,
 
             Profile = new CampaignProfile
             {
@@ -62,7 +70,7 @@ public class Campaign : IEntity<CampaignId>
 
     public async Task<Campaign> Update(ICampaignBuildModel model, CancellationToken cancellationToken)
     {
-        PictureUrl = "";
+        PictureUrl = model.Picture.Url;
         
         Profile = new CampaignProfile
         {

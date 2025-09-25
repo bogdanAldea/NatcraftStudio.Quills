@@ -1,12 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using NatcraftStudio.Quills.Application.Converter;
-using NatcraftStudio.Quills.Application.Features.Campaigns;
+using NatcraftStudio.Quills.Application.Caching.Campaigns;
+using NatcraftStudio.Quills.Application.Converters;
 using NatcraftStudio.Quills.Application.Features.Campaigns.Campaign_GetCampaignRequirements;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
 using NatcraftStudio.Quills.Application.Interfaces.Converters;
-using NatcraftStudio.Quills.Application.ProgressCaching;
 using NatcraftStudio.Quills.Dal.Context;
 using NatcraftStudio.Quills.Domain.CacheModels.Campaigns;
 using NatcraftStudio.Quills.Domain.Enums.Campaigns;

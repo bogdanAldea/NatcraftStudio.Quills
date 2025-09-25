@@ -1,5 +1,4 @@
-﻿using NatcraftStudio.Identity.Contracts.Responses;
-using NatcraftStudio.Quills.Contracts.Campaigns.Responses;
+﻿using NatcraftStudio.Quills.Application.Contracts.Campaign.Responses;
 using NatcraftStudio.Quills.Domain.CacheModels.Campaigns;
 using NatcraftStudio.Quills.Domain.Enums.Campaigns;
 using NatcraftStudio.SharedKernel.Core.Base;

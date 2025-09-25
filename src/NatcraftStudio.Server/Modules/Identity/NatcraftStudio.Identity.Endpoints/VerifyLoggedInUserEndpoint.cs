@@ -1,6 +1,6 @@
 ﻿using MediatR;
+using NatcraftStudio.Identity.Application.Contracts.Accounts;
 using NatcraftStudio.Identity.Application.Features;
-using NatcraftStudio.Identity.Contracts.Responses;
 
 namespace NatcraftStudio.Identity.Endpoints;
 

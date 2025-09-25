@@ -4,6 +4,7 @@
         <TargetFramework>net9.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
     </PropertyGroup>
 
     <ItemGroup>
@@ -11,8 +12,8 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\..\..\Common\NatcraftStudio.SharedKernel\NatcraftStudio.SharedKernel.csproj" />
       <ProjectReference Include="..\NatcraftStudio.Quills.Application\NatcraftStudio.Quills.Application.csproj" />
-      <ProjectReference Include="..\NatcraftStudio.Quills.Contracts\NatcraftStudio.Quills.Contracts.csproj" />
     </ItemGroup>
 
 </Project>

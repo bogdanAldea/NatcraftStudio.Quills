@@ -115,7 +115,7 @@
         "tags": [
           "Requirements"
         ],
-        "operationId": "GetCampaignRequirements",
+        "operationId": "GetCampaignRequirementsEndpoint",
         "parameters": [
           {
             "name": "campaignId",
@@ -198,7 +198,7 @@
         "tags": [
           "Start-Cache-Session"
         ],
-        "operationId": "StartCampaignCacheSession",
+        "operationId": "StartCampaignCacheSessionEndpoint",
         "responses": {
           "200": {
             "description": "Success",
@@ -237,12 +237,8 @@
             "nullable": true
           },
           "picture": {
-            "nullable": true,
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/BlobResult"
-              }
-            ]
+            "type": "string",
+            "nullable": true
           },
           "tags": {
             "type": "array",
@@ -277,25 +273,6 @@
             "items": {
               "$ref": "#/components/schemas/IntVerbose"
             }
-          }
-        }
-      },
-      "BlobResult": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "path": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string"
-          },
-          "contentType": {
-            "type": "string"
-          },
-          "sizeBytes": {
-            "type": "integer",
-            "format": "int64"
           }
         }
       },
@@ -409,6 +386,9 @@
           },
           "pictureRequirement": {
             "$ref": "#/components/schemas/StringPropertyRequirement"
+          },
+          "modeRequirement": {
+            "$ref": "#/components/schemas/CollectionPropertyRequirementOfIntVerbose"
           },
           "publicationRequirement": {
             "$ref": "#/components/schemas/CollectionPropertyRequirementOfIntVerbose"

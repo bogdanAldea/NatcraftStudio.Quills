@@ -3,6 +3,7 @@ export interface Environment {
     staging: boolean;
     apiUrl: string;
     authentication: Authentication
+    imageEndpointUrl: string;
 }
 
 export interface Authentication {

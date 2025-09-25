@@ -1,10 +1,10 @@
 ﻿using System.Security.Claims;
+using NatcraftStudio.Identity.Application.Contracts.Accounts;
 using NatcraftStudio.Identity.Application.Interfaces.Context;
 using NatcraftStudio.Identity.Application.Interfaces.Converters;
-using NatcraftStudio.Identity.Contracts.Responses;
 using NatcraftStudio.Identity.Domain.Accounts;
+using NatcraftStudio.Identity.Domain.Common;
 using NatcraftStudio.SharedKernel.Core.CQRS;
-using NatcraftStudio.SharedKernel.Core.Identifiers;
 using NatcraftStudio.SharedKernel.Core.Patterns.Results;
 using NatcraftStudio.SharedKernel.Core.Services.UserSession;
 
@@ -36,7 +36,7 @@ public class VerifyLoggedInUserHandler : IBaseCommandHandler<VerifyLoggedInUserC
 
         if (potentialExistingUserAccount is not null)
         {
-            AccountResponse mapped = _converter.From(potentialExistingUserAccount);
+            AccountResponse mapped = _converter.FromDomain(potentialExistingUserAccount);
             
             return Result<AccountResponse>.Success(mapped);
         }
@@ -60,7 +60,7 @@ public class VerifyLoggedInUserHandler : IBaseCommandHandler<VerifyLoggedInUserC
             
             await _context.CreateNewAccount(newAccount, cancellationToken);
             
-            AccountResponse mapped = _converter.From(newAccount);
+            AccountResponse mapped = _converter.FromDomain(newAccount);
             
             return Result<AccountResponse>.Success(mapped);
         }

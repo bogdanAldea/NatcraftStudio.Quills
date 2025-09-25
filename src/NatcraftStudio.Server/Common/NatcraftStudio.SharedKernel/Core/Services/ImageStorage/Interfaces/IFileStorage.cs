@@ -1,7 +1,6 @@
-﻿using NatcraftStudio.SharedKernel.Core.Base;
-using NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Contracts;
+﻿using NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Contracts;
 
-namespace NacraftStudio.Api.Services.ImageStorage;
+namespace NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Interfaces;
 
 public interface IFileStorage
 {
