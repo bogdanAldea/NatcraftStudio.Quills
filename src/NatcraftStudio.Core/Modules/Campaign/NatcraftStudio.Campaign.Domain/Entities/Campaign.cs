@@ -1,5 +1,7 @@
-﻿using NatcraftStudio.Campaign.Domain.Enums;
+﻿using NatcraftStudio.Campaign.Domain.BuildModels;
+using NatcraftStudio.Campaign.Domain.Enums;
 using NatcraftStudio.Campaign.Domain.Identifiers;
+using NatcraftStudio.Campaign.Domain.Validators;
 using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 
@@ -53,4 +55,37 @@ public class Campaign : AggregateRoot<CampaignId>
     public PublicationCode Publication { get; private set; }
 
     public ModeCode Mode { get; private set; }
+
+    public static async Task<Campaign> CreateAsync(CampaignBuildModel model, CancellationToken cancellationToken)
+    {
+        var newCampaign = new Campaign
+        {
+            Id = new CampaignId(Guid.NewGuid()),
+            PictureUrl = model.PictureUrl,
+            Title = model.Title,
+            Synopsis = model.Synopsis,
+            Mode = model.Mode,
+            Publication = model.Publication,
+            Activity = ActivityCode.InProgress
+        };
+
+        await new CampaignValidator()
+            .ValidateDomainModelAsync(newCampaign, cancellationToken);
+        
+        return newCampaign;
+    }
+
+    public async Task<Campaign> UpdateAsync(CampaignBuildModel model, CancellationToken cancellationToken)
+    {
+        PictureUrl = model.PictureUrl;
+        Title = model.Title;
+        Synopsis = model.Synopsis;
+        Mode = model.Mode;
+        Publication = model.Publication;
+        
+        await new CampaignValidator()
+            .ValidateDomainModelAsync(this, cancellationToken);
+
+        return this;
+    }
 }

@@ -1,4 +1,9 @@
-﻿namespace NatcraftStudio.Core.Api.Registrars;
+﻿using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Options;
+using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.Implementations;
+using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.Interfaces;
+
+namespace NatcraftStudio.Core.Api.Registrars;
 
 public static class CachingRegistrar
 {
@@ -24,6 +29,6 @@ public static class CachingRegistrar
     private static void RegisterMemoryCaching(WebApplicationBuilder builder)
     {
         builder.Services.AddMemoryCache();
-        /*builder.Services.AddSingleton<ICacheService, InMemoryCacheService>();*/
+        builder.Services.AddSingleton<ICacheService, InMemoryCacheService>();
     }
 }

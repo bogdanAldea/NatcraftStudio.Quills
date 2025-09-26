@@ -9,6 +9,7 @@ var builder = WebApplication
     .ConfigureCors()
     .ConfigureExternalAuthenticators()
     .ConfigureApi()
+    .ConfigureMassTransit()
     .ConfigureSwagger();
 
 builder.Services
