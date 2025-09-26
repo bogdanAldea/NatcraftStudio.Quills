@@ -10,107 +10,51 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="73324082-cb56-451a-a916-b4b8b1fbd4a1" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-auth/src/lib/quills/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-auth/src/lib/quills/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/fields/picture-field/picture-field.html" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/fields/picture-field/picture-field.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/fields/picture-field/picture-field.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shared/natcraft-ui/src/lib/fields/picture-field/picture-field.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/environments/environment.development.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/environments/environment.development.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/environments/environment.interface.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/environments/environment.interface.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/environments/environment.staging.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/environments/environment.staging.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/environments/environment.ts" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Client/projects/shell/src/environments/environment.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/BaseEntities/AggregateRoot.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/BaseEntities/IDomainEvent.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/BaseEntities/IEntity.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/BaseEntities/IGuidId.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/BaseEntities/IStringId.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Autogen/SwaggerDocs/quills-swagger-doc.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/Registrars/InternalServicesRegistrar.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/Registrars/InternalServicesRegistrar.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NacraftStudio.Api/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NacraftStudio.Api/appsettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Identifiers/Identifiers.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/FileProcessor/FormFileAdapter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/FileProcessor/FormFileAdapter.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/FileProcessor/IApplicationFile.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/FileProcessor/IApplicationFile.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/FileProcessor/IFileProcessorService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/FileProcessor/IFileProcessorService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Contracts/BlobResult.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Contracts/BlobResult.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Contracts/PreparedBlob.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Contracts/PreparedBlob.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Interfaces/IFileStorage.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Interfaces/IFileStorage.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Settings/LocalStorageOptions.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Settings/LocalStorageOptions.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Storages/LocalFileStorage.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Storages/LocalFileStorage.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/NatcraftStudio.SharedKernel.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/NatcraftStudio.SharedKernel.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Gallery/NatcraftStudio.Gallery.Application/NatcraftStudio.Gallery.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Gallery/NatcraftStudio.Gallery.Application/NatcraftStudio.Gallery.Application.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Gallery/NatcraftStudio.Gallery.Domain/Pictures/Picture.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Gallery/NatcraftStudio.Gallery.Domain/Pictures/Picture.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/Converters/IdentityConverter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/Converters/IdentityConverter.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/Features/VerifyLoggedInUser.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/Features/VerifyLoggedInUser.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/Interfaces/Converters/IIdentityConverter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/Interfaces/Converters/IIdentityConverter.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/NatcraftStudio.Identity.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/NatcraftStudio.Identity.Application.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Application/PublicApi/IdentityPublicApi.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Contracts/IIdentityPublicApi.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Contracts/NatcraftStudio.Identity.Contracts.csproj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Contracts/Responses/AccountResponse.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Contracts/Responses/PlayerResponse.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Dal/Configurations/AccountConfiguration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Dal/Configurations/AccountConfiguration.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Dal/Configurations/PlayerConfiguration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Dal/Configurations/PlayerConfiguration.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Dal/Configurations/RoleConfiguration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Dal/Configurations/RoleConfiguration.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Dal/Configurations/SystemAppConfiguration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Dal/Configurations/SystemAppConfiguration.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Dal/Context/NatcraftIdentityDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Dal/Context/NatcraftIdentityDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Accounts/Account.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Accounts/Account.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Accounts/AccountBuildModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Accounts/AccountBuildModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Players/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Players/Player.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Roles/Role.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Roles/Role.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/SystemApps/SystemApp.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/SystemApps/SystemApp.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Endpoints/VerifyLoggedInUserEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Endpoints/VerifyLoggedInUserEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Integration/Registrars/IdentityModuleRegistration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Integration/Registrars/IdentityModuleRegistration.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Converter/QuillsConverter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Converters/QuillsConverter.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Base/BasePicture.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Base/BaseSettings.cs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Base/BaseCampaignCache/BaseCampaignCacheHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Base/BaseCampaignCache/BaseCampaignCacheHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Base/BaseCampaignInvitation/BaseCampaignInvitationCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Base/BaseCampaignInvitation/BaseCampaignInvitationCommand.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Base/BaseCampaignInvitation/BaseCampaignInvitationHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Base/BaseCampaignInvitation/BaseCampaignInvitationHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignPicture/CacheCampaignPictureCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignPicture/CacheCampaignPictureCommand.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignPicture/CacheCampaignPictureHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignPicture/CacheCampaignPictureHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignProfile/CacheCampaignProfileCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignProfile/CacheCampaignProfileCommand.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignProfile/CacheCampaignProfileHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignProfile/CacheCampaignProfileHandler.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignSettings/CacheCampaignSettingHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignSettings/CacheCampaignSettingHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignSettings/CacheCampaignSettingsCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignSettings/CacheCampaignSettingsCommand.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CheckCampaignCacheSession/CheckCampaignCacheSessionHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CheckCampaignCacheSession/CheckCampaignCacheSessionHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CheckCampaignCacheSession/CheckCampaignCacheSessionQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CheckCampaignCacheSession/CheckCampaignCacheSessionQuery.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_StartCampaignCacheSession/StartCampaignCacheSessionCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_StartCampaignCacheSession/StartCampaignCacheSessionCommand.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_StartCampaignCacheSession/StartCampaignCacheSessionHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_StartCampaignCacheSession/StartCampaignCacheSessionHandler.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_CreateCampaign/CreateCampaignHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_CreateCampaign/CreateCampaignHandler.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_EditCampaign/EditCampaignHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_EditCampaign/EditCampaignHandler.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignRequirements/GetCampaignRequirementsHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignRequirements/GetCampaignRequirementsHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignRequirements/GetCampaignRequirementsQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignRequirements/GetCampaignRequirementsQuery.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignsForPlayer/GetCampaignsForPlayerHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignsForPlayer/GetCampaignsForPlayerHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignsForPlayer/GetCampaignsForPlayerQuery.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Campaign_GetCampaignsForPlayer/GetCampaignsForPlayerQuery.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Invitation_AcceptCampaignInvitation/AcceptCampaignInvitationHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Invitation_AcceptCampaignInvitation/AcceptCampaignInvitationHandler.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Invitation_RejectCampaignInvitation/DeclineCampaignInvitationHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Invitation_RejectCampaignInvitation/DeclineCampaignInvitationHandler.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Invitation_RetractCampaignInvitation/RetractCampaignInvitationHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Invitation_RetractCampaignInvitation/RetractCampaignInvitationHandler.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Invitation_SendCampaignInvitation/SendCampaignInvitationCommand.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Invitation_SendCampaignInvitation/SendCampaignInvitationCommand.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Invitation_SendCampaignInvitation/SendCampaignInvitationHandler.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Invitation_SendCampaignInvitation/SendCampaignInvitationHandler.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Context/IQuillsDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Context/IQuillsDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Converters/IQuillsConverter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Interfaces/Converters/IQuillsConverter.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/NatcraftStudio.Quills.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/NatcraftStudio.Quills.Application.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/ProgressCaching/CampaignProgressCacheService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Caching/Campaigns/CampaignProgressCacheService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Requests/CampaignRequirementsResponse.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Requests/PagedCampaignDto.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Contracts/Campaigns/Responses/CampaignCacheResponse.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Contracts/NatcraftStudio.Quills.Contracts.csproj" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/Configurations/CampaignConfiguration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/Configurations/CampaignConfiguration.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/Configurations/InviteConfiguration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/Configurations/InviteConfiguration.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/Context/QuillsDbContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/Context/QuillsDbContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/NatcraftStudio.Quills.Dal.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Dal/NatcraftStudio.Quills.Dal.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/BuildModel/Invites/IInviteBuildModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/BuildModel/Invites/IInviteBuildModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Common/Validation/Validators/CampaignValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Validators/CampaignValidator.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Common/Validation/Validators/InviteValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Validators/InviteValidator.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Campaigns/Campaign.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Campaigns/Campaign.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Invites/Invite.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Invites/Invite.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/BuildModel/Folders/IFolderBuildModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/BuildModel/Folders/IFolderBuildModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Common/Identifiers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Common/Identifiers.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Artefacts/Artefact.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Artefacts/Artefact.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Campaigns/Campaign.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Campaigns/CampaignProfile.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Campaigns/CampaignSettings.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Characters/Character.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Characters/Character.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Factions/Faction.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Factions/Faction.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Folders/AssetPermission.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/FolderItems/FolderItemPermission.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Folders/Folder.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Folders/Folder.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Folders/FolderAsset.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/FolderItems/FolderItem.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Folders/FolderPermission.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Folders/FolderPermission.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Invites/Invite.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Libraries/Library.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Libraries/Library.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Locations/Location.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Entities/Locations/Location.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Enums/FolderAsset/FolderAssetPermissionCode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Enums/FolderItems/FolderItemPermissionCode.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/NatcraftStudio.Quills.Domain.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/NatcraftStudio.Quills.Domain.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/BaseQuillsEndpointWithRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/BaseQuillsEndpointWithRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/BaseQuillsEndpointWithoutRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/BaseQuillsEndpointWithoutRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignPictureEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignPictureEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignProfileEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignProfileEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignSettingsEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CacheCampaignSettingsEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CheckCampaignCacheSessionEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/CheckCampaignCacheSessionEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/GetCampaignRequirements.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/GetCampaignRequirementsEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/GetCampaignsForPlayerEndpoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/GetCampaignsForPlayerEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/NatcraftStudio.Quills.Endpoints.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/NatcraftStudio.Quills.Endpoints.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/StartCampaignCacheSession.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Endpoints/StartCampaignCacheSessionEndpoint.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Integration/NatcraftStudio.Quills.Integration.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Integration/NatcraftStudio.Quills.Integration.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Integration/Registrars/QuillsModuleRegistration.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Integration/Registrars/QuillsModuleRegistration.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/NatcraftStudio.Server.sln" beforeDir="false" afterPath="$PROJECT_DIR$/NatcraftStudio.Server.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Validators/CampaignValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Validators/CampaignValidator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Validators/FolderValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Domain/Validators/FolderValidator.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -257,6 +201,8 @@
       <workItem from="1758693476484" duration="23195000" />
       <workItem from="1758779969619" duration="2218000" />
       <workItem from="1758782305600" duration="15473000" />
+      <workItem from="1758802989912" duration="10965000" />
+      <workItem from="1758865874270" duration="12161000" />
     </task>
     <task id="LOCAL-00001" summary="Refactor structure with new client">
       <option name="closed" value="true" />
@@ -266,7 +212,15 @@
       <option name="project" value="LOCAL" />
       <updated>1758367975073</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Added new changes on domain">
+      <option name="closed" value="true" />
+      <created>1758803026683</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1758803026683</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -278,7 +232,8 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Push new changes" />
     <MESSAGE value="Refactor structure with new client" />
-    <option name="LAST_COMMIT_MESSAGE" value="Refactor structure with new client" />
+    <MESSAGE value="Added new changes on domain" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added new changes on domain" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -298,13 +253,13 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="DotNet Breakpoints">
           <url>file://$PROJECT_DIR$/Modules/Quills/NatcraftStudio.Quills.Application/Features/Campaigns/Cache_CacheCampaignProfile/CacheCampaignProfileHandler.cs</url>
-          <line>23</line>
+          <line>21</line>
           <properties documentPath="C:\Users\BBB\Desktop\NatcraftStudio\src\NatcraftStudio.Server\Modules\Quills\NatcraftStudio.Quills.Application\Features\Campaigns\Cache_CacheCampaignProfile\CacheCampaignProfileHandler.cs" containingFunctionPresentation="Method 'HandleStepSaveProcess'">
             <startOffsets>
-              <option value="1047" />
+              <option value="947" />
             </startOffsets>
             <endOffsets>
-              <option value="1078" />
+              <option value="978" />
             </endOffsets>
           </properties>
           <option name="timeStamp" value="6" />

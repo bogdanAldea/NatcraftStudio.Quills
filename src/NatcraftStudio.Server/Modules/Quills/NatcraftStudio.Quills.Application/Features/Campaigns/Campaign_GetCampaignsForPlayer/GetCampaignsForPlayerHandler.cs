@@ -45,7 +45,7 @@ public class GetCampaignsForPlayerHandler : IBaseQueryHandler<GetCampaignsForPla
             Results = await campaigns.Paginate(request.PagedRequest).Select(campaign => new CampaignDto
             {
                 Id = campaign.Id.Value,
-                Name = campaign.Profile.Title
+                Name = campaign.Title
             }).ToListAsync(cancellationToken)
         };
         

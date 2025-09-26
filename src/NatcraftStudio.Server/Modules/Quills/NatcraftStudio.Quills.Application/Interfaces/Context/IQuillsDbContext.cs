@@ -1,5 +1,5 @@
-﻿using NatcraftStudio.Quills.Domain.Common;
-using NatcraftStudio.Quills.Domain.Entities.Campaigns;
+﻿using NatcraftStudio.Quills.Domain.Aggregates.Campaigns;
+using NatcraftStudio.Quills.Domain.Common;
 
 namespace NatcraftStudio.Quills.Application.Interfaces.Context;
 

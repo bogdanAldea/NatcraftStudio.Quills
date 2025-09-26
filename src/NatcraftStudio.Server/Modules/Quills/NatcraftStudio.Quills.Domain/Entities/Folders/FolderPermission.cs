@@ -6,6 +6,6 @@ namespace NatcraftStudio.Quills.Domain.Entities.Folders;
 public record FolderPermission
 {
     public required FolderId Folder { get; init; }
-    public required PlayerId PlayerId { get; init; }
+    public required ParticipantId ParticipantId { get; init; }
     public required FolderPermissionCode PermissionCode { get; init; }
 }

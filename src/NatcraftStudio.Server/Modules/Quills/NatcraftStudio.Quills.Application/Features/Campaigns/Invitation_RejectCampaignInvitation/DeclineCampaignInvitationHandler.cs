@@ -1,7 +1,7 @@
 ﻿using NatcraftStudio.Quills.Application.Features.Campaigns.Base.BaseCampaignInvitation;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
+using NatcraftStudio.Quills.Domain.Aggregates.Campaigns;
 using NatcraftStudio.Quills.Domain.Common;
-using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Invitation_RejectCampaignInvitation;
 
@@ -15,6 +15,6 @@ public class DeclineCampaignInvitationHandler : BaseCampaignInvitationHandler
         InviteId inviteId, 
         CancellationToken cancellationToken)
     {
-        await campaign.DeclineInvite(inviteId, cancellationToken);
+        /*await campaign.DeclineInvite(inviteId, cancellationToken);*/
     }
 }

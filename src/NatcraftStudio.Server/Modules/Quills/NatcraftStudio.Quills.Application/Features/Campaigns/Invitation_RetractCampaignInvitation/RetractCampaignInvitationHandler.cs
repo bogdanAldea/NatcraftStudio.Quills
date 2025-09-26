@@ -1,7 +1,7 @@
 ﻿using NatcraftStudio.Quills.Application.Features.Campaigns.Base.BaseCampaignInvitation;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
+using NatcraftStudio.Quills.Domain.Aggregates.Campaigns;
 using NatcraftStudio.Quills.Domain.Common;
-using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 
 namespace NatcraftStudio.Quills.Application.Features.Campaigns.Invitation_RetractCampaignInvitation;
 
@@ -15,6 +15,6 @@ public class RetractCampaignInvitationHandler : BaseCampaignInvitationHandler
         InviteId inviteId, 
         CancellationToken cancellationToken)
     {
-        await campaign.RetractInvite(inviteId, cancellationToken);
+        /*await campaign.RetractInvite(inviteId, cancellationToken);*/
     }
 }

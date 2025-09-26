@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using NatcraftStudio.Quills.Domain.Aggregates.Invites;
 using NatcraftStudio.Quills.Domain.Common;
-using NatcraftStudio.Quills.Domain.Entities.Invites;
 using NatcraftStudio.SharedKernel.DataAccess.Extensions;
 
 namespace NatcraftStudio.Quills.Dal.Configurations;

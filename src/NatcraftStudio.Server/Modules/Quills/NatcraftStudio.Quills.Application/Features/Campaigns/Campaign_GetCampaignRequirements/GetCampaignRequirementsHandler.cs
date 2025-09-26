@@ -3,9 +3,9 @@ using NatcraftStudio.Infrastructure.Internal.IdentityModule.Responses;
 using NatcraftStudio.Quills.Application.Contracts.Campaign.Responses;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
 using NatcraftStudio.Quills.Application.Interfaces.Converters;
+using NatcraftStudio.Quills.Domain.Aggregates.Campaigns;
 using NatcraftStudio.Quills.Domain.Common.Validation.RuleConstants;
 using NatcraftStudio.Quills.Domain.Common.Validation.RuleFailureMessages;
-using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 using NatcraftStudio.SharedKernel.Core.Base;
 using NatcraftStudio.SharedKernel.Core.CQRS;
 using NatcraftStudio.SharedKernel.Core.Patterns.Results;
@@ -71,7 +71,7 @@ public class GetCampaignRequirementsHandler : IBaseQueryHandler<GetCampaignRequi
             .Select(_quillsConverter.FromModeDomain)
             .ToList();
 
-        List<IntVerbose> publicationCodes = BaseSettings.PublicationCodes
+        List<IntVerbose> publicationCodes = Campaign.Publications
             .Select(_quillsConverter.FromPublicationDomain)
             .ToList();
 

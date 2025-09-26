@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="FastEndpoints" Version="7.0.0" />
+        <PackageReference Include="FastEndpoints.Swagger" Version="7.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.9" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.9">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="NSwag.AspNetCore" Version="14.6.0" />
+        <PackageReference Include="NSwag.CodeGeneration.CSharp" Version="14.6.0" />
+        <PackageReference Include="NSwag.CodeGeneration.TypeScript" Version="14.6.0" />
+        <PackageReference Include="NSwag.Core.Yaml" Version="14.6.0" />
+        <PackageReference Include="NSwag.Generation.AspNetCore" Version="14.6.0" />
+        <PackageReference Include="NSwag.Generation.WebApi" Version="14.6.0" />
+        <PackageReference Include="NSwag.MSBuild" Version="14.6.0">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.4" />
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="9.0.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Autogen\SwaggerDocs\" />
+    </ItemGroup>
+
+    <Target Name="NSwag" AfterTargets="Build">
+        <Exec Command="$(NSwagExe_Net80) run Autogen/NswagConfigs/campaign-client-gen.nswag /variables:Configuration=$(Configuration)" />
+        <Exec Command="$(NSwagExe_Net80) run Autogen/NswagConfigs/library-client-gen.nswag /variables:Configuration=$(Configuration)" />
+        <Exec Command="$(NSwagExe_Net80) run Autogen/NswagConfigs/map-client-gen.nswag /variables:Configuration=$(Configuration)" />
+        <Exec Command="$(NSwagExe_Net80) run Autogen/NswagConfigs/player-client-gen.nswag /variables:Configuration=$(Configuration)" />
+        <Exec Command="$(NSwagExe_Net80) run Autogen/NswagConfigs/story-client-gen.nswag /variables:Configuration=$(Configuration)" />
+    </Target>
+
+</Project>

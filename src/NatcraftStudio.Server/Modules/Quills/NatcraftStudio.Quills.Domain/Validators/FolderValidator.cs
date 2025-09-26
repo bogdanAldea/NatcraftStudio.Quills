@@ -1,6 +1,7 @@
 ﻿using System.Data;
 using FluentValidation;
 using NatcraftStudio.Quills.Domain.Common.Validation.RuleFailureMessages;
+using NatcraftStudio.Quills.Domain.Entities.FolderItems;
 using NatcraftStudio.Quills.Domain.Entities.Folders;
 using NatcraftStudio.SharedKernel.Core.DomainValidation;
 
@@ -23,7 +24,7 @@ public class FolderValidator : AbstractDomainValidation<Folder>
             .WithMessage(RuleFailureMessages.FolderNameIsRequired);
     }
 
-    public FolderValidator ValidateUniqueAssets(FolderAsset incoming)
+    public FolderValidator ValidateUniqueAssets(FolderItem incoming)
     {
         RuleFor(folder => folder.Assets)
             .Must(assets => assets.All(asset => asset.Id != incoming.Id))

@@ -1,0 +1,56 @@
+﻿using NatcraftStudio.Campaign.Domain.Enums;
+using NatcraftStudio.Campaign.Domain.Identifiers;
+using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
+
+namespace NatcraftStudio.Campaign.Domain.Entities;
+
+public class Campaign : AggregateRoot<CampaignId>
+{
+    private readonly List<Invite> _invites = new();
+    private readonly List<Member> _members = new();
+
+    public static VerboseRequired<CreationStepCode>[] CreationStepCodes =>
+    [
+        new VerboseRequired<CreationStepCode>() { Name = "Profile", Value = CreationStepCode.Profile, IsRequired = true },
+        new VerboseRequired<CreationStepCode>() { Name = "Picture", Value = CreationStepCode.Picture, IsRequired = true },
+        new VerboseRequired<CreationStepCode>() { Name = "Settings", Value = CreationStepCode.Settings, IsRequired = true },
+        new VerboseRequired<CreationStepCode>() { Name = "None", Value = CreationStepCode.None, IsRequired = true },
+    ];
+
+    public static EnumVerbose<ModeCode>[] ModeCodes =>
+    [
+        new EnumVerbose<ModeCode>() { Name = "Campaign Mode", Value = ModeCode.CampaignMode },
+        new EnumVerbose<ModeCode>() { Name = "Singleplayer Mode", Value = ModeCode.SingleplayerMode },
+        new EnumVerbose<ModeCode>() { Name = "Multiplayer Mode", Value = ModeCode.MultiplayerMode },
+    ];
+
+    public static EnumVerbose<PublicationCode>[] PublicationCodes =>
+    [
+        new EnumVerbose<PublicationCode>() { Name = "To Draft", Value = PublicationCode.ToDraft },
+        new EnumVerbose<PublicationCode>() { Name = "To Published", Value = PublicationCode.ToPublished }
+    ];
+
+    public static EnumVerbose<ActivityCode>[] ActivityCodes =>
+    [
+        new EnumVerbose<ActivityCode>() { Name = "In Progress", Value = ActivityCode.InProgress },
+        new EnumVerbose<ActivityCode>() { Name = "Completed", Value = ActivityCode.Completed },
+        new EnumVerbose<ActivityCode>() { Name = "Cancelled", Value = ActivityCode.Cancelled },
+    ];
+
+    public IReadOnlyCollection<Invite> Invites => _invites;
+    
+    public IReadOnlyCollection<Member> Members => _members;
+    
+    public string Title { get; private set; } = null!;
+    
+    public string? Synopsis { get; private set; }
+    
+    public string PictureUrl { get; private set; } = null!;
+
+    public ActivityCode Activity { get; private set; }
+
+    public PublicationCode Publication { get; private set; }
+
+    public ModeCode Mode { get; private set; }
+}

@@ -1,7 +1,7 @@
 ﻿using NatcraftStudio.Quills.Application.Interfaces.Context;
+using NatcraftStudio.Quills.Domain.Aggregates.Campaigns;
+using NatcraftStudio.Quills.Domain.Aggregates.Invites;
 using NatcraftStudio.Quills.Domain.Common;
-using NatcraftStudio.Quills.Domain.Entities.Campaigns;
-using NatcraftStudio.Quills.Domain.Entities.Invites;
 using NatcraftStudio.SharedKernel.Core.CQRS;
 using NatcraftStudio.SharedKernel.Core.Patterns.Results;
 
@@ -25,7 +25,7 @@ public class SendCampaignInvitationHandler : IBaseCommandHandler<SendCampaignInv
         
         var inviteToSend = await CreateInviteToBeSent(request, cancellationToken);
         
-        await campaignToSendInviteFor.SendInviteToUser(inviteToSend, cancellationToken);
+        /*await campaignToSendInviteFor.SendInviteToUser(inviteToSend, cancellationToken);*/
 
         return HandleInviteSendSuccess(campaignToSendInviteFor);
     }

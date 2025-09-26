@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using NatcraftStudio.Quills.Application.Interfaces.Context;
+using NatcraftStudio.Quills.Domain.Aggregates.Campaigns;
 using NatcraftStudio.Quills.Domain.Common;
-using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 using NatcraftStudio.SharedKernel.DataAccess.AbstractContexts;
 
 namespace NatcraftStudio.Quills.Dal.Context;
@@ -23,9 +23,7 @@ public class QuillsDbContext : AbstractDbContext, IQuillsDbContext
 
     public Task<Campaign?> GetCampaignByIdWithInvitesAsync(CampaignId id)
     {
-        return Campaigns
-            .Include(campaign => campaign.Invites)
-            .SingleOrDefaultAsync(campaign => campaign.Id == id);
+        throw new NotImplementedException();
     }
 
     public Task<IQueryable<Campaign>> GetCampaigns(IReadOnlyList<Guid> campaignIds, CancellationToken cancellation)
@@ -35,7 +33,6 @@ public class QuillsDbContext : AbstractDbContext, IQuillsDbContext
             .ToList();
 
         return Task.Run(() => Campaigns
-            .Include(campaign => campaign.Profile)
             .Where(campaign => convertedCampaignIds.Contains(campaign.Id)), cancellation);
     }
 

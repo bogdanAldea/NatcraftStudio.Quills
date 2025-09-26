@@ -1,7 +1,7 @@
 ﻿using NatcraftStudio.Quills.Application.Contracts.Campaign.Responses;
 using NatcraftStudio.Quills.Application.Interfaces.Converters;
+using NatcraftStudio.Quills.Domain.Aggregates.Campaigns;
 using NatcraftStudio.Quills.Domain.CacheModels.Campaigns;
-using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 using NatcraftStudio.Quills.Domain.Enums.Campaigns;
 using NatcraftStudio.SharedKernel.Core.Base;
 using NatcraftStudio.SharedKernel.Core.CQRS;

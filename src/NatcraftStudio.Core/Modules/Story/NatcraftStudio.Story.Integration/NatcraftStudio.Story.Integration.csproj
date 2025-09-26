@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\NatcraftStudio.Core.SharedKernel\NatcraftStudio.Core.SharedKernel.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.Story.Application\NatcraftStudio.Story.Application.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.Story.Dal\NatcraftStudio.Story.Dal.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.Story.Domain\NatcraftStudio.Story.Domain.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.Story.Endpoints\NatcraftStudio.Story.Endpoints.csproj" />
+    </ItemGroup>
+
+</Project>

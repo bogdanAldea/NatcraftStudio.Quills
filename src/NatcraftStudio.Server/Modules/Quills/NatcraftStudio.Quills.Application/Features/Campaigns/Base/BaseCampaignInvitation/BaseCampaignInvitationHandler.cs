@@ -1,6 +1,6 @@
 ﻿using NatcraftStudio.Quills.Application.Interfaces.Context;
+using NatcraftStudio.Quills.Domain.Aggregates.Campaigns;
 using NatcraftStudio.Quills.Domain.Common;
-using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 using NatcraftStudio.Quills.Domain.Enums.Invites;
 using NatcraftStudio.SharedKernel.Core.CQRS;
 using NatcraftStudio.SharedKernel.Core.Patterns.Results;
@@ -27,7 +27,7 @@ public abstract class BaseCampaignInvitationHandler : IBaseCommandHandler<BaseCa
 
         switch (request.StatusCode)
         {
-            case InviteStatusCode.Accepted:
+            /*case InviteStatusCode.Accepted:
                 await campaignWithInviteToUpdate.AcceptInvite(request.InviteId, cancellationToken);
                 break;
             case InviteStatusCode.Declined:
@@ -35,7 +35,7 @@ public abstract class BaseCampaignInvitationHandler : IBaseCommandHandler<BaseCa
                 break;
             case InviteStatusCode.Retracted:
                 await campaignWithInviteToUpdate.RetractInvite(request.InviteId, cancellationToken);
-                break;
+                break;*/
         }
         
         await _context.Save(cancellationToken);

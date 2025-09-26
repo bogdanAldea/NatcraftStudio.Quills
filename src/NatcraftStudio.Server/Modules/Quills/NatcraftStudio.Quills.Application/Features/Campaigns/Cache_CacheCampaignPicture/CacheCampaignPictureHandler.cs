@@ -1,10 +1,7 @@
 ﻿using NatcraftStudio.Quills.Application.Features.Campaigns.Base.BaseCampaignCache;
-using NatcraftStudio.Quills.Application.Features.Campaigns.Cache_CacheCampaignProfile;
 using NatcraftStudio.Quills.Application.Interfaces.Converters;
 using NatcraftStudio.Quills.Domain.CacheModels.Campaigns;
-using NatcraftStudio.Quills.Domain.Entities.Campaigns;
 using NatcraftStudio.Quills.Domain.Enums.Campaigns;
-using NatcraftStudio.SharedKernel.Core.Base;
 using NatcraftStudio.SharedKernel.Core.Services.ImageStorage.Interfaces;
 using NatcraftStudio.SharedKernel.Core.Services.ProgressCache;
 

@@ -1,5 +1,6 @@
 ﻿using NatcraftStudio.Quills.Domain.BuildModel.Folders;
 using NatcraftStudio.Quills.Domain.Common;
+using NatcraftStudio.Quills.Domain.Entities.FolderItems;
 using NatcraftStudio.Quills.Domain.Enums.Folders;
 using NatcraftStudio.Quills.Domain.Validators;
 using NatcraftStudio.SharedKernel.Core.Base;
@@ -8,7 +9,7 @@ namespace NatcraftStudio.Quills.Domain.Entities.Folders;
 
 public class Folder : IEntity<FolderId>
 {
-    private readonly List<FolderAsset> _assets = new List<FolderAsset>();
+    private readonly List<FolderItem> _assets = new List<FolderItem>();
     private readonly List<FolderPermission> _permissions = new List<FolderPermission>();
 
     public static readonly EnumVerbose<FolderPermissionCode>[] PermissionCodes =
@@ -24,7 +25,7 @@ public class Folder : IEntity<FolderId>
 
     public string Name { get; private set; } = null!;
 
-    public IReadOnlyCollection<FolderAsset> Assets => _assets;
+    public IReadOnlyCollection<FolderItem> Assets => _assets;
 
     public IReadOnlyCollection<FolderPermission> Permissions => _permissions;
 
@@ -53,12 +54,12 @@ public class Folder : IEntity<FolderId>
         return this;
     }
 
-    public async Task<Folder> AddAsset(FolderAsset folderAsset, CancellationToken cancellationToken)
+    public async Task<Folder> AddAsset(FolderItem folderItem, CancellationToken cancellationToken)
     {
         var validator = new FolderValidator()
-            .ValidateUniqueAssets(folderAsset);
+            .ValidateUniqueAssets(folderItem);
         
-        _assets.Add(folderAsset);
+        _assets.Add(folderItem);
 
         await validator
             .ValidateDomainModelAsync(this, cancellationToken);

@@ -8,7 +8,7 @@ using NatcraftStudio.SharedKernel.Core.Base;
 
 namespace NatcraftStudio.Quills.Domain.Entities.Libraries;
 
-public class Library : IEntity<LibraryId>
+public class Library : AggregateRoot<LibraryId>
 {
     private readonly List<Artefact> _artefacts = new List<Artefact>();
     private readonly List<Character> _characters = new List<Character>();
@@ -21,7 +21,7 @@ public class Library : IEntity<LibraryId>
         new EnumVerbose<LibraryPublicationCode> { Name = "Draft", Value = LibraryPublicationCode.Draft },
     ];
     
-    public LibraryId Id { get; init; }
+    public CampaignId CampaignId { get; init; }
 
     public string Name { get; private set; } = null!;
 
