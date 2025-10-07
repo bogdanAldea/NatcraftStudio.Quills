@@ -10,9 +10,53 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="73324082-cb56-451a-a916-b4b8b1fbd4a1" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.Api/NatcraftStudio.Core.Api.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.Api/NatcraftStudio.Core.Api.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.Api/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.Api/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.Api/Registrars/CachingRegistrar.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.Api/Registrars/CachingRegistrar.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/InviteAggregate/Entities/Invite.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Application/NatcraftStudio.Campaign.Application.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Application/NatcraftStudio.Campaign.Application.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Dal/NatcraftStudio.Campaign.Dal.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Dal/NatcraftStudio.Campaign.Dal.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/BuildModels/CampaignBuildModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/BuildModels/CampaignBuildModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Entities/Campaign.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Entities/Campaign.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Entities/Invite.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Entities/Member.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Entities/Member.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Enums/ActivityCode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Enums/ActivityCode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Enums/CreationStepCode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Enums/CreationStepCode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Enums/InviteStatusCode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Enums/InviteStatusCode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Enums/MemberRoleCode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Enums/MemberRoleCode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Enums/ModeCode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Enums/ModeCode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Enums/PublicationCode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Enums/PublicationCode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/NatcraftStudio.Campaign.Domain.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/NatcraftStudio.Campaign.Domain.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Validators/CampaignValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Validators/CampaignValidator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Validators/MemberValidator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Validators/MemberValidator.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Validators/Validation/RuleConstants/ValidationRules_Campaign.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Validators/Validation/RuleConstants/ValidationRules_Campaign.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Validators/Validation/RuleConstants/ValidationRules_Invite.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Validators/Validation/RuleConstants/ValidationRules_Invite.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Validators/Validation/RuleFailureMessages/RuleFailureMessages_Campaign.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Validators/Validation/RuleFailureMessages/RuleFailureMessages_Campaign.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Validators/Validation/RuleFailureMessages/RuleFailureMessages_Folders.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Validators/Validation/RuleFailureMessages/RuleFailureMessages_Folders.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/Validators/Validation/RuleFailureMessages/RuleFailureMessages_Invite.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/CampaignAggregate/Validators/Validation/RuleFailureMessages/RuleFailureMessages_Invite.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/Entities/Folder.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/LibraryAggregate/Entities/Folder.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/Entities/FolderItem.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/LibraryAggregate/Entities/FolderItem.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/Entities/FolderPermission.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/LibraryAggregate/Entities/FolderPermission.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/Entities/Library.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/LibraryAggregate/Entities/Library.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/Enums/FolderPermissionCode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/LibraryAggregate/Enums/FolderPermissionCode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/Enums/PrivacyCode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/LibraryAggregate/Enums/PrivacyCode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/Enums/PublicationCode.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/LibraryAggregate/Enums/PublicationCode.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/NatcraftStudio.Library.Domain.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Library/NatcraftStudio.Library.Domain/NatcraftStudio.Library.Domain.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Application/Class1.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Application/NatcraftStudio.Player.Application.csproj" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Dal/Class1.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Dal/NatcraftStudio.Player.Dal.csproj" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Domain/Common/Identifiers.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/PlayerAggregate/Common/Identifiers.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Domain/Entities/Character.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/PlayerAggregate/Entities/Character.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Domain/Entities/Player.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Campaign/NatcraftStudio.Campaign.Domain/PlayerAggregate/Entities/Player.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Domain/NatcraftStudio.Player.Domain.csproj" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Endpoints/Class1.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Endpoints/NatcraftStudio.Player.Endpoints.csproj" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Integration/Class1.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/Modules/Player/NatcraftStudio.Player.Integration/NatcraftStudio.Player.Integration.csproj" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.Infrastructure/Class1.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/DomainValidation/AbstractDomainValidation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/DomainValidation/AbstractDomainValidation.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/DomainValidation/DomainValidationException.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/DomainValidation/DomainException.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/Services/Caching/BaseProgressCache/BaseProgressRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/Services/Caching/BaseProgressCache/BaseProgressRequest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/NatcraftStudio.Core.SharedKernel.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/NatcraftStudio.Core.SharedKernel.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.sln" beforeDir="false" afterPath="$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.sln" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.NatcraftStudio.Server/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -46,6 +90,8 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/8c2c9a12f1cbc805df692c2b3af01a4ad5b05344efaca4e9c29e60e571ef71/Endpoint.Setup.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/ce37be1a06b16c6faa02038d2cc477dd3bca5b217ceeb41c5f2ad45c1bf9/ServiceProvider.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/BBB/Desktop/NatcraftStudio/src/NatcraftStudio.Core/NatcraftStudio.Core.Api/appsettings.json" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../NatcraftStudio.Core/NatcraftStudio.Core.SharedKernel/Core/DomainValidation/AbstractDomainValidation.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Contracts/BlobResult.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Common/NatcraftStudio.SharedKernel/Core/Services/ImageStorage/Interfaces/IFileStorage.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Modules/Identity/NatcraftStudio.Identity.Domain/Roles/Role.cs" root0="FORCE_HIGHLIGHTING" />
@@ -161,7 +207,7 @@
       <workItem from="1758779969619" duration="2218000" />
       <workItem from="1758782305600" duration="15473000" />
       <workItem from="1758802989912" duration="10965000" />
-      <workItem from="1758865874270" duration="15268000" />
+      <workItem from="1758865874270" duration="22841000" />
     </task>
     <task id="LOCAL-00001" summary="Refactor structure with new client">
       <option name="closed" value="true" />
@@ -179,7 +225,15 @@
       <option name="project" value="LOCAL" />
       <updated>1758803026683</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Added new changes">
+      <option name="closed" value="true" />
+      <created>1758885613987</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1758885613987</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -192,7 +246,8 @@
     <MESSAGE value="Push new changes" />
     <MESSAGE value="Refactor structure with new client" />
     <MESSAGE value="Added new changes on domain" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added new changes on domain" />
+    <MESSAGE value="Added new changes" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added new changes" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

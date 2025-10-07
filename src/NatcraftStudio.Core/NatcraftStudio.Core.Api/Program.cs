@@ -7,6 +7,7 @@ var builder = WebApplication
     .CreateBuilder(args)
     .ConfigureCaching()
     .ConfigureCors()
+    .ConfigureInternalServices()
     .ConfigureExternalAuthenticators()
     .ConfigureApi()
     .ConfigureMassTransit()

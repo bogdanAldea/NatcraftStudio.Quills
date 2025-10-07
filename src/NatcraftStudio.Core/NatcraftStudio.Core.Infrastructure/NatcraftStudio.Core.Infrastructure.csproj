@@ -6,4 +6,8 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\NatcraftStudio.Core.SharedKernel\NatcraftStudio.Core.SharedKernel.csproj" />
+    </ItemGroup>
+
 </Project>

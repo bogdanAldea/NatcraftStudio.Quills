@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace NatcraftStudio.SharedKernel.Core.DomainValidation;
+namespace NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 
 public abstract class AbstractDomainValidation<TEntity> : AbstractValidator<TEntity>
 {
@@ -16,6 +16,6 @@ public abstract class AbstractDomainValidation<TEntity> : AbstractValidator<TEnt
         if (validationResult.IsValid)
             return;
         
-        throw new DomainValidationException(validationResult.Errors[0].ErrorMessage);
+        throw new DomainException(validationResult.Errors[0].ErrorMessage);
     } 
 }

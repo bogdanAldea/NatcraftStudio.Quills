@@ -1,4 +1,6 @@
-﻿namespace NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+﻿using NatcraftStudio.Core.SharedKernel.Core.Services.EventDispatcher;
+
+namespace NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 
 public abstract class AggregateRoot<TId> : IEntity<TId> where TId : struct
 {

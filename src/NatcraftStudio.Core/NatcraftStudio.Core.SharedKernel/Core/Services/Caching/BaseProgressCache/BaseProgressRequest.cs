@@ -1,6 +1,4 @@
-﻿using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
-
-namespace NatcraftStudio.SharedKernel.Core.Services.ProgressCache;
+﻿namespace NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
 
 public abstract record BaseProgressRequest
 {

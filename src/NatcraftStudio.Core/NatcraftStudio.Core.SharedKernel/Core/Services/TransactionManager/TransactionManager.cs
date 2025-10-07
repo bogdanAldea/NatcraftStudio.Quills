@@ -1,0 +1,38 @@
+﻿using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
+
+namespace NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
+
+public class TransactionManager<TContext> : ITransactionManager where TContext : AbstractDbContext
+{
+    private readonly TContext _context;
+
+    public TransactionManager(TContext context)
+    {
+        _context = context;
+    }
+    
+    public async Task BeginTransactionAsync(CancellationToken cancellationToken)
+    {
+        if (_context.Database.CurrentTransaction == null)
+        {
+            await _context.Database.BeginTransactionAsync(cancellationToken);
+        }
+    }
+
+    public async Task CommitTransactionAsync(CancellationToken cancellationToken)
+    {
+        if (_context.Database.CurrentTransaction != null)
+        {
+            await _context.SaveChangesAsync(cancellationToken);
+            await _context.Database.CurrentTransaction.CommitAsync(cancellationToken);
+        }
+    }
+
+    public async Task RollBackTransactionAsync(CancellationToken cancellationToken)
+    {
+        if (_context.Database.CurrentTransaction != null)
+        {
+            await _context.Database.CurrentTransaction.RollbackAsync(cancellationToken);
+        }
+    }
+}

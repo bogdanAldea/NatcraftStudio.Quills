@@ -7,3 +7,7 @@ public record struct CampaignId(Guid Value) : IGuidId;
 public record struct InviteId(Guid Value) : IGuidId;
 
 public record struct MemberId(Guid Value) : IGuidId;
+
+public record struct CharacterId(Guid Value) : IGuidId;
+
+public record struct PlayerId(Guid Value) : IGuidId;
