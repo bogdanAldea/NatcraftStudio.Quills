@@ -7,7 +7,6 @@ public static class ApiRegistrar
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddHttpContextAccessor();
-        builder.Services.AddSwaggerGen();
         
         return builder;
     }

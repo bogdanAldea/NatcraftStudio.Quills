@@ -42,12 +42,10 @@ public class Invite : AggregateRoot<InviteId>
 
     public async Task<Invite> AcceptInviteAsync(CancellationToken cancellationToken)
     {
-        var inviteValidator = new InviteValidator()
-            .ValidateForStatusChange();
-        
         StatusCode = InviteStatusCode.Accepted;
 
-        await inviteValidator
+        await new InviteValidator()
+            .ValidateForStatusChange()
             .ValidateDomainModelAsync(this, cancellationToken);
         
         return this;
@@ -55,12 +53,10 @@ public class Invite : AggregateRoot<InviteId>
     
     public async Task<Invite> DeclineInviteAsync(CancellationToken cancellationToken)
     {
-        var inviteValidator = new InviteValidator()
-            .ValidateForStatusChange();
-        
         StatusCode = InviteStatusCode.Declined;
 
-        await inviteValidator
+        await new InviteValidator()
+            .ValidateForStatusChange()
             .ValidateDomainModelAsync(this, cancellationToken);
         
         return this;
@@ -68,14 +64,23 @@ public class Invite : AggregateRoot<InviteId>
     
     public async Task<Invite> RetractInviteAsync(CancellationToken cancellationToken)
     {
-        var inviteValidator = new InviteValidator()
-            .ValidateForStatusChange();
-        
         StatusCode = InviteStatusCode.Retracted;
 
-        await inviteValidator
+        await new InviteValidator()
+            .ValidateForStatusChange()
             .ValidateDomainModelAsync(this, cancellationToken);
         
+        return this;
+    }
+
+    public async Task<Invite> ResendInviteAsync(CancellationToken cancellationToken)
+    {
+        StatusCode = InviteStatusCode.Pending;
+        
+        await new InviteValidator()
+            .ValidateForStatusChange()
+            .ValidateDomainModelAsync(this, cancellationToken);
+
         return this;
     }
 }

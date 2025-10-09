@@ -17,8 +17,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Contracts\Invites\" />
-      <Folder Include="Features\Invites\InviteStatusUpdate\" />
+      <Folder Include="Features\Invites\GetInvitesOfCampaign\" />
     </ItemGroup>
 
 </Project>

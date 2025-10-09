@@ -7,7 +7,8 @@ using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
 
 namespace NatcraftStudio.Campaign.Application.Features.Invites.InviteStatusUpdate.BaseInviteStatusChange;
 
-public abstract class BaseInviteStatusChangeHandler : IBaseCommandHandler<BaseInviteStatusChangeCommand, Guid>
+public abstract class BaseInviteStatusChangeHandler<TBaseInviteCommand> : IBaseCommandHandler<TBaseInviteCommand, Guid>
+    where TBaseInviteCommand : BaseInviteStatusChangeCommand
 {
     protected readonly ICampaignDbContext _context;
     protected readonly ITransactionManager _transactionManager;
@@ -23,7 +24,7 @@ public abstract class BaseInviteStatusChangeHandler : IBaseCommandHandler<BaseIn
         Invite inviteToAccept,
         CancellationToken cancellationToken);
 
-    public async Task<Result<Guid>> Handle(BaseInviteStatusChangeCommand request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> Handle(TBaseInviteCommand request, CancellationToken cancellationToken)
     {
         Domain.Campaigns.Entities.Campaign? campaign = 
             await _context.GetCampaignByIdAsync(request.CampaignId, cancellationToken);

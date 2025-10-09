@@ -6,9 +6,7 @@ namespace NatcraftStudio.Campaign.Application.Features.Invites.InviteStatusUpdat
 
 public record BaseInviteStatusChangeCommand : IBaseCommand<Guid>
 {
-    [Required]
     public CampaignId CampaignId { get; init; }
     
-    [Required]
     public InviteId InviteId { get; init; }
 }

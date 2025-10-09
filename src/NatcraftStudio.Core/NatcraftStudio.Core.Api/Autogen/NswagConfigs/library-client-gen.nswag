@@ -1,10 +1,10 @@
 {
-  "runtime": "Net80",
+  "runtime": "Net90",
   "defaultVariables": null,
   "documentGenerator": {
     "aspNetCoreToOpenApi": {
       "project": "../../NatcraftStudio.Core.Api.csproj",
-      "documentName": "LibraryModule",
+      "documentName": "Libraries Api",
       "msBuildProjectExtensionsPath": null,
       "configuration": null,
       "runtime": null,
@@ -14,7 +14,7 @@
       "verbose": true,
       "workingDirectory": null,
       "aspNetCoreEnvironment": null,
-      "output": "../SwaggerDocs/story-swagger-doc.json",
+      "output": "../SwaggerDocs/library-swagger-doc.json",
       "newLineBehavior": "Auto"
     }
   },
@@ -50,6 +50,8 @@
       "useTransformResultMethod": false,
       "generateDtoTypes": true,
       "operationGenerationMode": "MultipleClientsFromOperationId",
+      "includedOperationIds": [],
+      "excludedOperationIds": [],
       "markOptionalProperties": false,
       "generateCloneMethod": false,
       "typeStyle": "Interface",

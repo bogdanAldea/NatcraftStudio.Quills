@@ -11,3 +11,9 @@ public record struct MemberId(Guid Value) : IGuidId;
 public record struct CharacterId(Guid Value) : IGuidId;
 
 public record struct PlayerId(Guid Value) : IGuidId;
+
+public record struct ElementId(Guid Value) : IGuidId;
+
+public record struct EdgeId(Guid Value) : IGuidId;
+
+public record struct StoryId(Guid Value) : IGuidId;

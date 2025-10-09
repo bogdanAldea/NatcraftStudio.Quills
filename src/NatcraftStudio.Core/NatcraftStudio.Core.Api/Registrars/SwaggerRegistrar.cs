@@ -8,6 +8,7 @@ public static class SwaggerConfiguration
     {
         builder.Services
             .SwaggerDocument(SetCampaignDocument)
+            .SwaggerDocument(SetInviteDocument)
             .SwaggerDocument(SetLibraryDocument)
             .SwaggerDocument(SetMapDocument)
             .SwaggerDocument(SetPlayerDocument)
@@ -16,18 +17,32 @@ public static class SwaggerConfiguration
         return builder;
     }
 
+    private static void SetInviteDocument(DocumentOptions options)
+    {
+        options.ShortSchemaNames = true;
+        
+        options.DocumentSettings = s =>
+        {
+            s.DocumentName = "Invites Api";
+            s.Title = "Invites API";
+            s.Version = "v1";
+        };
+        
+        options.EndpointFilter = ep => ep.EndpointTags?.Contains("Invites") == true;
+    }
+
     private static void SetStoryDocument(DocumentOptions options)
     {
         options.ShortSchemaNames = true;
         
         options.DocumentSettings = s =>
         {
-            s.DocumentName = "StoryModule";
+            s.DocumentName = "Story Api";
             s.Title = "Stories API";
             s.Version = "v1";
         };
         
-        options.EndpointFilter = e => e.EndpointTags?.Contains("Story") is true;
+        options.EndpointFilter = ep => ep.EndpointTags?.Contains("Stories") == true;
     }
 
     private static void SetCampaignDocument(DocumentOptions options)
@@ -36,14 +51,12 @@ public static class SwaggerConfiguration
         
         options.DocumentSettings = s =>
         {
-            s.DocumentName = "CampaignModule";
+            s.DocumentName = "Campaigns Api";
             s.Title = "Campaigns API";
             s.Version = "v1";
         };
         
-        options.EndpointFilter = endpoint =>
-            endpoint.EndpointTags?.Contains("Campaign") == true &&
-            endpoint.EndpointTags?.Contains("Ignored") != true;
+        options.EndpointFilter = ep => ep.EndpointTags?.Contains("Campaigns") == true;
     }
     
     private static void SetMapDocument(DocumentOptions options)
@@ -52,14 +65,12 @@ public static class SwaggerConfiguration
         
         options.DocumentSettings = s =>
         {
-            s.DocumentName = "MapModule";
+            s.DocumentName = "Maps Api";
             s.Title = "Maps API";
             s.Version = "v1";
         };
         
-        options.EndpointFilter = endpoint =>
-            endpoint.EndpointTags?.Contains("Map") == true &&
-            endpoint.EndpointTags?.Contains("Ignored") != true;
+        options.EndpointFilter = ep => ep.EndpointTags?.Contains("Maps") == true;
     }
     
     private static void SetLibraryDocument(DocumentOptions options)
@@ -68,13 +79,12 @@ public static class SwaggerConfiguration
         
         options.DocumentSettings = s =>
         {
-            s.DocumentName = "LibraryModule";
+            s.DocumentName = "Libraries Api";
             s.Title = "Libraries API";
             s.Version = "v1";
         };
-
-        options.EndpointFilter = endpoint =>
-            endpoint.EndpointTags?.Contains("Library") == true;
+        
+        options.EndpointFilter = ep => ep.EndpointTags?.Contains("Libraries") == true;
     }
     
     private static void SetPlayerDocument(DocumentOptions options)
@@ -83,12 +93,11 @@ public static class SwaggerConfiguration
         
         options.DocumentSettings = s =>
         {
-            s.DocumentName = "PlayerModule";
+            s.DocumentName = "Players Api";
             s.Title = "Players API";
             s.Version = "v1";
         };
-
-        options.EndpointFilter = endpoint =>
-            endpoint.EndpointTags?.Contains("Player") == true;
+        
+        options.EndpointFilter = ep => ep.EndpointTags?.Contains("Players") == true;
     }
 }

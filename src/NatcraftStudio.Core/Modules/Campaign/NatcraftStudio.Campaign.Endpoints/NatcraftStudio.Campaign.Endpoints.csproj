@@ -8,6 +8,15 @@
 
     <ItemGroup>
       <PackageReference Include="FastEndpoints" Version="7.0.0" />
+      <PackageReference Include="MediatR" Version="13.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\NatcraftStudio.Campaign.Application\NatcraftStudio.Campaign.Application.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Invites\Contracts\" />
     </ItemGroup>
 
 </Project>

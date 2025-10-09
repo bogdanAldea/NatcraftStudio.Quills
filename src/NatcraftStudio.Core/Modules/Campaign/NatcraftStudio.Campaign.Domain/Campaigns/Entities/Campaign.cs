@@ -90,7 +90,9 @@ public class Campaign : AggregateRoot<CampaignId>
     {
         var campaignValidator = new CampaignValidator();
 
-        campaignValidator.ValidateUniqueGameMasterMember();
+        await campaignValidator
+            .ValidateUniqueGameMasterMember()
+            .ValidateDomainModelAsync(this, cancellationToken);
         
         var gameMasterMember = await Member.CreateGameMasterMember(Id, emailAddress, cancellationToken);
         
@@ -104,8 +106,11 @@ public class Campaign : AggregateRoot<CampaignId>
     
     public async Task<Member> AddPlayerMemberAsync(string emailAddress, CancellationToken cancellationToken)
     {
-        var campaignValidator = new CampaignValidator()
-            .ValidateUniquePlayerMember(emailAddress);
+        var campaignValidator = new CampaignValidator();
+        
+        await campaignValidator
+            .ValidateUniquePlayerMember(emailAddress)
+            .ValidateDomainModelAsync(this, cancellationToken);
         
         var gameMasterMember = await Member.CreatePlayerMember(Id, emailAddress, cancellationToken);
         

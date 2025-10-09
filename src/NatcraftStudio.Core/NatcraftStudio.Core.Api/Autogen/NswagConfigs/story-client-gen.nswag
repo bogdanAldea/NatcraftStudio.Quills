@@ -1,10 +1,10 @@
 {
-  "runtime": "Net80",
+  "runtime": "Net90",
   "defaultVariables": null,
   "documentGenerator": {
     "aspNetCoreToOpenApi": {
       "project": "../../NatcraftStudio.Core.Api.csproj",
-      "documentName": "StoryModule",
+      "documentName": "Story Api",
       "msBuildProjectExtensionsPath": null,
       "configuration": null,
       "runtime": null,
@@ -50,6 +50,8 @@
       "useTransformResultMethod": false,
       "generateDtoTypes": true,
       "operationGenerationMode": "MultipleClientsFromOperationId",
+      "includedOperationIds": [],
+      "excludedOperationIds": [],
       "markOptionalProperties": false,
       "generateCloneMethod": false,
       "typeStyle": "Interface",

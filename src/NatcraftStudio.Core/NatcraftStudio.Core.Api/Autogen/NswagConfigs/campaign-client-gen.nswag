@@ -1,10 +1,10 @@
 {
-  "runtime": "Net80",
+  "runtime": "Net90",
   "defaultVariables": null,
   "documentGenerator": {
     "aspNetCoreToOpenApi": {
       "project": "../../NatcraftStudio.Core.Api.csproj",
-      "documentName": "CampaignModule",
+      "documentName": "Campaigns Api",
       "msBuildProjectExtensionsPath": null,
       "configuration": null,
       "runtime": null,
@@ -14,7 +14,7 @@
       "verbose": true,
       "workingDirectory": null,
       "aspNetCoreEnvironment": null,
-      "output": "../SwaggerDocs/story-swagger-doc.json",
+      "output": "../SwaggerDocs/campaign-swagger-doc.json",
       "newLineBehavior": "Auto"
     }
   },

@@ -4,6 +4,7 @@ namespace NatcraftStudio.Campaign.Application.Contracts.Campaigns;
 
 public record CampaignCacheResponse
 {
+    public required string SessionId { get; init; }
     public string? Title { get; set; } = string.Empty;
     
     public string? Synopsys { get; set; } = string.Empty;

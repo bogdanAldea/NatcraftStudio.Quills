@@ -1,10 +1,10 @@
 {
-  "runtime": "Net80",
+  "runtime": "Net90",
   "defaultVariables": null,
   "documentGenerator": {
     "aspNetCoreToOpenApi": {
       "project": "../../NatcraftStudio.Core.Api.csproj",
-      "documentName": "Player",
+      "documentName": "Players Api",
       "msBuildProjectExtensionsPath": null,
       "configuration": null,
       "runtime": null,
@@ -14,7 +14,7 @@
       "verbose": true,
       "workingDirectory": null,
       "aspNetCoreEnvironment": null,
-      "output": "../SwaggerDocs/story-swagger-doc.json",
+      "output": "../SwaggerDocs/invites-swagger-doc.json",
       "newLineBehavior": "Auto"
     }
   },
@@ -50,6 +50,8 @@
       "useTransformResultMethod": false,
       "generateDtoTypes": true,
       "operationGenerationMode": "MultipleClientsFromOperationId",
+      "includedOperationIds": [],
+      "excludedOperationIds": [],
       "markOptionalProperties": false,
       "generateCloneMethod": false,
       "typeStyle": "Interface",
@@ -76,7 +78,7 @@
       "templateDirectory": null,
       "serviceHost": null,
       "serviceSchemes": null,
-      "output": "../../../../../NatcraftStudio.Client/projects/shared/natcraft-util/src/lib/player/index.ts",
+      "output": "../../../../../NatcraftStudio.Client/projects/shared/natcraft-util/src/lib/players/index.ts",
       "newLineBehavior": "Auto"
     }
   }

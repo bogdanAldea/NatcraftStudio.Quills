@@ -26,6 +26,7 @@ public record CampaignProgressModel : BaseProgressModel<CreationStepCode>
     {
         return new CampaignCacheResponse
         {
+            SessionId = SessionId,
             Title = Title,
             Synopsys = Synopsys,
             Picture = Picture?.Url,

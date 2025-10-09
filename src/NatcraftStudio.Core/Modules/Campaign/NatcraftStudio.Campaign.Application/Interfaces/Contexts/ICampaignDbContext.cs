@@ -9,6 +9,10 @@ public interface ICampaignDbContext
     Task<Domain.Campaigns.Entities.Campaign?> GetCampaignByIdAsync(CampaignId id, CancellationToken cancellationToken);
     
     Task<Domain.Campaigns.Entities.Campaign> CreateCampaignAsync(Domain.Campaigns.Entities.Campaign campaign, CancellationToken cancellationToken);
+    
+    Task<IQueryable<Domain.Campaigns.Entities.Campaign>> GetCampaignsAsync(CancellationToken cancellationToken);
+    
+    Task<IQueryable<Invite>> GetInvitesOfUserAsync(string userEmail, CancellationToken cancellationToken);
 
     Task<Invite?> GetInviteByIdAsync(InviteId id, CancellationToken cancellationToken);
     

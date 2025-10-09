@@ -7,7 +7,7 @@ using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
 
 namespace NatcraftStudio.Campaign.Application.Features.Invites.InviteStatusUpdate.AcceptInviteForCampaign;
 
-public class AcceptInviteForCampaignHandler : BaseInviteStatusChangeHandler
+public class AcceptInviteForCampaignHandler : BaseInviteStatusChangeHandler<AcceptInviteForCampaignCommand>
 {
     public AcceptInviteForCampaignHandler(
         ICampaignDbContext context, 
