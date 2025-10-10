@@ -9,6 +9,7 @@ using NatcraftStudio.Campaign.Application.Interfaces.Contexts;
 using NatcraftStudio.Campaign.Dal.Contexts;
 using NatcraftStudio.Campaign.Domain.Campaigns.Enums;
 using NatcraftStudio.Campaign.Endpoints.Invites.Endpoints;
+using NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 

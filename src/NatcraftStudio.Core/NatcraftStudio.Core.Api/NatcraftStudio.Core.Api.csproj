@@ -41,6 +41,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Modules\Campaign\NatcraftStudio.Campaign.Integration\NatcraftStudio.Campaign.Integration.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.Core.Infrastructure\NatcraftStudio.Core.Infrastructure.csproj" />
       <ProjectReference Include="..\NatcraftStudio.Core.SharedKernel\NatcraftStudio.Core.SharedKernel.csproj" />
     </ItemGroup>
 

@@ -2,5 +2,5 @@
 
 public interface IEventMessage
 {
-    
+    public DateTime OccurredOn { get; }
 }

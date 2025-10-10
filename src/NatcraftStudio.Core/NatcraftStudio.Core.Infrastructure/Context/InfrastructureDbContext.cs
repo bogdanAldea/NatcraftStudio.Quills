@@ -13,7 +13,7 @@ public class InfrastructureDbContext : AbstractDbContext, IInfrastructureDbConte
     public async Task<IReadOnlyList<OutboxMessage>> GetUnprocessedOutboxMessages(int batchSize, CancellationToken cancellationToken)
     {
         var outboxMessages = await OutboxMessages
-            .Where(m => m.ProcessedOnDate == null)
+            .Where(m => m.Status == OutboxStatus.Pending)
             .OrderBy(m => m.OccuredOnDate)
             .Take(batchSize)
             .ToListAsync(cancellationToken);

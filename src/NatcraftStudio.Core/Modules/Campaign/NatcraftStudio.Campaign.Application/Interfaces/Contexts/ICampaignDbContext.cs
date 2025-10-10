@@ -18,6 +18,8 @@ public interface ICampaignDbContext
     
     Task<Invite> CreateInviteAsync(Invite invite, CancellationToken cancellationToken);
     
+    Task<Player?> GetPlayerByUserIdentity(string userIdentity, CancellationToken cancellationToken);
+    
     Task<Player> CreatePlayerAsync(Player player, CancellationToken cancellationToken);
     
     Task Save(CancellationToken cancellationToken);

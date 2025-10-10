@@ -2,11 +2,11 @@
 
 namespace NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 
-public class EventDispatcher
+public class EventMapper
 {
     private readonly IReadOnlyDictionary<Guid, Func<IDomainEvent, IEventMessage>> _mappings;
 
-    public EventDispatcher(IEnumerable<IEventMessageMapperRegistrar> contributors)
+    public EventMapper(IEnumerable<IEventMessageMapperRegistrar> contributors)
     {
         var builder = new EventMessageMappingBuilder();
 

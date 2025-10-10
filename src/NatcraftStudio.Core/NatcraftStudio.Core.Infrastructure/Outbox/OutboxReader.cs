@@ -1,12 +1,13 @@
 ﻿using System.Text.Json;
 using MassTransit;
+using NatcraftStudio.Core.SharedKernel.Core.Outbox;
 using NatcraftStudio.Core.SharedKernel.Core.Services.EventDispatcher;
 using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
-namespace NatcraftStudio.Core.SharedKernel.Core.Outbox;
+namespace NatcraftStudio.Core.Infrastructure.Outbox;
 
-public class OutboxProcessor
+public class OutboxReader : IOutboxReader
 {
     private readonly IPublishEndpoint _publishEndpoint;
     private readonly IInfrastructureDbContext _infrastructureDbContext;
@@ -14,7 +15,7 @@ public class OutboxProcessor
     
     private const int BatchSize = 10;
 
-    public OutboxProcessor(
+    public OutboxReader(
         IPublishEndpoint publishEndpoint, 
         IInfrastructureDbContext infrastructureDbContext, 
         ITransactionManager transactionManager)

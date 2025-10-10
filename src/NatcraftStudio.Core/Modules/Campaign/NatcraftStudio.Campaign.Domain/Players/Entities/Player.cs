@@ -12,6 +12,8 @@ public class Player : AggregateRoot<PlayerId>
 
     public MemberId MemberId { get; init; }
 
+    public string UserIdentity { get; init; } = null!;
+
     public IReadOnlyCollection<Character> Characters => _characters;
 
     public static async Task<Player> CreateAsync(CampaignId campaignId, MemberId memberId, CancellationToken cancellationToken)
@@ -27,5 +29,10 @@ public class Player : AggregateRoot<PlayerId>
             .ValidateDomainModelAsync(player, cancellationToken);
         
         return player;
+    }
+
+    public async Task AddCharacter(Character character, CancellationToken cancellationToken)
+    {
+        _characters.Add(character);
     }
 }

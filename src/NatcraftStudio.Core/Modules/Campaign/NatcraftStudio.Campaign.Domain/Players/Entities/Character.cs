@@ -11,11 +11,11 @@ public class Character : IEntity<CharacterId>
 
     public bool IsActive { get; private set; }
 
-    public static async Task<Character> CreateAsync(PlayerId playerId, CancellationToken cancellationToken)
+    public static async Task<Character> CreateAsync(PlayerId playerId, string CharacterAssetId, CancellationToken cancellationToken)
     {
         var character = new Character
         {
-            Id = new CharacterId(Guid.NewGuid()),
+            Id = new CharacterId(Guid.Parse(CharacterAssetId)),
             PlayerId = playerId,
             IsActive = true
         };
