@@ -1,7 +1,8 @@
 ﻿using NatcraftStudio.Assets.Domain.Common;
+using NatcraftStudio.Assets.Domain.Definitions.Enums;
 using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 
-namespace NatcraftStudio.Assets.Domain;
+namespace NatcraftStudio.Assets.Domain.Definitions.Entities;
 
 public class PropertyDefinition : IEntity<PropertyDefinitionId>
 {
@@ -12,6 +13,8 @@ public class PropertyDefinition : IEntity<PropertyDefinitionId>
     public Guid DefinedById { get; private set; }
     
     public EditorCode EditorCode { get; private set; }
+
+    public PropertyAction PropertyAction { get; private set; }
     
     public string Name { get; private set; } = null!;
     

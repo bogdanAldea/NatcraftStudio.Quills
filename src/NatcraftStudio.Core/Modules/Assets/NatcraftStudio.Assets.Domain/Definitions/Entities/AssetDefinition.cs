@@ -1,7 +1,8 @@
-﻿using NatcraftStudio.Assets.Domain.Common;
+﻿using NatcraftStudio.Assets.Domain.Assets.Enums;
+using NatcraftStudio.Assets.Domain.Common;
 using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 
-namespace NatcraftStudio.Assets.Domain;
+namespace NatcraftStudio.Assets.Domain.Definitions.Entities;
 
 public class AssetDefinition : IEntity<AssetDefinitionId>
 {

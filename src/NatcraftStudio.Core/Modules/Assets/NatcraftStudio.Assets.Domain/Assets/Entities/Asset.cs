@@ -2,7 +2,7 @@
 using NatcraftStudio.Assets.Domain.Events;
 using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 
-namespace NatcraftStudio.Assets.Domain;
+namespace NatcraftStudio.Assets.Domain.Assets.Entities;
 
 public class Asset : AggregateRoot<AssetId>
 {

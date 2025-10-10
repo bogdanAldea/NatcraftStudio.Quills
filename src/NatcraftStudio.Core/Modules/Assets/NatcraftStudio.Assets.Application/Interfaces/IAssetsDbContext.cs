@@ -1,4 +1,5 @@
 ﻿using NatcraftStudio.Assets.Domain;
+using NatcraftStudio.Assets.Domain.Assets.Entities;
 using NatcraftStudio.Assets.Domain.Common;
 
 namespace NatcraftStudio.Assets.Application.Interfaces;

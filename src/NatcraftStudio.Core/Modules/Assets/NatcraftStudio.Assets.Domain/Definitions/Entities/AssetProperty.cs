@@ -1,6 +1,7 @@
 ﻿using NatcraftStudio.Assets.Domain.Common;
+using NatcraftStudio.Assets.Domain.Definitions.Enums;
 
-namespace NatcraftStudio.Assets.Domain;
+namespace NatcraftStudio.Assets.Domain.Definitions.Entities;
 
 public class AssetProperty
 {

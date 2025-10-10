@@ -1,6 +1,6 @@
 ﻿using NatcraftStudio.Assets.Domain.Common;
 
-namespace NatcraftStudio.Assets.Domain;
+namespace NatcraftStudio.Assets.Domain.Assets.Entities;
 
 public class PropertyValue
 {

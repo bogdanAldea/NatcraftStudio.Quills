@@ -1,4 +1,4 @@
-﻿namespace NatcraftStudio.Assets.Domain;
+﻿namespace NatcraftStudio.Assets.Domain.Assets.Enums;
 
 public enum AssetCode
 {

@@ -1,5 +1,6 @@
 ﻿using NatcraftStudio.Assets.Application.Interfaces;
 using NatcraftStudio.Assets.Domain;
+using NatcraftStudio.Assets.Domain.Assets.Entities;
 using NatcraftStudio.Core.SharedKernel.Core.CQRS;
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
