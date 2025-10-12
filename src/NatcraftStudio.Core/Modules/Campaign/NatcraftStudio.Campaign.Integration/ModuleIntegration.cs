@@ -7,7 +7,11 @@ using NatcraftStudio.Campaign.Application.Converters.Campaigns;
 using NatcraftStudio.Campaign.Application.Features.Invites.SendInviteForCampaign;
 using NatcraftStudio.Campaign.Application.Interfaces.Contexts;
 using NatcraftStudio.Campaign.Dal.Contexts;
+using NatcraftStudio.Campaign.Dal.Repositories;
 using NatcraftStudio.Campaign.Domain.Campaigns.Enums;
+using NatcraftStudio.Campaign.Domain.Campaigns.Repository;
+using NatcraftStudio.Campaign.Domain.Invites.Repositories;
+using NatcraftStudio.Campaign.Domain.Players.Repositories;
 using NatcraftStudio.Campaign.Endpoints.Invites.Endpoints;
 using NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
@@ -33,6 +37,9 @@ public static class ModuleIntegration
     {
         services.AddScoped<ICampaignConverter, CampaignConverter>();
         services.AddScoped<BaseProgressCacheService<CreationStepCode, CampaignProgressModel>, CampaignProgressCacheService>();
+        services.AddScoped<ICampaignRepository, CampaignRepository>();
+        services.AddScoped<IPlayerRepository, PlayerRepository>();
+        services.AddScoped<IInviteRepository, InviteRepository>();
         
         return services;
     }

@@ -1,12 +1,13 @@
-﻿using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
+﻿using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
+using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
-namespace NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
+namespace NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 
-public class TransactionManager<TContext> : ITransactionManager where TContext : AbstractDbContext
+public class UnitOfWork<TContext> : IUnitOfWork where TContext : AbstractDbContext
 {
     private readonly TContext _context;
 
-    public TransactionManager(TContext context)
+    public UnitOfWork(TContext context)
     {
         _context = context;
     }

@@ -15,10 +15,10 @@ public class AcceptInviteForCampaignHandler : BaseInviteStatusChangeHandler<Acce
 
     public AcceptInviteForCampaignHandler(
         ICampaignDbContext context, 
-        ITransactionManager transactionManager,
+        IUnitOfWork unitOfWork,
         IInviteRepository inviteRepository,
         IPlayerRepository playerRepository) 
-        : base(context, transactionManager, inviteRepository)
+        : base(context, unitOfWork, inviteRepository)
     {
 
         _playerRepository = playerRepository;

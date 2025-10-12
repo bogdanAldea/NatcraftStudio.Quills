@@ -5,7 +5,7 @@ using NatcraftStudio.Library.Domain.LibraryAggregate.Enums;
 
 namespace NatcraftStudio.Library.Domain.LibraryAggregate.Entities;
 
-public class Library : AggregateRoot<LibraryId>
+public class Library : AggregateRoot, IEntity<LibraryId>
 {
     private readonly List<Folder> _folders = new();
     
@@ -20,6 +20,8 @@ public class Library : AggregateRoot<LibraryId>
         new EnumVerbose<PublicationCode>() { Name = "To Draft", Value = PublicationCode.ToDraft },
         new EnumVerbose<PublicationCode>() { Name = "To Published", Value = PublicationCode.ToPublished },
     ];
+    
+    public LibraryId Id { get; init; }
 
     public CampaignId CampaignId { get; init; }
 

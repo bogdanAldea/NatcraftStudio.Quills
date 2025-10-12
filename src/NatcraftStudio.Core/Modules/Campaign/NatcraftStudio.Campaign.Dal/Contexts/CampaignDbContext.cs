@@ -7,7 +7,7 @@ using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
 namespace NatcraftStudio.Campaign.Dal.Contexts;
 
-public partial class CampaignDbContext : AbstractDbContext, ICampaignDbContext
+public class CampaignDbContext : AbstractDbContext, ICampaignDbContext
 {
     public CampaignDbContext(DbContextOptions<CampaignDbContext> options) 
         : base(options) { }

@@ -11,14 +11,14 @@ namespace NatcraftStudio.Campaign.Application.Features.Players.CreateCharacterFo
 public class CreateCharacterForPlayerHandler : IBaseCommandHandler<CreateCharacterForPlayerCommand, Guid>
 {
     private readonly ICampaignDbContext _context;
-    private readonly ITransactionManager _transactionManager;
+    private readonly IUnitOfWork _unitOfWork;
 
     public CreateCharacterForPlayerHandler(
         ICampaignDbContext context, 
-        ITransactionManager transactionManager)
+        IUnitOfWork unitOfWork)
     {
         _context = context;
-        _transactionManager = transactionManager;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<Result<Guid>> Handle(CreateCharacterForPlayerCommand request, CancellationToken cancellationToken)
@@ -29,7 +29,7 @@ public class CreateCharacterForPlayerHandler : IBaseCommandHandler<CreateCharact
         if (playerToAddCharacterTo is null)
             return Result<Guid>.Failure(Error.NotFoundError($"Player with identity {request.UserIdentity} not found."));
 
-        await _transactionManager.BeginTransactionAsync(cancellationToken);
+        await _unitOfWork.BeginTransactionAsync(cancellationToken);
 
         try
         {
@@ -40,19 +40,19 @@ public class CreateCharacterForPlayerHandler : IBaseCommandHandler<CreateCharact
 
             await playerToAddCharacterTo.AddCharacter(character, cancellationToken);
 
-            await _transactionManager.SaveChangesAsync(cancellationToken);
-            await _transactionManager.CommitTransactionAsync(cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await _unitOfWork.CommitTransactionAsync(cancellationToken);
 
             return Result<Guid>.Success(character.Id.Value);
         }
         catch (DomainException exception)
         {
-            await _transactionManager.RollBackTransactionAsync(cancellationToken);
+            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));
         }
         catch (Exception exception)
         {
-            await _transactionManager.RollBackTransactionAsync(cancellationToken);
+            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.InternalServerError(exception.Message, exception));
         }
     }

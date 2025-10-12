@@ -7,16 +7,16 @@ namespace NatcraftStudio.Core.Infrastructure.Outbox;
 
 public class OutboxWriter : IOutboxWriter
 {
-    private readonly EventMapper _mapper;
+    private readonly EventMessageMapper _messageMapper;
 
-    public OutboxWriter(EventMapper mapper)
+    public OutboxWriter(EventMessageMapper messageMapper)
     {
-        _mapper = mapper;
+        _messageMapper = messageMapper;
     }
 
     public IReadOnlyCollection<OutboxMessage> WriteMessages(IReadOnlyCollection<IDomainEvent> events)
     {
-        var messages = _mapper.Map(events);
+        var messages = _messageMapper.Map(events);
         var outboxMessages = new List<OutboxMessage>();
 
         foreach (var message in messages)

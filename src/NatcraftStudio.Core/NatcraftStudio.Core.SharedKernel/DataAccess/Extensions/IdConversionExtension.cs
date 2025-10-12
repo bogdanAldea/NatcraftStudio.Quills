@@ -20,20 +20,4 @@ public static class IdConversionExtension
         
         return builder;
     }
-    
-    public static EntityTypeBuilder<TEntity> ConfigureAggregateId<TEntity, TId>(
-        this EntityTypeBuilder<TEntity> builder)
-        where TEntity : AggregateRoot<TId>
-        where TId : struct, IGuidId
-    {
-        builder
-            .HasKey(entity => entity.Id);
-        
-        builder.Property(entity => entity.Id)
-            .HasConversion(
-                id => id.Value,
-                value => (TId)Activator.CreateInstance(typeof(TId), value)!);
-        
-        return builder;
-    }
 }

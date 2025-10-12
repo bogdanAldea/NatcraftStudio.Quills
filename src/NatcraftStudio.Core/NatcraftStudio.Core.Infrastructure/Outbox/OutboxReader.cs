@@ -11,25 +11,25 @@ public class OutboxReader : IOutboxReader
 {
     private readonly IPublishEndpoint _publishEndpoint;
     private readonly IInfrastructureDbContext _infrastructureDbContext;
-    private readonly ITransactionManager _transactionManager;
+    private readonly IUnitOfWork _unitOfWork;
     
     private const int BatchSize = 10;
 
     public OutboxReader(
         IPublishEndpoint publishEndpoint, 
         IInfrastructureDbContext infrastructureDbContext, 
-        ITransactionManager transactionManager)
+        IUnitOfWork unitOfWork)
     {
         _publishEndpoint = publishEndpoint;
         _infrastructureDbContext = infrastructureDbContext;
-        _transactionManager = transactionManager;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<int> ExecuteAsync(CancellationToken cancellationToken)
     {
         var messages = await GetOutboxMessages(cancellationToken);
 
-        await _transactionManager.BeginTransactionAsync(cancellationToken);
+        await _unitOfWork.BeginTransactionAsync(cancellationToken);
 
         foreach (var message in messages )
         {
@@ -37,13 +37,13 @@ public class OutboxReader : IOutboxReader
             {
                 var @event = GetValidatedDeserializedMessagePayload(message);
                 await HandleMessagePublish(message, @event, cancellationToken);
-                await _transactionManager.CommitTransactionAsync(cancellationToken);
+                await _unitOfWork.CommitTransactionAsync(cancellationToken);
             }
             
             catch (Exception exception)
             {
                 await HandleMessageFailed(message, exception, cancellationToken);
-                await _transactionManager.RollBackTransactionAsync(cancellationToken);
+                await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             }
         }
         

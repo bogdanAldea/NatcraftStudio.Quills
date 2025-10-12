@@ -13,18 +13,18 @@ namespace NatcraftStudio.Assets.Application.Features.CreateCharacterAsset;
 public class CreateCharacterAssetHandler : IBaseCommandHandler<CreateCharacterAssetCommand, Guid>
 {
     private readonly IAssetsDbContext _context;
-    private readonly ITransactionManager _transactionManager;
+    private readonly IUnitOfWork _unitOfWork;
     private readonly IOutboxWriter _outboxWriter;
     private readonly IUserSessionService _userSessionService;
 
     public CreateCharacterAssetHandler(
         IAssetsDbContext context, 
-        ITransactionManager transactionManager, 
+        IUnitOfWork unitOfWork, 
         IOutboxWriter outboxWriter, 
         IUserSessionService userSessionService)
     {
         _context = context;
-        _transactionManager = transactionManager;
+        _unitOfWork = unitOfWork;
         _outboxWriter = outboxWriter;
         _userSessionService = userSessionService;
     }
@@ -35,7 +35,7 @@ public class CreateCharacterAssetHandler : IBaseCommandHandler<CreateCharacterAs
     {
         var userIdentifier = _userSessionService.GetLogInIdentity();
 
-        await _transactionManager.BeginTransactionAsync(cancellationToken);
+        await _unitOfWork.BeginTransactionAsync(cancellationToken);
 
         try
         {
@@ -50,18 +50,18 @@ public class CreateCharacterAssetHandler : IBaseCommandHandler<CreateCharacterAs
 
             await _context.CommitSaveAsync(cancellationToken);
 
-            await _transactionManager.CommitTransactionAsync(cancellationToken);
+            await _unitOfWork.CommitTransactionAsync(cancellationToken);
 
             return Result<Guid>.Success(characterAsset.Id.Value);
         }
         catch (DomainException exception)
         {
-            await _transactionManager.RollBackTransactionAsync(cancellationToken);
+            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));
         }
         catch (Exception exception)
         {
-            await _transactionManager.RollBackTransactionAsync(cancellationToken);
+            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.InternalServerError(exception.Message, exception));
         }
     }

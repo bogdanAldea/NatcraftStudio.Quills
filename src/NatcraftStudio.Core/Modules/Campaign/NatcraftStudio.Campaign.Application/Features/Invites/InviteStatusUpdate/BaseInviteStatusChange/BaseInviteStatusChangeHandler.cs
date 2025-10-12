@@ -15,16 +15,16 @@ public abstract class BaseInviteStatusChangeHandler<TBaseInviteCommand> : IBaseC
     where TBaseInviteCommand : BaseInviteStatusChangeCommand
 {
     protected readonly ICampaignDbContext _context;
-    protected readonly ITransactionManager _transactionManager;
+    protected readonly IUnitOfWork UnitOfWork;
     protected readonly IInviteRepository _inviteRepository;
 
     protected BaseInviteStatusChangeHandler(
         ICampaignDbContext context, 
-        ITransactionManager transactionManager,
+        IUnitOfWork unitOfWork,
         IInviteRepository inviteRepository)
     {
         _context = context;
-        _transactionManager = transactionManager;
+        UnitOfWork = unitOfWork;
         _inviteRepository = inviteRepository;
     }
 
@@ -47,13 +47,13 @@ public abstract class BaseInviteStatusChangeHandler<TBaseInviteCommand> : IBaseC
         if (invite is null)
             return Result<Guid>.Failure(Error.NotFoundError("Invite not found."));
 
-        await _transactionManager.BeginTransactionAsync(cancellationToken);
+        await UnitOfWork.BeginTransactionAsync(cancellationToken);
 
         try
         {
             await HandleInvitationModifiedStatus(campaign, invite, cancellationToken);
 
-            await _transactionManager.SaveChangesAsync(cancellationToken);
+            await UnitOfWork.SaveChangesAsync(cancellationToken);
 
             return Result<Guid>.Success(Guid.NewGuid());
         }
@@ -65,7 +65,7 @@ public abstract class BaseInviteStatusChangeHandler<TBaseInviteCommand> : IBaseC
 
         catch (Exception exception)
         {
-            await _transactionManager.RollBackTransactionAsync(cancellationToken);
+            await UnitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.InternalServerError(exception.Message, exception));
         }
     }
