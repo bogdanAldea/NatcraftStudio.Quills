@@ -10,7 +10,7 @@ public record PlayableCharacterCreatedEventMessage : IEventMessage
     public required Guid AssetId { get; init; }
     public required string UserId { get; init; }
 
-    public static IEventMessage FromDomainEvent(PlayableCharacterCreatedEvent @event)
+    public static IEventMessage FromDomainEvent(CharacterAssetCreatedEvent @event)
     {
         return new PlayableCharacterCreatedEventMessage
         {

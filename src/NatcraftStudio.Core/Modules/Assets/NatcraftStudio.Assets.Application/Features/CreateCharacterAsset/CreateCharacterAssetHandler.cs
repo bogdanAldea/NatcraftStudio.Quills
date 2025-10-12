@@ -39,7 +39,7 @@ public class CreateCharacterAssetHandler : IBaseCommandHandler<CreateCharacterAs
 
         try
         {
-            var characterAsset = await Asset.CreateCharacterAsync(
+            var characterAsset = Asset.CreateCharacterAsync(
                 request.LibraryId,
                 request.AssetDefinitionId,
                 request.PropertyValues,

@@ -38,7 +38,7 @@ public class CreateCharacterForPlayerHandler : IBaseCommandHandler<CreateCharact
                 request.UserIdentity,
                 cancellationToken);
 
-            await playerToAddCharacterTo.AddCharacter(character, cancellationToken);
+            playerToAddCharacterTo.AddCharacter(character);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await _unitOfWork.CommitTransactionAsync(cancellationToken);

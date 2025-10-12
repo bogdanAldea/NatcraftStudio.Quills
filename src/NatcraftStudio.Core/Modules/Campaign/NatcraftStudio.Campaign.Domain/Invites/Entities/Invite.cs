@@ -26,7 +26,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
 
     public string InvitedPersonEmail { get; init; } = null!;
 
-    public static async Task<Invite> CreateAsync(InviteBuildModel model, CancellationToken cancellationToken)
+    public static Invite CreateAsync(InviteBuildModel model)
     {
         var inviteToSend = new Invite
         {
@@ -35,54 +35,31 @@ public class Invite : AggregateRoot, IEntity<InviteId>
             StatusCode = InviteStatusCode.Pending,
             InvitedPersonEmail = model.InvitedPersonEmail,
         };
-
-        await new InviteValidator()
-            .ValidateDomainModelAsync(inviteToSend, cancellationToken);
         
         return inviteToSend;
     }
 
-    public async Task<Invite> AcceptInviteAsync(CancellationToken cancellationToken)
+    public Invite AcceptInviteAsync()
     {
         StatusCode = InviteStatusCode.Accepted;
-
-        await new InviteValidator()
-            .ValidateForStatusChange()
-            .ValidateDomainModelAsync(this, cancellationToken);
-        
         return this;
     }
     
-    public async Task<Invite> DeclineInviteAsync(CancellationToken cancellationToken)
+    public Invite DeclineInviteAsync()
     {
         StatusCode = InviteStatusCode.Declined;
-
-        await new InviteValidator()
-            .ValidateForStatusChange()
-            .ValidateDomainModelAsync(this, cancellationToken);
-        
         return this;
     }
     
-    public async Task<Invite> RetractInviteAsync(CancellationToken cancellationToken)
+    public Invite RetractInviteAsync()
     {
         StatusCode = InviteStatusCode.Retracted;
-
-        await new InviteValidator()
-            .ValidateForStatusChange()
-            .ValidateDomainModelAsync(this, cancellationToken);
-        
         return this;
     }
 
-    public async Task<Invite> ResendInviteAsync(CancellationToken cancellationToken)
+    public Invite ResendInviteAsync()
     {
         StatusCode = InviteStatusCode.Pending;
-        
-        await new InviteValidator()
-            .ValidateForStatusChange()
-            .ValidateDomainModelAsync(this, cancellationToken);
-
         return this;
     }
 }

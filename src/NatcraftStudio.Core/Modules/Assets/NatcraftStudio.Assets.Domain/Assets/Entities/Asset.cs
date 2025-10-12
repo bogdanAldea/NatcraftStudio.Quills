@@ -6,7 +6,7 @@ namespace NatcraftStudio.Assets.Domain.Assets.Entities;
 
 public class Asset : AggregateRoot, IEntity<AssetId>
 {
-    private static readonly List<PropertyValue> _propertyValues = new();
+    private readonly List<PropertyValue> _propertyValues = new();
 
     public AssetId Id { get; init; }
 
@@ -15,20 +15,20 @@ public class Asset : AggregateRoot, IEntity<AssetId>
 
     public IReadOnlyCollection<PropertyValue> PropertyValues => _propertyValues;
 
-    public static async Task<Asset> CreateCharacterAsync(
+    public static Asset CreateCharacterAsync(
         LibraryId libraryId,
         AssetDefinitionId assetDefinitionId,
         IReadOnlyCollection<PropertyValue> propertyValues,
         string creatorId,
         CancellationToken cancellationToken)
     {
-        var character = await CreateAsync(
+        var character = CreateAsync(
             libraryId,
             assetDefinitionId,
             propertyValues, 
             cancellationToken);
         
-        character.AddDomainEvent(new PlayableCharacterCreatedEvent
+        character.AddDomainEvent(new CharacterAssetCreatedEvent
         {
             EventId = Guid.NewGuid(),
             AssetId = character.Id,
@@ -39,13 +39,13 @@ public class Asset : AggregateRoot, IEntity<AssetId>
         return character;
     }
     
-    public static async Task<Asset> CreateFactionAsync(
+    public static Asset CreateFactionAsync(
         LibraryId libraryId,
         AssetDefinitionId assetDefinitionId,
         IReadOnlyCollection<PropertyValue> propertyValues,
         CancellationToken cancellationToken)
     {
-        var faction = await CreateAsync(
+        var faction = CreateAsync(
             libraryId,
             assetDefinitionId,
             propertyValues, 
@@ -54,13 +54,13 @@ public class Asset : AggregateRoot, IEntity<AssetId>
         return faction;
     }
     
-    public static async Task<Asset> CreateLocationAsync(
+    public static Asset CreateLocationAsync(
         LibraryId libraryId,
         AssetDefinitionId assetDefinitionId,
         IReadOnlyCollection<PropertyValue> propertyValues,
         CancellationToken cancellationToken)
     {
-        var location = await CreateAsync(
+        var location = CreateAsync(
             libraryId,
             assetDefinitionId,
             propertyValues, 
@@ -69,13 +69,13 @@ public class Asset : AggregateRoot, IEntity<AssetId>
         return location;
     }
     
-    public static async Task<Asset> CreateArtefactAsync(
+    public static Asset CreateArtefactAsync(
         LibraryId libraryId,
         AssetDefinitionId assetDefinitionId,
         IReadOnlyCollection<PropertyValue> propertyValues,
         CancellationToken cancellationToken)
     {
-        var artefact = await CreateAsync(
+        var artefact = CreateAsync(
             libraryId,
             assetDefinitionId,
             propertyValues, 
@@ -84,7 +84,7 @@ public class Asset : AggregateRoot, IEntity<AssetId>
         return artefact;
     }
 
-    private static async Task<Asset> CreateAsync(
+    private static Asset CreateAsync(
         LibraryId libraryId,
         AssetDefinitionId assetDefinitionId,
         IReadOnlyCollection<PropertyValue> propertyValues,
@@ -96,9 +96,12 @@ public class Asset : AggregateRoot, IEntity<AssetId>
             LibraryId = libraryId,
             AssetDefinitionId = assetDefinitionId,
         };
-        
-        _propertyValues.AddRange(propertyValues);
 
-        return await Task.FromResult(asset);
+        foreach (var property in propertyValues)
+        {
+            asset._propertyValues.Add(property);
+        }
+
+        return asset;
     }
 }

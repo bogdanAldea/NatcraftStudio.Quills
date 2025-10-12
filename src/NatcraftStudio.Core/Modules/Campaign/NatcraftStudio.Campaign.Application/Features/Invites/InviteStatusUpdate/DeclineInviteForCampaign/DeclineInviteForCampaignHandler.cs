@@ -19,6 +19,6 @@ public class DeclineInviteForCampaignHandler : BaseInviteStatusChangeHandler<Dec
         Domain.Campaigns.Entities.Campaign campaign, 
         Invite inviteToAccept, CancellationToken cancellationToken)
     {
-        await inviteToAccept.DeclineInviteAsync(cancellationToken);
+        inviteToAccept.DeclineInviteAsync();
     }
 }

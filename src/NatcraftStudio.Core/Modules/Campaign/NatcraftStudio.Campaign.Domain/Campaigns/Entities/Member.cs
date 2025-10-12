@@ -22,27 +22,24 @@ public class Member : IEntity<MemberId>
 
     public string EmailAddress { get; set; } = null!;
 
-    public static async Task<Member> CreateGameMasterMember(
+    public static Member CreateGameMasterMember(
         CampaignId campaignId, 
-        string emailAddress,
-        CancellationToken cancellationToken)
+        string emailAddress)
     {
-        return await CreateAsync(campaignId, MemberRoleCode.GameMaster, emailAddress, cancellationToken);
+        return CreateAsync(campaignId, MemberRoleCode.GameMaster, emailAddress);
     }
 
-    public static async Task<Member> CreatePlayerMember(
+    public static Member CreatePlayerMember(
         CampaignId campaignId,
-        string emailAddress,
-        CancellationToken cancellationToken)
+        string emailAddress)
     {
-        return await CreateAsync(campaignId, MemberRoleCode.Player, emailAddress, cancellationToken);
+        return CreateAsync(campaignId, MemberRoleCode.Player, emailAddress);
     }
 
-    private static async Task<Member> CreateAsync(
+    private static Member CreateAsync(
         CampaignId campaignId, 
         MemberRoleCode memberRoleCode,
-        string emailAddress,
-        CancellationToken cancellationToken)
+        string emailAddress)
     {
         var member = new Member
         {
@@ -51,9 +48,6 @@ public class Member : IEntity<MemberId>
             Role = memberRoleCode,
             EmailAddress = emailAddress,
         };
-        
-        await new MemberValidator()
-            .ValidateDomainModelAsync(member, cancellationToken);
         
         return member;
     }

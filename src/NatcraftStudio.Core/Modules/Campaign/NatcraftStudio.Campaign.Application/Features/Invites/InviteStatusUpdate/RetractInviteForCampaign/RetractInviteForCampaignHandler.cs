@@ -20,7 +20,7 @@ public class RetractInviteForCampaignHandler : BaseInviteStatusChangeHandler<Ret
         Domain.Campaigns.Entities.Campaign campaign, 
         Invite inviteToAccept, CancellationToken cancellationToken)
     {
-        await inviteToAccept.RetractInviteAsync(cancellationToken);
+        inviteToAccept.RetractInviteAsync();
     }
 }
     

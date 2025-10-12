@@ -55,7 +55,7 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
 
     public ModeCode Mode { get; private set; }
 
-    public static async Task<Campaign> CreateAsync(CampaignBuildModel model, CancellationToken cancellationToken)
+    public static Campaign CreateAsync(CampaignBuildModel model)
     {
         var newCampaign = new Campaign
         {
@@ -67,14 +67,11 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
             Publication = model.Publication,
             Activity = ActivityCode.InProgress
         };
-
-        await new CampaignValidator()
-            .ValidateDomainModelAsync(newCampaign, cancellationToken);
         
         return newCampaign;
     }
 
-    public async Task<Campaign> UpdateAsync(CampaignBuildModel model, CancellationToken cancellationToken)
+    public Campaign UpdateAsync(CampaignBuildModel model)
     {
         PictureUrl = model.PictureUrl;
         Title = model.Title;
@@ -82,45 +79,25 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         Mode = model.Mode;
         Publication = model.Publication;
         
-        await new CampaignValidator()
-            .ValidateDomainModelAsync(this, cancellationToken);
-
         return this;
     }
 
-    public async Task<Campaign> AddGameMasterMemberAsync(string emailAddress, CancellationToken cancellationToken)
+    public Campaign AddGameMasterMemberAsync(string emailAddress)
     {
-        var campaignValidator = new CampaignValidator();
-
-        await campaignValidator
-            .ValidateUniqueGameMasterMember()
-            .ValidateDomainModelAsync(this, cancellationToken);
-        
-        var gameMasterMember = await Member.CreateGameMasterMember(Id, emailAddress, cancellationToken);
+        var gameMasterMember = Member.CreateGameMasterMember(Id, emailAddress);
         
         _members.Add(gameMasterMember);
         
-        await campaignValidator
-            .ValidateDomainModelAsync(this, cancellationToken);
-
         return this;
     }
     
-    public async Task<Member> AddPlayerMemberAsync(string emailAddress, CancellationToken cancellationToken)
+    public Member AddPlayerMemberAsync(string emailAddress)
     {
-        var campaignValidator = new CampaignValidator();
-        
-        await campaignValidator
-            .ValidateUniquePlayerMember(emailAddress)
-            .ValidateDomainModelAsync(this, cancellationToken);
-        
-        var gameMasterMember = await Member.CreatePlayerMember(Id, emailAddress, cancellationToken);
+       
+        var gameMasterMember = Member.CreatePlayerMember(Id, emailAddress);
         
         _members.Add(gameMasterMember);
         
-        await campaignValidator
-            .ValidateDomainModelAsync(this, cancellationToken);
-
         return gameMasterMember;
     }
 }

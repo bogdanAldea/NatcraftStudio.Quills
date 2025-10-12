@@ -8,7 +8,7 @@ public class AssetEventMapperRegistrar : IEventMessageMapperRegistrar
 {
     public void Register(EventMessageMappingBuilder builder)
     {
-        builder.Map<PlayableCharacterCreatedEvent>(
+        builder.Map<CharacterAssetCreatedEvent>(
             DomainEventIds.PlayableCharacterCreatedId,
             PlayableCharacterCreatedEventMessage.FromDomainEvent);
     }

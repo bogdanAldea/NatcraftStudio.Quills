@@ -32,7 +32,7 @@ public class SendInviteForCampaignHandler : IBaseCommandHandler<SendInviteForCam
                 InvitedPersonEmail = request.InvitedPersonEmail 
             };
             
-            Invite newInvite = await Invite.CreateAsync(model, cancellationToken);
+            Invite newInvite = Invite.CreateAsync(model);
             
             await _inviteRepository.CreateInviteAsync(newInvite, cancellationToken);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

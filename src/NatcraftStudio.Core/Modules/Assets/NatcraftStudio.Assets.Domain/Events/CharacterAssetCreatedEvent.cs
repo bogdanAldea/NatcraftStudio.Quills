@@ -3,7 +3,7 @@ using NatcraftStudio.Core.SharedKernel.Core.Services.EventDispatcher;
 
 namespace NatcraftStudio.Assets.Domain.Events;
 
-public record PlayableCharacterCreatedEvent : IDomainEvent
+public record CharacterAssetCreatedEvent : IDomainEvent
 {
     public required Guid EventId { get; init; }
     public required DateTime OccurredOn { get; init; }

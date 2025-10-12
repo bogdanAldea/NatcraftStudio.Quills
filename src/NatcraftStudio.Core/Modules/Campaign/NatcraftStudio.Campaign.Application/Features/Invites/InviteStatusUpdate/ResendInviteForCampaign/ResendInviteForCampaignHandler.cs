@@ -20,7 +20,7 @@ public class ResendInviteForCampaignHandler : BaseInviteStatusChangeHandler<Rese
         Domain.Campaigns.Entities.Campaign campaign, 
         Invite inviteToAccept, CancellationToken cancellationToken)
     {
-        await inviteToAccept.ResendInviteAsync(cancellationToken);
+        inviteToAccept.ResendInviteAsync();
     }
 }
     

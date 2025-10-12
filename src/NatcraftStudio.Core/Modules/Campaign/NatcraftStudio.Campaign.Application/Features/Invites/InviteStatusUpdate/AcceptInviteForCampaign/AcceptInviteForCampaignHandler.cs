@@ -28,10 +28,10 @@ public class AcceptInviteForCampaignHandler : BaseInviteStatusChangeHandler<Acce
         Domain.Campaigns.Entities.Campaign campaign, 
         Invite inviteToAccept, CancellationToken cancellationToken)
     {
-        await inviteToAccept.AcceptInviteAsync(cancellationToken);
+        inviteToAccept.AcceptInviteAsync();
         
-        Member member = await campaign.AddPlayerMemberAsync(inviteToAccept.InvitedPersonEmail, cancellationToken);
-        Player player = await Player.CreateAsync(campaign.Id, member.Id, cancellationToken);
+        Member member = campaign.AddPlayerMemberAsync(inviteToAccept.InvitedPersonEmail);
+        Player player = Player.CreateAsync(campaign.Id, member.Id);
         
         await _playerRepository.CreatePlayerAsync(player, cancellationToken);
     }
