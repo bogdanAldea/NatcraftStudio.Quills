@@ -10,7 +10,7 @@ public class PlayerConfiguration : IEntityTypeConfiguration<Player>
 {
     public void Configure(EntityTypeBuilder<Player> builder)
     {
-        builder.ConfigureAggregateId<Player, PlayerId>();
+        builder.ConfigureEntityId<Player, PlayerId>();
 
         builder.HasMany(player => player.Characters)
             .WithOne()

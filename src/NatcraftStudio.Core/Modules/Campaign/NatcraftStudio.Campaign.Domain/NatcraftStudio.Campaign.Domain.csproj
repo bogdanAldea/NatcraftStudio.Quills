@@ -10,8 +10,4 @@
       <ProjectReference Include="..\..\..\NatcraftStudio.Core.SharedKernel\NatcraftStudio.Core.SharedKernel.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Campaigns\" />
-    </ItemGroup>
-
 </Project>

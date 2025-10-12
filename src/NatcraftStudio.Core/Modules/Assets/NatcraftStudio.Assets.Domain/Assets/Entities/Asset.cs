@@ -4,9 +4,11 @@ using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 
 namespace NatcraftStudio.Assets.Domain.Assets.Entities;
 
-public class Asset : AggregateRoot<AssetId>
+public class Asset : AggregateRoot, IEntity<AssetId>
 {
     private static readonly List<PropertyValue> _propertyValues = new();
+
+    public AssetId Id { get; init; }
 
     public LibraryId LibraryId { get; private set; }
     public AssetDefinitionId AssetDefinitionId { get; private set; }

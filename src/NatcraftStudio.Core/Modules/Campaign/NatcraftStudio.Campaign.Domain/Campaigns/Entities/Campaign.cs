@@ -7,7 +7,7 @@ using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 
 namespace NatcraftStudio.Campaign.Domain.Campaigns.Entities;
 
-public class Campaign : AggregateRoot<CampaignId>
+public class Campaign : AggregateRoot, IEntity<CampaignId>
 {
     private readonly List<Member> _members = new();
 
@@ -38,7 +38,9 @@ public class Campaign : AggregateRoot<CampaignId>
         new EnumVerbose<ActivityCode>() { Name = "Completed", Value = ActivityCode.Completed },
         new EnumVerbose<ActivityCode>() { Name = "Cancelled", Value = ActivityCode.Cancelled },
     ];
-    
+
+    public CampaignId Id { get; init; }
+
     public IReadOnlyCollection<Member> Members => _members;
     
     public string Title { get; private set; } = null!;

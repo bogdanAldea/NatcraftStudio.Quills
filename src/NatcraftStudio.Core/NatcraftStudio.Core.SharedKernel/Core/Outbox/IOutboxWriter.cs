@@ -4,5 +4,5 @@ namespace NatcraftStudio.Core.SharedKernel.Core.Outbox;
 
 public interface IOutboxWriter
 {
-    public Task WriteMessagesAsync(IReadOnlyCollection<IDomainEvent> events, CancellationToken cancellationToken);
+    public IReadOnlyCollection<OutboxMessage> WriteMessages(IReadOnlyCollection<IDomainEvent> events);
 }

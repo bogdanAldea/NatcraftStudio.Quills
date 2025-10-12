@@ -31,8 +31,6 @@ public static class ModuleIntegration
     
     private static IServiceCollection AddServices(this IServiceCollection services)
     {
-        services.AddScoped<ICampaignDbContext, CampaignDbContext>();
-        services.AddScoped<AbstractDbContext, CampaignDbContext>();
         services.AddScoped<ICampaignConverter, CampaignConverter>();
         services.AddScoped<BaseProgressCacheService<CreationStepCode, CampaignProgressModel>, CampaignProgressCacheService>();
         
@@ -45,7 +43,10 @@ public static class ModuleIntegration
     {
         var connectionString = configuration.GetConnectionString("QuillsDbContext");
         services.AddDbContext<CampaignDbContext>(config => config.UseSqlServer(connectionString));
-        
+
+        services.AddScoped<ICampaignDbContext, CampaignDbContext>();
+        services.AddScoped<AbstractDbContext, CampaignDbContext>();
+
         return services;
     }
 

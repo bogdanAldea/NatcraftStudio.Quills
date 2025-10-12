@@ -7,9 +7,7 @@ namespace NatcraftStudio.Core.Infrastructure.Context;
 public class InfrastructureDbContext : AbstractDbContext, IInfrastructureDbContext
 {
     protected override string Schema => "Infrastructure";
-
-    public DbSet<OutboxMessage> OutboxMessages { get; set; }
-    
+   
     public async Task<IReadOnlyList<OutboxMessage>> GetUnprocessedOutboxMessages(int batchSize, CancellationToken cancellationToken)
     {
         var outboxMessages = await OutboxMessages

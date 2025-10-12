@@ -25,11 +25,11 @@ public class GetInvitesOfUserHandler : IBaseCollectionQueryHandler<GetInvitesOfU
     public async Task<Result<IReadOnlyCollection<InviteResponse>>> Handle(GetInvitesOfUserQuery request, CancellationToken cancellationToken)
     {
         var userEmail = _userSessionService.GetEmail();
-        var invites = await _context.GetInvitesOfUserAsync(userEmail, cancellationToken);
-        var campaigns = await _context.GetCampaignsAsync(cancellationToken);
 
-        var results = await invites.Join(
-                campaigns,
+        var results = await _context.Invites
+            .Where(invite => invite.InvitedPersonEmail == userEmail)
+            .Join(
+                _context.Campaigns,
                 invite   => invite.CampaignId,
                 campaign => campaign.Id,
                 (invite, campaign) => new InviteResponse

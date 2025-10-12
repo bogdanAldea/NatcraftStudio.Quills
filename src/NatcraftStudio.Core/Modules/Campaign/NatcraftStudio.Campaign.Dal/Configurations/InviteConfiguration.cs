@@ -10,6 +10,6 @@ public class InviteConfiguration : IEntityTypeConfiguration<Invite>
 {
     public void Configure(EntityTypeBuilder<Invite> builder)
     {
-        builder.ConfigureAggregateId<Invite, InviteId>();
+        builder.ConfigureEntityId<Invite, InviteId>();
     }
 }

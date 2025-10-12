@@ -3,7 +3,7 @@ using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 
 namespace NatcraftStudio.Campaign.Domain.Stories.Entities;
 
-public class Story : AggregateRoot<StoryId>
+public class Story : AggregateRoot, IEntity<StoryId>
 {
     private readonly List<Element> _elements = new();
     private readonly List<Edge> _edges = new();
@@ -14,6 +14,6 @@ public class Story : AggregateRoot<StoryId>
     
     public IReadOnlyList<Element> Elements => _elements;
     public IReadOnlyList<Edge> Edges => _edges;
-
+    public StoryId Id { get; init; }
     public string Title { get; private set; } = null!;
 }

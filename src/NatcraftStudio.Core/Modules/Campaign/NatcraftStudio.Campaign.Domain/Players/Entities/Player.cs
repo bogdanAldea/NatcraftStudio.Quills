@@ -4,8 +4,10 @@ using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 
 namespace NatcraftStudio.Campaign.Domain.Players.Entities;
 
-public class Player : AggregateRoot<PlayerId>
+public class Player : AggregateRoot, IEntity<PlayerId>
 {
+    public PlayerId Id { get; init; }
+
     private readonly List<Character> _characters = new();
 
     public CampaignId CampaignId { get; init; }

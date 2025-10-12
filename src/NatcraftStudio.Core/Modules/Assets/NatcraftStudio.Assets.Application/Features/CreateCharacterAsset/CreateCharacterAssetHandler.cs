@@ -48,8 +48,6 @@ public class CreateCharacterAssetHandler : IBaseCommandHandler<CreateCharacterAs
 
             await _context.CreateAssetAsync(characterAsset, cancellationToken);
 
-            await _outboxWriter.WriteMessagesAsync(characterAsset.DomainEvents, cancellationToken);
-
             await _context.CommitSaveAsync(cancellationToken);
 
             await _transactionManager.CommitTransactionAsync(cancellationToken);

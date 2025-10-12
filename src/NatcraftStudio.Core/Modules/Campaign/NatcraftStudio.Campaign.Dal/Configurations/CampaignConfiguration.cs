@@ -10,7 +10,7 @@ public class CampaignConfiguration : IEntityTypeConfiguration<Domain.Campaigns.E
 {
     public void Configure(EntityTypeBuilder<Domain.Campaigns.Entities.Campaign> builder)
     {
-        builder.ConfigureAggregateId<Domain.Campaigns.Entities.Campaign, CampaignId>();
+        builder.ConfigureEntityId<Domain.Campaigns.Entities.Campaign, CampaignId>();
 
         builder.Property(campaign => campaign.Title)
             .HasMaxLength(ValidationRulesConstants.CampaignTitleMaximumLength)

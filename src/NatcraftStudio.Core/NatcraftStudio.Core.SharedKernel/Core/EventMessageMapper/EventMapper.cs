@@ -6,12 +6,12 @@ public class EventMapper
 {
     private readonly IReadOnlyDictionary<Guid, Func<IDomainEvent, IEventMessage>> _mappings;
 
-    public EventMapper(IEnumerable<IEventMessageMapperRegistrar> contributors)
+    public EventMapper(IEnumerable<IEventMessageMapperRegistrar> registrars)
     {
         var builder = new EventMessageMappingBuilder();
 
-        foreach (var contributor in contributors)
-            contributor.Register(builder);
+        foreach (var registrar in registrars)
+            registrar.Register(builder);
 
         _mappings = builder.Build();
     }

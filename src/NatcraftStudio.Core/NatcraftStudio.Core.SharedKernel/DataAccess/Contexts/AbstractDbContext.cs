@@ -1,14 +1,25 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+using NatcraftStudio.Core.SharedKernel.Core.Outbox;
 
 namespace NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
 public abstract class AbstractDbContext : DbContext
 {
+    private readonly IOutboxWriter? _outboxWriter;
+
     protected AbstractDbContext() {}
 
     protected AbstractDbContext(DbContextOptions options) : base(options) {}
+
+    protected AbstractDbContext(DbContextOptions options, IOutboxWriter outboxWriter) : base(options) 
+    {
+        _outboxWriter = outboxWriter;
+    }
     
     protected abstract string Schema { get; }
+
+    public DbSet<OutboxMessage> OutboxMessages { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -20,9 +31,45 @@ public abstract class AbstractDbContext : DbContext
         base.OnModelCreating(modelBuilder);
         modelBuilder.ApplyConfigurationsFromAssembly(GetType().Assembly);
     }
-    
-    protected async Task SaveAsync(CancellationToken cancellationToken)
+
+    public override int SaveChanges()
     {
-        await SaveChangesAsync(cancellationToken);
+        EnqueueOutboxMessages();
+        return base.SaveChanges();
+    }
+
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
+    {
+        EnqueueOutboxMessages();
+        return await base.SaveChangesAsync(cancellationToken);
+    }
+
+    private void EnqueueOutboxMessages()
+    {
+        if (_outboxWriter is null)
+        {
+            return;
+        }
+
+        var aggregateEntries = ChangeTracker
+            .Entries<AggregateRoot>()
+            .ToList();
+
+        var domainEvents = aggregateEntries
+            .Select(entry => entry.Entity)
+            .SelectMany(entity => entity.DomainEvents)
+            .ToList();
+
+        if (domainEvents.Count > 0)
+        {
+            var messages = _outboxWriter.WriteMessages(domainEvents);
+
+            OutboxMessages.AddRange(messages);
+
+            foreach (var entry in aggregateEntries)
+            {
+                entry.Entity.ClearDomainEvents();
+            }
+        }
     }
 }

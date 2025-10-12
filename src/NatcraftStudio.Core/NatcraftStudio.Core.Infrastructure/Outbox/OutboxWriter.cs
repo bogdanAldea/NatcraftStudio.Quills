@@ -1,5 +1,4 @@
 ﻿using System.Text.Json;
-using NatcraftStudio.Core.Infrastructure.Context;
 using NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
 using NatcraftStudio.Core.SharedKernel.Core.Services.EventDispatcher;
@@ -9,15 +8,13 @@ namespace NatcraftStudio.Core.Infrastructure.Outbox;
 public class OutboxWriter : IOutboxWriter
 {
     private readonly EventMapper _mapper;
-    private readonly InfrastructureDbContext _context;
 
-    public OutboxWriter(EventMapper mapper, InfrastructureDbContext context)
+    public OutboxWriter(EventMapper mapper)
     {
         _mapper = mapper;
-        _context = context;
     }
 
-    public async Task WriteMessagesAsync(IReadOnlyCollection<IDomainEvent> events, CancellationToken cancellationToken)
+    public IReadOnlyCollection<OutboxMessage> WriteMessages(IReadOnlyCollection<IDomainEvent> events)
     {
         var messages = _mapper.Map(events);
         var outboxMessages = new List<OutboxMessage>();
@@ -36,6 +33,6 @@ public class OutboxWriter : IOutboxWriter
             outboxMessages.Add(outboxMessage);
         }
         
-        await _context.AddOutboxMessagesAsync(outboxMessages, cancellationToken);
+        return outboxMessages;
     }
 }

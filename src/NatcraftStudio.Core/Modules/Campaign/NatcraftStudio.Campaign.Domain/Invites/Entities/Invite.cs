@@ -8,7 +8,7 @@ using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 
 namespace NatcraftStudio.Campaign.Domain.Invites.Entities;
 
-public class Invite : AggregateRoot<InviteId>
+public class Invite : AggregateRoot, IEntity<InviteId>
 {
     public static EnumVerbose<InviteStatusCode>[] InviteStatusCodes =>
     [
@@ -17,7 +17,9 @@ public class Invite : AggregateRoot<InviteId>
         new EnumVerbose<InviteStatusCode>() { Name = "Declined", Value = InviteStatusCode.Declined },
         new EnumVerbose<InviteStatusCode>() { Name = "Retracted", Value = InviteStatusCode.Retracted },
     ];
-    
+
+    public InviteId Id { get; init; }
+
     public CampaignId CampaignId { get; init; }
     
     public InviteStatusCode StatusCode { get; set; }

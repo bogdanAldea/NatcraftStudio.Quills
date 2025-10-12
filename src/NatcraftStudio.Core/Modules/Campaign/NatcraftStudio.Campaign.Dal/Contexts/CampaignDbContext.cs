@@ -14,14 +14,9 @@ public partial class CampaignDbContext : AbstractDbContext, ICampaignDbContext
     
     protected override string Schema => "CampaignModule";
 
-    public DbSet<Domain.Campaigns.Entities.Campaign> Campaigns { get; set; }
+    public DbSet<Domain.Campaigns.Entities.Campaign> Campaigns { get; init; }
 
-    public DbSet<Invite> Invites { get; set; }
+    public DbSet<Invite> Invites { get; init; }
 
-    public DbSet<Player> Players { get; set; }
-
-    public async Task Save(CancellationToken cancellationToken)
-    {
-        await SaveAsync(cancellationToken);
-    }
+    public DbSet<Player> Players { get; init; }
 }

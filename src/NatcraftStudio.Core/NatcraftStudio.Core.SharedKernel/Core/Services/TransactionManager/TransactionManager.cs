@@ -35,4 +35,9 @@ public class TransactionManager<TContext> : ITransactionManager where TContext :
             await _context.Database.CurrentTransaction.RollbackAsync(cancellationToken);
         }
     }
+
+    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
+    {
+        return await _context.SaveChangesAsync(cancellationToken);
+    }
 }
