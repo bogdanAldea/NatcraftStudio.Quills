@@ -59,7 +59,7 @@ public class CampaignConverter : ICampaignConverter
             SessionId = model.SessionId,
             Title = model.Title,
             Synopsys = model.Synopsys,
-            Picture = model.Picture is not null ? $"{model.Picture.Location}/{model.Picture.Path}" : string.Empty,
+            Picture = model.Picture is not null ? model.Picture.Path : string.Empty,
             Tags = model.Tags ?? [],
             Mode = model.Mode != null ? FromModeDomain(model.Mode) : null,
             Publication = model.Publication != null ? FromPublicationDomain(model.Publication) : null,

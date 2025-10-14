@@ -33,6 +33,7 @@ public static class MassTransitRegistration
     private static void RegisterConsumers(IBusRegistrationConfigurator configurator)
     {
         configurator.AddConsumer<PlayableCharacterCreatedConsumer>();
+        configurator.AddConsumer<CampaignCreatedConsumer>();
     }
 
     private static void UseInMemory(this IBusRegistrationConfigurator configurator, WebApplicationBuilder builder)

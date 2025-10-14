@@ -1,8 +1,10 @@
 ﻿using NatcraftStudio.Campaign.Domain.Campaigns.BuildModels;
 using NatcraftStudio.Campaign.Domain.Campaigns.Enums;
+using NatcraftStudio.Campaign.Domain.Campaigns.Events;
 using NatcraftStudio.Campaign.Domain.Campaigns.Validators;
 using NatcraftStudio.Campaign.Domain.Identifiers;
 using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 
 namespace NatcraftStudio.Campaign.Domain.Campaigns.Entities;
@@ -55,7 +57,7 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
 
     public ModeCode Mode { get; private set; }
 
-    public static Campaign CreateAsync(CampaignBuildModel model)
+    public static Campaign Create(CampaignBuildModel model)
     {
         var newCampaign = new Campaign
         {
@@ -68,10 +70,17 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
             Activity = ActivityCode.InProgress
         };
         
+        newCampaign.AddDomainEvent(new CampaignHasBeenCreatedEvent
+        {
+            EventId = Guid.NewGuid(),
+            OccurredOn = DateTime.Now,
+            CampaignId = newCampaign.Id
+        });
+        
         return newCampaign;
     }
 
-    public Campaign UpdateAsync(CampaignBuildModel model)
+    public Campaign Update(CampaignBuildModel model)
     {
         PictureUrl = model.PictureUrl;
         Title = model.Title;
@@ -82,17 +91,30 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         return this;
     }
 
-    public Campaign AddGameMasterMemberAsync(string emailAddress)
+    public Member AddGameMasterMemberAsync(string emailAddress)
     {
+        var hasGameMasterWithEmailAddress = _members.Any(member => 
+            member.EmailAddress == emailAddress 
+            && member.Role == MemberRoleCode.GameMaster);
+        
+        if (hasGameMasterWithEmailAddress)
+            throw new DomainException($"A member with the email address '{emailAddress}' already exists.");
+        
         var gameMasterMember = Member.CreateGameMasterMember(Id, emailAddress);
         
         _members.Add(gameMasterMember);
         
-        return this;
+        return gameMasterMember;
     }
     
     public Member AddPlayerMemberAsync(string emailAddress)
     {
+        var hasPlayerWithEmailAddress = _members.Any(member => 
+            member.EmailAddress == emailAddress && 
+            member.Role == MemberRoleCode.Player);
+        
+        if (hasPlayerWithEmailAddress)
+            throw new DomainException($"A member with the email address '{emailAddress}' already exists.");
        
         var gameMasterMember = Member.CreatePlayerMember(Id, emailAddress);
         

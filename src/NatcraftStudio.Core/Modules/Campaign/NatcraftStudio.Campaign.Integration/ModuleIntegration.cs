@@ -9,7 +9,7 @@ using NatcraftStudio.Campaign.Application.Interfaces.Contexts;
 using NatcraftStudio.Campaign.Dal.Contexts;
 using NatcraftStudio.Campaign.Dal.Repositories;
 using NatcraftStudio.Campaign.Domain.Campaigns.Enums;
-using NatcraftStudio.Campaign.Domain.Campaigns.Repository;
+using NatcraftStudio.Campaign.Domain.Campaigns.Repositories;
 using NatcraftStudio.Campaign.Domain.Invites.Repositories;
 using NatcraftStudio.Campaign.Domain.Players.Repositories;
 using NatcraftStudio.Campaign.Endpoints.Invites.Endpoints;

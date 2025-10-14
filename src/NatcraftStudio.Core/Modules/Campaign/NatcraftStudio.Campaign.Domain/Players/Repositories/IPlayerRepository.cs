@@ -8,5 +8,5 @@ using System.Threading.Tasks;
 namespace NatcraftStudio.Campaign.Domain.Players.Repositories;
 public interface IPlayerRepository
 {
-    Task<Player> CreatePlayerAsync(Player player, CancellationToken cancellationToken);
+    Task<Player> CreatePlayer(Player player);
 }

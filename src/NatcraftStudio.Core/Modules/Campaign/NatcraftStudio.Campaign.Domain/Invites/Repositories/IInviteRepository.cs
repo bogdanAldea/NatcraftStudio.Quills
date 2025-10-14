@@ -8,6 +8,6 @@ using System.Threading.Tasks;
 namespace NatcraftStudio.Campaign.Domain.Invites.Repositories;
 public interface IInviteRepository
 {
-    Task<Invite> CreateInviteAsync(Invite invite, CancellationToken cancellationToken);
+    Invite CreateInvite(Invite invite);
 
 }

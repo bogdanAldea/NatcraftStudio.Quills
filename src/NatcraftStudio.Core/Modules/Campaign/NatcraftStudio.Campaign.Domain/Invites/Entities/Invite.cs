@@ -4,6 +4,7 @@ using NatcraftStudio.Campaign.Domain.Identifiers;
 using NatcraftStudio.Campaign.Domain.Invites.Events;
 using NatcraftStudio.Campaign.Domain.Invites.Validators;
 using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 
 namespace NatcraftStudio.Campaign.Domain.Invites.Entities;
@@ -41,25 +42,73 @@ public class Invite : AggregateRoot, IEntity<InviteId>
 
     public Invite AcceptInviteAsync()
     {
-        StatusCode = InviteStatusCode.Accepted;
-        return this;
+        var allowedStatusCodes = new List<InviteStatusCode>() { InviteStatusCode.Pending };
+
+        if (allowedStatusCodes.Contains(StatusCode))
+        {
+            StatusCode = InviteStatusCode.Accepted;
+            return this;
+        }
+        
+        var currentStatus = 
+            InviteStatusCodes.Single(code => code.Value == StatusCode);
+        
+        throw new DomainException(
+            $"Invites can be accepted only when they are pending. " +
+            $"Current status: {currentStatus.Name}");
     }
     
     public Invite DeclineInviteAsync()
     {
-        StatusCode = InviteStatusCode.Declined;
-        return this;
+        var allowedStatusCodes = new List<InviteStatusCode>() { InviteStatusCode.Pending };
+
+        if (allowedStatusCodes.Contains(StatusCode))
+        {
+            StatusCode = InviteStatusCode.Declined;
+            return this;
+        }
+        
+        var currentStatus = 
+            InviteStatusCodes.Single(code => code.Value == StatusCode);
+        
+        throw new DomainException(
+            $"Invites can be declined only when they are pending." +
+            $" Current status: {currentStatus.Name}");
     }
     
     public Invite RetractInviteAsync()
     {
-        StatusCode = InviteStatusCode.Retracted;
-        return this;
+        var allowedStatusCodes = new List<InviteStatusCode>() { InviteStatusCode.Pending };
+
+        if (allowedStatusCodes.Contains(StatusCode))
+        {
+            StatusCode = InviteStatusCode.Retracted;
+            return this;
+        }
+
+        var currentStatus = 
+            InviteStatusCodes.Single(code => code.Value == StatusCode);
+        
+        throw new DomainException(
+            $"Invites can be retracted only when they are pending. " +
+            $"Current status: {currentStatus.Name}");
     }
 
     public Invite ResendInviteAsync()
     {
-        StatusCode = InviteStatusCode.Pending;
-        return this;
+        var allowedStatusCodes = new List<InviteStatusCode>() { InviteStatusCode.Declined, InviteStatusCode.Retracted };
+
+        if (allowedStatusCodes.Contains(StatusCode))
+        {
+            StatusCode = InviteStatusCode.Pending;
+            return this;
+        }
+        
+        var currentStatus = 
+            InviteStatusCodes.Single(code => code.Value == StatusCode);
+        
+        throw new DomainException(
+            $"Invites can be retracted only when they are declined or retracted. " +
+            $"Current status: {currentStatus.Name}");
     }
 }

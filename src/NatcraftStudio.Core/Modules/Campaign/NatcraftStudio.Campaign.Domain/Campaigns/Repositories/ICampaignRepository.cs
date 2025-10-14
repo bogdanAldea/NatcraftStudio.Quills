@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace NatcraftStudio.Campaign.Domain.Campaigns.Repository;
+﻿namespace NatcraftStudio.Campaign.Domain.Campaigns.Repositories;
 public interface ICampaignRepository
 {
-    Task<Entities.Campaign> CreateCampaignAsync(Entities.Campaign campaign, CancellationToken cancellationToken);
-
+    Entities.Campaign CreateCampaign(Entities.Campaign campaign);
+    Entities.Campaign UpdateCampaign(Entities.Campaign campaign);
 }

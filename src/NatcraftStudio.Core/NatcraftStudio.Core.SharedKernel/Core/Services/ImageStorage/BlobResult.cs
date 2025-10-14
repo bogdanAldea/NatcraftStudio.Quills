@@ -12,5 +12,4 @@ public class BlobResult
     public string Url { get; init; } = null!;
     public string ContentType { get; init; } = null!;
     public long SizeBytes { get; init; }
-    public string Location { get; init; } = null!;
 }

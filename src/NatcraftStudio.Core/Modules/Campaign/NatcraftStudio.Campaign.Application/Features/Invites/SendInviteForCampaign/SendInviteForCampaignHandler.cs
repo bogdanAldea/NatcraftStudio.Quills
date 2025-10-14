@@ -34,7 +34,7 @@ public class SendInviteForCampaignHandler : IBaseCommandHandler<SendInviteForCam
             
             Invite newInvite = Invite.CreateAsync(model);
             
-            await _inviteRepository.CreateInviteAsync(newInvite, cancellationToken);
+            _inviteRepository.CreateInvite(newInvite);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return Result<Guid>.Success(newInvite.Id.Value);

@@ -4,7 +4,7 @@ namespace NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 
 public abstract class AggregateRoot
 {
-    private readonly List<IDomainEvent> _domainEvents = new();
+    protected readonly List<IDomainEvent> _domainEvents = new();
 
     public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents;
     

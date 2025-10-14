@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NatcraftStudio.Campaign.Application.Interfaces.Contexts;
+using NatcraftStudio.Campaign.Domain.Campaigns.Enums;
 using NatcraftStudio.Campaign.Domain.Players.Entities;
 using NatcraftStudio.Core.SharedKernel.Core.CQRS;
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
@@ -28,7 +29,19 @@ public class CreateCharacterForPlayerHandler : IBaseCommandHandler<CreateCharact
 
         if (playerToAddCharacterTo is null)
             return Result<Guid>.Failure(Error.NotFoundError($"Player with identity {request.UserIdentity} not found."));
-
+        
+        var campaign = await _context.Campaigns
+            .Include(campaign => campaign.Members)
+            .SingleOrDefaultAsync(campaign => campaign.Members.Any(member => member.Id == playerToAddCharacterTo.MemberId), cancellationToken);
+        
+        if (campaign is null)
+            return Result<Guid>.Failure(Error.NotFoundError($"Campaign for player with identity {request.UserIdentity} not found."));
+        
+        var member = campaign.Members.Single(member => member.Id == playerToAddCharacterTo.MemberId);
+        
+        if (member.Role == MemberRoleCode.GameMaster)
+            return Result<Guid>.Success(Guid.Empty);
+        
         await _unitOfWork.BeginTransactionAsync(cancellationToken);
 
         try

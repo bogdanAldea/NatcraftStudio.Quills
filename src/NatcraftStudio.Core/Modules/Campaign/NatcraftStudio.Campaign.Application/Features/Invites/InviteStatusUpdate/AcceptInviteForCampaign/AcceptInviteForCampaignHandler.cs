@@ -33,6 +33,6 @@ public class AcceptInviteForCampaignHandler : BaseInviteStatusChangeHandler<Acce
         Member member = campaign.AddPlayerMemberAsync(inviteToAccept.InvitedPersonEmail);
         Player player = Player.CreateAsync(campaign.Id, member.Id);
         
-        await _playerRepository.CreatePlayerAsync(player, cancellationToken);
+        await _playerRepository.CreatePlayer(player);
     }
 }

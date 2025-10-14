@@ -1,6 +1,6 @@
 ﻿using NatcraftStudio.Campaign.Domain.Identifiers;
-using NatcraftStudio.Campaign.Domain.Players.Validators;
 using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 
 namespace NatcraftStudio.Campaign.Domain.Players.Entities;
 
@@ -26,15 +26,14 @@ public class Player : AggregateRoot, IEntity<PlayerId>
             CampaignId = campaignId,
             MemberId = memberId
         };
-        
-        /*await new PlayerValidator()
-            .ValidateDomainModelAsync(player, cancellationToken);*/
-        
         return player;
     }
 
-    public void AddCharacter(Character character)
+    public void AddCharacter(Character newCharacter)
     {
-        _characters.Add(character);
+        if (_characters.Any(character => character.IsActive))
+            throw new DomainException("There is already an active player. You cannot add any characters yet.");
+        
+        _characters.Add(newCharacter);
     }
 }

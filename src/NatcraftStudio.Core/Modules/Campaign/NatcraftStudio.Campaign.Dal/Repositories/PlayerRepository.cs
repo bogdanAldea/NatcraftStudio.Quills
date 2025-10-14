@@ -4,7 +4,7 @@ using NatcraftStudio.Campaign.Domain.Players.Repositories;
 namespace NatcraftStudio.Campaign.Dal.Repositories;
 public class PlayerRepository : IPlayerRepository
 {
-    public Task<Player> CreatePlayerAsync(Player player, CancellationToken cancellationToken)
+    public Task<Player> CreatePlayer(Player player)
     {
         throw new NotImplementedException();
     }

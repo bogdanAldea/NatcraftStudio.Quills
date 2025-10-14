@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NatcraftStudio.Campaign.Application.Interfaces.Contexts;
-using NatcraftStudio.Campaign.Domain.Campaigns.Repository;
 using NatcraftStudio.Campaign.Domain.Invites.Entities;
 using NatcraftStudio.Campaign.Domain.Invites.Repositories;
 using NatcraftStudio.Campaign.Domain.Players.Repositories;

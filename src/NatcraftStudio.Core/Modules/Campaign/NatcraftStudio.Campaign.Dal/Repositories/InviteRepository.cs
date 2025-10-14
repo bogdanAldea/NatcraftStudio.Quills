@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace NatcraftStudio.Campaign.Dal.Repositories;
 public class InviteRepository : IInviteRepository
 {
-    public Task<Invite> CreateInviteAsync(Invite invite, CancellationToken cancellationToken)
+    public Invite CreateInvite(Invite invite)
     {
         throw new NotImplementedException();
     }

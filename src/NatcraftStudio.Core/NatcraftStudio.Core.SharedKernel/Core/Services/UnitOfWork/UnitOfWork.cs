@@ -24,7 +24,6 @@ public class UnitOfWork<TContext> : IUnitOfWork where TContext : AbstractDbConte
     {
         if (_context.Database.CurrentTransaction != null)
         {
-            await _context.SaveChangesAsync(cancellationToken);
             await _context.Database.CurrentTransaction.CommitAsync(cancellationToken);
         }
     }
