@@ -1,8 +1,8 @@
 using FastEndpoints;
 using FastEndpoints.Swagger;
 using NatcraftStudio.Campaign.Integration;
-using NatcraftStudio.Core.Api;
 using NatcraftStudio.Core.Api.Registrars;
+using NatcraftStudio.Library.Integration;
 
 var builder = WebApplication
     .CreateBuilder(args)
@@ -14,19 +14,9 @@ var builder = WebApplication
     .ConfigureSwagger()
     .ConfigureMassTransit();
 
-/*builder.Services
-    .AddOpenApi();*/
-
-/*builder.Services.AddFastEndpoints(o =>
-{
-    o.Assemblies = new[]
-    {
-        typeof(NatcraftStudio.Campaign.Endpoints.Invites.Endpoints.SendInviteEndpoint).Assembly,
-    };
-});*/
-
 builder.Services
-    .AddCampaignModule(builder.Configuration);
+    .AddCampaignModule(builder.Configuration)
+    .AddLibraryModule(builder.Configuration);
 
 var app = builder.Build();
 

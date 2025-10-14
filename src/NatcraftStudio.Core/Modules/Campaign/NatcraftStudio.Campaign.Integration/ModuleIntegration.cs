@@ -12,6 +12,7 @@ using NatcraftStudio.Campaign.Domain.Campaigns.Enums;
 using NatcraftStudio.Campaign.Domain.Campaigns.Repositories;
 using NatcraftStudio.Campaign.Domain.Invites.Repositories;
 using NatcraftStudio.Campaign.Domain.Players.Repositories;
+using NatcraftStudio.Campaign.Domain.Stories.Repositories;
 using NatcraftStudio.Campaign.Endpoints.Invites.Endpoints;
 using NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
@@ -40,6 +41,7 @@ public static class ModuleIntegration
         services.AddScoped<ICampaignRepository, CampaignRepository>();
         services.AddScoped<IPlayerRepository, PlayerRepository>();
         services.AddScoped<IInviteRepository, InviteRepository>();
+        services.AddScoped<IStoryRepository, StoryRepository>();
         
         return services;
     }

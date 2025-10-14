@@ -1,8 +1,8 @@
 ﻿using MassTransit;
 using MediatR;
-using NatcraftStudio.Assets.Application.EventMessages;
 using NatcraftStudio.Campaign.Application.Features.Players.CreateCharacterForPlayer;
 using NatcraftStudio.Campaign.Domain.Identifiers;
+using NatcraftStudio.Library.Application.EventMessages;
 
 namespace NatcraftStudio.Core.Infrastructure.Consumers;
 

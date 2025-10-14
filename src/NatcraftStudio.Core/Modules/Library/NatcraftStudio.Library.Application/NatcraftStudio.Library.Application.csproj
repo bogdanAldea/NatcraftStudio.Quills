@@ -11,4 +11,8 @@
       <ProjectReference Include="..\NatcraftStudio.Library.Domain\NatcraftStudio.Library.Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Feature\Libraries\" />
+    </ItemGroup>
+
 </Project>
