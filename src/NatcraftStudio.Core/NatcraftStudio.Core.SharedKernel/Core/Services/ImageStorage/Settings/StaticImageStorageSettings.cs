@@ -1,4 +1,4 @@
-﻿namespace NatcraftStudio.Quills.SharedKernel.Core.Services.ImageStorage.Settings;
+﻿namespace NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Settings;
 
 public class StaticImageStorageSettings
 {

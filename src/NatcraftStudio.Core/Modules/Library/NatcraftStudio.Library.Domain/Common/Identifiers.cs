@@ -6,6 +6,8 @@ public record struct AssetId(Guid Value) : IGuidId;
 
 public record struct AssetDefinitionId(Guid Value) : IGuidId;
 
+public record struct AssetPropertyId(Guid Value) : IGuidId;
+
 public record struct CampaignId(Guid Value) : IGuidId;
 
 public record struct FolderId(Guid Value) : IGuidId;

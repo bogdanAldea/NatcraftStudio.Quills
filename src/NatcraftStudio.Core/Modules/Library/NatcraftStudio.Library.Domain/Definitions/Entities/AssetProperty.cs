@@ -1,10 +1,13 @@
-﻿using NatcraftStudio.Assets.Domain.Definitions.Enums;
+﻿using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 using NatcraftStudio.Library.Domain.Common;
+using NatcraftStudio.Library.Domain.Definitions.Enums;
 
 namespace NatcraftStudio.Library.Domain.Definitions.Entities;
 
-public class AssetProperty
+public class AssetProperty : IEntity<AssetPropertyId>
 {
+    public AssetPropertyId Id { get; init; }
+    
     public AssetDefinitionId AssetDefinitionId { get; private set; }
     
     public PropertyDefinitionId PropertyDefinitionId { get; private set; }

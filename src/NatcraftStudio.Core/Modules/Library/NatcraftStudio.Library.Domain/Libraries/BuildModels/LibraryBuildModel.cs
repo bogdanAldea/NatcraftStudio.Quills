@@ -1,7 +1,7 @@
 ﻿using NatcraftStudio.Library.Domain.Common;
-using NatcraftStudio.Library.Domain.LibraryAggregate.Enums;
+using NatcraftStudio.Library.Domain.Libraries.Enums;
 
-namespace NatcraftStudio.Library.Domain.LibraryAggregate.BuildModels;
+namespace NatcraftStudio.Library.Domain.Libraries.BuildModels;
 
 public record LibraryBuildModel
 {

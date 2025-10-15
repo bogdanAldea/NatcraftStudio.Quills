@@ -2,7 +2,7 @@
 using MassTransit;
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
 using NatcraftStudio.Core.SharedKernel.Core.Services.EventDispatcher;
-using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
 namespace NatcraftStudio.Core.Infrastructure.Outbox;

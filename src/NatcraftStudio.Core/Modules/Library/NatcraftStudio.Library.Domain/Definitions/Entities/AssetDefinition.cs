@@ -1,10 +1,10 @@
-﻿using NatcraftStudio.Assets.Domain.Assets.Enums;
-using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+﻿using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+using NatcraftStudio.Library.Domain.Assets.Enums;
 using NatcraftStudio.Library.Domain.Common;
 
 namespace NatcraftStudio.Library.Domain.Definitions.Entities;
 
-public class AssetDefinition : IEntity<AssetDefinitionId>
+public class AssetDefinition : AggregateRoot, IEntity<AssetDefinitionId>
 {
     private readonly List<AssetProperty> _properties = new();
     

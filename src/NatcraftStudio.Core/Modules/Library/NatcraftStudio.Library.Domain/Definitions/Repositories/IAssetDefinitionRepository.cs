@@ -1,6 +1,6 @@
 ﻿using NatcraftStudio.Library.Domain.Definitions.Entities;
 
-namespace NatcraftStudio.Assets.Domain.Definitions.Repositories;
+namespace NatcraftStudio.Library.Domain.Definitions.Repositories;
 
 public interface IAssetDefinitionRepository
 {

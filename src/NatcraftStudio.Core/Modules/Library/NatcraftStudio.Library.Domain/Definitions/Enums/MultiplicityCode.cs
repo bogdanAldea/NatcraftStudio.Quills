@@ -1,4 +1,4 @@
-﻿namespace NatcraftStudio.Assets.Domain.Definitions.Enums;
+﻿namespace NatcraftStudio.Library.Domain.Definitions.Enums;
 
 public enum MultiplicityCode
 {

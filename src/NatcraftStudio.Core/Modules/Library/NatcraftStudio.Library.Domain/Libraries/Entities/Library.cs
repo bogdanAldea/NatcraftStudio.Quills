@@ -1,10 +1,10 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 using NatcraftStudio.Library.Domain.Common;
-using NatcraftStudio.Library.Domain.LibraryAggregate.BuildModels;
-using NatcraftStudio.Library.Domain.LibraryAggregate.Enums;
+using NatcraftStudio.Library.Domain.Libraries.BuildModels;
+using NatcraftStudio.Library.Domain.Libraries.Enums;
 
-namespace NatcraftStudio.Library.Domain.LibraryAggregate.Entities;
+namespace NatcraftStudio.Library.Domain.Libraries.Entities;
 
 public class Library : AggregateRoot, IEntity<LibraryId>
 {

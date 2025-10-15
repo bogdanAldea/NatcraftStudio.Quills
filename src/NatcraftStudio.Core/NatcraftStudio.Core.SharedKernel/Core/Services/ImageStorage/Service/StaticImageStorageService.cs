@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Options;
 using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Abstractions;
-using NatcraftStudio.Quills.SharedKernel.Core.Services.ImageStorage.Settings;
+using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Settings;
 
 namespace NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Service;
 

@@ -1,10 +1,10 @@
-﻿using NatcraftStudio.Library.Domain.LibraryAggregate.Repositories;
+﻿using NatcraftStudio.Library.Domain.Libraries.Repositories;
 
 namespace NatcraftStudio.Library.Dal.Repositories;
 
 public class LibraryRepository : ILibraryRepository
 {
-    public Domain.LibraryAggregate.Entities.Library CreateLibrary(Domain.LibraryAggregate.Entities.Library library)
+    public Domain.Libraries.Entities.Library CreateLibrary(Domain.Libraries.Entities.Library library)
     {
         throw new NotImplementedException();
     }

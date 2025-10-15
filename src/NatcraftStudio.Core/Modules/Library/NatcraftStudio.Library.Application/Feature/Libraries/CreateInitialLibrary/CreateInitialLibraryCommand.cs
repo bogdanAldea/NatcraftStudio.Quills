@@ -1,7 +1,6 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.CQRS;
-using NatcraftStudio.Library.Domain.Common;
 
-namespace NatcraftStudio.Library.Application.Feature.CreateInitialLibrary;
+namespace NatcraftStudio.Library.Application.Feature.Libraries.CreateInitialLibrary;
 
 public record CreateInitialLibraryCommand : IBaseCommand<Guid>
 {

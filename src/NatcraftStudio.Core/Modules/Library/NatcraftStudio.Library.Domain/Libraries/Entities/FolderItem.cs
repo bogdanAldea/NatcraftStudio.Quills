@@ -1,7 +1,7 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 using NatcraftStudio.Library.Domain.Common;
 
-namespace NatcraftStudio.Library.Domain.LibraryAggregate.Entities;
+namespace NatcraftStudio.Library.Domain.Libraries.Entities;
 
 public class FolderItem : IEntity<FolderItemId>
 {

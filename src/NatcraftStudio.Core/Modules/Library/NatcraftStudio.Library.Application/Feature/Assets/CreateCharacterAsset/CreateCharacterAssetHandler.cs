@@ -2,7 +2,7 @@
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
-using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Library.Domain.Assets.Entities;
 using NatcraftStudio.Library.Domain.Assets.Repositories;

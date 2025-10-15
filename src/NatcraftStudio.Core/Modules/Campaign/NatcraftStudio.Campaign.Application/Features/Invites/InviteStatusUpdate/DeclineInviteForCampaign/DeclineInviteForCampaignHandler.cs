@@ -2,7 +2,7 @@
 using NatcraftStudio.Campaign.Application.Interfaces.Contexts;
 using NatcraftStudio.Campaign.Domain.Invites.Entities;
 using NatcraftStudio.Campaign.Domain.Invites.Repositories;
-using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 
 namespace NatcraftStudio.Campaign.Application.Features.Invites.InviteStatusUpdate.DeclineInviteForCampaign;
 

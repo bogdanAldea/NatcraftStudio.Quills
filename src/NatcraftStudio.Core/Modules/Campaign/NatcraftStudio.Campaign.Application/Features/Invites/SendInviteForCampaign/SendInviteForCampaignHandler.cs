@@ -5,7 +5,7 @@ using NatcraftStudio.Campaign.Domain.Invites.Repositories;
 using NatcraftStudio.Core.SharedKernel.Core.CQRS;
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
-using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 
 namespace NatcraftStudio.Campaign.Application.Features.Invites.SendInviteForCampaign;
 

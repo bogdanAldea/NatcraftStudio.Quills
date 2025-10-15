@@ -1,5 +1,4 @@
-﻿using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
-using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
+﻿using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
 namespace NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 

@@ -1,14 +1,13 @@
-﻿using NatcraftStudio.Assets.Domain.Definitions.Repositories;
-using NatcraftStudio.Core.SharedKernel.Core.CQRS;
+﻿using NatcraftStudio.Core.SharedKernel.Core.CQRS;
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
-using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
-using NatcraftStudio.Library.Application.Feature.CreateInitialLibrary;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Library.Domain.Common;
 using NatcraftStudio.Library.Domain.Definitions.Entities;
-using NatcraftStudio.Library.Domain.LibraryAggregate.BuildModels;
-using NatcraftStudio.Library.Domain.LibraryAggregate.Enums;
-using NatcraftStudio.Library.Domain.LibraryAggregate.Repositories;
+using NatcraftStudio.Library.Domain.Definitions.Repositories;
+using NatcraftStudio.Library.Domain.Libraries.BuildModels;
+using NatcraftStudio.Library.Domain.Libraries.Enums;
+using NatcraftStudio.Library.Domain.Libraries.Repositories;
 
 namespace NatcraftStudio.Library.Application.Feature.Libraries.CreateInitialLibrary;
 
@@ -52,7 +51,7 @@ public class CreateInitialLibraryHandler : IBaseCommandHandler<CreateInitialLibr
         }
     }
 
-    private Domain.LibraryAggregate.Entities.Library CreateLibrary(CampaignId campaignId)
+    private Domain.Libraries.Entities.Library CreateLibrary(CampaignId campaignId)
     {
         var model = new LibraryBuildModel
         {
@@ -62,7 +61,7 @@ public class CreateInitialLibraryHandler : IBaseCommandHandler<CreateInitialLibr
             PublicationCode = PublicationCode.ToDraft
         };
 
-        var library = Domain.LibraryAggregate.Entities.Library.Create(model);
+        var library = Domain.Libraries.Entities.Library.Create(model);
         _libraryRepository.CreateLibrary(library);
         
         return library;

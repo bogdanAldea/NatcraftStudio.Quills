@@ -1,4 +1,4 @@
-﻿namespace NatcraftStudio.Library.Domain.LibraryAggregate.Repositories;
+﻿namespace NatcraftStudio.Library.Domain.Libraries.Repositories;
 
 public interface ILibraryRepository
 {

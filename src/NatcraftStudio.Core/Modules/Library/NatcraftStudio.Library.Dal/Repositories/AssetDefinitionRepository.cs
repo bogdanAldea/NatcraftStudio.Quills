@@ -1,5 +1,5 @@
-﻿using NatcraftStudio.Assets.Domain.Definitions.Repositories;
-using NatcraftStudio.Library.Domain.Definitions.Entities;
+﻿using NatcraftStudio.Library.Domain.Definitions.Entities;
+using NatcraftStudio.Library.Domain.Definitions.Repositories;
 
 namespace NatcraftStudio.Library.Dal.Repositories;
 

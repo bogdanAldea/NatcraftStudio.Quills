@@ -4,7 +4,6 @@ using NatcraftStudio.Core.Infrastructure.Outbox;
 using NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
 using NatcraftStudio.Core.SharedKernel.Core.Services.JsonMapper;
-using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;

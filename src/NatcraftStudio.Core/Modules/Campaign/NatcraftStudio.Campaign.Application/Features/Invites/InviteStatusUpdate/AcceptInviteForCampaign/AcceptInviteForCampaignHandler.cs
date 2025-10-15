@@ -5,7 +5,7 @@ using NatcraftStudio.Campaign.Domain.Invites.Entities;
 using NatcraftStudio.Campaign.Domain.Invites.Repositories;
 using NatcraftStudio.Campaign.Domain.Players.Entities;
 using NatcraftStudio.Campaign.Domain.Players.Repositories;
-using NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 
 namespace NatcraftStudio.Campaign.Application.Features.Invites.InviteStatusUpdate.AcceptInviteForCampaign;
 

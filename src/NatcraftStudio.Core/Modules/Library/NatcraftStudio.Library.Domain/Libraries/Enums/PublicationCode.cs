@@ -1,4 +1,4 @@
-﻿namespace NatcraftStudio.Library.Domain.LibraryAggregate.Enums;
+﻿namespace NatcraftStudio.Library.Domain.Libraries.Enums;
 
 public enum PublicationCode
 {

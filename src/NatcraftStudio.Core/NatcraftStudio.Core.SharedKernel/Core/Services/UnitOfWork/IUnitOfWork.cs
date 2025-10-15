@@ -1,4 +1,4 @@
-﻿namespace NatcraftStudio.Core.SharedKernel.Core.Services.TransactionManager;
+﻿namespace NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 
 public interface IUnitOfWork
 {
