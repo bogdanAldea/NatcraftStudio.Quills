@@ -20,4 +20,9 @@
       </PackageReference>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\NatcraftStudio.Catalog.Application\NatcraftStudio.Catalog.Application.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.Catalog.Domain\NatcraftStudio.Catalog.Domain.csproj" />
+    </ItemGroup>
+
 </Project>

@@ -12,12 +12,12 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
 {
     private readonly List<Member> _members = new();
 
-    public static VerboseRequired<CreationStepCode>[] CreationStepCodes =>
+    public static VerboseRequired<CampaignCreationStepCode>[] CreationStepCodes =>
     [
-        new VerboseRequired<CreationStepCode>() { Name = "Profile", Value = CreationStepCode.Profile, IsRequired = true },
-        new VerboseRequired<CreationStepCode>() { Name = "Picture", Value = CreationStepCode.Picture, IsRequired = true },
-        new VerboseRequired<CreationStepCode>() { Name = "Settings", Value = CreationStepCode.Settings, IsRequired = true },
-        new VerboseRequired<CreationStepCode>() { Name = "None", Value = CreationStepCode.None, IsRequired = true },
+        new VerboseRequired<CampaignCreationStepCode>() { Name = "Profile", Value = CampaignCreationStepCode.Profile, IsRequired = true },
+        new VerboseRequired<CampaignCreationStepCode>() { Name = "Picture", Value = CampaignCreationStepCode.Picture, IsRequired = true },
+        new VerboseRequired<CampaignCreationStepCode>() { Name = "Settings", Value = CampaignCreationStepCode.Settings, IsRequired = true },
+        new VerboseRequired<CampaignCreationStepCode>() { Name = "None", Value = CampaignCreationStepCode.None, IsRequired = true },
     ];
 
     public static EnumVerbose<ModeCode>[] ModeCodes =>
@@ -69,9 +69,9 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
             Activity = ActivityCode.InProgress
         };
         
-        newCampaign.AddDomainEvent(new CampaignHasBeenCreatedEvent
+        newCampaign.AddDomainEvent(new CampaignCreatedEvent
         {
-            EventId = Guid.NewGuid(),
+            EventId = DomainEventIds.CampaignCreatedId,
             OccurredOn = DateTime.Now,
             CampaignId = newCampaign.Id
         });

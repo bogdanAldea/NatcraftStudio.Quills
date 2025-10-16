@@ -1,0 +1,67 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using NatcraftStudio.Catalog.Application.__Common.Contexts;
+using NatcraftStudio.Catalog.Dal.Contexts;
+using NatcraftStudio.Catalog.Dal.Repositories;
+using NatcraftStudio.Catalog.Domain.Assets.Repositories;
+using NatcraftStudio.Catalog.Domain.Definitions.Repositories;
+using NatcraftStudio.Catalog.Domain.Libraries.Repositories;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
+using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
+
+namespace NatcraftStudio.Catalog.Integration;
+
+public static class CatalogDomainRegistration
+{
+    public static IServiceCollection AddCatalogDomain(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        return services
+            .AddDbContext(configuration)
+            .AddRepositories()
+            .AddServices()
+            .AddFastEndpoints();
+    }
+    
+    private static IServiceCollection AddServices(this IServiceCollection services)
+    {
+        return services;
+    } 
+    
+    private static IServiceCollection AddRepositories(this IServiceCollection services)
+    {
+        services.AddScoped<ILibraryRepository, LibraryRepository>();
+        services.AddScoped<IAssetRepository, AssetRepository>();
+        services.AddScoped<IAssetDefinitionRepository, AssetDefinitionRepository>();
+        services.AddScoped<IPropertyDefinitionRepository, PropertyDefinitionRepository>();
+        
+        return services;
+    } 
+    
+    private static IServiceCollection AddDbContext(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        var connectionString = configuration.GetConnectionString("NatcraftDbContext");
+        services.AddDbContext<CatalogDbContext>(config => config.UseSqlServer(connectionString));
+
+        services.AddScoped<ICatalogDbContext>(sp => sp.GetRequiredService<CatalogDbContext>());
+        services.AddScoped<AbstractDbContext>(sp => sp.GetRequiredService<CatalogDbContext>());
+        services.AddScoped<UnitOfWork<ICatalogDbContext>, CatalogUnitOfWork>();
+        
+        return services;
+    } 
+    
+    private static IServiceCollection AddFastEndpoints(this IServiceCollection services)
+    {
+
+        /*services.AddFastEndpoints(config =>
+        {
+            config.Assemblies = new List<Assembly>() { typeof(SendInviteForCampaignEndpoint).Assembly };
+        });*/
+
+        return services;
+    }
+}

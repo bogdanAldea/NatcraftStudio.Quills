@@ -9,7 +9,6 @@
     <ItemGroup>
       <Folder Include="Campaigns\Requests\" />
       <Folder Include="Campaigns\Responses\" />
-      <Folder Include="Campaigns\Services\" />
       <Folder Include="Invites\Responses\" />
     </ItemGroup>
 

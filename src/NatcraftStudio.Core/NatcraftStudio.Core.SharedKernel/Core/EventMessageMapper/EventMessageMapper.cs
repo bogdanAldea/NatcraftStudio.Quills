@@ -6,7 +6,7 @@ public class EventMessageMapper
 {
     private readonly IReadOnlyDictionary<Guid, Func<IDomainEvent, IEventMessage>> _mappings;
 
-    public EventMessageMapper(IEnumerable<IEventMessageMapperRegistrar> registrars)
+    public EventMessageMapper(IEnumerable<IEventMapperRegistrar> registrars)
     {
         var builder = new EventMessageMappingBuilder();
 

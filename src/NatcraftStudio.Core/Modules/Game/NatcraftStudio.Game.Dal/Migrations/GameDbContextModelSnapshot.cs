@@ -47,7 +47,10 @@ namespace NatcraftStudio.Game.Dal.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("OutboxMessages", "GameDomain");
+                    b.ToTable("OutboxMessages", "Infrastructure", t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
                 });
 
             modelBuilder.Entity("NatcraftStudio.Game.Domain.Campaigns.Entities.Campaign", b =>

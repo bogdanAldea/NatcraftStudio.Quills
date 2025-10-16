@@ -14,7 +14,8 @@ public abstract class AbstractDbContext : DbContext
 
     protected AbstractDbContext(DbContextOptions options, IOutboxWriter outboxWriter) : base(options) 
     {
-        _outboxWriter = outboxWriter;
+        _outboxWriter = outboxWriter ?? throw new ArgumentNullException(nameof(outboxWriter),
+            "IOutboxWriter was null when constructing the DbContext.");
     }
     
     protected abstract string Schema { get; }
@@ -29,6 +30,13 @@ public abstract class AbstractDbContext : DbContext
         }
         
         base.OnModelCreating(modelBuilder);
+        
+        modelBuilder.Entity<OutboxMessage>(cfg =>
+        {
+            cfg.ToTable("OutboxMessages", schema: "Infrastructure", tb => tb.ExcludeFromMigrations());
+            cfg.HasKey(x => x.Id);
+        });
+        
         modelBuilder.ApplyConfigurationsFromAssembly(GetType().Assembly);
     }
 
@@ -40,6 +48,7 @@ public abstract class AbstractDbContext : DbContext
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
+        Console.WriteLine($"Repo ctx: {GetHashCode()}");
         EnqueueOutboxMessages();
         return await base.SaveChangesAsync(cancellationToken);
     }

@@ -6,4 +6,8 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\NatcraftStudio.Catalog.Domain\NatcraftStudio.Catalog.Domain.csproj" />
+    </ItemGroup>
+
 </Project>

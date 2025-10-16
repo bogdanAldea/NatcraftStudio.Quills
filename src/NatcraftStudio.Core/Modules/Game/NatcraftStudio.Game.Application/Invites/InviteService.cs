@@ -15,14 +15,14 @@ public partial class InviteService : IInvitesService
 {
     protected readonly IInviteRepository _inviteRepository;
     private readonly IPlayerRepository _playerRepository;
-    protected readonly IUnitOfWork _unitOfWork;
+    protected readonly UnitOfWork<IGameDbContext> _unitOfWork;
     protected readonly IGameDbContext _context;
     protected readonly IUserSessionService _userSessionService;
 
     public InviteService(
         IInviteRepository inviteRepository, 
         IPlayerRepository playerRepository, 
-        IUnitOfWork unitOfWork, 
+        UnitOfWork<IGameDbContext> unitOfWork, 
         IGameDbContext context, 
         IUserSessionService userSessionService)
     {

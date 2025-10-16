@@ -2,14 +2,14 @@
 
 namespace NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 
-public class UnitOfWork<TContext> : IUnitOfWork where TContext : AbstractDbContext
+public abstract class BaseUnitOfWork
 {
-    private readonly TContext _context;
+    private readonly AbstractDbContext _context;
 
-    public UnitOfWork(TContext context)
+    public BaseUnitOfWork(AbstractDbContext context)
     {
         _context = context;
-        Console.WriteLine($"Repo ctx: {context.GetHashCode()}");
+        Console.WriteLine($"UOW ctx: {context.GetHashCode()}");
     }
     
     public async Task BeginTransactionAsync(CancellationToken cancellationToken)
@@ -39,5 +39,13 @@ public class UnitOfWork<TContext> : IUnitOfWork where TContext : AbstractDbConte
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
         return await _context.SaveChangesAsync(cancellationToken);
+    }
+}
+
+public abstract class UnitOfWork<TDb> : BaseUnitOfWork
+    where TDb : class
+{
+    protected UnitOfWork(AbstractDbContext context) : base(context)
+    {
     }
 }

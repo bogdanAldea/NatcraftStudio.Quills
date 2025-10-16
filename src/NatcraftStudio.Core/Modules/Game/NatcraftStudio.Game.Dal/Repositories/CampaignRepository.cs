@@ -1,4 +1,6 @@
-﻿using NatcraftStudio.Game.Application.__Common.Contexts;
+﻿using Microsoft.EntityFrameworkCore;
+using NatcraftStudio.Game.Application.__Common.Contexts;
+using NatcraftStudio.Game.Domain.Campaigns.Entities;
 using NatcraftStudio.Game.Domain.Campaigns.Repositories;
 
 namespace NatcraftStudio.Game.Dal.Repositories;
@@ -8,12 +10,13 @@ public class CampaignRepository : BaseRepository, ICampaignRepository
     public CampaignRepository(IGameDbContext context) : base(context)
     { }
 
-    public Domain.Campaigns.Entities.Campaign CreateCampaign(Domain.Campaigns.Entities.Campaign campaign)
+    public Campaign CreateCampaign(Campaign campaign)
     {
-        throw new NotImplementedException();
+        var result = _context.Campaigns.Add(campaign);
+        return result.Entity;
     }
 
-    public Domain.Campaigns.Entities.Campaign UpdateCampaign(Domain.Campaigns.Entities.Campaign campaign)
+    public Campaign UpdateCampaign(Campaign campaign)
     {
         throw new NotImplementedException();
     }
