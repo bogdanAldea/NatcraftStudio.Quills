@@ -57,7 +57,8 @@ public class OutboxReader : IOutboxReader
     
     private IEventMessage GetValidatedDeserializedMessagePayload(OutboxMessage message)
     {
-        var @event = JsonSerializer.Deserialize<IEventMessage>(message.Payload);
+        var type = Type.GetType(message.MessageType, throwOnError: true)!;
+        var @event = (IEventMessage?)JsonSerializer.Deserialize(message.Payload, type);
         
         if (@event == null)
             throw new InvalidOperationException($"Could not deserialize payload for message {message.Id}");

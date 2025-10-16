@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using NatcraftStudio.Core.Api.Services.Jobs;
 using NatcraftStudio.Core.Api.Services.JsonMapper;
 using NatcraftStudio.Core.Api.Services.UserSession;
 using NatcraftStudio.Core.Infrastructure.Context;
@@ -32,6 +33,8 @@ public static class InternalServicesRegistrar
         builder.Services.AddScoped<IOutboxWriter, OutboxWriter>();
         builder.Services.AddScoped<EventMessageMapper>();
         builder.Services.AddScoped<UnitOfWork<IInfrastructureDbContext>, InfrastructureUnitOfWork>();
+
+        builder.Services.AddHostedService<OutboxPublisher>();
         
         return builder;
     }

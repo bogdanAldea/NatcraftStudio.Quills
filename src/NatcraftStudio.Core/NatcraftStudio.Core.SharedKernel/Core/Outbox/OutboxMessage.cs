@@ -10,6 +10,8 @@ public class OutboxMessage
     
     public DateTime? ProcessedOnDate { get; set; }
     
+    public string MessageType { get; set; } = null!;
+    
     public string Payload { get; init; } = null!;
 
     public string? Error { get; set; }

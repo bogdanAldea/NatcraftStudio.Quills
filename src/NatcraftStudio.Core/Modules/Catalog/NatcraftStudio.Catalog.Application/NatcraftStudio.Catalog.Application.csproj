@@ -7,6 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\NatcraftStudio.Catalog.Contracts\NatcraftStudio.Catalog.Contracts.csproj" />
       <ProjectReference Include="..\NatcraftStudio.Catalog.Domain\NatcraftStudio.Catalog.Domain.csproj" />
     </ItemGroup>
 

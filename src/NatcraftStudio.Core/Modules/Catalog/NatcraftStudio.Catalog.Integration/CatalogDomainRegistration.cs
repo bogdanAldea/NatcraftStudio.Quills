@@ -2,6 +2,8 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NatcraftStudio.Catalog.Application.__Common.Contexts;
+using NatcraftStudio.Catalog.Application.Libraries;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services;
 using NatcraftStudio.Catalog.Dal.Contexts;
 using NatcraftStudio.Catalog.Dal.Repositories;
 using NatcraftStudio.Catalog.Domain.Assets.Repositories;
@@ -27,6 +29,8 @@ public static class CatalogDomainRegistration
     
     private static IServiceCollection AddServices(this IServiceCollection services)
     {
+        services.AddScoped<ILibraryService, LibraryService>();
+        
         return services;
     } 
     

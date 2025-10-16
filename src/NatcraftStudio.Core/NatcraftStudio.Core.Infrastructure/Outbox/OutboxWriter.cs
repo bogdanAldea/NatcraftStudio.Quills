@@ -27,6 +27,7 @@ public class OutboxWriter : IOutboxWriter
             {
                 Id = Guid.NewGuid(),
                 OccuredOnDate = message.OccurredOn,
+                MessageType = type.AssemblyQualifiedName!,
                 Payload = serializedMessage,
             };
             
