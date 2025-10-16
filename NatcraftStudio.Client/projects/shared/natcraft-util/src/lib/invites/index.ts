@@ -74,7 +74,7 @@ export class InvitesApiClient {
         } else if (status === 400) {
             return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
             let result400: any = null;
-            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as ErrorDto;
+            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as string;
             return throwException("Bad Request", status, _responseText, _headers, result400);
             }));
         } else if (status === 401) {
@@ -142,7 +142,7 @@ export class InvitesApiClient {
         } else if (status === 400) {
             return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
             let result400: any = null;
-            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as ErrorDto;
+            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as string;
             return throwException("Bad Request", status, _responseText, _headers, result400);
             }));
         } else if (status === 401) {
@@ -159,70 +159,6 @@ export class InvitesApiClient {
             }));
         }
         return _observableOf<string>(null as any);
-    }
-
-    /**
-     * @return Success
-     */
-    getInvitesOfUserEndpoint(): Observable<InviteResponse[]> {
-        let url_ = this.baseUrl + "/invites/my-invites";
-        url_ = url_.replace(/[?&]$/, "");
-
-        let options_ : any = {
-            observe: "response",
-            responseType: "blob",
-            headers: new HttpHeaders({
-                "Accept": "application/json"
-            })
-        };
-
-        return this.http.request("patch", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processGetInvitesOfUserEndpoint(response_);
-        })).pipe(_observableCatch((response_: any) => {
-            if (response_ instanceof HttpResponseBase) {
-                try {
-                    return this.processGetInvitesOfUserEndpoint(response_ as any);
-                } catch (e) {
-                    return _observableThrow(e) as any as Observable<InviteResponse[]>;
-                }
-            } else
-                return _observableThrow(response_) as any as Observable<InviteResponse[]>;
-        }));
-    }
-
-    protected processGetInvitesOfUserEndpoint(response: HttpResponseBase): Observable<InviteResponse[]> {
-        const status = response.status;
-        const responseBlob =
-            response instanceof HttpResponse ? response.body :
-            (response as any).error instanceof Blob ? (response as any).error : undefined;
-
-        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
-        if (status === 200) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            let result200: any = null;
-            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as InviteResponse[];
-            return _observableOf(result200);
-            }));
-        } else if (status === 400) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            let result400: any = null;
-            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as ErrorDto;
-            return throwException("Bad Request", status, _responseText, _headers, result400);
-            }));
-        } else if (status === 401) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Unauthorized", status, _responseText, _headers);
-            }));
-        } else if (status === 403) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Forbidden", status, _responseText, _headers);
-            }));
-        } else if (status !== 200 && status !== 204) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            }));
-        }
-        return _observableOf<InviteResponse[]>(null as any);
     }
 
     /**
@@ -274,7 +210,7 @@ export class InvitesApiClient {
         } else if (status === 400) {
             return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
             let result400: any = null;
-            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as ErrorDto;
+            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as string;
             return throwException("Bad Request", status, _responseText, _headers, result400);
             }));
         } else if (status === 401) {
@@ -339,12 +275,6 @@ export class InvitesApiClient {
             result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as string;
             return _observableOf(result200);
             }));
-        } else if (status === 400) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            let result400: any = null;
-            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as ErrorDto;
-            return throwException("Bad Request", status, _responseText, _headers, result400);
-            }));
         } else if (status === 401) {
             return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
             return throwException("Unauthorized", status, _responseText, _headers);
@@ -364,11 +294,11 @@ export class InvitesApiClient {
     /**
      * @return Success
      */
-    sendInviteForCampaignEndpoint(inviteSentRequest: InviteSentRequest): Observable<string> {
+    sendInviteForCampaignEndpoint(sendInviteRequest: SendInviteRequest): Observable<string> {
         let url_ = this.baseUrl + "/invites/send-invite";
         url_ = url_.replace(/[?&]$/, "");
 
-        const content_ = JSON.stringify(inviteSentRequest);
+        const content_ = JSON.stringify(sendInviteRequest);
 
         let options_ : any = {
             body: content_,
@@ -410,7 +340,7 @@ export class InvitesApiClient {
         } else if (status === 400) {
             return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
             let result400: any = null;
-            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as ErrorDto;
+            result400 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as string;
             return throwException("Bad Request", status, _responseText, _headers, result400);
             }));
         } else if (status === 401) {
@@ -430,44 +360,12 @@ export class InvitesApiClient {
     }
 }
 
-export interface ErrorDto {
-    code: ErrorCode;
-    message: string;
-    exception: Exception;
-}
-
-export enum ErrorCode {
-    None = 0,
-    NotFoundError = 1,
-    ValidationError = 2,
-    InternalServerError = 3,
-}
-
-export interface Exception {
-    Message: string;
-    InnerException: Exception | undefined;
-    Source: string | undefined;
-    StackTrace: string | undefined;
-}
-
 export interface InviteStatusChangeRequest {
     campaignId: string;
     inviteId: string;
 }
 
-export interface InviteResponse {
-    inviteId: string;
-    campaignId: string;
-    campaignTitle: string;
-    status: IntVerbose;
-}
-
-export interface IntVerbose {
-    name: string;
-    value: number;
-}
-
-export interface InviteSentRequest {
+export interface SendInviteRequest {
     campaignId: string;
     invitedPersonEmail: string;
 }

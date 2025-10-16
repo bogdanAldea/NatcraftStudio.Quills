@@ -1,5 +1,6 @@
 ﻿using NatcraftStudio.Core.Api.Services.JsonMapper;
 using NatcraftStudio.Core.Api.Services.UserSession;
+using NatcraftStudio.Core.Infrastructure.Context;
 using NatcraftStudio.Core.Infrastructure.Outbox;
 using NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
@@ -17,9 +18,9 @@ public static class InternalServicesRegistrar
         builder.Services.AddScoped<EventMessageMapper>();
         builder.Services.AddScoped<IUserSessionService, UserSessionService>();
         builder.Services.AddTransient<IJsonMapperService, JsonMapperService>();
-        builder.Services.AddScoped<IUnitOfWork, UnitOfWork<AbstractDbContext>>();
         builder.Services.AddScoped<IOutboxReader, OutboxReader>();
         builder.Services.AddScoped<IOutboxWriter, OutboxWriter>();
+        builder.Services.AddScoped<IInfrastructureDbContext, InfrastructureDbContext>();
         
         return builder;
     }

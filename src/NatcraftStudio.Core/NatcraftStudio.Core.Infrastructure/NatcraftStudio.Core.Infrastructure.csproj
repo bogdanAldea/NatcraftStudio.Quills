@@ -7,8 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Modules\Campaign\NatcraftStudio.Campaign.Application\NatcraftStudio.Campaign.Application.csproj" />
-      <ProjectReference Include="..\Modules\Library\NatcraftStudio.Library.Application\NatcraftStudio.Library.Application.csproj" />
       <ProjectReference Include="..\NatcraftStudio.Core.SharedKernel\NatcraftStudio.Core.SharedKernel.csproj" />
     </ItemGroup>
 

@@ -1,5 +1,4 @@
 ﻿using MassTransit;
-using NatcraftStudio.Core.Infrastructure.Consumers;
 
 namespace NatcraftStudio.Core.Api.Registrars;
 
@@ -32,7 +31,7 @@ public static class MassTransitRegistration
 
     private static void RegisterConsumers(IBusRegistrationConfigurator configurator)
     {
-        configurator.AddConsumer<PlayableCharacterCreatedConsumer>();
+        /*configurator.AddConsumer<PlayableCharacterCreatedConsumer>();*/
     }
 
     private static void UseInMemory(this IBusRegistrationConfigurator configurator, WebApplicationBuilder builder)

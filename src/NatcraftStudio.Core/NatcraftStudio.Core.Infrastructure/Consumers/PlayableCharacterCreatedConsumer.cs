@@ -1,12 +1,6 @@
-﻿using MassTransit;
-using MediatR;
-using NatcraftStudio.Campaign.Application.Features.Players.CreateCharacterForPlayer;
-using NatcraftStudio.Campaign.Domain.Identifiers;
-using NatcraftStudio.Library.Application.EventMessages;
+﻿namespace NatcraftStudio.Core.Infrastructure.Consumers;
 
-namespace NatcraftStudio.Core.Infrastructure.Consumers;
-
-public class PlayableCharacterCreatedConsumer : IConsumer<PlayableCharacterCreatedEventMessage>
+/*public class PlayableCharacterCreatedConsumer : IConsumer<PlayableCharacterCreatedEventMessage>
 {
     private readonly IMediator _mediator;
 
@@ -25,4 +19,4 @@ public class PlayableCharacterCreatedConsumer : IConsumer<PlayableCharacterCreat
         
         await _mediator.Send(command);
     }
-}
+}*/

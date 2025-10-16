@@ -1,8 +1,7 @@
 using FastEndpoints;
 using FastEndpoints.Swagger;
-using NatcraftStudio.Campaign.Integration;
 using NatcraftStudio.Core.Api.Registrars;
-using NatcraftStudio.Library.Integration;
+using NatcraftStudio.Game.Integration;
 
 var builder = WebApplication
     .CreateBuilder(args)
@@ -15,8 +14,7 @@ var builder = WebApplication
     .ConfigureMassTransit();
 
 builder.Services
-    .AddCampaignModule(builder.Configuration)
-    .AddLibraryModule(builder.Configuration);
+    .AddGameModule(builder.Configuration);
 
 var app = builder.Build();
 

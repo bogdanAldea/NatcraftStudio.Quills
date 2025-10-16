@@ -1,5 +1,0 @@
-﻿using NatcraftStudio.Campaign.Application.Features.Invites.InviteStatusUpdate.BaseInviteStatusChange;
-
-namespace NatcraftStudio.Campaign.Application.Features.Invites.InviteStatusUpdate.DeclineInviteForCampaign;
-
-public record DeclineInviteForCampaignCommand : BaseInviteStatusChangeCommand;

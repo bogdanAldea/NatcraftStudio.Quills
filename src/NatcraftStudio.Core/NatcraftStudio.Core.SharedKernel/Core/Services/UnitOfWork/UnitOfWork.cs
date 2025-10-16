@@ -9,6 +9,7 @@ public class UnitOfWork<TContext> : IUnitOfWork where TContext : AbstractDbConte
     public UnitOfWork(TContext context)
     {
         _context = context;
+        Console.WriteLine($"Repo ctx: {context.GetHashCode()}");
     }
     
     public async Task BeginTransactionAsync(CancellationToken cancellationToken)
