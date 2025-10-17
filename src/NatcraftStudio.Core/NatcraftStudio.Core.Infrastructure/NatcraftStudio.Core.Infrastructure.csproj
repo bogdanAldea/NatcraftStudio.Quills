@@ -8,7 +8,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Modules\Catalog\NatcraftStudio.Catalog.Contracts\NatcraftStudio.Catalog.Contracts.csproj" />
-      <ProjectReference Include="..\Modules\Game\NatcraftStudio.Game.Application\NatcraftStudio.Game.Application.csproj" />
+      <ProjectReference Include="..\Modules\Game\NatcraftStudio.Game.Contracts\NatcraftStudio.Game.Contracts.csproj" />
       <ProjectReference Include="..\NatcraftStudio.Core.SharedKernel\NatcraftStudio.Core.SharedKernel.csproj" />
     </ItemGroup>
 

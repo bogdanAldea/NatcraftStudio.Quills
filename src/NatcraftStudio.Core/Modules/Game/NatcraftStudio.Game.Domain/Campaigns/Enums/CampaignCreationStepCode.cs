@@ -4,6 +4,5 @@ public enum CampaignCreationStepCode
 {
     Profile,
     Picture,
-    Settings,
     None
 }

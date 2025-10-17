@@ -5,5 +5,5 @@ namespace NatcraftStudio.Catalog.Contracts.Libraries.Services;
 
 public interface ILibraryService
 {
-    Task<Result<Guid>> CreateLibrary(NewLibraryRequest request, CancellationToken cancellationToken);
+    Task<Result<Guid>> CreateDefaultLibrary(NewLibraryRequest request, CancellationToken cancellationToken);
 }

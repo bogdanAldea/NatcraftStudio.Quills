@@ -14,9 +14,11 @@ public class InMemoryCacheService : ICacheService
 
     public Task<string?> GetStringAsync(string key)
     {
-        return Task.FromResult(_cache.TryGetValue(key, out var value)
-            ? value as string
-            : null);
+        return Task.FromResult(
+            _cache.TryGetValue(key, out var value)
+                ? value as string
+                : null
+        );
     }
 
     public Task SetStringAsync(string key, string value, TimeSpan? expiration = null)

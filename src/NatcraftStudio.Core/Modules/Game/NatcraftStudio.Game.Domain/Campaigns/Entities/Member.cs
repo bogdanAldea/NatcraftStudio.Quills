@@ -20,16 +20,17 @@ public class Member : IEntity<MemberId>
 
     public UserIdentityId UserIdentityId { get; init; }
 
-    public MemberRoleCode Role { get; set; }
+    public MemberRoleCode Role { get; private set; }
 
-    public string EmailAddress { get; set; } = null!;
+    public string EmailAddress { get; private set; } = null!;
 
     public static Member CreateGameMasterMember(
         CampaignId campaignId, 
         UserIdentityId userIdentityId,
+        MemberRoleCode memberRoleCode,
         string emailAddress)
     {
-        return CreateAsync(campaignId, userIdentityId, MemberRoleCode.GameMaster, emailAddress);
+        return CreateAsync(campaignId, userIdentityId, memberRoleCode, emailAddress);
     }
 
     public static Member CreatePlayerMember(

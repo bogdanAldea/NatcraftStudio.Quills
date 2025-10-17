@@ -3,13 +3,14 @@ using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage;
 using NatcraftStudio.Game.Application.__Common.Caching;
+using NatcraftStudio.Game.Application.Campaigns.Validators;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
 using NatcraftStudio.Game.Domain.Players.Entities;
 
-namespace NatcraftStudio.Game.Application.Campaigns;
+namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService
 {
@@ -20,20 +21,24 @@ public partial class CampaignService
         if (progress is null)
             return HandleCampaignProgressNotFound();
         
+        await new CampaignProgressModelValidator()
+            .ValidateAsync(progress, cancellationToken);
+        
         await _unitOfWork.BeginTransactionAsync(cancellationToken);
 
         try
         {
             var campaign = CreateCampaign(progress);
-            var member = AddUserAsMember(campaign);
+            var member = AddUserAsMember(campaign, progress.MemberRoleCode);
             CreatePlayerProfile(campaign.Id, member.Id);
             
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await _unitOfWork.CommitTransactionAsync(cancellationToken);
             
-            return Result<Guid>.Success(campaign.Id.Value);
+            return Result<Guid>.Success(Payload<Guid>.Create(
+                campaign.Id.Value, "Campaign Created Successfully"));
         }
-        catch (DomainException exception)
+        catch (DomainValidationException exception)
         {
             await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));
@@ -43,35 +48,6 @@ public partial class CampaignService
             await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.InternalServerError(exception.Message, exception));
         }
-    }
-    
-    private async Task<CampaignProgressModel?> GetCampaignProgressModel()
-    {
-        var progress = new CampaignProgressModel
-        {
-            SessionId = string.Empty,
-            ValidatingStep = CampaignCreationStepCode.None,
-            NextStep = CampaignCreationStepCode.None,
-            CompletedSteps = Campaign.CreationStepCodes.Select(x => new EnumVerbose<CampaignCreationStepCode>()
-            {
-                Name = x.Name,
-                Value = x.Value,
-            }).ToList(),
-            RequiredSteps = Campaign.CreationStepCodes.ToList(),
-            IsComplete = true,
-            Title = "Lord of the Rings",
-            Picture = new BlobResult
-            {
-                ContentType = "image/jpeg",
-                Path = "urlPath",
-                SizeBytes = 100,
-                Url = "url"
-            },
-            Mode = Campaign.ModeCodes[0],
-            Publication = Campaign.PublicationCodes[1]
-        };
-        
-        return await Task.FromResult(progress);
     }
     
     private Result<Guid> HandleCampaignProgressNotFound()
@@ -98,12 +74,15 @@ public partial class CampaignService
         return campaign;
     }
     
-    private Member AddUserAsMember(Campaign campaign)
+    private Member AddUserAsMember(Campaign campaign, EnumVerbose<MemberRoleCode> memberRoleCode)
     {
         var userEmail = _userSessionService.GetEmail();
         var userIdentityId = _userSessionService.GetLogInIdentity();
         
-        Member member = campaign.AddGameMasterMemberAsync(userEmail, new UserIdentityId(userIdentityId));
+        Member member = campaign.AddGameMasterMemberAsync(
+            userEmail, 
+            memberRoleCode.Value, 
+            new UserIdentityId(userIdentityId));
         
         return member;
     }

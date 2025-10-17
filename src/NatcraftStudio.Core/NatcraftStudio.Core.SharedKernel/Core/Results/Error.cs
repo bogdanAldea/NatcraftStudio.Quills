@@ -2,18 +2,19 @@
 
 public class Error
 {
-    internal Error(ErrorCode code)
+    private Error(ErrorCode code)
     {
         Code = code;
+        Message = String.Empty;
     }
-    
-    internal Error(ErrorCode code, string message)
+
+    private Error(ErrorCode code, string message)
     {
         Code = code;
         Message = message;
     }
 
-    internal Error(ErrorCode code, string message, Exception exception)
+    private Error(ErrorCode code, string message, Exception exception)
     {
         Code = code;
         Message = message;
@@ -22,7 +23,7 @@ public class Error
     
     public ErrorCode Code { get; }
     public string Message { get; }
-    public Exception Exception { get; set; }
+    public Exception? Exception { get; }
     
     internal static readonly Error None = new Error(ErrorCode.None);
     

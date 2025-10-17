@@ -1,8 +1,28 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.Results;
+using NatcraftStudio.Game.Contracts.Campaigns.Requests;
+using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 
 namespace NatcraftStudio.Game.Contracts.Campaigns.Services;
 
 public interface ICampaignService
 {
-    Task<Result<Guid>> CreateNewCampaign(CancellationToken cancellationToken);
+    Task<Result<string>> StartCampaignCacheSession();
+
+    Task<Result<bool>> ClearCampaignCacheSession();
+    
+    Task<Result<CampaignCacheResponse?>> CheckCampaignCacheSession();
+    
+    Task<Result<Guid>> CreateNewCampaign(
+        CancellationToken cancellationToken);
+
+    Task<Result<Guid>> EditCampaign(
+        CancellationToken cancellationToken);
+
+    Task<Result<CampaignCacheResponse>> CacheCampaignProfile(
+        CacheCampaignProfileRequest request,
+        CancellationToken cancellationToken);
+    
+    Task<Result<CampaignCacheResponse>> CacheCampaignPicture(
+        CacheCampaignPictureRequest request,
+        CancellationToken cancellationToken);
 }

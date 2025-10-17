@@ -10,9 +10,9 @@ public abstract record BaseProgressModel<TStepCode> where TStepCode : Enum
     
     public required TStepCode NextStep { get; set; }
     
-    public required List<EnumVerbose<TStepCode>> CompletedSteps { get; set; }
+    public required List<TStepCode> CompletedSteps { get; set; }
     
-    public required List<VerboseRequired<TStepCode>> RequiredSteps { get; set; }
+    public required List<IntVerbose> RequiredSteps { get; set; }
     
     public required bool IsComplete { get; set; }
 }

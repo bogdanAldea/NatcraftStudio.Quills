@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Extensions;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
+using NatcraftStudio.Game.Domain.Campaigns.Validations;
 
 namespace NatcraftStudio.Game.Dal.Configurations;
 
@@ -15,11 +16,11 @@ public class CampaignConfiguration : IEntityTypeConfiguration<Campaign>
         builder.ConfigureEntityId<Campaign, CampaignId>();
 
         builder.Property(campaign => campaign.Title)
-            .HasMaxLength(128)
+            .HasMaxLength(CampaignValidationConstants.Title.MaxLength)
             .IsRequired();
 
         builder.Property(campaign => campaign.Synopsis)
-            .HasMaxLength(500);
+            .HasMaxLength(CampaignValidationConstants.Synopsys.MaxLength);
         
         builder.Property(campaign => campaign.PictureUrl)
             .IsRequired();

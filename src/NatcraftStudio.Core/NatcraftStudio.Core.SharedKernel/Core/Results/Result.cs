@@ -21,6 +21,6 @@ public class Result<T>
     public Error Error { get; }
     public Payload<T> Payload { get; set; }
     
-    public static Result<T> Success(T value) => new Result<T>(new Payload<T>(value));
+    public static Result<T> Success(Payload<T> payload) => new Result<T>(payload);
     public static Result<T> Failure(Error error) => new Result<T>(error);
 }

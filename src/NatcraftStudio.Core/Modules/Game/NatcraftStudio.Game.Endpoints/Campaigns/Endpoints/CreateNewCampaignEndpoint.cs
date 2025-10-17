@@ -6,11 +6,11 @@ using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class CreateNewCampaignEndpoints :  EndpointWithoutRequest<Results<Ok<Guid>, BadRequest<string>>>
+public class CreateNewCampaignEndpoint :  EndpointWithoutRequest<Results<Ok<Guid>, BadRequest<string>>>
 {
     private readonly ICampaignService _service;
 
-    public CreateNewCampaignEndpoints(ICampaignService service)
+    public CreateNewCampaignEndpoint(ICampaignService service)
     {
         _service = service;
     }

@@ -367,6 +367,7 @@ export interface InviteStatusChangeRequest {
 
 export interface SendInviteRequest {
     campaignId: string;
+    memberRoleCode: number;
     invitedPersonEmail: string;
 }
 

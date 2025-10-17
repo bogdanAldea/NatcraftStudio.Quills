@@ -5,16 +5,21 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
+using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
+using NatcraftStudio.Game.Application.__Common.Caching;
 using NatcraftStudio.Game.Application.__Common.Contexts;
+using NatcraftStudio.Game.Application.__Common.Converters;
 using NatcraftStudio.Game.Application.Campaigns;
+using NatcraftStudio.Game.Application.Campaigns.Services;
 using NatcraftStudio.Game.Application.Events;
 using NatcraftStudio.Game.Application.Invites;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Contracts.Invites.Services;
 using NatcraftStudio.Game.Dal.Contexts;
 using NatcraftStudio.Game.Dal.Repositories;
+using NatcraftStudio.Game.Domain.Campaigns.Enums;
 using NatcraftStudio.Game.Domain.Campaigns.Repositories;
 using NatcraftStudio.Game.Domain.Invites.Repositories;
 using NatcraftStudio.Game.Domain.Players.Repositories;
@@ -32,6 +37,7 @@ public static class GameDomainRegistrar
         return services
             .AddDbContext(configuration)
             .AddRepositories()
+            .AddConverters()
             .AddServices()
             .AddFastEndpoints();
     }
@@ -41,6 +47,10 @@ public static class GameDomainRegistrar
         services.AddScoped<ICampaignService, CampaignService>();
         services.AddScoped<IInvitesService, InviteService>();
         services.AddScoped<IEventMapperRegistrar, GameEventMapperRegistrar>();
+        services.AddScoped<
+            BaseProgressCacheService<CampaignCreationStepCode, CampaignProgressModel>,
+            CampaignProgressCacheService
+        >();
         
         return services;
     } 
@@ -53,7 +63,14 @@ public static class GameDomainRegistrar
         services.AddScoped<IStoryRepository, StoryRepository>();
         
         return services;
-    } 
+    }
+
+    private static IServiceCollection AddConverters(this IServiceCollection services)
+    {
+        services.AddScoped<ICampaignConverter, CampaignConverter>();
+        
+        return services;
+    }
     
     private static IServiceCollection AddDbContext(
         this IServiceCollection services,

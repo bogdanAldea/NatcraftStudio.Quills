@@ -2,9 +2,10 @@
 
 public enum EditorCode
 {
-    Input,
+    Text,
     TextArea,
     SingleSelect,
     MultiSelect,
-    RichText
+    RichText,
+    File
 }

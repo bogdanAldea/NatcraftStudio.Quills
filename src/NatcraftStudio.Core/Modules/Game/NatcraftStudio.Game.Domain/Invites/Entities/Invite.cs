@@ -2,6 +2,7 @@
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
+using NatcraftStudio.Game.Domain.Campaigns.Enums;
 using NatcraftStudio.Game.Domain.Invites.BuildModels;
 using NatcraftStudio.Game.Domain.Invites.Enums;
 
@@ -21,7 +22,9 @@ public class Invite : AggregateRoot, IEntity<InviteId>
 
     public CampaignId CampaignId { get; init; }
     
-    public InviteStatusCode StatusCode { get; set; }
+    public InviteStatusCode StatusCode { get; private set; }
+
+    public MemberRoleCode MemberRoleCode { get; private set; }
 
     public string InvitedPersonEmail { get; init; } = null!;
 
@@ -51,7 +54,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
         var currentStatus = 
             InviteStatusCodes.Single(code => code.Value == StatusCode);
         
-        throw new DomainException(
+        throw new DomainValidationException(
             $"Invites can be accepted only when they are pending. " +
             $"Current status: {currentStatus.Name}");
     }
@@ -69,7 +72,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
         var currentStatus = 
             InviteStatusCodes.Single(code => code.Value == StatusCode);
         
-        throw new DomainException(
+        throw new DomainValidationException(
             $"Invites can be declined only when they are pending." +
             $" Current status: {currentStatus.Name}");
     }
@@ -87,7 +90,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
         var currentStatus = 
             InviteStatusCodes.Single(code => code.Value == StatusCode);
         
-        throw new DomainException(
+        throw new DomainValidationException(
             $"Invites can be retracted only when they are pending. " +
             $"Current status: {currentStatus.Name}");
     }
@@ -105,7 +108,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
         var currentStatus = 
             InviteStatusCodes.Single(code => code.Value == StatusCode);
         
-        throw new DomainException(
+        throw new DomainValidationException(
             $"Invites can be retracted only when they are declined or retracted. " +
             $"Current status: {currentStatus.Name}");
     }

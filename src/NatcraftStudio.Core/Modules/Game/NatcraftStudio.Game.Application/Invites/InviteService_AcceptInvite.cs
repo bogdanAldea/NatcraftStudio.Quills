@@ -37,9 +37,10 @@ public partial class InviteService
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await _unitOfWork.CommitTransactionAsync(cancellationToken);
             
-            return Result<Guid>.Success(invite.Id.Value);
+            return Result<Guid>.Success(Payload<Guid>.Create(
+                invite.Id.Value, "Invite Accepted Successfully"));
         }
-        catch (DomainException exception)
+        catch (DomainValidationException exception)
         {
             await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));

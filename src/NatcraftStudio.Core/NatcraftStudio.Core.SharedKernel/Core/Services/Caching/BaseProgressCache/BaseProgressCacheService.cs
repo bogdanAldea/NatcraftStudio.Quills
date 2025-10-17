@@ -8,7 +8,7 @@ public abstract class BaseProgressCacheService<TStepCode, TModel> where TModel :
 {
     private readonly IJsonMapperService _jsonMapperService;
     private readonly ICacheService _cache;
-    private readonly string _userLoginId;
+    private readonly IUserSessionService _userSessionService;
     private readonly int _sessionExpirationHours = 2;
 
     protected BaseProgressCacheService(
@@ -18,7 +18,7 @@ public abstract class BaseProgressCacheService<TStepCode, TModel> where TModel :
     {
         _jsonMapperService = jsonMapperService;
         _cache = cache;
-        _userLoginId = uSerSessionService.GetLogInIdentity();
+        _userSessionService = uSerSessionService;
     }
 
     protected abstract CachingResourceCode ResourceCode { get; }
@@ -31,6 +31,7 @@ public abstract class BaseProgressCacheService<TStepCode, TModel> where TModel :
     public async Task<TModel?> GetAsync()
     {
         var key = GetSessionKey();
+        Console.WriteLine($"Key at Get: {key}");
         var progress = await _cache.GetStringAsync(key);
         
         return string.IsNullOrEmpty(progress) ? null : 
@@ -41,7 +42,7 @@ public abstract class BaseProgressCacheService<TStepCode, TModel> where TModel :
     {
         var serializedProgress = _jsonMapperService.Serialize(progress);
         var key = GetSessionKey();
-        
+        Console.WriteLine($"Key at Set: {key}");
         await _cache.SetStringAsync(key, serializedProgress, TimeSpan.FromHours(_sessionExpirationHours));
         return progress;
     }
@@ -54,6 +55,7 @@ public abstract class BaseProgressCacheService<TStepCode, TModel> where TModel :
 
     private string GetSessionKey()
     {
-        return $"session:{_userLoginId}:{ResourceCode}";
+        var login = _userSessionService.GetLogInIdentity();
+        return $"session:{login}:{ResourceCode}";
     }
 }

@@ -13,11 +13,11 @@ namespace NatcraftStudio.Game.Application.Invites;
 
 public partial class InviteService : IInvitesService
 {
-    protected readonly IInviteRepository _inviteRepository;
+    private readonly IInviteRepository _inviteRepository;
     private readonly IPlayerRepository _playerRepository;
-    protected readonly UnitOfWork<IGameDbContext> _unitOfWork;
-    protected readonly IGameDbContext _context;
-    protected readonly IUserSessionService _userSessionService;
+    private readonly UnitOfWork<IGameDbContext> _unitOfWork;
+    private readonly IGameDbContext _context;
+    private readonly IUserSessionService _userSessionService;
 
     public InviteService(
         IInviteRepository inviteRepository, 

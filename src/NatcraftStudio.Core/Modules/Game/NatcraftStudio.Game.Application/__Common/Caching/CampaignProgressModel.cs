@@ -13,9 +13,11 @@ public record CampaignProgressModel : BaseProgressModel<CampaignCreationStepCode
     
     public BlobResult? Picture { get; set; }
 
-    public List<string> Tags { get; set; } = new();
+    public IReadOnlyCollection<string> Tags { get; set; }
     
     public EnumVerbose<ModeCode>? Mode { get; set; }
     
     public EnumVerbose<PublicationCode>? Publication { get; set; }
+
+    public EnumVerbose<MemberRoleCode> MemberRoleCode { get; set; }
 }

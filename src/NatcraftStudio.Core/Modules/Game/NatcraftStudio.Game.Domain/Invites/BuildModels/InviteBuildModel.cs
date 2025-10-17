@@ -1,10 +1,13 @@
 ﻿using NatcraftStudio.Game.Domain.__Common.Identifiers;
+using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
 namespace NatcraftStudio.Game.Domain.Invites.BuildModels;
 
 public record InviteBuildModel
 {
-    public required CampaignId CampaignId { get; set; }
+    public required CampaignId CampaignId { get; init; }
+
+    public required MemberRoleCode MemberRoleCode { get; init; }
     
-    public required string InvitedPersonEmail { get; set; }
+    public required string InvitedPersonEmail { get; init; }
 }

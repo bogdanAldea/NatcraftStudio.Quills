@@ -7,8 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="Campaigns\Requests\" />
-      <Folder Include="Campaigns\Responses\" />
       <Folder Include="Invites\Responses\" />
     </ItemGroup>
 

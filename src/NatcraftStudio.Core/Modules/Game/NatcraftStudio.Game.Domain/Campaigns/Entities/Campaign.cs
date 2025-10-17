@@ -16,7 +16,6 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
     [
         new VerboseRequired<CampaignCreationStepCode>() { Name = "Profile", Value = CampaignCreationStepCode.Profile, IsRequired = true },
         new VerboseRequired<CampaignCreationStepCode>() { Name = "Picture", Value = CampaignCreationStepCode.Picture, IsRequired = true },
-        new VerboseRequired<CampaignCreationStepCode>() { Name = "Settings", Value = CampaignCreationStepCode.Settings, IsRequired = true },
         new VerboseRequired<CampaignCreationStepCode>() { Name = "None", Value = CampaignCreationStepCode.None, IsRequired = true },
     ];
 
@@ -90,16 +89,18 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         return this;
     }
 
-    public Member AddGameMasterMemberAsync(string emailAddress, UserIdentityId userIdentityId)
+    public Member AddGameMasterMemberAsync(string emailAddress, MemberRoleCode memberRoleCode, UserIdentityId userIdentityId)
     {
-        var hasGameMasterWithEmailAddress = _members.Any(member => 
-            member.EmailAddress == emailAddress 
-            && member.Role == MemberRoleCode.GameMaster);
+        if (string.IsNullOrWhiteSpace(emailAddress))
+            throw new DomainValidationException("Email address is required.");
         
-        if (hasGameMasterWithEmailAddress)
-            throw new DomainException($"A member with the email address '{emailAddress}' already exists.");
+        if (_members.Any(m => string.Equals(m.EmailAddress, emailAddress, StringComparison.OrdinalIgnoreCase)))
+            throw new DomainValidationException($"A member with the email address '{emailAddress}' already exists in this campaign.");
         
-        var gameMasterMember = Member.CreateGameMasterMember(Id, userIdentityId, emailAddress);
+        if (memberRoleCode == MemberRoleCode.GameMaster && _members.Any(member => member.Role == MemberRoleCode.GameMaster))
+            throw new DomainValidationException("This campaign already has a Game Master.");
+        
+        var gameMasterMember = Member.CreateGameMasterMember(Id, userIdentityId, memberRoleCode, emailAddress);
         
         _members.Add(gameMasterMember);
         
@@ -108,17 +109,16 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
     
     public Member AddPlayerMemberAsync(string emailAddress, UserIdentityId userIdentityId)
     {
-        var hasPlayerWithEmailAddress = _members.Any(member => 
-            member.EmailAddress == emailAddress && 
-            member.Role == MemberRoleCode.Player);
+        if (string.IsNullOrWhiteSpace(emailAddress))
+            throw new DomainValidationException("Email address is required.");
         
-        if (hasPlayerWithEmailAddress)
-            throw new DomainException($"A member with the email address '{emailAddress}' already exists.");
+        if (_members.Any(m => string.Equals(m.EmailAddress, emailAddress, StringComparison.OrdinalIgnoreCase)))
+            throw new DomainValidationException($"A member with the email address '{emailAddress}' already exists in this campaign.");
        
-        var gameMasterMember = Member.CreatePlayerMember(Id, userIdentityId, emailAddress);
+        var playerMember = Member.CreatePlayerMember(Id, userIdentityId, emailAddress);
         
-        _members.Add(gameMasterMember);
+        _members.Add(playerMember);
         
-        return gameMasterMember;
+        return playerMember;
     }
 }

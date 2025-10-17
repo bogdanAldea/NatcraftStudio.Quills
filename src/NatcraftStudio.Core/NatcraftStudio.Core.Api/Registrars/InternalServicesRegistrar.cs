@@ -6,6 +6,8 @@ using NatcraftStudio.Core.Infrastructure.Context;
 using NatcraftStudio.Core.Infrastructure.Outbox;
 using NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
+using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Abstractions;
+using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Service;
 using NatcraftStudio.Core.SharedKernel.Core.Services.JsonMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
@@ -29,6 +31,7 @@ public static class InternalServicesRegistrar
         builder.Services.AddScoped<IInfrastructureDbContext, InfrastructureDbContext>();
         builder.Services.AddScoped<IUserSessionService, UserSessionService>();
         builder.Services.AddTransient<IJsonMapperService, JsonMapperService>();
+        builder.Services.AddScoped<IImageStorageService, StaticImageStorageService>();
         builder.Services.AddScoped<IOutboxReader, OutboxReader>();
         builder.Services.AddScoped<IOutboxWriter, OutboxWriter>();
         builder.Services.AddScoped<EventMessageMapper>();

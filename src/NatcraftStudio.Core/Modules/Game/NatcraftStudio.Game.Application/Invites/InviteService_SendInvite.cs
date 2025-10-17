@@ -2,6 +2,7 @@
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Invites.Requests;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
+using NatcraftStudio.Game.Domain.Campaigns.Enums;
 using NatcraftStudio.Game.Domain.Invites.BuildModels;
 using NatcraftStudio.Game.Domain.Invites.Entities;
 
@@ -16,6 +17,7 @@ public partial class InviteService
             var model = new InviteBuildModel
             { 
                 CampaignId = new CampaignId(request.CampaignId), 
+                MemberRoleCode = (MemberRoleCode)request.MemberRoleCode,
                 InvitedPersonEmail = request.InvitedPersonEmail 
             };
             
@@ -24,9 +26,10 @@ public partial class InviteService
             _inviteRepository.CreateInvite(invite);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             
-            return Result<Guid>.Success(invite.Id.Value);
+            return Result<Guid>.Success(Payload<Guid>.Create(
+                invite.Id.Value, "Invite Sent Successfully"));
         }
-        catch (DomainException exception)
+        catch (DomainValidationException exception)
         {
             return Result<Guid>.Failure(
                 Error.ValidationError(exception.Message, exception));

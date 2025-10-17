@@ -1,7 +1,7 @@
 ﻿using MassTransit;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
-using NatcraftStudio.Game.Application.Events;
+using NatcraftStudio.Game.Contracts.Campaigns.Messages;
 
 namespace NatcraftStudio.Core.Infrastructure.Consumers;
 
@@ -21,6 +21,6 @@ public class CampaignCreatedConsumer : IConsumer<CampaignCreatedEventMessage>
             CampaignId = context.Message.CampaignId,
         };
 
-        await _libraryService.CreateLibrary(request, CancellationToken.None);
+        await _libraryService.CreateDefaultLibrary(request, CancellationToken.None);
     }
 }

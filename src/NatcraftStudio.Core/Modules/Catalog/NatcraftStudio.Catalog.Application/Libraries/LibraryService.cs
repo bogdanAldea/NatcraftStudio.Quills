@@ -2,6 +2,8 @@
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
 using NatcraftStudio.Catalog.Domain.__Common;
+using NatcraftStudio.Catalog.Domain.Definitions.Entities;
+using NatcraftStudio.Catalog.Domain.Definitions.Repositories;
 using NatcraftStudio.Catalog.Domain.Libraries.BuildModels;
 using NatcraftStudio.Catalog.Domain.Libraries.Entities;
 using NatcraftStudio.Catalog.Domain.Libraries.Enums;
@@ -15,37 +17,39 @@ namespace NatcraftStudio.Catalog.Application.Libraries;
 public class LibraryService : ILibraryService
 {
     private readonly ILibraryRepository _libraryRepository;
+    private readonly IAssetDefinitionRepository _assetDefinitionRepository;
+    private readonly IPropertyDefinitionRepository _propertyDefinitionRepository;
     private readonly UnitOfWork<ICatalogDbContext> _unitOfWork;
 
-    public LibraryService(ILibraryRepository libraryRepository, UnitOfWork<ICatalogDbContext> unitOfWork)
+    public LibraryService(
+        ILibraryRepository libraryRepository, 
+        UnitOfWork<ICatalogDbContext> unitOfWork, 
+        IPropertyDefinitionRepository propertyDefinitionRepository, 
+        IAssetDefinitionRepository assetDefinitionRepository)
     {
         _libraryRepository = libraryRepository;
         _unitOfWork = unitOfWork;
+        _propertyDefinitionRepository = propertyDefinitionRepository;
+        _assetDefinitionRepository = assetDefinitionRepository;
     }
 
-    public async Task<Result<Guid>> CreateLibrary(NewLibraryRequest request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> CreateDefaultLibrary(NewLibraryRequest request, CancellationToken cancellationToken)
     {
         await _unitOfWork.BeginTransactionAsync(cancellationToken);
         
         try
         {
-            var model = new LibraryBuildModel
-            {
-                CampaignId = new CampaignId(request.CampaignId),
-                Name = request.Name,
-                PublicationCode = (PublicationCode)request.PublicationCode,
-                PrivacyCode = (PrivacyCode)request.PrivacyCode,
-            };
-
-            var library = Library.Create(model);
-            var created = _libraryRepository.CreateLibrary(library);
+            var createdLibrary = CreateLibrary(request);
+            var assetDefinitions = CreateAssetDefinitions(new CampaignId(request.CampaignId));
+            CreatePropertyDefinitions(assetDefinitions);
             
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await _unitOfWork.CommitTransactionAsync(cancellationToken);
             
-            return Result<Guid>.Success(created.Id.Value);
+            return Result<Guid>.Success(Payload<Guid>.Create(
+                createdLibrary.Id.Value, "Library created successfully"));
         }
-        catch (DomainException exception)
+        catch (DomainValidationException exception)
         {
             await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));
@@ -56,7 +60,43 @@ public class LibraryService : ILibraryService
             await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.InternalServerError(exception.Message, exception));
         }
+    }
+
+    private Library CreateLibrary(NewLibraryRequest request)
+    {
+        var model = new LibraryBuildModel
+        {
+            CampaignId = new CampaignId(request.CampaignId),
+            Name = request.Name,
+            PublicationCode = (PublicationCode)request.PublicationCode,
+            PrivacyCode = (PrivacyCode)request.PrivacyCode,
+        };
         
+        var library = Library.Create(model);
+        return _libraryRepository.CreateLibrary(library);
+    }
+
+    private IReadOnlyCollection<AssetDefinition> CreateAssetDefinitions(CampaignId campaignId)
+    {
+        var assetDefinitions = AssetDefinition.CreateDefinitions(campaignId);
+        _assetDefinitionRepository.CreateAssetDefinitions(assetDefinitions);
         
+        return assetDefinitions;
+    }
+
+    private void CreatePropertyDefinitions(
+        IReadOnlyCollection<AssetDefinition> assetDefinitions)
+    {
+        var assetDefinitionProperties = new List<PropertyDefinition>();
+
+        foreach (var assetDefinition in assetDefinitions)
+        {
+            var properties =
+                PropertyDefinition.CreateDefaultPropertyDefinitionsForAssetDefinition(assetDefinition.Id);
+                
+            assetDefinitionProperties.AddRange(properties);
+        }
+            
+        _propertyDefinitionRepository.CreatePropertyDefinitions(assetDefinitionProperties);
     }
 }

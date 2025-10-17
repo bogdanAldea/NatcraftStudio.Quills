@@ -33,7 +33,7 @@ public class Player : AggregateRoot, IEntity<PlayerId>
     public void AddCharacter(Character newCharacter)
     {
         if (_characters.Any(character => character.IsActive))
-            throw new DomainException("There is already an active player. You cannot add any characters yet.");
+            throw new DomainValidationException("There is already an active player. You cannot add any characters yet.");
         
         _characters.Add(newCharacter);
     }
