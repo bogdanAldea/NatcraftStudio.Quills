@@ -12,7 +12,7 @@ public abstract class BaseValidator<TEntity> : AbstractValidator<TEntity>
         RuleLevelCascadeMode  = CascadeMode.Stop;
     }
     
-    public async Task ValidateDomainModelAsync(TEntity entity, CancellationToken cancellationToken = default)
+    public async Task ValidateModelAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
         if (entity is null)
             throw new DomainValidationException($"{typeof(TEntity).Name} instance is null.");

@@ -22,7 +22,7 @@ public class ChangeCampaignActivityEndpoint
     {
         var campaignId = GetCampaignIdFromRoute();
 
-        var result = await _service.ChangeCampaignActivityAsync(campaignId, req.Activity, ct);
+        var result = await _service.ChangeCampaignActivityAsync(campaignId, req, ct);
         
         if (result.IsSuccess)
         {

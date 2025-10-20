@@ -26,7 +26,7 @@ public interface ICampaignService
     
     Task<Result<Guid>> ChangeCampaignActivityAsync(
         Guid campaignId,
-        IntVerbose activity,
+        CampaignActivityChangeRequest request,
         CancellationToken cancellationToken);
 
     Task<Result<bool>> DeleteCampaignAsync(
@@ -47,7 +47,7 @@ public interface ICampaignService
     
     Task<Result<Guid>> SendInviteAsync(
         Guid campaignId,
-        SendInviteRequest request, 
+        InviteSendRequest request, 
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> AcceptInviteAsync(

@@ -1,6 +1,7 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
+using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
 
@@ -9,10 +10,13 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 public partial class CampaignService
 {
     public async Task<Result<Guid>> ChangeCampaignActivityAsync(
-        Guid campaignId, 
-        IntVerbose activity, 
+        Guid campaignId,
+        CampaignActivityChangeRequest request,
         CancellationToken cancellationToken)
     {
+        await _aggregateValidator.CampaignActivityChangeRequestValidator
+            .ValidateModelAsync(request, cancellationToken);
+        
         try
         {
             Campaign? campaign = await GetCampaignById(campaignId, cancellationToken);
@@ -20,7 +24,7 @@ public partial class CampaignService
             if (campaign == null)
                 return HandleCampaignNotFoundFailure(new CampaignId(campaignId));
 
-            var convertedActivity = _campaignConverter.FromActivity(activity);
+            var convertedActivity = _campaignConverter.FromActivity(request.Activity);
 
             campaign.ChangeActivityStatus(convertedActivity);
 

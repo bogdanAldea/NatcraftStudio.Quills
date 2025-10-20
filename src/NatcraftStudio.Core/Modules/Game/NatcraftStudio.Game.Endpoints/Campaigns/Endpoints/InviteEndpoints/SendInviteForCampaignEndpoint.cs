@@ -8,7 +8,7 @@ using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
 public class SendInviteForCampaignEndpoint : 
-    BaseCampaignEndpointsWithRequest<SendInviteRequest, Guid>
+    BaseCampaignEndpointsWithRequest<InviteSendRequest, Guid>
 {
     public SendInviteForCampaignEndpoint(ICampaignService service) : base(service)
     { }
@@ -18,7 +18,7 @@ public class SendInviteForCampaignEndpoint :
         Post("{campaignId}/invites/send-invite");
     }
 
-    public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(SendInviteRequest req, CancellationToken ct)
+    public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(InviteSendRequest req, CancellationToken ct)
     {
         var campaignId = GetCampaignIdFromRoute();
         

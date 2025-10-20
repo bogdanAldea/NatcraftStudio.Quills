@@ -8,6 +8,7 @@ using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Game.Application.__Common.Caching;
 using NatcraftStudio.Game.Application.__Common.Contexts;
 using NatcraftStudio.Game.Application.__Common.Converters;
+using NatcraftStudio.Game.Application.Campaigns.Validators;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
@@ -27,6 +28,7 @@ public partial class CampaignService : ICampaignService
     private readonly IUserSessionService _userSessionService;
     private readonly BaseProgressCacheService<CampaignCreationStepCode, CampaignProgressModel> _progressCacheService;
     private readonly ICampaignConverter _campaignConverter;
+    private readonly CampaignAggregateValidator _aggregateValidator;
     private readonly IFileStorageService _fileStorageService;
 
     public CampaignService(
@@ -37,6 +39,7 @@ public partial class CampaignService : ICampaignService
         IUserSessionService userSessionService, 
         BaseProgressCacheService<CampaignCreationStepCode, CampaignProgressModel> progressCacheService, 
         ICampaignConverter campaignConverter, 
+        CampaignAggregateValidator aggregateValidator,
         IFileStorageService fileStorageService)
     {
         _campaignRepository = campaignRepository;
@@ -46,6 +49,7 @@ public partial class CampaignService : ICampaignService
         _userSessionService = userSessionService;
         _progressCacheService = progressCacheService;
         _campaignConverter = campaignConverter;
+        _aggregateValidator = aggregateValidator;
         _fileStorageService = fileStorageService;
     }
     

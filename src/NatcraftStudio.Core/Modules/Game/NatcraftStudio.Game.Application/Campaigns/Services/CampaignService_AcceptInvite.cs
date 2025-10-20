@@ -18,6 +18,9 @@ public partial class CampaignService
     {
         await _unitOfWork.BeginTransactionAsync(cancellationToken);
         
+        await _aggregateValidator.InviteStatusChangeRequestValidator
+            .ValidateModelAsync(request, cancellationToken);
+        
         try
         {
             var campaignId = new CampaignId(request.CampaignId);
