@@ -25,7 +25,7 @@ public partial class CampaignService : ICampaignService
     private readonly IUserSessionService _userSessionService;
     private readonly BaseProgressCacheService<CampaignCreationStepCode, CampaignProgressModel> _progressCacheService;
     private readonly ICampaignConverter _campaignConverter;
-    private readonly IImageStorageService _imageStorageService;
+    private readonly IFileStorageService _fileStorageService;
 
     public CampaignService(
         ICampaignRepository campaignRepository,
@@ -35,7 +35,7 @@ public partial class CampaignService : ICampaignService
         IUserSessionService userSessionService, 
         BaseProgressCacheService<CampaignCreationStepCode, CampaignProgressModel> progressCacheService, 
         ICampaignConverter campaignConverter, 
-        IImageStorageService imageStorageService)
+        IFileStorageService fileStorageService)
     {
         _campaignRepository = campaignRepository;
         _playerRepository = playerRepository;
@@ -44,7 +44,7 @@ public partial class CampaignService : ICampaignService
         _userSessionService = userSessionService;
         _progressCacheService = progressCacheService;
         _campaignConverter = campaignConverter;
-        _imageStorageService = imageStorageService;
+        _fileStorageService = fileStorageService;
     }
     
     private async Task<CampaignProgressModel?> GetProgressModel()
@@ -87,26 +87,8 @@ public partial class CampaignService : ICampaignService
             .Select(step => _campaignConverter.FromStepDomain(step))
             .ToList();
         
-        var progress = new CampaignProgressModel
-        {
-            SessionId = string.Empty,
-            ValidatingStep = CampaignCreationStepCode.None,
-            NextStep = CampaignCreationStepCode.None,
-            CompletedSteps = Campaign.CreationStepCodes.Select(x => x.Value).ToList(),
-            RequiredSteps = requiredSteps,
-            IsComplete = true,
-            Title = "Lord of the Rings",
-            Picture = new BlobResult
-            {
-                ContentType = "image/jpeg",
-                Path = "urlPath",
-                SizeBytes = 100,
-                Url = "url"
-            },
-            Mode = Campaign.ModeCodes[0],
-            Publication = Campaign.PublicationCodes[1]
-        };
-        
-        return await Task.FromResult(progress);
+        var progress = await _progressCacheService.GetAsync();
+
+        return progress;
     }
 }

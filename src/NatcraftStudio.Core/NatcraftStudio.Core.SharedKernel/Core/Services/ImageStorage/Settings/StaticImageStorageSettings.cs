@@ -2,6 +2,6 @@
 
 public class StaticImageStorageSettings
 {
-    public string FolderPath { get; set; }
-    public string Location { get; set; }
+    public string RootPath { get; set; } = "wwwroot/uploads"; 
+    public string BaseUrl { get; set; } = "/uploads";
 }

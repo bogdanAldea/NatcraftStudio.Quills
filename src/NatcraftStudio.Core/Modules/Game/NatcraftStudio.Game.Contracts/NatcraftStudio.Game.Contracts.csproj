@@ -14,4 +14,8 @@
       <ProjectReference Include="..\..\..\NatcraftStudio.Core.SharedKernel\NatcraftStudio.Core.SharedKernel.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="FastEndpoints.Attributes" Version="7.0.1" />
+    </ItemGroup>
+
 </Project>

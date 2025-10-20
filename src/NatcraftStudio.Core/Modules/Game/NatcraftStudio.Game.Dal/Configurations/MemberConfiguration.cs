@@ -24,7 +24,7 @@ public class MemberConfiguration : IEntityTypeConfiguration<Member>
             .HasConversion(id => id.Value, id => new UserIdentityId(id))
             .IsRequired();
 
-        builder.HasIndex(member => member.EmailAddress)
+        builder.HasIndex(member => new {member.CampaignId, member.EmailAddress})
             .IsUnique();
     }
 }

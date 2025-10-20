@@ -16,6 +16,11 @@ public interface ICampaignService
         CancellationToken cancellationToken);
 
     Task<Result<Guid>> EditCampaign(
+        Guid campaignId,
+        CancellationToken cancellationToken);
+    
+    Task<Result<PagedCampaignResponse>> GetCampaignsForUser(
+        PagedGetCampaignRequest request, 
         CancellationToken cancellationToken);
 
     Task<Result<CampaignCacheResponse>> CacheCampaignProfile(

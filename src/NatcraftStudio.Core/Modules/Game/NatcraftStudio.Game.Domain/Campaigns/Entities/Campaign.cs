@@ -37,6 +37,7 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         new EnumVerbose<ActivityCode>() { Name = "In Progress", Value = ActivityCode.InProgress },
         new EnumVerbose<ActivityCode>() { Name = "Completed", Value = ActivityCode.Completed },
         new EnumVerbose<ActivityCode>() { Name = "Cancelled", Value = ActivityCode.Cancelled },
+        new EnumVerbose<ActivityCode>() { Name = "Deleted", Value = ActivityCode.Deleted },
     ];
 
     public CampaignId Id { get; init; }
@@ -65,7 +66,7 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
             Synopsis = model.Synopsis,
             Mode = model.Mode,
             Publication = model.Publication,
-            Activity = ActivityCode.InProgress
+            Activity = ActivityCode.InProgress,
         };
         
         newCampaign.AddDomainEvent(new CampaignCreatedEvent
@@ -80,6 +81,9 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
 
     public Campaign Update(CampaignBuildModel model)
     {
+        if (Publication == PublicationCode.ToPublished && model.Publication == PublicationCode.ToDraft)
+            throw new DomainValidationException("A campaign that has already been published cannot be changed to Draft.");
+        
         PictureUrl = model.PictureUrl;
         Title = model.Title;
         Synopsis = model.Synopsis;
@@ -91,9 +95,6 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
 
     public Member AddGameMasterMemberAsync(string emailAddress, MemberRoleCode memberRoleCode, UserIdentityId userIdentityId)
     {
-        if (string.IsNullOrWhiteSpace(emailAddress))
-            throw new DomainValidationException("Email address is required.");
-        
         if (_members.Any(m => string.Equals(m.EmailAddress, emailAddress, StringComparison.OrdinalIgnoreCase)))
             throw new DomainValidationException($"A member with the email address '{emailAddress}' already exists in this campaign.");
         

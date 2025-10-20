@@ -34,6 +34,8 @@ public partial class CampaignService
             
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await _unitOfWork.CommitTransactionAsync(cancellationToken);
+
+            await _progressCacheService.ClearAsync();
             
             return Result<Guid>.Success(Payload<Guid>.Create(
                 campaign.Id.Value, "Campaign Created Successfully"));

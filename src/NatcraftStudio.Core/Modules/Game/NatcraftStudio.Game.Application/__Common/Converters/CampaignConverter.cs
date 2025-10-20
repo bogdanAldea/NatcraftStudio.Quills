@@ -1,13 +1,14 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 using NatcraftStudio.Game.Application.__Common.Caching;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
+using NatcraftStudio.Game.Domain.Campaigns.Entities;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
 namespace NatcraftStudio.Game.Application.__Common.Converters;
 
 public class CampaignConverter : ICampaignConverter
 {
-    public IVerbose<int> FromPublicationDomain(IVerbose<PublicationCode> publication)
+    public IntVerbose FromPublicationDomain(IVerbose<PublicationCode> publication)
     {
         return new IntVerbose
         {
@@ -17,6 +18,15 @@ public class CampaignConverter : ICampaignConverter
     }
 
     public IntVerbose FromModeDomain(IVerbose<ModeCode> mode)
+    {
+        return new IntVerbose
+        {
+            Name = mode.Name,
+            Value = (int)mode.Value
+        };
+    }
+    
+    public IntVerbose FromMemberRoleDomain(IVerbose<MemberRoleCode> mode)
     {
         return new IntVerbose
         {
@@ -40,6 +50,15 @@ public class CampaignConverter : ICampaignConverter
         {
             Name = publication.Name,
             Value = (PublicationCode)publication.Value
+        };
+    }
+
+    public EnumVerbose<MemberRoleCode> FromMemberRole(IVerbose<int> memberRole)
+    {
+        return new EnumVerbose<MemberRoleCode>
+        {
+            Name = memberRole.Name,
+            Value = (MemberRoleCode)memberRole.Value
         };
     }
 
@@ -68,6 +87,25 @@ public class CampaignConverter : ICampaignConverter
             Tags = model.Tags,
             Mode = model.Mode is not null ? FromModeDomain(model.Mode) : null,
             Publication = model.Publication is not null ? FromPublicationDomain(model.Publication) : null,
+            MemberRole = model.MemberRoleCode is not null ? FromMemberRoleDomain(model.MemberRoleCode) : null,
+        };
+    }
+
+    public CampaignResponse From(Campaign campaign)
+    {
+        var publication = Campaign.PublicationCodes
+            .Single(code => code.Value == campaign.Publication);
+        
+        var mode = Campaign.ModeCodes
+            .Single(code => code.Value == campaign.Mode);
+
+        return new CampaignResponse
+        {
+            Id = campaign.Id.Value,
+            Title = campaign.Title,
+            Synopsis = campaign.Synopsis!,
+            Publication = FromPublicationDomain(publication),
+            Mode = FromModeDomain(mode),
         };
     }
 }

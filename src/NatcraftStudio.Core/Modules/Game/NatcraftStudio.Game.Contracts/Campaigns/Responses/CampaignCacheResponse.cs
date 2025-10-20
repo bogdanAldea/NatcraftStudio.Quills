@@ -26,6 +26,8 @@ public record CampaignCacheResponse
     public IVerbose<int>? Mode { get; set; }
     
     public IVerbose<int>? Publication { get; set; }
+    
+    public IVerbose<int>? MemberRole { get; set; }
 
     public IReadOnlyCollection<string> Tags { get; set; } = new List<string>();
 }

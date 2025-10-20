@@ -32,5 +32,6 @@ public partial class CampaignService
         progress.Mode = _campaignConverter.FromMode(request.Mode);
         progress.Publication = _campaignConverter.FromPublication(request.Publication);
         progress.NextStep = CampaignCreationStepCode.Picture;
+        progress.MemberRoleCode = _campaignConverter.FromMemberRole(request.MemberRoleCode);
     }
 }

@@ -171,6 +171,48 @@
             "description": "Forbidden"
           }
         }
+      },
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "EditCampaignEndpoint",
+        "parameters": [
+          {
+            "name": "pagedRequest",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PagedRequest"
+                }
+              ]
+            },
+            "example": {
+              "pageSize": 0,
+              "currentPage": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedCampaignResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
       }
     },
     "/campaigns/start-session": {
@@ -258,6 +300,14 @@
             ]
           },
           "publication": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/IVerboseOfInt32"
+              }
+            ]
+          },
+          "memberRole": {
             "nullable": true,
             "oneOf": [
               {
@@ -385,6 +435,9 @@
               "publication": {
                 "$ref": "#/components/schemas/IntVerbose"
               },
+              "memberRoleCode": {
+                "$ref": "#/components/schemas/IntVerbose"
+              },
               "themes": {
                 "type": "array",
                 "items": {
@@ -409,6 +462,85 @@
           },
           "message": {
             "type": "string"
+          }
+        }
+      },
+      "PagedCampaignResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PagedResultOfCampaignResponse"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PagedResultOfCampaignResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "totalResultCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPagesCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampaignResponse"
+            }
+          }
+        }
+      },
+      "CampaignResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "guid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "synopsis": {
+            "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/IntVerbose"
+          },
+          "publication": {
+            "$ref": "#/components/schemas/IntVerbose"
+          }
+        }
+      },
+      "PagedGetCampaignRequest": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "PagedRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       }

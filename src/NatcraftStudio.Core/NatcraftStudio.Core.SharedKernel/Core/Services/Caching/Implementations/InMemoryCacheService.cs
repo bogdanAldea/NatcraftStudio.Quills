@@ -10,6 +10,7 @@ public class InMemoryCacheService : ICacheService
     public InMemoryCacheService(IMemoryCache cache)
     {
         _cache = cache;
+        Console.WriteLine($"[Cache Ctor] pid={Environment.ProcessId} cacheHash={_cache.GetHashCode()} svcHash={GetHashCode()}");
     }
 
     public Task<string?> GetStringAsync(string key)
@@ -23,13 +24,16 @@ public class InMemoryCacheService : ICacheService
 
     public Task SetStringAsync(string key, string value, TimeSpan? expiration = null)
     {
+        var ttl = expiration ?? TimeSpan.FromHours(2);
         _cache.Set(key, value, expiration ?? TimeSpan.FromHours(2));
+        Console.WriteLine($"[Cache SET] pid={Environment.ProcessId} key='{key}' ttl={ttl} cacheHash={_cache.GetHashCode()} svcHash={GetHashCode()}");
         return Task.CompletedTask;
     }
 
     public Task RemoveAsync(string key)
     {
         _cache.Remove(key);
+        Console.WriteLine($"[Cache DEL] pid={Environment.ProcessId} key='{key}' cacheHash={_cache.GetHashCode()} svcHash={GetHashCode()}");
         return Task.CompletedTask;
     }
 }

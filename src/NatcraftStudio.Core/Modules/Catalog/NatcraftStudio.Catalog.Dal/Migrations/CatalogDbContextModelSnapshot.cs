@@ -91,8 +91,12 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("DefinedById")
+                    b.Property<Guid>("AssetDefinitionId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("DefinedById")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("EditorCode")
                         .HasColumnType("int");
@@ -169,6 +173,10 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Error")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MessageType")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("OccuredOnDate")

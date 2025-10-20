@@ -31,7 +31,7 @@ public static class InternalServicesRegistrar
         builder.Services.AddScoped<IInfrastructureDbContext, InfrastructureDbContext>();
         builder.Services.AddScoped<IUserSessionService, UserSessionService>();
         builder.Services.AddTransient<IJsonMapperService, JsonMapperService>();
-        builder.Services.AddScoped<IImageStorageService, StaticImageStorageService>();
+        builder.Services.AddScoped<IFileStorageService, StaticFileStorageService>();
         builder.Services.AddScoped<IOutboxReader, OutboxReader>();
         builder.Services.AddScoped<IOutboxWriter, OutboxWriter>();
         builder.Services.AddScoped<EventMessageMapper>();

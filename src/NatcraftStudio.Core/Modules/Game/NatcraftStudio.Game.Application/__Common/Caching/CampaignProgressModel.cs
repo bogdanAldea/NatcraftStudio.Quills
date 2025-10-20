@@ -19,5 +19,5 @@ public record CampaignProgressModel : BaseProgressModel<CampaignCreationStepCode
     
     public EnumVerbose<PublicationCode>? Publication { get; set; }
 
-    public EnumVerbose<MemberRoleCode> MemberRoleCode { get; set; }
+    public EnumVerbose<MemberRoleCode>? MemberRoleCode { get; set; }
 }

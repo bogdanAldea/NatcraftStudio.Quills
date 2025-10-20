@@ -32,6 +32,10 @@ namespace NatcraftStudio.Game.Dal.Migrations
                     b.Property<string>("Error")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("MessageType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("OccuredOnDate")
                         .HasColumnType("datetime2");
 
@@ -72,13 +76,13 @@ namespace NatcraftStudio.Game.Dal.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Synopsis")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(128)
-                        .HasColumnType("nvarchar(128)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
 
@@ -106,9 +110,7 @@ namespace NatcraftStudio.Game.Dal.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CampaignId");
-
-                    b.HasIndex("EmailAddress")
+                    b.HasIndex("CampaignId", "EmailAddress")
                         .IsUnique();
 
                     b.ToTable("Members", "GameDomain");
@@ -125,6 +127,9 @@ namespace NatcraftStudio.Game.Dal.Migrations
                     b.Property<string>("InvitedPersonEmail")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("MemberRoleCode")
+                        .HasColumnType("int");
 
                     b.Property<int>("StatusCode")
                         .HasColumnType("int");

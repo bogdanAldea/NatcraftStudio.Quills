@@ -341,6 +341,68 @@ export class CampaignApiClient {
     /**
      * @return Success
      */
+    editCampaignEndpoint(pagedRequest: PagedRequest): Observable<PagedCampaignResponse> {
+        let url_ = this.baseUrl + "/campaigns/new-campaign?";
+        if (pagedRequest === undefined || pagedRequest === null)
+            throw new globalThis.Error("The parameter 'pagedRequest' must be defined and cannot be null.");
+        else
+            url_ += "pagedRequest=" + encodeURIComponent("" + pagedRequest) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processEditCampaignEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processEditCampaignEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<PagedCampaignResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<PagedCampaignResponse>;
+        }));
+    }
+
+    protected processEditCampaignEndpoint(response: HttpResponseBase): Observable<PagedCampaignResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as PagedCampaignResponse;
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<PagedCampaignResponse>(null as any);
+    }
+
+    /**
+     * @return Success
+     */
     startCampaignCacheSessionEndpoint(): Observable<string> {
         let url_ = this.baseUrl + "/campaigns/start-session";
         url_ = url_.replace(/[?&]$/, "");
@@ -409,6 +471,7 @@ export interface CampaignCacheResponse {
     picture: BlobResult | undefined;
     mode: IVerboseOfInt32 | undefined;
     publication: IVerboseOfInt32 | undefined;
+    memberRole: IVerboseOfInt32 | undefined;
     tags: string[];
 }
 
@@ -449,12 +512,40 @@ export interface CacheCampaignProfileRequest extends BaseProgressRequest {
     synopsys: string;
     mode: IntVerbose;
     publication: IntVerbose;
+    memberRoleCode: IntVerbose;
     themes: string[];
 }
 
 export interface PayloadOfCampaignCacheResponse {
     value: CampaignCacheResponse | undefined;
     message: string;
+}
+
+export interface PagedResultOfCampaignResponse {
+    totalResultCount: number;
+    totalPagesCount: number;
+    pageSize: number;
+    currentPage: number;
+    results: CampaignResponse[];
+}
+
+export interface PagedCampaignResponse extends PagedResultOfCampaignResponse {
+}
+
+export interface CampaignResponse {
+    id: string;
+    title: string;
+    synopsis: string;
+    mode: IntVerbose;
+    publication: IntVerbose;
+}
+
+export interface PagedGetCampaignRequest {
+}
+
+export interface PagedRequest {
+    pageSize: number;
+    currentPage: number;
 }
 
 export class CampaignApiException extends Error {

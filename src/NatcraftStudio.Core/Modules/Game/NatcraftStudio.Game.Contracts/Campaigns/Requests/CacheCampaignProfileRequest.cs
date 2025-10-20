@@ -9,5 +9,7 @@ public record CacheCampaignProfileRequest : BaseProgressRequest
     public required string Synopsys { get; init; }
     public required IntVerbose Mode { get; init; }
     public required IntVerbose Publication { get; init; }
+
+    public required IntVerbose MemberRoleCode { get; init; }
     public required IReadOnlyCollection<string> Themes { get; init; }
 }

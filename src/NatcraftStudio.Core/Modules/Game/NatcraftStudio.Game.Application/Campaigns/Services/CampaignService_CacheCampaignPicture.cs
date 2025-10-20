@@ -19,15 +19,15 @@ public partial class CampaignService
         
         RegisterCompletedStep(progress, CampaignCreationStepCode.Profile);
         
-        SetPicture(progress, request);
+        await SetPicture(progress, request, cancellationToken);
         
         return await HandleSavedStepResult(progress);
     }
     
-    private void SetPicture(CampaignProgressModel progress, CacheCampaignPictureRequest request)
+    private async Task SetPicture(CampaignProgressModel progress, CacheCampaignPictureRequest request, CancellationToken cancellationToken)
     {
         var filename = $"campaigns/{Guid.NewGuid()}";
-        var blob = _imageStorageService.PrepareBlob(request.File.Stream, filename);
+        var blob = await _fileStorageService.PrepareBlob(request.File, cancellationToken);
         progress.Picture = blob;
         progress.NextStep = CampaignCreationStepCode.Picture;
     }

@@ -5,4 +5,5 @@ public enum ActivityCode
     InProgress,
     Cancelled,
     Completed,
+    Deleted
 }
