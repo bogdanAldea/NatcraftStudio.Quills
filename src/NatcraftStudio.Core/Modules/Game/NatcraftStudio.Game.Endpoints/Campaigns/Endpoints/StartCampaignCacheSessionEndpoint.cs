@@ -2,28 +2,26 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
+using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class StartCampaignCacheSessionEndpoint : EndpointWithoutRequest<Results<Ok<string>, ProblemHttpResult>>
+public class StartCampaignCacheSessionEndpoint 
+    : BaseCampaignEndpointWithoutRequest<string>
 {
-    private readonly ICampaignService _campaignService;
-
-    public StartCampaignCacheSessionEndpoint(ICampaignService campaignService)
+    public StartCampaignCacheSessionEndpoint(ICampaignService service) : base(service)
     {
-        _campaignService = campaignService;
     }
     
-    public override void Configure()
+    protected override void Method()
     {
         Post("start-session");
-        Group<CampaignGroup>();
     }
 
-    public override async Task<Results<Ok<string>, ProblemHttpResult>> ExecuteAsync(CancellationToken ct)
+    public override async Task<Results<Ok<string>, ProblemHttpResult>> ExecuteAsync(EmptyRequest req, CancellationToken ct)
     {
-        var result = await _campaignService.StartCampaignCacheSessionAsync();
+        var result = await _service.StartCampaignCacheSessionAsync();
         
         if (result.IsSuccess)
         {

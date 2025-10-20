@@ -2,26 +2,24 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
+using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class CreateNewCampaignEndpoint :  EndpointWithoutRequest<Results<Ok<Guid>, BadRequest<string>>>
+public class CreateNewCampaignEndpoint 
+    : BaseCampaignEndpointWithoutRequest<Guid>
 {
-    private readonly ICampaignService _service;
-
-    public CreateNewCampaignEndpoint(ICampaignService service)
+    public CreateNewCampaignEndpoint(ICampaignService service) : base(service)
     {
-        _service = service;
     }
     
-    public override void Configure()
+    protected override void Method()
     {
         Post("new-campaign");
-        Group<CampaignGroup>();
     }
 
-    public override async Task<Results<Ok<Guid>, BadRequest<string>>> ExecuteAsync(CancellationToken ct)
+    public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(EmptyRequest req, CancellationToken ct)
     {
         var result = await _service.CreateNewCampaignAsync(ct);
 
@@ -29,7 +27,11 @@ public class CreateNewCampaignEndpoint :  EndpointWithoutRequest<Results<Ok<Guid
         {
             return TypedResults.Ok(result.Payload.Value);
         }
+        
+        var problem = TypedResults.Problem(
+            statusCode: StatusCodes.Status400BadRequest, 
+            detail: result.Error.Message);
 
-        return TypedResults.BadRequest(result.Error.Message);
+        return problem;
     }
 }

@@ -48,7 +48,6 @@
 
     <Target Name="NSwag" AfterTargets="Build">
         <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/campaign-client-gen.nswag /variables:Configuration=$(Configuration)" />
-        <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/invite-client-gen.nswag /variables:Configuration=$(Configuration)" />
         <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/library-client-gen.nswag /variables:Configuration=$(Configuration)" />
         <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/map-client-gen.nswag /variables:Configuration=$(Configuration)" />
         <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/player-client-gen.nswag /variables:Configuration=$(Configuration)" />

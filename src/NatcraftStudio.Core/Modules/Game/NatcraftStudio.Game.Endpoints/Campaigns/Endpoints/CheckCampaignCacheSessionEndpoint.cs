@@ -4,28 +4,26 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
+using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class CheckCampaignCacheSessionEndpoint : EndpointWithoutRequest<Results<Ok<Payload<CampaignCacheResponse?>>, ProblemHttpResult>>
+public class CheckCampaignCacheSessionEndpoint
+    : BaseCampaignEndpointWithoutRequest<Payload<CampaignCacheResponse?>>
 {
-    private readonly ICampaignService _campaignService;
-    
-    public CheckCampaignCacheSessionEndpoint(ICampaignService campaignService)
+    public CheckCampaignCacheSessionEndpoint(ICampaignService service) : base(service)
     {
-        _campaignService = campaignService;
     }
     
-    public override void Configure()
+    protected override void Method()
     {
         Get("check-session");
-        Group<CampaignGroup>();
     }
 
-    public override async Task<Results<Ok<Payload<CampaignCacheResponse?>>, ProblemHttpResult>> ExecuteAsync(CancellationToken ct)
+    public override async Task<Results<Ok<Payload<CampaignCacheResponse?>>, ProblemHttpResult>> ExecuteAsync(EmptyRequest req, CancellationToken ct)
     {
-        var result = await _campaignService.CheckCampaignCacheSessionAsync();
+        var result = await _service.CheckCampaignCacheSessionAsync();
         
         if (result.IsSuccess)
         {

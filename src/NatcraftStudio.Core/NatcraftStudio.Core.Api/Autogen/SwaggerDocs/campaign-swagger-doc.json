@@ -6,6 +6,61 @@
     "version": "v1"
   },
   "paths": {
+    "/campaigns/{campaignId}/invites/{inviteId}/accept": {
+      "patch": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "AcceptInviteForCampaignEndpoint",
+        "parameters": [
+          {
+            "name": "campaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inviteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "guid"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
     "/campaigns/cache-picture": {
       "patch": {
         "tags": [
@@ -171,12 +226,69 @@
             "description": "Forbidden"
           }
         }
-      },
+      }
+    },
+    "/campaigns/{campaignId}/invites/{inviteId}/decline": {
+      "patch": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "DeclineInviteForCampaignEndpoint",
+        "parameters": [
+          {
+            "name": "campaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inviteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "guid"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/campaigns": {
       "get": {
         "tags": [
           "Campaigns"
         ],
-        "operationId": "EditCampaignEndpoint",
+        "operationId": "GetCampaignsEndpoint",
         "parameters": [
           {
             "name": "pagedRequest",
@@ -202,6 +314,166 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PagedCampaignResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/campaigns/{campaignId}/invites/{inviteId}/resend": {
+      "patch": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "ResendInviteForCampaignEndpoint",
+        "parameters": [
+          {
+            "name": "campaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inviteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "guid"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/campaigns/{campaignId}/invites/{inviteId}/retract": {
+      "patch": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "RetractInviteForCampaignEndpoint",
+        "parameters": [
+          {
+            "name": "campaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inviteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "guid"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/campaigns/{campaignId}/invites/send-invite": {
+      "post": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "SendInviteForCampaignEndpoint",
+        "parameters": [
+          {
+            "name": "campaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "x-name": "SendInviteRequest",
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendInviteRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "guid"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -541,6 +813,19 @@
           "currentPage": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "SendInviteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "memberRoleCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "invitedPersonEmail": {
+            "type": "string"
           }
         }
       }

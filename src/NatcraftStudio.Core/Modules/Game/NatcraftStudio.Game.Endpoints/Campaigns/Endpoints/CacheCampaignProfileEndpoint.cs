@@ -4,23 +4,21 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
+using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class CacheCampaignProfileEndpoint : Endpoint<CacheCampaignProfileRequest, Results<Ok<CampaignCacheResponse>, ProblemHttpResult>>
+public class CacheCampaignProfileEndpoint 
+    : BaseCampaignEndpointsWithRequest<CacheCampaignProfileRequest, CampaignCacheResponse>
 {
-    private readonly ICampaignService _service;
-    
-    public CacheCampaignProfileEndpoint(ICampaignService service)
+    public CacheCampaignProfileEndpoint(ICampaignService service) : base(service)
     {
-        _service = service;
     }
     
-    public override void Configure()
+    protected override void Method()
     {
         Patch("cache-profile");
-        Group<CampaignGroup>();
     }
 
     public override async Task<Results<Ok<CampaignCacheResponse>, ProblemHttpResult>> ExecuteAsync(CacheCampaignProfileRequest req, CancellationToken ct)

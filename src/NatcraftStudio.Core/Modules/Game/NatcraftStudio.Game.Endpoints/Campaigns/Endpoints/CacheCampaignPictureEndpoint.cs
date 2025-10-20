@@ -6,25 +6,16 @@ using NatcraftStudio.Core.SharedKernel.Core.Services.FileProcessor;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
+using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class CacheCampaignPictureEndpoint : Endpoint<ApiFileRequest, Results<Ok<CampaignCacheResponse>, ProblemHttpResult>>
-{
-    private readonly ICampaignService _service;
-    
-    public CacheCampaignPictureEndpoint(ICampaignService service)
-    {
-        _service = service;
-    }
-    
-    public override void Configure()
-    {
-        Patch("cache-picture");
-        Group<CampaignGroup>();
-        AllowFileUploads();
-    }
+public class CacheCampaignPictureEndpoint 
+    : BaseCampaignEndpointsWithRequest<ApiFileRequest, CampaignCacheResponse>
+{ 
+    public CacheCampaignPictureEndpoint(ICampaignService service) : base(service)
+    { }
 
     public override async Task<Results<Ok<CampaignCacheResponse>, ProblemHttpResult>> ExecuteAsync(ApiFileRequest req, CancellationToken ct)
     {
@@ -55,6 +46,13 @@ public class CacheCampaignPictureEndpoint : Endpoint<ApiFileRequest, Results<Ok<
 
         return problem;
     }
+
+    protected override void Method()
+    {
+        Patch("cache-picture");
+    }
+
+    protected override bool UploadFiles => true;
 }
 
 public record ApiFileRequest : BaseProgressRequest

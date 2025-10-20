@@ -3,28 +3,24 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Contracts.Invites.Requests;
-using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
+using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class SendInviteForCampaignEndpoint : Endpoint<SendInviteRequest, Results<Ok<Guid>, BadRequest<string>>>
+public class SendInviteForCampaignEndpoint : 
+    BaseCampaignEndpointsWithRequest<SendInviteRequest, Guid>
 {
-    private readonly ICampaignService _service;
+    public SendInviteForCampaignEndpoint(ICampaignService service) : base(service)
+    { }
 
-    public SendInviteForCampaignEndpoint(ICampaignService service)
+    protected override void Method()
     {
-        _service = service;
+        Post("{campaignId}/invites/send-invite");
     }
 
-    public override void Configure()
+    public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(SendInviteRequest req, CancellationToken ct)
     {
-        Post("send-invite");
-        Group<CampaignGroup>();
-    }
-
-    public override async Task<Results<Ok<Guid>, BadRequest<string>>> ExecuteAsync(SendInviteRequest req, CancellationToken ct)
-    {
-        var campaignId = Route<Guid>("campaignId");
+        var campaignId = GetCampaignIdFromRoute();
         
         var result = await _service.SendInviteAsync(campaignId, req, ct);
 
@@ -33,6 +29,10 @@ public class SendInviteForCampaignEndpoint : Endpoint<SendInviteRequest, Results
             return TypedResults.Ok(result.Payload.Value);
         }
 
-        return TypedResults.BadRequest(result.Error.Message);
+        var problem = TypedResults.Problem(
+            statusCode: StatusCodes.Status400BadRequest, 
+            detail: result.Error.Message);
+
+        return problem;
     }
 }

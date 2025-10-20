@@ -2,28 +2,26 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
+using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class ClearCampaignCacheSessionEndpoint : EndpointWithoutRequest<Results<Ok<bool>, ProblemHttpResult>>
+public class ClearCampaignCacheSessionEndpoint
+    : BaseCampaignEndpointWithoutRequest<bool>
 {
-    private readonly ICampaignService _campaignService;
-    
-    public ClearCampaignCacheSessionEndpoint(ICampaignService campaignService)
+    public ClearCampaignCacheSessionEndpoint(ICampaignService service) : base(service)
     {
-        _campaignService = campaignService;
     }
     
-    public override void Configure()
+    protected override void Method()
     {
         Delete("clear-session");
-        Group<CampaignGroup>();
     }
 
-    public override async Task<Results<Ok<bool>, ProblemHttpResult>> ExecuteAsync(CancellationToken ct)
+    public override async Task<Results<Ok<bool>, ProblemHttpResult>> ExecuteAsync(EmptyRequest req, CancellationToken ct)
     {
-        var result = await _campaignService.ClearCampaignCacheSessionAsync();
+        var result = await _service.ClearCampaignCacheSessionAsync();
         
         if (result.IsSuccess)
         {

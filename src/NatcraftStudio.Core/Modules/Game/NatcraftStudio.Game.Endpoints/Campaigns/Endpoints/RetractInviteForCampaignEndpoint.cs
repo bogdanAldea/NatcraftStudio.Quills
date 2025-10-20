@@ -3,27 +3,23 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Contracts.Invites.Requests;
-using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
-using ProblemDetails = Microsoft.AspNetCore.Mvc.ProblemDetails;
+using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class RetractInviteForCampaignEndpoint : EndpointWithoutRequest<Results<Ok<Guid>, ProblemHttpResult>>
+public class RetractInviteForCampaignEndpoint 
+    : BaseCampaignEndpointWithoutRequest<Guid>
 {
-    private readonly ICampaignService _service;
+    public RetractInviteForCampaignEndpoint(ICampaignService service) : base(service)
+    {
+    }
 
-    public RetractInviteForCampaignEndpoint(ICampaignService service)
+    protected override void Method()
     {
-        _service = service;
+        Patch("{campaignId}/invites/{inviteId}/retract");
     }
     
-    public override void Configure()
-    {
-        Patch("invites/{inviteId}/retract");
-        Group<CampaignGroup>();
-    }
-    
-    public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(CancellationToken ct)
+    public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(EmptyRequest req, CancellationToken ct)
     {
         var campaignId = Route<Guid>("campaignId");
         var inviteId = Route<Guid>("inviteId");
@@ -41,12 +37,9 @@ public class RetractInviteForCampaignEndpoint : EndpointWithoutRequest<Results<O
             return TypedResults.Ok(result.Payload.Value);
         }
 
-        var problem = TypedResults.Problem(new ProblemDetails
-        {
-            Status = StatusCodes.Status400BadRequest,
-            Title = "",
-            Detail = result.Error.Message,
-        });
+        var problem = TypedResults.Problem(
+            statusCode: StatusCodes.Status400BadRequest, 
+            detail: result.Error.Message);
 
         return problem;
     }

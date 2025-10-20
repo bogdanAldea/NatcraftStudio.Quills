@@ -4,26 +4,26 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
+using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class GetCampaignsEndpoint : Endpoint<PagedGetCampaignRequest, Results<Ok<PagedCampaignResponse>, ProblemHttpResult>>
+public class GetCampaignsEndpoint 
+    : BaseCampaignEndpointsWithRequest<PagedGetCampaignRequest, PagedCampaignResponse> 
 {
-    private readonly ICampaignService _service;
-
-    public GetCampaignsEndpoint(ICampaignService service)
+    public GetCampaignsEndpoint(ICampaignService service) : base(service)
     {
-        _service = service;
     }
     
-    public override void Configure()
+    protected override void Method()
     {
         Get("");
-        Group<CampaignGroup>();
     }
 
-    public override async Task<Results<Ok<PagedCampaignResponse>, ProblemHttpResult>> ExecuteAsync(PagedGetCampaignRequest req, CancellationToken ct)
+    public override async Task<Results<Ok<PagedCampaignResponse>, ProblemHttpResult>> ExecuteAsync(
+        PagedGetCampaignRequest req, 
+        CancellationToken ct)
     {
         var result = await _service.GetCampaignsForUserAsync(req, ct);
 
