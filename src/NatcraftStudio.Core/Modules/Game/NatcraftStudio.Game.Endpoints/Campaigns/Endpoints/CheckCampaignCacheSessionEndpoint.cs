@@ -25,7 +25,7 @@ public class CheckCampaignCacheSessionEndpoint : EndpointWithoutRequest<Results<
 
     public override async Task<Results<Ok<Payload<CampaignCacheResponse?>>, ProblemHttpResult>> ExecuteAsync(CancellationToken ct)
     {
-        var result = await _campaignService.CheckCampaignCacheSession();
+        var result = await _campaignService.CheckCampaignCacheSessionAsync();
         
         if (result.IsSuccess)
         {

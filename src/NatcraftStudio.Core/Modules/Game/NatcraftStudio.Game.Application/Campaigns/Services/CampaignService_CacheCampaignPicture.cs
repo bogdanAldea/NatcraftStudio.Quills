@@ -8,7 +8,7 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService
 {
-    public async Task<Result<CampaignCacheResponse>> CacheCampaignPicture(
+    public async Task<Result<CampaignCacheResponse>> CacheCampaignPictureAsync(
         CacheCampaignPictureRequest request, 
         CancellationToken cancellationToken)
     {

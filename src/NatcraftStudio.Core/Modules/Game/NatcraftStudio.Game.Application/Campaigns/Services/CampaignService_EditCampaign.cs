@@ -11,7 +11,7 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService
 {
-    public async Task<Result<Guid>> EditCampaign(
+    public async Task<Result<Guid>> EditCampaignAsync(
         Guid campaignId,
         CancellationToken cancellationToken)
     {

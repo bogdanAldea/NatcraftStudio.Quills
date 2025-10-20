@@ -9,7 +9,7 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService
 {
-    public async Task<Result<PagedCampaignResponse>> GetCampaignsForUser(
+    public async Task<Result<PagedCampaignResponse>> GetCampaignsForUserAsync(
         PagedGetCampaignRequest request, 
         CancellationToken cancellationToken)
     {

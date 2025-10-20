@@ -23,7 +23,7 @@ public class ClearCampaignCacheSessionEndpoint : EndpointWithoutRequest<Results<
 
     public override async Task<Results<Ok<bool>, ProblemHttpResult>> ExecuteAsync(CancellationToken ct)
     {
-        var result = await _campaignService.ClearCampaignCacheSession();
+        var result = await _campaignService.ClearCampaignCacheSessionAsync();
         
         if (result.IsSuccess)
         {

@@ -23,7 +23,7 @@ public class CreateNewCampaignEndpoint :  EndpointWithoutRequest<Results<Ok<Guid
 
     public override async Task<Results<Ok<Guid>, BadRequest<string>>> ExecuteAsync(CancellationToken ct)
     {
-        var result = await _service.CreateNewCampaign(ct);
+        var result = await _service.CreateNewCampaignAsync(ct);
 
         if (result.IsSuccess)
         {

@@ -23,7 +23,7 @@ public class StartCampaignCacheSessionEndpoint : EndpointWithoutRequest<Results<
 
     public override async Task<Results<Ok<string>, ProblemHttpResult>> ExecuteAsync(CancellationToken ct)
     {
-        var result = await _campaignService.StartCampaignCacheSession();
+        var result = await _campaignService.StartCampaignCacheSessionAsync();
         
         if (result.IsSuccess)
         {

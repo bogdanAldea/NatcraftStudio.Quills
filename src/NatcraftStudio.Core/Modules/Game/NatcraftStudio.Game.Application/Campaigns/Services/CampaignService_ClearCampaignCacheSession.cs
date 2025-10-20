@@ -4,7 +4,7 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService
 {
-    public async Task<Result<bool>> ClearCampaignCacheSession()
+    public async Task<Result<bool>> ClearCampaignCacheSessionAsync()
     {
         try
         {

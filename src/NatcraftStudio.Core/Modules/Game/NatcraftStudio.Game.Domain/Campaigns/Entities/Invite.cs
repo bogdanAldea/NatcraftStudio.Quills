@@ -41,7 +41,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
         return inviteToSend;
     }
 
-    public Invite AcceptInviteAsync()
+    public Invite Accept()
     {
         var allowedStatusCodes = new List<InviteStatusCode>() { InviteStatusCode.Pending };
 
@@ -59,7 +59,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
             $"Current status: {currentStatus.Name}");
     }
     
-    public Invite DeclineInviteAsync()
+    public Invite Decline()
     {
         var allowedStatusCodes = new List<InviteStatusCode>() { InviteStatusCode.Pending };
 
@@ -77,7 +77,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
             $" Current status: {currentStatus.Name}");
     }
     
-    public Invite RetractInviteAsync()
+    public Invite Retract()
     {
         var allowedStatusCodes = new List<InviteStatusCode>() { InviteStatusCode.Pending };
 
@@ -95,7 +95,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
             $"Current status: {currentStatus.Name}");
     }
 
-    public Invite ResendInviteAsync()
+    public Invite Resend()
     {
         var allowedStatusCodes = new List<InviteStatusCode>() { InviteStatusCode.Declined, InviteStatusCode.Retracted };
 

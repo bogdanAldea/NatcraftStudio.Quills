@@ -1,4 +1,5 @@
-﻿using NatcraftStudio.Core.SharedKernel.Core.Results;
+﻿using Microsoft.EntityFrameworkCore;
+using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
 using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage;
 using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Abstractions;
@@ -9,6 +10,7 @@ using NatcraftStudio.Game.Application.__Common.Contexts;
 using NatcraftStudio.Game.Application.__Common.Converters;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
+using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
 using NatcraftStudio.Game.Domain.Campaigns.Repositories;
@@ -52,6 +54,11 @@ public partial class CampaignService : ICampaignService
         return await _progressCacheService.GetAsync();
     }
     
+    private Result<Guid> HandleCampaignNotFoundFailure(CampaignId campaignId)
+    {
+        return Result<Guid>.Failure(Error.NotFoundError($"Campaign with id {campaignId} not found."));
+    }
+    
     private Result<CampaignCacheResponse> HandleNotFoundProgress()
     {
         return Result<CampaignCacheResponse>
@@ -90,5 +97,12 @@ public partial class CampaignService : ICampaignService
         var progress = await _progressCacheService.GetAsync();
 
         return progress;
+    }
+    
+    private async Task<Campaign?> GetCampaignWithInvitesAsync(CampaignId campaignId, CancellationToken cancellationToken)
+    {
+        return await _context.Campaigns
+            .Include(campaign => campaign.Invites)
+            .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
     }
 }

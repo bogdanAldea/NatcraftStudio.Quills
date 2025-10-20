@@ -5,7 +5,7 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService
 {
-    public async Task<Result<CampaignCacheResponse?>> CheckCampaignCacheSession()
+    public async Task<Result<CampaignCacheResponse?>> CheckCampaignCacheSessionAsync()
     {
         var progress = await _progressCacheService.GetAsync();
 

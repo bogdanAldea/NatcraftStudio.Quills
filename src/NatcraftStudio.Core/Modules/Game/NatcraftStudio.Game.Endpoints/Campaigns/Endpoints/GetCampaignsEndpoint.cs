@@ -8,24 +8,24 @@ using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
-public class EditCampaignEndpoint : Endpoint<PagedGetCampaignRequest, Results<Ok<PagedCampaignResponse>, ProblemHttpResult>>
+public class GetCampaignsEndpoint : Endpoint<PagedGetCampaignRequest, Results<Ok<PagedCampaignResponse>, ProblemHttpResult>>
 {
     private readonly ICampaignService _service;
 
-    public EditCampaignEndpoint(ICampaignService service)
+    public GetCampaignsEndpoint(ICampaignService service)
     {
         _service = service;
     }
     
     public override void Configure()
     {
-        Get("new-campaign");
+        Get("");
         Group<CampaignGroup>();
     }
 
     public override async Task<Results<Ok<PagedCampaignResponse>, ProblemHttpResult>> ExecuteAsync(PagedGetCampaignRequest req, CancellationToken ct)
     {
-        var result = await _service.GetCampaignsForUser(req, ct);
+        var result = await _service.GetCampaignsForUserAsync(req, ct);
 
         if (result.IsSuccess)
         {

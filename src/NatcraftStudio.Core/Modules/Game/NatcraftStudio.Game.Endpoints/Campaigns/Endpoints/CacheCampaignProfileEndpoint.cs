@@ -25,7 +25,7 @@ public class CacheCampaignProfileEndpoint : Endpoint<CacheCampaignProfileRequest
 
     public override async Task<Results<Ok<CampaignCacheResponse>, ProblemHttpResult>> ExecuteAsync(CacheCampaignProfileRequest req, CancellationToken ct)
     {
-        var result = await _service.CacheCampaignProfile(req, ct);
+        var result = await _service.CacheCampaignProfileAsync(req, ct);
 
         if (result.IsSuccess)
         {

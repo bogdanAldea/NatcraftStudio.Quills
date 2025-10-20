@@ -14,7 +14,7 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService
 {
-    public async Task<Result<Guid>> CreateNewCampaign(CancellationToken cancellationToken)
+    public async Task<Result<Guid>> CreateNewCampaignAsync(CancellationToken cancellationToken)
     {
         CampaignProgressModel? progress = await GetCampaignProgressModel();
         
@@ -79,12 +79,17 @@ public partial class CampaignService
     private Member AddUserAsMember(Campaign campaign, EnumVerbose<MemberRoleCode> memberRoleCode)
     {
         var userEmail = _userSessionService.GetEmail();
-        var userIdentityId = _userSessionService.GetLogInIdentity();
+        var userIdentityId = new UserIdentityId(_userSessionService.GetLogInIdentity());
+
+        var memberBuildModel = new MemberBuildModel
+        {
+            CampaignId = campaign.Id,
+            UserIdentityId = userIdentityId,
+            MemberRoleCode = memberRoleCode.Value,
+            EmailAddress = userEmail
+        };
         
-        Member member = campaign.AddGameMasterMemberAsync(
-            userEmail, 
-            memberRoleCode.Value, 
-            new UserIdentityId(userIdentityId));
+        Member member = campaign.AddGameMasterMemberAsync(memberBuildModel);
         
         return member;
     }

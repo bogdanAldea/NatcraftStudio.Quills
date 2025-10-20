@@ -7,7 +7,7 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService 
 {
-    public async Task<Result<string>> StartCampaignCacheSession()
+    public async Task<Result<string>> StartCampaignCacheSessionAsync()
     {
         await _progressCacheService.ClearAsync();
 

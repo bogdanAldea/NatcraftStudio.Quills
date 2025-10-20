@@ -42,7 +42,7 @@ public class CacheCampaignPictureEndpoint : Endpoint<ApiFileRequest, Results<Ok<
             }
         };
         
-        var result = await _service.CacheCampaignPicture(request, ct);
+        var result = await _service.CacheCampaignPictureAsync(request, ct);
 
         if (result.IsSuccess)
         {

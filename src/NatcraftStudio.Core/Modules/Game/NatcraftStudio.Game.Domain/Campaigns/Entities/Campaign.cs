@@ -5,12 +5,15 @@ using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
 using NatcraftStudio.Game.Domain.Campaigns.Events;
+using NatcraftStudio.Game.Domain.Invites.BuildModels;
+using NatcraftStudio.Game.Domain.Invites.Entities;
 
 namespace NatcraftStudio.Game.Domain.Campaigns.Entities;
 
 public class Campaign : AggregateRoot, IEntity<CampaignId>
 {
     private readonly List<Member> _members = new();
+    private readonly List<Invite> _invites = new();
 
     public static VerboseRequired<CampaignCreationStepCode>[] CreationStepCodes =>
     [
@@ -39,10 +42,12 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         new EnumVerbose<ActivityCode>() { Name = "Cancelled", Value = ActivityCode.Cancelled },
         new EnumVerbose<ActivityCode>() { Name = "Deleted", Value = ActivityCode.Deleted },
     ];
+    
+    public IReadOnlyCollection<Member> Members => _members;
+
+    public IReadOnlyCollection<Invite> Invites => _invites;
 
     public CampaignId Id { get; init; }
-
-    public IReadOnlyCollection<Member> Members => _members;
     
     public string Title { get; private set; } = null!;
     
@@ -93,33 +98,86 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         return this;
     }
 
-    public Member AddGameMasterMemberAsync(string emailAddress, MemberRoleCode memberRoleCode, UserIdentityId userIdentityId)
+    public Member AddGameMasterMemberAsync(MemberBuildModel model)
     {
-        if (_members.Any(m => string.Equals(m.EmailAddress, emailAddress, StringComparison.OrdinalIgnoreCase)))
-            throw new DomainValidationException($"A member with the email address '{emailAddress}' already exists in this campaign.");
+        if (_members.Any(m => string.Equals(m.EmailAddress, model.EmailAddress, StringComparison.OrdinalIgnoreCase)))
+            throw new DomainValidationException($"A member with the email address '{model.EmailAddress}' already exists in this campaign.");
         
-        if (memberRoleCode == MemberRoleCode.GameMaster && _members.Any(member => member.Role == MemberRoleCode.GameMaster))
+        if (model.MemberRoleCode == MemberRoleCode.GameMaster && _members.Any(member => member.Role == MemberRoleCode.GameMaster))
             throw new DomainValidationException("This campaign already has a Game Master.");
         
-        var gameMasterMember = Member.CreateGameMasterMember(Id, userIdentityId, memberRoleCode, emailAddress);
+        var gameMasterMember = Member.CreateAsync(model);
         
         _members.Add(gameMasterMember);
         
         return gameMasterMember;
     }
     
-    public Member AddPlayerMemberAsync(string emailAddress, UserIdentityId userIdentityId)
+    public Member AddPlayerMemberAsync(MemberBuildModel model)
     {
-        if (string.IsNullOrWhiteSpace(emailAddress))
+        if (string.IsNullOrWhiteSpace(model.EmailAddress))
             throw new DomainValidationException("Email address is required.");
         
-        if (_members.Any(m => string.Equals(m.EmailAddress, emailAddress, StringComparison.OrdinalIgnoreCase)))
-            throw new DomainValidationException($"A member with the email address '{emailAddress}' already exists in this campaign.");
+        if (_members.Any(member => string.Equals(member.EmailAddress, model.EmailAddress, StringComparison.OrdinalIgnoreCase)))
+            throw new DomainValidationException(
+                $"A member with the email address '{model.EmailAddress}' already exists in this campaign.");
        
-        var playerMember = Member.CreatePlayerMember(Id, userIdentityId, emailAddress);
+        var playerMember = Member.CreateAsync(model);
         
         _members.Add(playerMember);
         
         return playerMember;
+    }
+
+    public Invite SendInviteForUser(InviteBuildModel model)
+    {
+        if (Mode == ModeCode.SingleplayerMode)
+        {
+            throw new DomainValidationException("You cannot send an invite for this campaign that is a Singleplayer mode.");
+        }
+
+        if (Mode == ModeCode.MultiplayerMode
+            && (model.MemberRoleCode == MemberRoleCode.GameMaster ||
+                model.MemberRoleCode == MemberRoleCode.CoGameMaster))
+        {
+            throw new DomainValidationException("Multiplayer Campaigns cannot have Game Masters.");
+        }
+        
+        var invite = Invite.Create(model);
+        _invites.Add(invite);
+        
+        return invite;
+    }
+
+    public Invite AcceptInvite(InviteId inviteId)
+    {
+        var inviteToAccept = _invites.Single(invite => invite.Id == inviteId);
+        inviteToAccept.Accept();
+        
+        return inviteToAccept;
+    }
+
+    public Invite DeclineInvite(InviteId inviteId)
+    {
+        var inviteToAccept = _invites.Single(invite => invite.Id == inviteId);
+        inviteToAccept.Decline();
+        
+        return inviteToAccept;
+    }
+    
+    public Invite RetractInvite(InviteId inviteId)
+    {
+        var inviteToAccept = _invites.Single(invite => invite.Id == inviteId);
+        inviteToAccept.Retract();
+        
+        return inviteToAccept;
+    }
+    
+    public Invite ResendInvite(InviteId inviteId)
+    {
+        var inviteToAccept = _invites.Single(invite => invite.Id == inviteId);
+        inviteToAccept.Resend();
+        
+        return inviteToAccept;
     }
 }

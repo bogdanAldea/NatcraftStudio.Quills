@@ -8,27 +8,12 @@ public static class SwaggerConfiguration
     {
         builder.Services
             .SwaggerDocument(SetCampaignDocument)
-            .SwaggerDocument(SetInviteDocument)
             .SwaggerDocument(SetLibraryDocument)
             .SwaggerDocument(SetMapDocument)
             .SwaggerDocument(SetPlayerDocument)
             .SwaggerDocument(SetStoryDocument);
         
         return builder;
-    }
-
-    private static void SetInviteDocument(DocumentOptions options)
-    {
-        options.ShortSchemaNames = true;
-        
-        options.DocumentSettings = s =>
-        {
-            s.DocumentName = "Invites Api";
-            s.Title = "Invites API";
-            s.Version = "v1";
-        };
-        
-        options.EndpointFilter = ep => ep.EndpointTags?.Contains("Invites") == true;
     }
 
     private static void SetStoryDocument(DocumentOptions options)

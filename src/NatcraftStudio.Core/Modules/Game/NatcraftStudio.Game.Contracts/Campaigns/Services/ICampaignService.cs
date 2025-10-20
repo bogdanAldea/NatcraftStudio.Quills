@@ -1,33 +1,65 @@
-﻿using NatcraftStudio.Core.SharedKernel.Core.Results;
+﻿using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
+using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
+using NatcraftStudio.Game.Contracts.Invites.Requests;
 
 namespace NatcraftStudio.Game.Contracts.Campaigns.Services;
 
 public interface ICampaignService
 {
-    Task<Result<string>> StartCampaignCacheSession();
+    Task<Result<string>> StartCampaignCacheSessionAsync();
 
-    Task<Result<bool>> ClearCampaignCacheSession();
+    Task<Result<bool>> ClearCampaignCacheSessionAsync();
     
-    Task<Result<CampaignCacheResponse?>> CheckCampaignCacheSession();
+    Task<Result<CampaignCacheResponse?>> CheckCampaignCacheSessionAsync();
     
-    Task<Result<Guid>> CreateNewCampaign(
+    Task<Result<Guid>> CreateNewCampaignAsync(
         CancellationToken cancellationToken);
 
-    Task<Result<Guid>> EditCampaign(
+    Task<Result<Guid>> EditCampaignAsync(
         Guid campaignId,
         CancellationToken cancellationToken);
     
-    Task<Result<PagedCampaignResponse>> GetCampaignsForUser(
+    Task<Result<Guid>> ChangeCampaignActivityAsync(
+        Guid campaignId,
+        IntVerbose activity,
+        CancellationToken cancellationToken);
+
+    Task<Result<bool>> DeleteCampaignAsync(
+        Guid campaignId, 
+        CancellationToken cancellationToken);
+    
+    Task<Result<PagedCampaignResponse>> GetCampaignsForUserAsync(
         PagedGetCampaignRequest request, 
         CancellationToken cancellationToken);
 
-    Task<Result<CampaignCacheResponse>> CacheCampaignProfile(
+    Task<Result<CampaignCacheResponse>> CacheCampaignProfileAsync(
         CacheCampaignProfileRequest request,
         CancellationToken cancellationToken);
     
-    Task<Result<CampaignCacheResponse>> CacheCampaignPicture(
+    Task<Result<CampaignCacheResponse>> CacheCampaignPictureAsync(
         CacheCampaignPictureRequest request,
+        CancellationToken cancellationToken);
+    
+    Task<Result<Guid>> SendInviteAsync(
+        Guid campaignId,
+        SendInviteRequest request, 
+        CancellationToken cancellationToken);
+    
+    Task<Result<Guid>> AcceptInviteAsync(
+        InviteStatusChangeRequest request,
+        CancellationToken cancellationToken);
+    
+    Task<Result<Guid>> DeclineInviteAsync(
+        InviteStatusChangeRequest request,
+        CancellationToken cancellationToken);
+    
+    Task<Result<Guid>> RetractInviteAsync(
+        InviteStatusChangeRequest request,
+        CancellationToken cancellationToken);
+    
+    Task<Result<Guid>> ResendInviteAsync(
+        InviteStatusChangeRequest request,
         CancellationToken cancellationToken);
 }
