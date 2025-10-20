@@ -62,6 +62,15 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
+    public EnumVerbose<ActivityCode> FromActivity(IVerbose<int> activity)
+    {
+        return new EnumVerbose<ActivityCode>
+        {
+            Name = activity.Name,
+            Value = (ActivityCode)activity.Value
+        };
+    }
+
     public EnumVerbose<ModeCode> FromMode(IVerbose<int> mode)
     {
         return new EnumVerbose<ModeCode>

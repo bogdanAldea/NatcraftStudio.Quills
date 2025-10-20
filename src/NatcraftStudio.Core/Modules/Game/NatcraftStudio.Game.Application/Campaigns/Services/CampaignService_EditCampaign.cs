@@ -15,10 +15,10 @@ public partial class CampaignService
         Guid campaignId,
         CancellationToken cancellationToken)
     {
-        Campaign? campaign = await GetCampaignToBeModified(campaignId, cancellationToken);
+        Campaign? campaign = await GetCampaignById(campaignId, cancellationToken);
 
         if (campaign is null)
-            return HandleCampaignNotFoundFailure(campaignId);
+            return HandleCampaignNotFoundFailure<Guid>(campaignId);
         
         CampaignProgressModel? progress = await GetCampaignProgressModel();
         
@@ -54,17 +54,17 @@ public partial class CampaignService
         }
     }
 
-    private async Task<Campaign?> GetCampaignToBeModified(Guid campaignId, CancellationToken cancellationToken)
+    private async Task<Campaign?> GetCampaignById(Guid campaignId, CancellationToken cancellationToken)
     {
         var campaign = await _context.Campaigns
             .SingleOrDefaultAsync(campaign => campaign.Id == new CampaignId(campaignId), cancellationToken);
         
         return campaign;
     }
-
-    private Result<Guid> HandleCampaignNotFoundFailure(Guid campaignId)
+    
+    private Result<T> HandleCampaignNotFoundFailure<T>(Guid campaignId)
     {
-        return Result<Guid>.Failure(Error.NotFoundError($"Campaign with id {campaignId} not found."));
+        return Result<T>.Failure(Error.NotFoundError($"Campaign with id {campaignId} not found."));
     }
 
     private Campaign UpdateCampaign(Campaign campaignToBeModified, CampaignProgressModel progressModel)

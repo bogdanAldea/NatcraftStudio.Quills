@@ -96,6 +96,21 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         return this;
     }
 
+    public Campaign ChangeActivityStatus(EnumVerbose<ActivityCode> activity)
+    {
+        if (activity.Value == ActivityCode.Deleted)
+            throw new DomainValidationException("Cannot change activity status to Deleted.");
+        
+        Activity = activity.Value;
+        return this;
+    }
+
+    public Campaign SoftDelete()
+    {
+        Activity = ActivityCode.Deleted;
+        return this;
+    }
+
     public Member AddGameMasterMemberAsync(MemberBuildModel model)
     {
         if (_members.Any(m => string.Equals(m.EmailAddress, model.EmailAddress, StringComparison.OrdinalIgnoreCase)))

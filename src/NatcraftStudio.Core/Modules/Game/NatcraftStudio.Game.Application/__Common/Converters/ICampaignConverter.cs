@@ -20,6 +20,8 @@ public interface ICampaignConverter
     
     EnumVerbose<MemberRoleCode> FromMemberRole(IVerbose<int> memberRole);
     
+    EnumVerbose<ActivityCode> FromActivity(IVerbose<int> activity);
+    
     EnumVerbose<ModeCode> FromMode(IVerbose<int> mode);
 
     CampaignCacheResponse From(CampaignProgressModel model);

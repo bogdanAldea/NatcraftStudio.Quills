@@ -13,6 +13,10 @@ public interface ICampaignService
     
     Task<Result<CampaignCacheResponse?>> CheckCampaignCacheSessionAsync();
     
+    Task<Result<CampaignResponse>> GetCampaignByIdAsync(
+        Guid campaignId, 
+        CancellationToken cancellationToken);
+    
     Task<Result<Guid>> CreateNewCampaignAsync(
         CancellationToken cancellationToken);
 
