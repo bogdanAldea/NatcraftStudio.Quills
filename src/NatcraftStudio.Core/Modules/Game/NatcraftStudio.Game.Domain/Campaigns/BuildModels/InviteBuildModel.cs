@@ -1,7 +1,7 @@
 ﻿using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
-namespace NatcraftStudio.Game.Domain.Invites.BuildModels;
+namespace NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 
 public record InviteBuildModel
 {

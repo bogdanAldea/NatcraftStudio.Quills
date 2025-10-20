@@ -2,7 +2,7 @@
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 using NatcraftStudio.Game.Application.__Common.Contexts;
-using NatcraftStudio.Game.Domain.Invites.Entities;
+using NatcraftStudio.Game.Domain.Campaigns.Entities;
 using NatcraftStudio.Game.Domain.Players.Entities;
 using NatcraftStudio.Game.Domain.Stories.Entities;
 

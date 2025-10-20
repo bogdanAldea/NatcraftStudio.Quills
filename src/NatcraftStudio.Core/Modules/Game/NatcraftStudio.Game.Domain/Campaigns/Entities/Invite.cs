@@ -2,11 +2,10 @@
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
+using NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
-using NatcraftStudio.Game.Domain.Invites.BuildModels;
-using NatcraftStudio.Game.Domain.Invites.Enums;
 
-namespace NatcraftStudio.Game.Domain.Invites.Entities;
+namespace NatcraftStudio.Game.Domain.Campaigns.Entities;
 
 public class Invite : AggregateRoot, IEntity<InviteId>
 {

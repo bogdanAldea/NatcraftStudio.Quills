@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
-using NatcraftStudio.Game.Domain.Invites.Entities;
 using NatcraftStudio.Game.Domain.Players.Entities;
 
 namespace NatcraftStudio.Game.Application.__Common.Contexts;

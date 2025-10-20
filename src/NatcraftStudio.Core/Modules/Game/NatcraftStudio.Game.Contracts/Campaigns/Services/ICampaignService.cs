@@ -2,7 +2,6 @@
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
-using NatcraftStudio.Game.Contracts.Invites.Requests;
 
 namespace NatcraftStudio.Game.Contracts.Campaigns.Services;
 

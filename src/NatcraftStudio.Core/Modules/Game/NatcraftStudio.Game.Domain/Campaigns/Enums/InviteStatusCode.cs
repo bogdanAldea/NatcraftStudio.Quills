@@ -1,4 +1,4 @@
-﻿namespace NatcraftStudio.Game.Domain.Invites.Enums;
+﻿namespace NatcraftStudio.Game.Domain.Campaigns.Enums;
 
 public enum InviteStatusCode
 {

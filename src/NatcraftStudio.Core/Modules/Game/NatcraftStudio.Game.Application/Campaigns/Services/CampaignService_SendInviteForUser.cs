@@ -1,11 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
-using NatcraftStudio.Game.Contracts.Invites.Requests;
+using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
+using NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
-using NatcraftStudio.Game.Domain.Invites.BuildModels;
-using NatcraftStudio.Game.Domain.Invites.Entities;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Services;
 

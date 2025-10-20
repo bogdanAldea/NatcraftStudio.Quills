@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Extensions;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
-using NatcraftStudio.Game.Domain.Invites.Entities;
+using NatcraftStudio.Game.Domain.Campaigns.Entities;
 
 namespace NatcraftStudio.Game.Dal.Configurations;
 

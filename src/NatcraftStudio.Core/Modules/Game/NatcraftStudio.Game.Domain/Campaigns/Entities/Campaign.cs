@@ -5,8 +5,6 @@ using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
 using NatcraftStudio.Game.Domain.Campaigns.Events;
-using NatcraftStudio.Game.Domain.Invites.BuildModels;
-using NatcraftStudio.Game.Domain.Invites.Entities;
 
 namespace NatcraftStudio.Game.Domain.Campaigns.Entities;
 

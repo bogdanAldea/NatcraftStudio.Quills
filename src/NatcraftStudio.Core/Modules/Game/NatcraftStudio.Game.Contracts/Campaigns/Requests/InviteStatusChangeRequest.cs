@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace NatcraftStudio.Game.Contracts.Invites.Requests;
+namespace NatcraftStudio.Game.Contracts.Campaigns.Requests;
 
 public record InviteStatusChangeRequest
 {
