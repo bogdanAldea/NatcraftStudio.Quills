@@ -577,6 +577,9 @@
           "synopsis": {
             "type": "string"
           },
+          "pictureUrl": {
+            "type": "string"
+          },
           "mode": {
             "$ref": "#/components/schemas/IntVerbose"
           },

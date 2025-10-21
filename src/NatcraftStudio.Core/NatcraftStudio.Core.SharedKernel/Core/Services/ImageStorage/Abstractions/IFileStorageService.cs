@@ -4,5 +4,6 @@ namespace NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Abstractio
 
 public interface IFileStorageService
 {
-    public Task<BlobResult> PrepareBlob(IApplicationFile file, CancellationToken cancellationToken);
+    Task<BlobResult> PrepareBlob(IApplicationFile file, CancellationToken cancellationToken);
+    string GetLocation();
 }

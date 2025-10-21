@@ -826,6 +826,7 @@ export interface CampaignResponse {
     id: string;
     title: string;
     synopsis: string;
+    pictureUrl: string;
     mode: IntVerbose;
     publication: IntVerbose;
 }

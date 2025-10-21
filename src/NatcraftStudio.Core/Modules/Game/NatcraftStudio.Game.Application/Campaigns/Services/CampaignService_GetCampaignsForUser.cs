@@ -16,11 +16,11 @@ public partial class CampaignService
     {
         UserIdentityId userIdentityId = new UserIdentityId(_userSessionService.GetLogInIdentity());
 
-        var campaigns = Queryable
-            .Select<Campaign, CampaignResponse>(EntityFrameworkQueryableExtensions
-                .Include<Campaign, IReadOnlyCollection<Member>>(_context.Campaigns, campaign => campaign.Members)
-                .Where(campaign => campaign.Members.Any(member => member.UserIdentityId == userIdentityId)), campaign => _campaignConverter.From(campaign));
-
+        var campaigns = _context.Campaigns
+            .Include(campaign => campaign.Members)
+            .Where(campaign => campaign.Members.Any(member => member.UserIdentityId == userIdentityId))
+            .Select(campaign => _campaignConverter.From(campaign, _fileStorageService.GetLocation()));
+        
         var result = new PagedCampaignResponse
         {
             CurrentPage = request.PagedRequest.CurrentPage,

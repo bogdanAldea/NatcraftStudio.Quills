@@ -23,5 +23,5 @@ public interface ICampaignConverter
     
     EnumVerbose<ModeCode> FromMode(IVerbose<int> mode);
 
-    CampaignResponse From(Campaign campaign);
+    CampaignResponse From(Campaign campaign, string location);
 }

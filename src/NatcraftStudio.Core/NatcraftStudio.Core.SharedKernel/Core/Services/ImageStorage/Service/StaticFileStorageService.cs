@@ -42,6 +42,9 @@ public class StaticFileStorageService : IFileStorageService
         };
     }
     
+    public string GetLocation()
+        => _options.Value.Location;
+    
     private static string SanitizePath(string path)
         => path.Replace('\\', '/').TrimStart('/');
 }

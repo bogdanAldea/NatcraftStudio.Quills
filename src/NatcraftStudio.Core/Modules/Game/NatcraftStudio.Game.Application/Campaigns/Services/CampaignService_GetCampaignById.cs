@@ -20,7 +20,7 @@ public partial class CampaignService
         if (campaign is null)
             return HandleCampaignNotFoundFailure<CampaignResponse>(campaignId);
 
-        var result = _campaignConverter.From(campaign);
+        var result = _campaignConverter.From(campaign, _fileStorageService.GetLocation());
         
         return Result<CampaignResponse>.Success(
             Payload<CampaignResponse>.Create(result, "Campaign retrieved successfully."));

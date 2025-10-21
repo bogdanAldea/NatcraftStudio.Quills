@@ -79,7 +79,7 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
-    public CampaignResponse From(Campaign campaign)
+    public CampaignResponse From(Campaign campaign, string location)
     {
         var publication = Campaign.PublicationCodes
             .Single(code => code.Value == campaign.Publication);
@@ -92,6 +92,7 @@ public class CampaignConverter : ICampaignConverter
             Id = campaign.Id.Value,
             Title = campaign.Title,
             Synopsis = campaign.Synopsis!,
+            PictureUrl = $"{location}{campaign.PictureUrl}",
             Publication = FromPublicationDomain(publication),
             Mode = FromModeDomain(mode),
         };
