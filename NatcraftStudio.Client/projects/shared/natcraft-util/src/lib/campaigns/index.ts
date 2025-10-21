@@ -347,139 +347,6 @@ export class CampaignApiClient {
     }
 
     /**
-     * @param file (optional) 
-     * @param url (optional) 
-     * @return Success
-     */
-    cacheCampaignPictureEndpoint(file: FileParameter | undefined, url: string | undefined): Observable<CampaignCacheResponse> {
-        let url_ = this.baseUrl + "/campaigns/cache-picture";
-        url_ = url_.replace(/[?&]$/, "");
-
-        const content_ = new FormData();
-        if (file === null || file === undefined)
-            throw new globalThis.Error("The parameter 'file' cannot be null.");
-        else
-            content_.append("file", file.data, file.fileName ? file.fileName : "file");
-        if (url === null || url === undefined)
-            throw new globalThis.Error("The parameter 'url' cannot be null.");
-        else
-            content_.append("url", url.toString());
-
-        let options_ : any = {
-            body: content_,
-            observe: "response",
-            responseType: "blob",
-            headers: new HttpHeaders({
-                "Accept": "application/json"
-            })
-        };
-
-        return this.http.request("patch", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processCacheCampaignPictureEndpoint(response_);
-        })).pipe(_observableCatch((response_: any) => {
-            if (response_ instanceof HttpResponseBase) {
-                try {
-                    return this.processCacheCampaignPictureEndpoint(response_ as any);
-                } catch (e) {
-                    return _observableThrow(e) as any as Observable<CampaignCacheResponse>;
-                }
-            } else
-                return _observableThrow(response_) as any as Observable<CampaignCacheResponse>;
-        }));
-    }
-
-    protected processCacheCampaignPictureEndpoint(response: HttpResponseBase): Observable<CampaignCacheResponse> {
-        const status = response.status;
-        const responseBlob =
-            response instanceof HttpResponse ? response.body :
-            (response as any).error instanceof Blob ? (response as any).error : undefined;
-
-        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
-        if (status === 200) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            let result200: any = null;
-            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as CampaignCacheResponse;
-            return _observableOf(result200);
-            }));
-        } else if (status === 401) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Unauthorized", status, _responseText, _headers);
-            }));
-        } else if (status === 403) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Forbidden", status, _responseText, _headers);
-            }));
-        } else if (status !== 200 && status !== 204) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            }));
-        }
-        return _observableOf<CampaignCacheResponse>(null as any);
-    }
-
-    /**
-     * @return Success
-     */
-    cacheCampaignProfileEndpoint(campaignProfileRequest: CampaignProfileRequest): Observable<CampaignCacheResponse> {
-        let url_ = this.baseUrl + "/campaigns/cache-profile";
-        url_ = url_.replace(/[?&]$/, "");
-
-        const content_ = JSON.stringify(campaignProfileRequest);
-
-        let options_ : any = {
-            body: content_,
-            observe: "response",
-            responseType: "blob",
-            headers: new HttpHeaders({
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            })
-        };
-
-        return this.http.request("patch", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processCacheCampaignProfileEndpoint(response_);
-        })).pipe(_observableCatch((response_: any) => {
-            if (response_ instanceof HttpResponseBase) {
-                try {
-                    return this.processCacheCampaignProfileEndpoint(response_ as any);
-                } catch (e) {
-                    return _observableThrow(e) as any as Observable<CampaignCacheResponse>;
-                }
-            } else
-                return _observableThrow(response_) as any as Observable<CampaignCacheResponse>;
-        }));
-    }
-
-    protected processCacheCampaignProfileEndpoint(response: HttpResponseBase): Observable<CampaignCacheResponse> {
-        const status = response.status;
-        const responseBlob =
-            response instanceof HttpResponse ? response.body :
-            (response as any).error instanceof Blob ? (response as any).error : undefined;
-
-        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
-        if (status === 200) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            let result200: any = null;
-            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as CampaignCacheResponse;
-            return _observableOf(result200);
-            }));
-        } else if (status === 401) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Unauthorized", status, _responseText, _headers);
-            }));
-        } else if (status === 403) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Forbidden", status, _responseText, _headers);
-            }));
-        } else if (status !== 200 && status !== 204) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            }));
-        }
-        return _observableOf<CampaignCacheResponse>(null as any);
-    }
-
-    /**
      * @return Success
      */
     changeCampaignActivityEndpoint(campaignId: string, campaignActivityRequest: CampaignActivityRequest): Observable<string> {
@@ -545,129 +412,54 @@ export class CampaignApiClient {
     }
 
     /**
+     * @param pictureFile (optional) 
+     * @param pictureUrl (optional) 
+     * @param title (optional) 
+     * @param synopsis (optional) 
+     * @param mode (optional) 
+     * @param publication (optional) 
+     * @param gmMemberType (optional) 
+     * @param tags (optional) 
      * @return Success
      */
-    checkCampaignCacheSessionEndpoint(): Observable<PayloadOfCampaignCacheResponse> {
-        let url_ = this.baseUrl + "/campaigns/check-session";
+    createCampaignEndpoint(pictureFile: FileParameter | null | undefined, pictureUrl: string | undefined, title: string | undefined, synopsis: string | undefined, mode: IntVerbose | undefined, publication: IntVerbose | undefined, gmMemberType: IntVerbose | undefined, tags: string[] | undefined): Observable<string> {
+        let url_ = this.baseUrl + "/campaigns";
         url_ = url_.replace(/[?&]$/, "");
 
-        let options_ : any = {
-            observe: "response",
-            responseType: "blob",
-            headers: new HttpHeaders({
-                "Accept": "application/json"
-            })
-        };
-
-        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processCheckCampaignCacheSessionEndpoint(response_);
-        })).pipe(_observableCatch((response_: any) => {
-            if (response_ instanceof HttpResponseBase) {
-                try {
-                    return this.processCheckCampaignCacheSessionEndpoint(response_ as any);
-                } catch (e) {
-                    return _observableThrow(e) as any as Observable<PayloadOfCampaignCacheResponse>;
-                }
-            } else
-                return _observableThrow(response_) as any as Observable<PayloadOfCampaignCacheResponse>;
-        }));
-    }
-
-    protected processCheckCampaignCacheSessionEndpoint(response: HttpResponseBase): Observable<PayloadOfCampaignCacheResponse> {
-        const status = response.status;
-        const responseBlob =
-            response instanceof HttpResponse ? response.body :
-            (response as any).error instanceof Blob ? (response as any).error : undefined;
-
-        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
-        if (status === 200) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            let result200: any = null;
-            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as PayloadOfCampaignCacheResponse;
-            return _observableOf(result200);
-            }));
-        } else if (status === 401) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Unauthorized", status, _responseText, _headers);
-            }));
-        } else if (status === 403) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Forbidden", status, _responseText, _headers);
-            }));
-        } else if (status !== 200 && status !== 204) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            }));
-        }
-        return _observableOf<PayloadOfCampaignCacheResponse>(null as any);
-    }
-
-    /**
-     * @return Success
-     */
-    clearCampaignCacheSessionEndpoint(): Observable<boolean> {
-        let url_ = this.baseUrl + "/campaigns/clear-session";
-        url_ = url_.replace(/[?&]$/, "");
+        const content_ = new FormData();
+        if (pictureFile !== null && pictureFile !== undefined)
+            content_.append("pictureFile", pictureFile.data, pictureFile.fileName ? pictureFile.fileName : "pictureFile");
+        if (pictureUrl === null || pictureUrl === undefined)
+            throw new globalThis.Error("The parameter 'pictureUrl' cannot be null.");
+        else
+            content_.append("pictureUrl", pictureUrl.toString());
+        if (title === null || title === undefined)
+            throw new globalThis.Error("The parameter 'title' cannot be null.");
+        else
+            content_.append("title", title.toString());
+        if (synopsis === null || synopsis === undefined)
+            throw new globalThis.Error("The parameter 'synopsis' cannot be null.");
+        else
+            content_.append("synopsis", synopsis.toString());
+        if (mode === null || mode === undefined)
+            throw new globalThis.Error("The parameter 'mode' cannot be null.");
+        else
+            content_.append("mode", JSON.stringify(mode));
+        if (publication === null || publication === undefined)
+            throw new globalThis.Error("The parameter 'publication' cannot be null.");
+        else
+            content_.append("publication", JSON.stringify(publication));
+        if (gmMemberType === null || gmMemberType === undefined)
+            throw new globalThis.Error("The parameter 'gmMemberType' cannot be null.");
+        else
+            content_.append("gmMemberType", JSON.stringify(gmMemberType));
+        if (tags === null || tags === undefined)
+            throw new globalThis.Error("The parameter 'tags' cannot be null.");
+        else
+            tags.forEach(item_ => content_.append("tags", item_.toString()));
 
         let options_ : any = {
-            observe: "response",
-            responseType: "blob",
-            headers: new HttpHeaders({
-                "Accept": "application/json"
-            })
-        };
-
-        return this.http.request("delete", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processClearCampaignCacheSessionEndpoint(response_);
-        })).pipe(_observableCatch((response_: any) => {
-            if (response_ instanceof HttpResponseBase) {
-                try {
-                    return this.processClearCampaignCacheSessionEndpoint(response_ as any);
-                } catch (e) {
-                    return _observableThrow(e) as any as Observable<boolean>;
-                }
-            } else
-                return _observableThrow(response_) as any as Observable<boolean>;
-        }));
-    }
-
-    protected processClearCampaignCacheSessionEndpoint(response: HttpResponseBase): Observable<boolean> {
-        const status = response.status;
-        const responseBlob =
-            response instanceof HttpResponse ? response.body :
-            (response as any).error instanceof Blob ? (response as any).error : undefined;
-
-        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
-        if (status === 200) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            let result200: any = null;
-            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as boolean;
-            return _observableOf(result200);
-            }));
-        } else if (status === 401) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Unauthorized", status, _responseText, _headers);
-            }));
-        } else if (status === 403) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Forbidden", status, _responseText, _headers);
-            }));
-        } else if (status !== 200 && status !== 204) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            }));
-        }
-        return _observableOf<boolean>(null as any);
-    }
-
-    /**
-     * @return Success
-     */
-    createNewCampaignEndpoint(): Observable<string> {
-        let url_ = this.baseUrl + "/campaigns/new-campaign";
-        url_ = url_.replace(/[?&]$/, "");
-
-        let options_ : any = {
+            body: content_,
             observe: "response",
             responseType: "blob",
             headers: new HttpHeaders({
@@ -676,11 +468,11 @@ export class CampaignApiClient {
         };
 
         return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processCreateNewCampaignEndpoint(response_);
+            return this.processCreateCampaignEndpoint(response_);
         })).pipe(_observableCatch((response_: any) => {
             if (response_ instanceof HttpResponseBase) {
                 try {
-                    return this.processCreateNewCampaignEndpoint(response_ as any);
+                    return this.processCreateCampaignEndpoint(response_ as any);
                 } catch (e) {
                     return _observableThrow(e) as any as Observable<string>;
                 }
@@ -689,7 +481,7 @@ export class CampaignApiClient {
         }));
     }
 
-    protected processCreateNewCampaignEndpoint(response: HttpResponseBase): Observable<string> {
+    protected processCreateCampaignEndpoint(response: HttpResponseBase): Observable<string> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -716,128 +508,6 @@ export class CampaignApiClient {
             }));
         }
         return _observableOf<string>(null as any);
-    }
-
-    /**
-     * @return Success
-     */
-    editCampaignEndpoint(campaignId: string): Observable<string> {
-        let url_ = this.baseUrl + "/campaigns/{campaignId}/edit";
-        if (campaignId === undefined || campaignId === null)
-            throw new globalThis.Error("The parameter 'campaignId' must be defined.");
-        url_ = url_.replace("{campaignId}", encodeURIComponent("" + campaignId));
-        url_ = url_.replace(/[?&]$/, "");
-
-        let options_ : any = {
-            observe: "response",
-            responseType: "blob",
-            headers: new HttpHeaders({
-                "Accept": "application/json"
-            })
-        };
-
-        return this.http.request("patch", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processEditCampaignEndpoint(response_);
-        })).pipe(_observableCatch((response_: any) => {
-            if (response_ instanceof HttpResponseBase) {
-                try {
-                    return this.processEditCampaignEndpoint(response_ as any);
-                } catch (e) {
-                    return _observableThrow(e) as any as Observable<string>;
-                }
-            } else
-                return _observableThrow(response_) as any as Observable<string>;
-        }));
-    }
-
-    protected processEditCampaignEndpoint(response: HttpResponseBase): Observable<string> {
-        const status = response.status;
-        const responseBlob =
-            response instanceof HttpResponse ? response.body :
-            (response as any).error instanceof Blob ? (response as any).error : undefined;
-
-        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
-        if (status === 200) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            let result200: any = null;
-            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as string;
-            return _observableOf(result200);
-            }));
-        } else if (status === 401) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Unauthorized", status, _responseText, _headers);
-            }));
-        } else if (status === 403) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Forbidden", status, _responseText, _headers);
-            }));
-        } else if (status !== 200 && status !== 204) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            }));
-        }
-        return _observableOf<string>(null as any);
-    }
-
-    /**
-     * @return Success
-     */
-    getCampaignByIdEndpoint(campaignId: string): Observable<CampaignResponse> {
-        let url_ = this.baseUrl + "/campaigns/{campaignId}";
-        if (campaignId === undefined || campaignId === null)
-            throw new globalThis.Error("The parameter 'campaignId' must be defined.");
-        url_ = url_.replace("{campaignId}", encodeURIComponent("" + campaignId));
-        url_ = url_.replace(/[?&]$/, "");
-
-        let options_ : any = {
-            observe: "response",
-            responseType: "blob",
-            headers: new HttpHeaders({
-                "Accept": "application/json"
-            })
-        };
-
-        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processGetCampaignByIdEndpoint(response_);
-        })).pipe(_observableCatch((response_: any) => {
-            if (response_ instanceof HttpResponseBase) {
-                try {
-                    return this.processGetCampaignByIdEndpoint(response_ as any);
-                } catch (e) {
-                    return _observableThrow(e) as any as Observable<CampaignResponse>;
-                }
-            } else
-                return _observableThrow(response_) as any as Observable<CampaignResponse>;
-        }));
-    }
-
-    protected processGetCampaignByIdEndpoint(response: HttpResponseBase): Observable<CampaignResponse> {
-        const status = response.status;
-        const responseBlob =
-            response instanceof HttpResponse ? response.body :
-            (response as any).error instanceof Blob ? (response as any).error : undefined;
-
-        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
-        if (status === 200) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            let result200: any = null;
-            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as CampaignResponse;
-            return _observableOf(result200);
-            }));
-        } else if (status === 401) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Unauthorized", status, _responseText, _headers);
-            }));
-        } else if (status === 403) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Forbidden", status, _responseText, _headers);
-            }));
-        } else if (status !== 200 && status !== 204) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            }));
-        }
-        return _observableOf<CampaignResponse>(null as any);
     }
 
     /**
@@ -905,6 +575,67 @@ export class CampaignApiClient {
     /**
      * @return Success
      */
+    getCampaignByIdEndpoint(campaignId: string): Observable<CampaignResponse> {
+        let url_ = this.baseUrl + "/campaigns/{campaignId}";
+        if (campaignId === undefined || campaignId === null)
+            throw new globalThis.Error("The parameter 'campaignId' must be defined.");
+        url_ = url_.replace("{campaignId}", encodeURIComponent("" + campaignId));
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetCampaignByIdEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetCampaignByIdEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<CampaignResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<CampaignResponse>;
+        }));
+    }
+
+    protected processGetCampaignByIdEndpoint(response: HttpResponseBase): Observable<CampaignResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as CampaignResponse;
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<CampaignResponse>(null as any);
+    }
+
+    /**
+     * @return Success
+     */
     softDeleteCampaignEndpoint(campaignId: string): Observable<boolean> {
         let url_ = this.baseUrl + "/campaigns/{campaignId}/delete";
         if (campaignId === undefined || campaignId === null)
@@ -964,13 +695,57 @@ export class CampaignApiClient {
     }
 
     /**
+     * @param pictureFile (optional) 
+     * @param pictureUrl (optional) 
+     * @param title (optional) 
+     * @param synopsis (optional) 
+     * @param mode (optional) 
+     * @param publication (optional) 
+     * @param gmMemberType (optional) 
+     * @param tags (optional) 
      * @return Success
      */
-    startCampaignCacheSessionEndpoint(): Observable<string> {
-        let url_ = this.baseUrl + "/campaigns/start-session";
+    updateCampaignEndpoint(campaignId: string, pictureFile: FileParameter | null | undefined, pictureUrl: string | undefined, title: string | undefined, synopsis: string | undefined, mode: IntVerbose | undefined, publication: IntVerbose | undefined, gmMemberType: IntVerbose | undefined, tags: string[] | undefined): Observable<string> {
+        let url_ = this.baseUrl + "/campaigns/{campaignId}/edit";
+        if (campaignId === undefined || campaignId === null)
+            throw new globalThis.Error("The parameter 'campaignId' must be defined.");
+        url_ = url_.replace("{campaignId}", encodeURIComponent("" + campaignId));
         url_ = url_.replace(/[?&]$/, "");
 
+        const content_ = new FormData();
+        if (pictureFile !== null && pictureFile !== undefined)
+            content_.append("pictureFile", pictureFile.data, pictureFile.fileName ? pictureFile.fileName : "pictureFile");
+        if (pictureUrl === null || pictureUrl === undefined)
+            throw new globalThis.Error("The parameter 'pictureUrl' cannot be null.");
+        else
+            content_.append("pictureUrl", pictureUrl.toString());
+        if (title === null || title === undefined)
+            throw new globalThis.Error("The parameter 'title' cannot be null.");
+        else
+            content_.append("title", title.toString());
+        if (synopsis === null || synopsis === undefined)
+            throw new globalThis.Error("The parameter 'synopsis' cannot be null.");
+        else
+            content_.append("synopsis", synopsis.toString());
+        if (mode === null || mode === undefined)
+            throw new globalThis.Error("The parameter 'mode' cannot be null.");
+        else
+            content_.append("mode", JSON.stringify(mode));
+        if (publication === null || publication === undefined)
+            throw new globalThis.Error("The parameter 'publication' cannot be null.");
+        else
+            content_.append("publication", JSON.stringify(publication));
+        if (gmMemberType === null || gmMemberType === undefined)
+            throw new globalThis.Error("The parameter 'gmMemberType' cannot be null.");
+        else
+            content_.append("gmMemberType", JSON.stringify(gmMemberType));
+        if (tags === null || tags === undefined)
+            throw new globalThis.Error("The parameter 'tags' cannot be null.");
+        else
+            tags.forEach(item_ => content_.append("tags", item_.toString()));
+
         let options_ : any = {
+            body: content_,
             observe: "response",
             responseType: "blob",
             headers: new HttpHeaders({
@@ -978,12 +753,12 @@ export class CampaignApiClient {
             })
         };
 
-        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processStartCampaignCacheSessionEndpoint(response_);
+        return this.http.request("patch", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processUpdateCampaignEndpoint(response_);
         })).pipe(_observableCatch((response_: any) => {
             if (response_ instanceof HttpResponseBase) {
                 try {
-                    return this.processStartCampaignCacheSessionEndpoint(response_ as any);
+                    return this.processUpdateCampaignEndpoint(response_ as any);
                 } catch (e) {
                     return _observableThrow(e) as any as Observable<string>;
                 }
@@ -992,7 +767,7 @@ export class CampaignApiClient {
         }));
     }
 
-    protected processStartCampaignCacheSessionEndpoint(response: HttpResponseBase): Observable<string> {
+    protected processUpdateCampaignEndpoint(response: HttpResponseBase): Observable<string> {
         const status = response.status;
         const responseBlob =
             response instanceof HttpResponse ? response.body :
@@ -1027,20 +802,8 @@ export interface NewInviteRequest {
     invitedPersonEmail: string;
 }
 
-export interface CampaignCacheResponse {
-    sessionId: string;
-    validatingStep: number;
-    nextStep: number;
-    completedSteps: number[];
-    requiredSteps: IntVerbose[];
-    isComplete: boolean;
-    title: string | undefined;
-    synopsys: string | undefined;
-    picture: BlobResult | undefined;
-    mode: IVerboseOfInt32 | undefined;
-    publication: IVerboseOfInt32 | undefined;
-    memberRole: IVerboseOfInt32 | undefined;
-    tags: string[];
+export interface CampaignActivityRequest {
+    activity: IntVerbose;
 }
 
 export interface IntVerbose {
@@ -1048,49 +811,15 @@ export interface IntVerbose {
     value: number;
 }
 
-export interface BlobResult {
-    path: string;
-    url: string;
-    contentType: string;
-    sizeBytes: number;
-}
-
-export interface IVerboseOfInt32 {
-    name: string;
-    value: number;
-}
-
-export interface BaseProgressRequest {
-    sessionId: string;
-    actionCode: ProgressActionCode;
-}
-
-export interface ApiFileRequest extends BaseProgressRequest {
-    file: string;
-    url: string;
-}
-
-export enum ProgressActionCode {
-    Create = 0,
-    Edit = 1,
-}
-
-export interface CampaignProfileRequest extends BaseProgressRequest {
+export interface CampaignApiRequest {
+    pictureFile: string | undefined;
+    pictureUrl: string;
     title: string;
-    synopsys: string;
+    synopsis: string;
     mode: IntVerbose;
     publication: IntVerbose;
-    memberRoleCode: IntVerbose;
-    themes: string[];
-}
-
-export interface CampaignActivityRequest {
-    activity: IntVerbose;
-}
-
-export interface PayloadOfCampaignCacheResponse {
-    value: CampaignCacheResponse | undefined;
-    message: string;
+    gmMemberType: IntVerbose;
+    tags: string[];
 }
 
 export interface CampaignResponse {

@@ -31,5 +31,5 @@ public abstract class BaseCampaignEndpoint<TRequest, TResponse>
     
     protected Guid GetInviteIdFromRoute()   => Route<Guid>("inviteId");
 
-    protected virtual bool UploadFiles { get; set; } = false;
+    protected bool UploadFiles { get; set; } = false;
 }

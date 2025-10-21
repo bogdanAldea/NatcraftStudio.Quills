@@ -7,10 +7,8 @@ using Microsoft.Extensions.DependencyInjection;
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
-using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
-using NatcraftStudio.Game.Application.__Common.Caching;
 using NatcraftStudio.Game.Application.__Common.Contexts;
 using NatcraftStudio.Game.Application.__Common.Events;
 using NatcraftStudio.Game.Application.Campaigns.Converters;
@@ -26,11 +24,9 @@ using NatcraftStudio.Game.Contracts.Stories.Services;
 using NatcraftStudio.Game.Dal.Contexts;
 using NatcraftStudio.Game.Dal.Repositories;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
-using NatcraftStudio.Game.Domain.Campaigns.Enums;
 using NatcraftStudio.Game.Domain.Campaigns.Repositories;
 using NatcraftStudio.Game.Domain.Players.Repositories;
 using NatcraftStudio.Game.Domain.Stories.Repositories;
-using NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 using NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 
 namespace NatcraftStudio.Game.Integration;
@@ -55,12 +51,7 @@ public static class GameDomainRegistrar
         services.AddScoped<ICampaignService, CampaignService>();
         services.AddScoped<IPlayerService, PlayerService>();
         services.AddScoped<IStoryService, StoryService>();
-        
         services.AddScoped<IEventMapperRegistrar, GameEventMapperRegistrar>();
-        services.AddScoped<
-            BaseProgressCacheService<CampaignCreationStepCode, CampaignProgressModel>,
-            CampaignProgressCacheService
-        >();
         
         return services;
     } 
@@ -97,6 +88,8 @@ public static class GameDomainRegistrar
             (BaseValidator<NewInviteRequest>)sp.GetRequiredService<IValidator<NewInviteRequest>>());
         services.AddScoped<BaseValidator<CampaignActivityRequest>>(sp =>
             (BaseValidator<CampaignActivityRequest>)sp.GetRequiredService<IValidator<CampaignActivityRequest>>());
+        services.AddScoped<BaseValidator<CampaignRequest>>(sp =>
+            (BaseValidator<CampaignRequest>)sp.GetRequiredService<IValidator<CampaignRequest>>());
         
         return services;
     }

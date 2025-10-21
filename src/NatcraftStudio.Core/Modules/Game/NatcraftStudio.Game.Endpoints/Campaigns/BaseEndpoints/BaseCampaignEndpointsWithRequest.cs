@@ -1,7 +1,4 @@
-﻿using FastEndpoints;
-using Microsoft.AspNetCore.Http.HttpResults;
-using NatcraftStudio.Game.Contracts.Campaigns.Services;
-using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
+﻿using NatcraftStudio.Game.Contracts.Campaigns.Services;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 

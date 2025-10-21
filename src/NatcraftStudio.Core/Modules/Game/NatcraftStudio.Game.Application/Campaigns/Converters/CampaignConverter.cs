@@ -1,5 +1,4 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
-using NatcraftStudio.Game.Application.__Common.Caching;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
@@ -77,26 +76,6 @@ public class CampaignConverter : ICampaignConverter
         {
             Name = mode.Name,
             Value = (ModeCode)mode.Value
-        };
-    }
-
-    public CampaignCacheResponse From(CampaignProgressModel model)
-    {
-        return new CampaignCacheResponse
-        {
-            SessionId = model.SessionId,
-            ValidatingStep = (int)model.ValidatingStep,
-            NextStep = (int)model.NextStep,
-            CompletedSteps = model.CompletedSteps.Select(x => (int)x).ToList(),   
-            RequiredSteps = model.RequiredSteps,
-            IsComplete = model.IsComplete,
-            Title = model.Title,
-            Synopsys = model.Synopsys,
-            Picture = model.Picture,
-            Tags = model.Tags,
-            Mode = model.Mode is not null ? FromModeDomain(model.Mode) : null,
-            Publication = model.Publication is not null ? FromPublicationDomain(model.Publication) : null,
-            MemberRole = model.MemberRoleCode is not null ? FromMemberRoleDomain(model.MemberRoleCode) : null,
         };
     }
 

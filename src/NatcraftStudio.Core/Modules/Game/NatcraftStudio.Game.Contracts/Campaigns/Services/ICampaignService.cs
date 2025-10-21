@@ -7,21 +7,17 @@ namespace NatcraftStudio.Game.Contracts.Campaigns.Services;
 
 public interface ICampaignService
 {
-    Task<Result<string>> StartCampaignCacheSessionAsync();
-
-    Task<Result<bool>> ClearCampaignCacheSessionAsync();
-    
-    Task<Result<CampaignCacheResponse?>> CheckCampaignCacheSessionAsync();
-    
     Task<Result<CampaignResponse>> GetCampaignByIdAsync(
         Guid campaignIdGuid, 
         CancellationToken cancellationToken);
     
-    Task<Result<Guid>> CreateNewCampaignAsync(
+    Task<Result<Guid>> CreateCampaignAsync(
+        CampaignRequest request,
         CancellationToken cancellationToken);
-
-    Task<Result<Guid>> EditCampaignAsync(
+    
+    Task<Result<Guid>> UpdateCampaignAsync(
         Guid campaignIdGuid,
+        CampaignRequest request,
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> ChangeCampaignActivityAsync(
@@ -35,14 +31,6 @@ public interface ICampaignService
     
     Task<Result<PagedCampaignResponse>> GetCampaignsForUserAsync(
         PagedCampaignRequest request, 
-        CancellationToken cancellationToken);
-
-    Task<Result<CampaignCacheResponse>> CacheCampaignProfileAsync(
-        CampaignProfileRequest request,
-        CancellationToken cancellationToken);
-    
-    Task<Result<CampaignCacheResponse>> CacheCampaignPictureAsync(
-        CampaignPictureRequest request,
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> SendInviteAsync(

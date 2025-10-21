@@ -18,6 +18,7 @@ public class CampaignRepository : BaseRepository, ICampaignRepository
 
     public Campaign UpdateCampaign(Campaign campaign)
     {
-        throw new NotImplementedException();
+        var result = _context.Campaigns.Update(campaign);
+        return result.Entity;
     }
 }
