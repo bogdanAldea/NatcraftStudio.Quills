@@ -1,5 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
+﻿using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
@@ -17,9 +16,8 @@ public partial class CampaignService
         CancellationToken cancellationToken)
     {
         await _unitOfWork.BeginTransactionAsync(cancellationToken);
-        
-        await _aggregateValidator.InviteStatusValidator
-            .ValidateModelAsync(request, cancellationToken);
+
+        await _aggregateValidator.ValidateInviteStatus(request);
         
         try
         {

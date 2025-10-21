@@ -1,11 +1,10 @@
-﻿using FastEndpoints;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 
-namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
+namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 
 public class SendInviteForCampaignEndpoint : 
     BaseCampaignEndpointsWithRequest<NewInviteRequest, Guid>

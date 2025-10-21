@@ -1,5 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
+﻿using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
@@ -8,12 +7,11 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService
 {
-    public async Task<Result<Guid>> DeclineInviteAsync(
+    public async Task<Result<Guid>> RetractInviteAsync(       
         InviteStatusRequest request,
         CancellationToken cancellationToken)
     {
-        await _aggregateValidator.InviteStatusValidator
-            .ValidateModelAsync(request, cancellationToken);
+        await _aggregateValidator.ValidateInviteStatus(request);
         
         try
         {
@@ -25,7 +23,7 @@ public partial class CampaignService
             if (campaign is null)
                 return HandleCampaignNotFoundFailure<Guid>(campaignId);
         
-            campaign.DeclineInvite(inviteId);
+            campaign.RetractInvite(inviteId);
 
             _campaignRepository.UpdateCampaign(campaign);
 
@@ -33,7 +31,7 @@ public partial class CampaignService
             await _unitOfWork.CommitTransactionAsync(cancellationToken);
             
             return Result<Guid>.Success(
-                Payload<Guid>.Create(inviteId.Value, $"Invite declined successfully for campaign {campaignId.Value}"));
+                Payload<Guid>.Create(inviteId.Value, $"Invite retracted successfully for campaign {campaignId.Value}"));
         }
         catch (DomainValidationException exception)
         {

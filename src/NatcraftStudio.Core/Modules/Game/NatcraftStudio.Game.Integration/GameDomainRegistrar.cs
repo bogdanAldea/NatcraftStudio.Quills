@@ -12,12 +12,17 @@ using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 using NatcraftStudio.Game.Application.__Common.Caching;
 using NatcraftStudio.Game.Application.__Common.Contexts;
-using NatcraftStudio.Game.Application.__Common.Converters;
+using NatcraftStudio.Game.Application.__Common.Events;
+using NatcraftStudio.Game.Application.Campaigns.Converters;
 using NatcraftStudio.Game.Application.Campaigns.Services;
 using NatcraftStudio.Game.Application.Campaigns.Validators;
-using NatcraftStudio.Game.Application.Events;
+using NatcraftStudio.Game.Application.Campaigns.Validators.Composite;
+using NatcraftStudio.Game.Application.Players.Services;
+using NatcraftStudio.Game.Application.Stories.Services;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
+using NatcraftStudio.Game.Contracts.Players.Services;
+using NatcraftStudio.Game.Contracts.Stories.Services;
 using NatcraftStudio.Game.Dal.Contexts;
 using NatcraftStudio.Game.Dal.Repositories;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
@@ -26,6 +31,7 @@ using NatcraftStudio.Game.Domain.Campaigns.Repositories;
 using NatcraftStudio.Game.Domain.Players.Repositories;
 using NatcraftStudio.Game.Domain.Stories.Repositories;
 using NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
+using NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 
 namespace NatcraftStudio.Game.Integration;
 
@@ -47,6 +53,9 @@ public static class GameDomainRegistrar
     private static IServiceCollection AddServices(this IServiceCollection services)
     {
         services.AddScoped<ICampaignService, CampaignService>();
+        services.AddScoped<IPlayerService, PlayerService>();
+        services.AddScoped<IStoryService, StoryService>();
+        
         services.AddScoped<IEventMapperRegistrar, GameEventMapperRegistrar>();
         services.AddScoped<
             BaseProgressCacheService<CampaignCreationStepCode, CampaignProgressModel>,

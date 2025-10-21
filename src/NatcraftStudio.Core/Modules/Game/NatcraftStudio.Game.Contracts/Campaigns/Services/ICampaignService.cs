@@ -14,23 +14,23 @@ public interface ICampaignService
     Task<Result<CampaignCacheResponse?>> CheckCampaignCacheSessionAsync();
     
     Task<Result<CampaignResponse>> GetCampaignByIdAsync(
-        Guid campaignId, 
+        Guid campaignIdGuid, 
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> CreateNewCampaignAsync(
         CancellationToken cancellationToken);
 
     Task<Result<Guid>> EditCampaignAsync(
-        Guid campaignId,
+        Guid campaignIdGuid,
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> ChangeCampaignActivityAsync(
-        Guid campaignId,
+        Guid campaignIdGuid,
         CampaignActivityRequest request,
         CancellationToken cancellationToken);
 
     Task<Result<bool>> DeleteCampaignAsync(
-        Guid campaignId, 
+        Guid campaignIdGuid, 
         CancellationToken cancellationToken);
     
     Task<Result<PagedCampaignResponse>> GetCampaignsForUserAsync(

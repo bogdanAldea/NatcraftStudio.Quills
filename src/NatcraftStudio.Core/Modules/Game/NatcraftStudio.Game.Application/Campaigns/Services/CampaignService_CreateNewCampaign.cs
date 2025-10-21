@@ -1,7 +1,6 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
-using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage;
 using NatcraftStudio.Game.Application.__Common.Caching;
 using NatcraftStudio.Game.Application.Campaigns.Validators;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
@@ -17,12 +16,11 @@ public partial class CampaignService
     public async Task<Result<Guid>> CreateNewCampaignAsync(CancellationToken cancellationToken)
     {
         CampaignProgressModel? progress = await GetCampaignProgressModel();
-        
+
         if (progress is null)
             return HandleCampaignProgressNotFound();
         
-        await new CampaignProgressModelValidator()
-            .ValidateAsync(progress, cancellationToken);
+        await _aggregateValidator.ValidateCampaignProgress(progress);
         
         await _unitOfWork.BeginTransactionAsync(cancellationToken);
 

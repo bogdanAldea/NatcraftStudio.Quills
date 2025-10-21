@@ -14,4 +14,11 @@
       <PackageReference Include="FastEndpoints.Attributes" Version="7.0.1" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Players\Requests\" />
+      <Folder Include="Players\Responses\" />
+      <Folder Include="Stories\Requests\" />
+      <Folder Include="Stories\Responses\" />
+    </ItemGroup>
+
 </Project>

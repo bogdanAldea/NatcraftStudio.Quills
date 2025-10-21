@@ -1,14 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
-using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage;
 using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Abstractions;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Game.Application.__Common.Caching;
 using NatcraftStudio.Game.Application.__Common.Contexts;
-using NatcraftStudio.Game.Application.__Common.Converters;
-using NatcraftStudio.Game.Application.Campaigns.Validators;
+using NatcraftStudio.Game.Application.Campaigns.Converters;
+using NatcraftStudio.Game.Application.Campaigns.Validators.Composite;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;

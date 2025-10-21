@@ -4,9 +4,8 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
-using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
-namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
+namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 
 public class DeclineInviteForCampaignEndpoint 
     : BaseCampaignEndpointWithoutRequest<Guid>

@@ -4,6 +4,7 @@ using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
+using NatcraftStudio.Game.Domain.Campaigns.Entities;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
@@ -15,10 +16,10 @@ public partial class CampaignService
     {
         UserIdentityId userIdentityId = new UserIdentityId(_userSessionService.GetLogInIdentity());
 
-        var campaigns = _context.Campaigns
-            .Include(campaign => campaign.Members)
-            .Where(campaign => campaign.Members.Any(member => member.UserIdentityId == userIdentityId))
-            .Select(campaign => _campaignConverter.From(campaign));
+        var campaigns = Queryable
+            .Select<Campaign, CampaignResponse>(EntityFrameworkQueryableExtensions
+                .Include<Campaign, IReadOnlyCollection<Member>>(_context.Campaigns, campaign => campaign.Members)
+                .Where(campaign => campaign.Members.Any(member => member.UserIdentityId == userIdentityId)), campaign => _campaignConverter.From(campaign));
 
         var result = new PagedCampaignResponse
         {

@@ -12,21 +12,24 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 public partial class CampaignService
 {
     public async Task<Result<Guid>> EditCampaignAsync(
-        Guid campaignId,
+        Guid campaignIdGuid,
         CancellationToken cancellationToken)
     {
+        var campaignId = new CampaignId(campaignIdGuid);
+
+        await _aggregateValidator.ValidateCampaignId(campaignId);
+        
         Campaign? campaign = await GetCampaignById(campaignId, cancellationToken);
 
         if (campaign is null)
-            return HandleCampaignNotFoundFailure<Guid>(campaignId);
+            return HandleCampaignNotFoundFailure<Guid>(campaignIdGuid);
         
         CampaignProgressModel? progress = await GetCampaignProgressModel();
         
         if (progress is null)
             return HandleCampaignProgressNotFound();
         
-        await new CampaignProgressModelValidator()
-            .ValidateAsync(progress, cancellationToken);
+        await _aggregateValidator.ValidateCampaignProgress(progress);
 
         await _unitOfWork.BeginTransactionAsync(cancellationToken);
         
@@ -54,11 +57,11 @@ public partial class CampaignService
         }
     }
 
-    private async Task<Campaign?> GetCampaignById(Guid campaignId, CancellationToken cancellationToken)
+    private async Task<Campaign?> GetCampaignById(CampaignId campaignId, CancellationToken cancellationToken)
     {
         var campaign = await _context.Campaigns
-            .SingleOrDefaultAsync(campaign => campaign.Id == new CampaignId(campaignId), cancellationToken);
-        
+            .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
+            
         return campaign;
     }
     

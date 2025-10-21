@@ -4,7 +4,7 @@ using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
-namespace NatcraftStudio.Game.Application.__Common.Converters;
+namespace NatcraftStudio.Game.Application.Campaigns.Converters;
 
 public class CampaignConverter : ICampaignConverter
 {

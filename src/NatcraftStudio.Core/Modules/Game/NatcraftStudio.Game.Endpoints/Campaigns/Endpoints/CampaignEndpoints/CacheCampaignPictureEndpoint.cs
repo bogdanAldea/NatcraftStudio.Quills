@@ -1,5 +1,4 @@
-﻿using FastEndpoints;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
 using NatcraftStudio.Core.SharedKernel.Core.Services.FileProcessor;
@@ -7,9 +6,8 @@ using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
-using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
-namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
+namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.CampaignEndpoints;
 
 public class CacheCampaignPictureEndpoint 
     : BaseCampaignEndpointsWithRequest<ApiFileRequest, CampaignCacheResponse>

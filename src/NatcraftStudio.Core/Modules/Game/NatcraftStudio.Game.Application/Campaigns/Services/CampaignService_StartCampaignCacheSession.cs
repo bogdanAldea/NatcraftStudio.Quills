@@ -1,4 +1,5 @@
-﻿using NatcraftStudio.Core.SharedKernel.Core.Results;
+﻿using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
+using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Application.__Common.Caching;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
@@ -14,7 +15,7 @@ public partial class CampaignService
         var requiredSteps = Campaign.CreationStepCodes
             .Where(step => step.IsRequired)
             .Where(step => step.Value != CampaignCreationStepCode.None)
-            .Select(step => _campaignConverter.FromStepDomain(step))
+            .Select<VerboseRequired<CampaignCreationStepCode>, IntVerbose>(step => _campaignConverter.FromStepDomain(step))
             .ToList();
         
         var progress = new CampaignProgressModel

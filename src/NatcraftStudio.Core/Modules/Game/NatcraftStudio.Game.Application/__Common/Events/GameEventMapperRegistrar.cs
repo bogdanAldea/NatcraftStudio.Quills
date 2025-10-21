@@ -3,7 +3,7 @@ using NatcraftStudio.Game.Contracts.Campaigns.Messages;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.Events;
 
-namespace NatcraftStudio.Game.Application.Events;
+namespace NatcraftStudio.Game.Application.__Common.Events;
 
 public class GameEventMapperRegistrar : IEventMapperRegistrar
 {

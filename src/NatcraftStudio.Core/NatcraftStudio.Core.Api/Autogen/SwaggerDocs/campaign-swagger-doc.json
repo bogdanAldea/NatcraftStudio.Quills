@@ -6,206 +6,6 @@
     "version": "v1"
   },
   "paths": {
-    "/campaigns/cache-picture": {
-      "patch": {
-        "tags": [
-          "Campaigns"
-        ],
-        "operationId": "CacheCampaignPictureEndpoint",
-        "requestBody": {
-          "x-name": "ApiFileRequest",
-          "description": "",
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "$ref": "#/components/schemas/ApiFileRequest"
-              }
-            }
-          },
-          "required": true,
-          "x-position": 1
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CampaignCacheResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          }
-        }
-      }
-    },
-    "/campaigns/cache-profile": {
-      "patch": {
-        "tags": [
-          "Campaigns"
-        ],
-        "operationId": "CacheCampaignProfileEndpoint",
-        "requestBody": {
-          "x-name": "CampaignProfileRequest",
-          "description": "",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CampaignProfileRequest"
-              }
-            }
-          },
-          "required": true,
-          "x-position": 1
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CampaignCacheResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          }
-        }
-      }
-    },
-    "/campaigns/check-session": {
-      "get": {
-        "tags": [
-          "Campaigns"
-        ],
-        "operationId": "CheckCampaignCacheSessionEndpoint",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PayloadOfCampaignCacheResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          }
-        }
-      }
-    },
-    "/campaigns/clear-session": {
-      "delete": {
-        "tags": [
-          "Campaigns"
-        ],
-        "operationId": "ClearCampaignCacheSessionEndpoint",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "boolean"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          }
-        }
-      }
-    },
-    "/campaigns": {
-      "get": {
-        "tags": [
-          "Campaigns"
-        ],
-        "operationId": "GetCampaignsEndpoint",
-        "parameters": [
-          {
-            "name": "pagedRequest",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/PagedRequest"
-                }
-              ]
-            },
-            "example": {
-              "pageSize": 0,
-              "currentPage": 0
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PagedCampaignResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          }
-        }
-      }
-    },
-    "/campaigns/start-session": {
-      "post": {
-        "tags": [
-          "Campaigns"
-        ],
-        "operationId": "StartCampaignCacheSessionEndpoint",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          }
-        }
-      }
-    },
     "/campaigns/{campaignId}/invites/{inviteId}/accept": {
       "patch": {
         "tags": [
@@ -436,6 +236,84 @@
         }
       }
     },
+    "/campaigns/cache-picture": {
+      "patch": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "CacheCampaignPictureEndpoint",
+        "requestBody": {
+          "x-name": "ApiFileRequest",
+          "description": "",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiFileRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignCacheResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/campaigns/cache-profile": {
+      "patch": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "CacheCampaignProfileEndpoint",
+        "requestBody": {
+          "x-name": "CampaignProfileRequest",
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampaignProfileRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignCacheResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
     "/campaigns/{campaignId}/activity": {
       "patch": {
         "tags": [
@@ -473,6 +351,58 @@
                 "schema": {
                   "type": "string",
                   "format": "guid"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/campaigns/check-session": {
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "CheckCampaignCacheSessionEndpoint",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayloadOfCampaignCacheResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/campaigns/clear-session": {
+      "delete": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "ClearCampaignCacheSessionEndpoint",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
                 }
               }
             }
@@ -586,6 +516,50 @@
         }
       }
     },
+    "/campaigns": {
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "GetCampaignsEndpoint",
+        "parameters": [
+          {
+            "name": "pagedRequest",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PagedRequest"
+                }
+              ]
+            },
+            "example": {
+              "pageSize": 0,
+              "currentPage": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedCampaignResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
     "/campaigns/{campaignId}/delete": {
       "patch": {
         "tags": [
@@ -621,10 +595,49 @@
           }
         }
       }
+    },
+    "/campaigns/start-session": {
+      "post": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "StartCampaignCacheSessionEndpoint",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "NewInviteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "memberRoleCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "invitedPersonEmail": {
+            "type": "string"
+          }
+        }
+      },
       "CampaignCacheResponse": {
         "type": "object",
         "additionalProperties": false,
@@ -829,6 +842,15 @@
           }
         ]
       },
+      "CampaignActivityRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "activity": {
+            "$ref": "#/components/schemas/IntVerbose"
+          }
+        }
+      },
       "PayloadOfCampaignCacheResponse": {
         "type": "object",
         "additionalProperties": false,
@@ -843,6 +865,28 @@
           },
           "message": {
             "type": "string"
+          }
+        }
+      },
+      "CampaignResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "guid"
+          },
+          "title": {
+            "type": "string"
+          },
+          "synopsis": {
+            "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/IntVerbose"
+          },
+          "publication": {
+            "$ref": "#/components/schemas/IntVerbose"
           }
         }
       },
@@ -885,28 +929,6 @@
           }
         }
       },
-      "CampaignResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "guid"
-          },
-          "title": {
-            "type": "string"
-          },
-          "synopsis": {
-            "type": "string"
-          },
-          "mode": {
-            "$ref": "#/components/schemas/IntVerbose"
-          },
-          "publication": {
-            "$ref": "#/components/schemas/IntVerbose"
-          }
-        }
-      },
       "PagedCampaignRequest": {
         "type": "object",
         "additionalProperties": false
@@ -922,28 +944,6 @@
           "currentPage": {
             "type": "integer",
             "format": "int32"
-          }
-        }
-      },
-      "NewInviteRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "memberRoleCode": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "invitedPersonEmail": {
-            "type": "string"
-          }
-        }
-      },
-      "CampaignActivityRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "activity": {
-            "$ref": "#/components/schemas/IntVerbose"
           }
         }
       }

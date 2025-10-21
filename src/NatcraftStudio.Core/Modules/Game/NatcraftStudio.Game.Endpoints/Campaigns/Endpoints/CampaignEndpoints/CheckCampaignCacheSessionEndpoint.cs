@@ -5,9 +5,8 @@ using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
-using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 
-namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
+namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.CampaignEndpoints;
 
 public class CheckCampaignCacheSessionEndpoint
     : BaseCampaignEndpointWithoutRequest<Payload<CampaignCacheResponse?>>

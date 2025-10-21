@@ -1,40 +1,37 @@
-﻿using Microsoft.EntityFrameworkCore;
-using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
+﻿using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
-using NatcraftStudio.Game.Domain.Campaigns.BuildModels;
-using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService
 {
-    public async Task<Result<Guid>> SendInviteAsync(Guid campaignIdGuid, NewInviteRequest request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> ResendInviteAsync(
+        InviteStatusRequest request,
+        CancellationToken cancellationToken)
     {
-        await _aggregateValidator.NewInviteValidator
-            .ValidateModelAsync(request, cancellationToken);
-        
-        await _unitOfWork.BeginTransactionAsync(cancellationToken);
+        await _aggregateValidator.ValidateInviteStatus(request);
         
         try
         {
-            var campaignId = new CampaignId(campaignIdGuid);
-            
+            var campaignId = new CampaignId(request.CampaignId);
+            var inviteId = new InviteId(request.InviteId);
+        
             var campaign = await GetCampaignWithInvitesAsync(campaignId, cancellationToken);
 
             if (campaign is null)
                 return HandleCampaignNotFoundFailure<Guid>(campaignId);
-            
-            var model = CreateInvite(request, campaignId);
-            var invite = campaign.SendInviteForUser(model);
-            
+        
+            campaign.ResendInvite(inviteId);
+
+            _campaignRepository.UpdateCampaign(campaign);
+
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await _unitOfWork.CommitTransactionAsync(cancellationToken);
             
             return Result<Guid>.Success(
-                Payload<Guid>.Create(invite.Id.Value, $"Invite sent successfully for campaign {campaignId.Value}"));
-
+                Payload<Guid>.Create(inviteId.Value, $"Invite resent successfully for campaign {campaignId.Value}"));
         }
         catch (DomainValidationException exception)
         {
@@ -50,17 +47,5 @@ public partial class CampaignService
             return Result<Guid>.Failure(
                 Error.InternalServerError(exception.Message, exception));
         }
-    }
-
-    private InviteBuildModel CreateInvite(NewInviteRequest request, CampaignId campaignId)
-    {
-        var model = new InviteBuildModel
-        { 
-            CampaignId = campaignId, 
-            MemberRoleCode = (MemberRoleCode)request.MemberRoleCode,
-            InvitedPersonEmail = request.InvitedPersonEmail 
-        };
-
-        return model;
     }
 }
