@@ -85,7 +85,7 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
     public Campaign Update(CampaignBuildModel model)
     {
         if (Publication == PublicationCode.ToPublished && model.Publication == PublicationCode.ToDraft)
-            throw new DomainValidationException("A campaign that has already been published cannot be changed to Draft.");
+            throw new DomainInvariantException("A campaign that has already been published cannot be changed to Draft.");
         
         PictureUrl = model.PictureUrl;
         Title = model.Title;
@@ -96,12 +96,12 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         return this;
     }
 
-    public Campaign ChangeActivityStatus(EnumVerbose<ActivityCode> activity)
+    public Campaign ChangeActivityStatus(ActivityCode activity)
     {
-        if (activity.Value == ActivityCode.Deleted)
-            throw new DomainValidationException("Cannot change activity status to Deleted.");
+        if (activity == ActivityCode.Deleted)
+            throw new DomainInvariantException("Cannot change activity status to Deleted.");
         
-        Activity = activity.Value;
+        Activity = activity;
         return this;
     }
 
@@ -114,10 +114,10 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
     public Member AddGameMasterMemberAsync(MemberBuildModel model)
     {
         if (_members.Any(m => string.Equals(m.EmailAddress, model.EmailAddress, StringComparison.OrdinalIgnoreCase)))
-            throw new DomainValidationException($"A member with the email address '{model.EmailAddress}' already exists in this campaign.");
+            throw new DomainInvariantException($"A member with the email address '{model.EmailAddress}' already exists in this campaign.");
         
         if (model.MemberRoleCode == MemberRoleCode.GameMaster && _members.Any(member => member.Role == MemberRoleCode.GameMaster))
-            throw new DomainValidationException("This campaign already has a Game Master.");
+            throw new DomainInvariantException("This campaign already has a Game Master.");
         
         var gameMasterMember = Member.CreateAsync(model);
         
@@ -128,11 +128,8 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
     
     public Member AddPlayerMemberAsync(MemberBuildModel model)
     {
-        if (string.IsNullOrWhiteSpace(model.EmailAddress))
-            throw new DomainValidationException("Email address is required.");
-        
         if (_members.Any(member => string.Equals(member.EmailAddress, model.EmailAddress, StringComparison.OrdinalIgnoreCase)))
-            throw new DomainValidationException(
+            throw new DomainInvariantException(
                 $"A member with the email address '{model.EmailAddress}' already exists in this campaign.");
        
         var playerMember = Member.CreateAsync(model);
@@ -146,14 +143,14 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
     {
         if (Mode == ModeCode.SingleplayerMode)
         {
-            throw new DomainValidationException("You cannot send an invite for this campaign that is a Singleplayer mode.");
+            throw new DomainInvariantException("You cannot send an invite for this campaign that is a Singleplayer mode.");
         }
 
         if (Mode == ModeCode.MultiplayerMode
             && (model.MemberRoleCode == MemberRoleCode.GameMaster ||
                 model.MemberRoleCode == MemberRoleCode.CoGameMaster))
         {
-            throw new DomainValidationException("Multiplayer Campaigns cannot have Game Masters.");
+            throw new DomainInvariantException("Multiplayer Campaigns cannot have Game Masters.");
         }
         
         var invite = Invite.Create(model);

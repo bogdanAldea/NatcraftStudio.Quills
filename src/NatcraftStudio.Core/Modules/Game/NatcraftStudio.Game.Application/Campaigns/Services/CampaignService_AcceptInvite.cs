@@ -41,7 +41,7 @@ public partial class CampaignService
             
             return HandleSuccess(acceptedInvite.Id.Value, "Invite accepted successfully.");
         }
-        catch (DomainValidationException exception)
+        catch (DomainInvariantException exception)
         {
             await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             

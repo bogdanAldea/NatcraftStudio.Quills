@@ -49,7 +49,7 @@ public partial class CampaignService
             
             return HandleSuccess(campaignIdGuid, "Campaign updated successfully.");
         }
-        catch (DomainValidationException exception)
+        catch (DomainInvariantException exception)
         {
             return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));
         }

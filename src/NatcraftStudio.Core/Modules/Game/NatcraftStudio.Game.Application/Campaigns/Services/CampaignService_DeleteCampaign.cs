@@ -27,7 +27,7 @@ public partial class CampaignService
             
             return HandleSuccess(true, "Campaign successfully deleted.");
         }
-        catch (DomainValidationException exception)
+        catch (DomainInvariantException exception)
         {
             return Result<bool>.Failure(Error.ValidationError(exception.Message, exception));
         }

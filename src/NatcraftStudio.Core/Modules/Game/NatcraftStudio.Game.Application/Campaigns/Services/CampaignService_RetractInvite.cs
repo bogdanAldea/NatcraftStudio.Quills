@@ -32,7 +32,7 @@ public partial class CampaignService
             
             return HandleSuccess(inviteId.Value, "Invite retracted successfully for campaign.");
         }
-        catch (DomainValidationException exception)
+        catch (DomainInvariantException exception)
         {
             await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             

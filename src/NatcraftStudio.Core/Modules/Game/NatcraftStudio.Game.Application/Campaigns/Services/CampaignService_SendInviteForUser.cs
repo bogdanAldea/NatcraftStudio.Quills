@@ -33,7 +33,7 @@ public partial class CampaignService
             return HandleSuccess(invite.Id.Value, "Invite sent successfully for campaign.");
 
         }
-        catch (DomainValidationException exception)
+        catch (DomainInvariantException exception)
         {
             await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             

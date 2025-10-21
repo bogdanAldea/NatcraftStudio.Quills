@@ -28,13 +28,13 @@ public partial class CampaignService
 
             var convertedActivity = _campaignConverter.FromActivity(request.Activity);
 
-            campaign.ChangeActivityStatus(convertedActivity);
+            campaign.ChangeActivityStatus(convertedActivity.Value);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             
             return HandleSuccess(campaign.Id.Value, "Campaign activity changed successfully.");
         }
-        catch (DomainValidationException exception)
+        catch (DomainInvariantException exception)
         {
             return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));
         }

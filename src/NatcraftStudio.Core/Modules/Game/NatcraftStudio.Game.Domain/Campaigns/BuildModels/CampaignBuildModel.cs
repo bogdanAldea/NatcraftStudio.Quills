@@ -2,7 +2,7 @@
 
 namespace NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 
-public record CampaignBuildModel
+public sealed record CampaignBuildModel
 {
     public required string Title { get; init; }
 

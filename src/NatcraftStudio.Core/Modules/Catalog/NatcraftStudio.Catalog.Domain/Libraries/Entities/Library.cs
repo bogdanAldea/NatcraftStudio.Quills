@@ -22,6 +22,12 @@ public class Library : AggregateRoot, IEntity<LibraryId>
         new EnumVerbose<PublicationCode>() { Name = "To Published", Value = PublicationCode.ToPublished },
     ];
     
+    public static EnumVerbose<LibraryActivityCode>[] ActivityCodes =>
+    [
+        new EnumVerbose<LibraryActivityCode>() { Name = "Active", Value = LibraryActivityCode.Active },
+        new EnumVerbose<LibraryActivityCode>() { Name = "Deleted", Value = LibraryActivityCode.Deleted },
+    ];
+    
     public LibraryId Id { get; init; }
 
     public CampaignId CampaignId { get; init; }
@@ -29,6 +35,8 @@ public class Library : AggregateRoot, IEntity<LibraryId>
     public PrivacyCode PrivacyCode { get; private set; }
 
     public PublicationCode PublicationCode { get; private set; }
+
+    public LibraryActivityCode ActivityCode { get; private set; }
 
     public string Name { get; private set; } = null!;
 
@@ -46,5 +54,14 @@ public class Library : AggregateRoot, IEntity<LibraryId>
         };
         
         return library;
+    }
+
+    public Library Update(LibraryBuildModel model)
+    {
+        Name = model.Name;
+        PrivacyCode = model.PrivacyCode;
+        PublicationCode = model.PublicationCode;
+        
+        return this;
     }
 }

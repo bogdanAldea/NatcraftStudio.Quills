@@ -49,7 +49,7 @@ public class LibraryService : ILibraryService
             return Result<Guid>.Success(Payload<Guid>.Create(
                 createdLibrary.Id.Value, "Library created successfully"));
         }
-        catch (DomainValidationException exception)
+        catch (DomainInvariantException exception)
         {
             await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));

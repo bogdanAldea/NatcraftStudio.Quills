@@ -53,7 +53,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
         var currentStatus = 
             InviteStatusCodes.Single(code => code.Value == StatusCode);
         
-        throw new DomainValidationException(
+        throw new DomainInvariantException(
             $"Invites can be accepted only when they are pending. " +
             $"Current status: {currentStatus.Name}");
     }
@@ -71,7 +71,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
         var currentStatus = 
             InviteStatusCodes.Single(code => code.Value == StatusCode);
         
-        throw new DomainValidationException(
+        throw new DomainInvariantException(
             $"Invites can be declined only when they are pending." +
             $" Current status: {currentStatus.Name}");
     }
@@ -89,7 +89,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
         var currentStatus = 
             InviteStatusCodes.Single(code => code.Value == StatusCode);
         
-        throw new DomainValidationException(
+        throw new DomainInvariantException(
             $"Invites can be retracted only when they are pending. " +
             $"Current status: {currentStatus.Name}");
     }
@@ -107,7 +107,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
         var currentStatus = 
             InviteStatusCodes.Single(code => code.Value == StatusCode);
         
-        throw new DomainValidationException(
+        throw new DomainInvariantException(
             $"Invites can be retracted only when they are declined or retracted. " +
             $"Current status: {currentStatus.Name}");
     }

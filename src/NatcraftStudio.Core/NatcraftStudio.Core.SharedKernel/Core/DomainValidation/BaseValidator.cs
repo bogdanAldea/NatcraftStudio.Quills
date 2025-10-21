@@ -15,7 +15,7 @@ public abstract class BaseValidator<TEntity> : AbstractValidator<TEntity>
     public async Task ValidateModelAsync(TEntity entity, CancellationToken cancellationToken = default)
     {
         if (entity is null)
-            throw new DomainValidationException($"{typeof(TEntity).Name} instance is null.");
+            throw new DomainInvariantException($"{typeof(TEntity).Name} instance is null.");
 
         ValidationResult validationResult = await ValidateAsync(entity, cancellationToken);
 
@@ -28,7 +28,7 @@ public abstract class BaseValidator<TEntity> : AbstractValidator<TEntity>
             stringBuilder.AppendLine($"{failure.PropertyName}: {failure.ErrorMessage}");
         }
 
-        throw new DomainValidationException(
+        throw new DomainInvariantException(
             stringBuilder.ToString().Trim(), 
             new ValidationException(validationResult.Errors));
     }
