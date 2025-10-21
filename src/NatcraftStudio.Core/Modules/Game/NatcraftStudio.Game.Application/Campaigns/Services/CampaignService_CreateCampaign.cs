@@ -33,8 +33,7 @@ public partial class CampaignService
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             
-            return Result<Guid>.Success(
-                Payload<Guid>.Create(campaign.Id.Value, "Campaign created successfully."));
+            return HandleSuccess(campaign.Id.Value, "Campaign created successfully.");
         }
         catch (DomainValidationException exception)
         {

@@ -585,6 +585,9 @@
           },
           "publication": {
             "$ref": "#/components/schemas/IntVerbose"
+          },
+          "activity": {
+            "$ref": "#/components/schemas/IntVerbose"
           }
         }
       },

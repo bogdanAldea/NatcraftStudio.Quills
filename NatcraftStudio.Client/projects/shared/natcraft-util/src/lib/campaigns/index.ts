@@ -829,6 +829,7 @@ export interface CampaignResponse {
     pictureUrl: string;
     mode: IntVerbose;
     publication: IntVerbose;
+    activity: IntVerbose;
 }
 
 export interface PagedResultOfCampaignResponse {

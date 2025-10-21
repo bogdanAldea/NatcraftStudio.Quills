@@ -34,6 +34,15 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
+    public IntVerbose FromActivityDomain(IVerbose<ActivityCode> activity)
+    {
+        return new IntVerbose
+        {
+            Name = activity.Name,
+            Value = (int)activity.Value
+        };
+    }
+
     public IntVerbose FromStepDomain(IVerbose<CampaignCreationStepCode> step)
     {
         return new IntVerbose
@@ -86,6 +95,9 @@ public class CampaignConverter : ICampaignConverter
         
         var mode = Campaign.ModeCodes
             .Single(code => code.Value == campaign.Mode);
+        
+        var activity = Campaign.ActivityCodes
+            .Single(code => code.Value == campaign.Activity);
 
         return new CampaignResponse
         {
@@ -95,6 +107,7 @@ public class CampaignConverter : ICampaignConverter
             PictureUrl = $"{location}{campaign.PictureUrl}",
             Publication = FromPublicationDomain(publication),
             Mode = FromModeDomain(mode),
+            Activity = FromActivityDomain(activity)
         };
     }
 }

@@ -29,7 +29,6 @@ public partial class CampaignService
             Results = campaigns.Paginate(request.PagedRequest).ToList()
         };
         
-        return Result<PagedCampaignResponse>.Success(
-            Payload<PagedCampaignResponse>.Create(result, "Campaigns retrieved successfully."));
+        return HandleSuccess(result, "Campaigns successfully retrieved.");
     }
 }

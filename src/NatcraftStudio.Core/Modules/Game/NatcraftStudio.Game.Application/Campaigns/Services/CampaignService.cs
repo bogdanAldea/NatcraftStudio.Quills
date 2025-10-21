@@ -44,13 +44,23 @@ public partial class CampaignService : ICampaignService
         _aggregateValidator = aggregateValidator;
         _fileStorageService = fileStorageService;
     }
-    
-    private Result<T> HandleCampaignNotFoundFailure<T>(CampaignId campaignId)
+
+    private Result<T> HandleSuccess<T>(T value, string message)
     {
-        return Result<T>.Failure(Error.NotFoundError($"Campaign with id {campaignId} not found."));
+        return Result<T>.Success(
+            Payload<T>.Create(value, message));
     }
     
+    private Result<T> HandleNotFoundFailure<T>(string message)
+    {
+        return Result<T>.Failure(Error.NotFoundError(message));
+    }
 
+    private Result<T> HandleInternalServerError<T>(string message)
+    {
+        return Result<T>.Failure(Error.InternalServerError(message));
+    }
+    
     private async Task<Campaign?> GetCampaignById(CampaignId campaignId, CancellationToken cancellationToken)
     {
         return await _context.Campaigns

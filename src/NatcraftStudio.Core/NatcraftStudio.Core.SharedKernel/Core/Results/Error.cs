@@ -36,6 +36,9 @@ public class Error
     public static Error ValidationError(string message, Exception exception)
         => new Error(ErrorCode.ValidationError, message, exception);
     
+    public static Error InternalServerError(string message)
+        => new Error(ErrorCode.InternalServerError, message);
+    
     public static Error InternalServerError(string message, Exception exception)
         => new Error(ErrorCode.InternalServerError, message, exception);
 }

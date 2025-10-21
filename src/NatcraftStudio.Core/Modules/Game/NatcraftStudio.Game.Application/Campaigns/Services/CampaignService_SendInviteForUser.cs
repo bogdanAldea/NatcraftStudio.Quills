@@ -22,7 +22,7 @@ public partial class CampaignService
             var campaign = await GetCampaignWithInvitesAsync(campaignId, cancellationToken);
 
             if (campaign is null)
-                return HandleCampaignNotFoundFailure<Guid>(campaignId);
+                return HandleNotFoundFailure<Guid>($"Campaign with id {campaignIdGuid} not found.");
             
             var model = CreateInvite(request, campaignId);
             var invite = campaign.SendInviteForUser(model);
@@ -30,8 +30,7 @@ public partial class CampaignService
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await _unitOfWork.CommitTransactionAsync(cancellationToken);
             
-            return Result<Guid>.Success(
-                Payload<Guid>.Create(invite.Id.Value, $"Invite sent successfully for campaign {campaignId.Value}"));
+            return HandleSuccess(invite.Id.Value, "Invite sent successfully for campaign.");
 
         }
         catch (DomainValidationException exception)

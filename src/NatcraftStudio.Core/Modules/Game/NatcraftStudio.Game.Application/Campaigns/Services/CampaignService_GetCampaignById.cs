@@ -18,11 +18,10 @@ public partial class CampaignService
         Campaign? campaign = await GetCampaignById(campaignId, cancellationToken);
 
         if (campaign is null)
-            return HandleCampaignNotFoundFailure<CampaignResponse>(campaignId);
+            return HandleNotFoundFailure<CampaignResponse>($"Campaign with id {campaignIdGuid} not found.");
 
         var result = _campaignConverter.From(campaign, _fileStorageService.GetLocation());
         
-        return Result<CampaignResponse>.Success(
-            Payload<CampaignResponse>.Create(result, "Campaign retrieved successfully."));
+        return HandleSuccess(result, "Campaign successfully retrieved.");
     }
 }

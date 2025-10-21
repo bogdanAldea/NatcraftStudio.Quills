@@ -21,7 +21,7 @@ public partial class CampaignService
             var campaign = await GetCampaignWithInvitesAsync(campaignId, cancellationToken);
 
             if (campaign is null)
-                return HandleCampaignNotFoundFailure<Guid>(campaignId);
+                return HandleNotFoundFailure<Guid>($"Campaign with id {request.CampaignId} not found.");
         
             campaign.RetractInvite(inviteId);
 
@@ -30,8 +30,7 @@ public partial class CampaignService
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await _unitOfWork.CommitTransactionAsync(cancellationToken);
             
-            return Result<Guid>.Success(
-                Payload<Guid>.Create(inviteId.Value, $"Invite retracted successfully for campaign {campaignId.Value}"));
+            return HandleSuccess(inviteId.Value, "Invite retracted successfully for campaign.");
         }
         catch (DomainValidationException exception)
         {

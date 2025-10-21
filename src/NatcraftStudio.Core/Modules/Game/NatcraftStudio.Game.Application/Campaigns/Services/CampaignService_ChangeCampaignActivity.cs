@@ -24,7 +24,7 @@ public partial class CampaignService
             Campaign? campaign = await GetCampaignById(campaignId, cancellationToken);
 
             if (campaign == null)
-                return HandleCampaignNotFoundFailure<Guid>(campaignId);
+                return HandleNotFoundFailure<Guid>($"Campaign with id {campaignIdGuid} not found.");
 
             var convertedActivity = _campaignConverter.FromActivity(request.Activity);
 
@@ -32,8 +32,7 @@ public partial class CampaignService
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             
-            return Result<Guid>.Success(Payload<Guid>.Create(
-                campaign.Id.Value, "Campaign activity changed"));
+            return HandleSuccess(campaign.Id.Value, "Campaign activity changed successfully.");
         }
         catch (DomainValidationException exception)
         {

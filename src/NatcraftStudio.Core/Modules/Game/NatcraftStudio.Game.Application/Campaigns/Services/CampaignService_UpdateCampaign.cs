@@ -4,6 +4,7 @@ using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
+using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
@@ -24,8 +25,11 @@ public partial class CampaignService
             var campaignToBeUpdated = await GetCampaignById(campaignId, cancellationToken);
 
             if (campaignToBeUpdated is null)
-                return HandleCampaignNotFoundFailure<Guid>(campaignId);
-
+                return HandleNotFoundFailure<Guid>($"Campaign with id {campaignIdGuid} not found.");
+            
+            if (campaignToBeUpdated.Activity == ActivityCode.Deleted)
+                return HandleInternalServerError<Guid>("Cannot update campaign that is deleted");
+                
             var pictureUrl = await GetPictureUrl(request, cancellationToken);
 
             var buildModel = new CampaignBuildModel
@@ -43,8 +47,7 @@ public partial class CampaignService
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             
-            return Result<Guid>.Success(
-                Payload<Guid>.Create(campaign.Id.Value, "Campaign updated successfully."));
+            return HandleSuccess(campaignIdGuid, "Campaign updated successfully.");
         }
         catch (DomainValidationException exception)
         {

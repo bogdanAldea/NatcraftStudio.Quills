@@ -19,14 +19,13 @@ public partial class CampaignService
             var campaign = await GetCampaignById(campaignId, cancellationToken);
 
             if (campaign is null)
-                return HandleCampaignNotFoundFailure<bool>(campaignId);
+                return HandleNotFoundFailure<bool>($"Campaign with id {campaignIdGuid} not found.");
             
             campaign.SoftDelete();
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             
-            return Result<bool>.Success(Payload<bool>.Create(
-                true, "Campaign successfully deleted."));
+            return HandleSuccess(true, "Campaign successfully deleted.");
         }
         catch (DomainValidationException exception)
         {

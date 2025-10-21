@@ -13,6 +13,8 @@ public interface ICampaignConverter
 
     IntVerbose FromMemberRoleDomain(IVerbose<MemberRoleCode> mode);
     
+    IntVerbose FromActivityDomain(IVerbose<ActivityCode> activity);
+    
     IntVerbose FromStepDomain(IVerbose<CampaignCreationStepCode> step);
     
     EnumVerbose<PublicationCode> FromPublication(IVerbose<int> publication);
