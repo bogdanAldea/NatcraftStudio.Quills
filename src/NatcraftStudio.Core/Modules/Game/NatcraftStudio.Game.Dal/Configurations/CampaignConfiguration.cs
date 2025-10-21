@@ -20,7 +20,7 @@ public class CampaignConfiguration : IEntityTypeConfiguration<Campaign>
             .IsRequired();
 
         builder.Property(campaign => campaign.Synopsis)
-            .HasMaxLength(CampaignValidationConstants.Synopsys.MaxLength);
+            .HasMaxLength(CampaignValidationConstants.Synopsis.MaxLength);
         
         builder.Property(campaign => campaign.PictureUrl)
             .IsRequired();

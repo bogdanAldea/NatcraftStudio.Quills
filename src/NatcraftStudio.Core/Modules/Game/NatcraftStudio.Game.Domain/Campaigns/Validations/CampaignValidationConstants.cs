@@ -8,7 +8,7 @@ public class CampaignValidationConstants
         public const int MaxLength = 20;
     }
 
-    public static class Synopsys
+    public static class Synopsis
     {
         public const int MinLength = 20;
         public const int MaxLength = 1000;
