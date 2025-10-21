@@ -11,10 +11,10 @@ public partial class CampaignService
 {
     public async Task<Result<Guid>> ChangeCampaignActivityAsync(
         Guid campaignId,
-        CampaignActivityChangeRequest request,
+        CampaignActivityRequest request,
         CancellationToken cancellationToken)
     {
-        await _aggregateValidator.CampaignActivityChangeRequestValidator
+        await _aggregateValidator.CampaignActivityValidator
             .ValidateModelAsync(request, cancellationToken);
         
         try
@@ -22,7 +22,7 @@ public partial class CampaignService
             Campaign? campaign = await GetCampaignById(campaignId, cancellationToken);
 
             if (campaign == null)
-                return HandleCampaignNotFoundFailure(new CampaignId(campaignId));
+                return HandleCampaignNotFoundFailure<Guid>(new CampaignId(campaignId));
 
             var convertedActivity = _campaignConverter.FromActivity(request.Activity);
 

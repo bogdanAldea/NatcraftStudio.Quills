@@ -3,7 +3,7 @@ using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Validators;
 
-public class SendInviteRequestValidator : BaseValidator<InviteSendRequest>
+public class CampaignActivityValidator : BaseValidator<CampaignActivityRequest>
 {
     
 }

@@ -9,10 +9,10 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 public partial class CampaignService
 {
     public async Task<Result<Guid>> ResendInviteAsync(
-        InviteStatusChangeRequest request,
+        InviteStatusRequest request,
         CancellationToken cancellationToken)
     {
-        await _aggregateValidator.InviteStatusChangeRequestValidator
+        await _aggregateValidator.InviteStatusValidator
             .ValidateModelAsync(request, cancellationToken);
         
         try
@@ -23,7 +23,7 @@ public partial class CampaignService
             var campaign = await GetCampaignWithInvitesAsync(campaignId, cancellationToken);
 
             if (campaign is null)
-                return HandleCampaignNotFoundFailure(campaignId);
+                return HandleCampaignNotFoundFailure<Guid>(campaignId);
         
             campaign.ResendInvite(inviteId);
 

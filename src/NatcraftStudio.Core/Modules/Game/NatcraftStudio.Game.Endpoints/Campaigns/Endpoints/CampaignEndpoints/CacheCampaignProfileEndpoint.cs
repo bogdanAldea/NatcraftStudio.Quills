@@ -10,7 +10,7 @@ using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
 public class CacheCampaignProfileEndpoint 
-    : BaseCampaignEndpointsWithRequest<CacheCampaignProfileRequest, CampaignCacheResponse>
+    : BaseCampaignEndpointsWithRequest<CampaignProfileRequest, CampaignCacheResponse>
 {
     public CacheCampaignProfileEndpoint(ICampaignService service) : base(service)
     {
@@ -21,7 +21,7 @@ public class CacheCampaignProfileEndpoint
         Patch("cache-profile");
     }
 
-    public override async Task<Results<Ok<CampaignCacheResponse>, ProblemHttpResult>> ExecuteAsync(CacheCampaignProfileRequest req, CancellationToken ct)
+    public override async Task<Results<Ok<CampaignCacheResponse>, ProblemHttpResult>> ExecuteAsync(CampaignProfileRequest req, CancellationToken ct)
     {
         var result = await _service.CacheCampaignProfileAsync(req, ct);
 

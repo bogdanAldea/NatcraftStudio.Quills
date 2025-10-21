@@ -2,7 +2,7 @@
 
 namespace NatcraftStudio.Game.Contracts.Campaigns.Requests;
 
-public record InviteStatusChangeRequest
+public record InviteStatusRequest
 {
     [Required]
     public Guid CampaignId { get; init; }

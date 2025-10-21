@@ -3,7 +3,7 @@ using NatcraftStudio.Core.SharedKernel.Core.Services.Caching.BaseProgressCache;
 
 namespace NatcraftStudio.Game.Contracts.Campaigns.Requests;
 
-public record CacheCampaignProfileRequest : BaseProgressRequest
+public record CampaignProfileRequest : BaseProgressRequest
 {
     public required string Title { get; init; }
     public required string Synopsys { get; init; }

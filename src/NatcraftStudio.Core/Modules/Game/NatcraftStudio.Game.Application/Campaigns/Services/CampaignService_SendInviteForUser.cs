@@ -10,9 +10,9 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService
 {
-    public async Task<Result<Guid>> SendInviteAsync(Guid campaignIdGuid, InviteSendRequest request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> SendInviteAsync(Guid campaignIdGuid, NewInviteRequest request, CancellationToken cancellationToken)
     {
-        await _aggregateValidator.InviteSendRequestValidator
+        await _aggregateValidator.NewInviteValidator
             .ValidateModelAsync(request, cancellationToken);
         
         await _unitOfWork.BeginTransactionAsync(cancellationToken);
@@ -24,7 +24,7 @@ public partial class CampaignService
             var campaign = await GetCampaignWithInvitesAsync(campaignId, cancellationToken);
 
             if (campaign is null)
-                return HandleCampaignNotFoundFailure(campaignId);
+                return HandleCampaignNotFoundFailure<Guid>(campaignId);
             
             var model = CreateInvite(request, campaignId);
             var invite = campaign.SendInviteForUser(model);
@@ -52,7 +52,7 @@ public partial class CampaignService
         }
     }
 
-    private InviteBuildModel CreateInvite(InviteSendRequest request, CampaignId campaignId)
+    private InviteBuildModel CreateInvite(NewInviteRequest request, CampaignId campaignId)
     {
         var model = new InviteBuildModel
         { 

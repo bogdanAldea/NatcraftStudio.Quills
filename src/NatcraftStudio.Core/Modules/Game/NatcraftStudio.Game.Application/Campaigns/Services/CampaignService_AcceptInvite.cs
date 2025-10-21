@@ -13,12 +13,12 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 public partial class CampaignService
 {
     public async Task<Result<Guid>> AcceptInviteAsync(
-        InviteStatusChangeRequest request,
+        InviteStatusRequest request,
         CancellationToken cancellationToken)
     {
         await _unitOfWork.BeginTransactionAsync(cancellationToken);
         
-        await _aggregateValidator.InviteStatusChangeRequestValidator
+        await _aggregateValidator.InviteStatusValidator
             .ValidateModelAsync(request, cancellationToken);
         
         try
@@ -30,7 +30,7 @@ public partial class CampaignService
             var campaign = await GetCampaignWithInvitesAsync(campaignId, cancellationToken);
 
             if (campaign is null)
-                return HandleCampaignNotFoundFailure(campaignId);
+                return HandleCampaignNotFoundFailure<Guid>(campaignId);
 
             var acceptedInvite = AcceptInvite(campaign, inviteId);
             var createdMember = CreateMember(acceptedInvite, campaign, userIdentityId);

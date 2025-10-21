@@ -10,7 +10,7 @@ using NatcraftStudio.Game.Endpoints.Campaigns.Groups;
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints;
 
 public class GetCampaignsEndpoint 
-    : BaseCampaignEndpointsWithRequest<PagedGetCampaignRequest, PagedCampaignResponse> 
+    : BaseCampaignEndpointsWithRequest<PagedCampaignRequest, PagedCampaignResponse> 
 {
     public GetCampaignsEndpoint(ICampaignService service) : base(service)
     {
@@ -22,7 +22,7 @@ public class GetCampaignsEndpoint
     }
 
     public override async Task<Results<Ok<PagedCampaignResponse>, ProblemHttpResult>> ExecuteAsync(
-        PagedGetCampaignRequest req, 
+        PagedCampaignRequest req, 
         CancellationToken ct)
     {
         var result = await _service.GetCampaignsForUserAsync(req, ct);

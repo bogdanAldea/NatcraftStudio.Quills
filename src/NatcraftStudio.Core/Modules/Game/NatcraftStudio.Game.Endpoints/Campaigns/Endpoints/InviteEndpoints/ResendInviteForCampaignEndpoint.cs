@@ -25,7 +25,7 @@ public class ResendInviteForCampaignEndpoint
         var campaignId = Route<Guid>("campaignId");
         var inviteId = Route<Guid>("inviteId");
 
-        var request = new InviteStatusChangeRequest
+        var request = new InviteStatusRequest
         {
             CampaignId = campaignId,
             InviteId = inviteId

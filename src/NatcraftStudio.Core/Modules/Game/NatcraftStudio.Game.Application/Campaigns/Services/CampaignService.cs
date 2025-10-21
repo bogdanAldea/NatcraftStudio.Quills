@@ -28,7 +28,7 @@ public partial class CampaignService : ICampaignService
     private readonly IUserSessionService _userSessionService;
     private readonly BaseProgressCacheService<CampaignCreationStepCode, CampaignProgressModel> _progressCacheService;
     private readonly ICampaignConverter _campaignConverter;
-    private readonly CampaignAggregateValidator _aggregateValidator;
+    private readonly ICampaignAggregateValidator _aggregateValidator;
     private readonly IFileStorageService _fileStorageService;
 
     public CampaignService(
@@ -39,7 +39,7 @@ public partial class CampaignService : ICampaignService
         IUserSessionService userSessionService, 
         BaseProgressCacheService<CampaignCreationStepCode, CampaignProgressModel> progressCacheService, 
         ICampaignConverter campaignConverter, 
-        CampaignAggregateValidator aggregateValidator,
+        ICampaignAggregateValidator aggregateValidator,
         IFileStorageService fileStorageService)
     {
         _campaignRepository = campaignRepository;
@@ -58,14 +58,14 @@ public partial class CampaignService : ICampaignService
         return await _progressCacheService.GetAsync();
     }
     
-    private Result<Guid> HandleCampaignNotFoundFailure(CampaignId campaignId)
+    private Result<T> HandleCampaignNotFoundFailure<T>(CampaignId campaignId)
     {
-        return Result<Guid>.Failure(Error.NotFoundError($"Campaign with id {campaignId} not found."));
+        return Result<T>.Failure(Error.NotFoundError($"Campaign with id {campaignId} not found."));
     }
     
-    private Result<CampaignCacheResponse> HandleNotFoundProgress()
+    private Result<T> HandleProgressNotFoundProgress<T>()
     {
-        return Result<CampaignCacheResponse>
+        return Result<T>
             .Failure(Error.NotFoundError("Progress could not be found"));
     }
     

@@ -2,7 +2,7 @@
 
 namespace NatcraftStudio.Game.Contracts.Campaigns.Requests;
 
-public record CampaignActivityChangeRequest
+public record CampaignActivityRequest
 {
     public required IntVerbose Activity { get; init; }
 }

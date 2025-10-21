@@ -9,13 +9,13 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 public partial class CampaignService
 {
     public async Task<Result<CampaignCacheResponse>> CacheCampaignProfileAsync(
-        CacheCampaignProfileRequest request, 
+        CampaignProfileRequest request, 
         CancellationToken cancellationToken)
     {
         var progress = await GetProgressModel();
         
         if (progress is null)
-            return HandleNotFoundProgress();
+            return HandleProgressNotFoundProgress<CampaignCacheResponse>();
         
         RegisterCompletedStep(progress, CampaignCreationStepCode.Profile);
         
@@ -24,7 +24,7 @@ public partial class CampaignService
         return await HandleSavedStepResult(progress);
     }
 
-    private void SetProfile(CampaignProgressModel progress, CacheCampaignProfileRequest request)
+    private void SetProfile(CampaignProgressModel progress, CampaignProfileRequest request)
     {
         progress.Title = request.Title;
         progress.Synopsys = request.Synopsys;

@@ -15,7 +15,7 @@ public class EditCampaignEndpoint
 
     protected override void Method()
     {
-        throw new NotImplementedException();
+        Patch("{campaignId}/edit");
     }
 
     public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(EmptyRequest req, CancellationToken ct)

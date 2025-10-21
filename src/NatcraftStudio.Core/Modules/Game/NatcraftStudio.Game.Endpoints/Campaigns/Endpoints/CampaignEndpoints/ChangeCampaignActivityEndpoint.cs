@@ -7,7 +7,7 @@ using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.CampaignEndpoints;
 
 public class ChangeCampaignActivityEndpoint 
-    : BaseCampaignEndpointsWithRequest<CampaignActivityChangeRequest, Guid>
+    : BaseCampaignEndpointsWithRequest<CampaignActivityRequest, Guid>
 {
     public ChangeCampaignActivityEndpoint(ICampaignService service) : base(service)
     {
@@ -18,7 +18,7 @@ public class ChangeCampaignActivityEndpoint
         Patch("{campaignId}/activity");
     }
 
-    public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(CampaignActivityChangeRequest req, CancellationToken ct)
+    public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(CampaignActivityRequest req, CancellationToken ct)
     {
         var campaignId = GetCampaignIdFromRoute();
 

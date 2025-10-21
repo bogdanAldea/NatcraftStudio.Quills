@@ -4,26 +4,26 @@ using NatcraftStudio.Game.Domain.__Common.Identifiers;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Validators;
 
-public class CampaignAggregateValidator
+public class CampaignAggregateValidator : ICampaignAggregateValidator
 {
     public CampaignAggregateValidator(
         BaseValidator<CampaignId> campaignIdValidator, 
         BaseValidator<InviteId> inviteIdValidator, 
-        BaseValidator<InviteStatusChangeRequest> inviteStatusChangeRequestValidator,
-        BaseValidator<InviteSendRequest> inviteSendRequestValidator,
-        BaseValidator<CampaignActivityChangeRequest> campaignActivityChangeRequestValidator)
+        BaseValidator<InviteStatusRequest> inviteStatusValidator,
+        BaseValidator<NewInviteRequest> newInviteValidator,
+        BaseValidator<CampaignActivityRequest> campaignActivityValidator)
     {
         CampaignIdValidator = campaignIdValidator;
         InviteIdValidator = inviteIdValidator;
-        InviteStatusChangeRequestValidator = inviteStatusChangeRequestValidator;
-        InviteSendRequestValidator = inviteSendRequestValidator;
-        CampaignActivityChangeRequestValidator = campaignActivityChangeRequestValidator;
+        InviteStatusValidator = inviteStatusValidator;
+        NewInviteValidator = newInviteValidator;
+        CampaignActivityValidator = campaignActivityValidator;
     }
 
     public BaseValidator<CampaignId> CampaignIdValidator { get; init; }
     public BaseValidator<InviteId> InviteIdValidator{ get; init; }
-    public BaseValidator<InviteStatusChangeRequest> InviteStatusChangeRequestValidator{ get; init; }
+    public BaseValidator<InviteStatusRequest> InviteStatusValidator{ get; init; }
     
-    public BaseValidator<InviteSendRequest> InviteSendRequestValidator{ get; init; }
-    public BaseValidator<CampaignActivityChangeRequest> CampaignActivityChangeRequestValidator{ get; init; }
+    public BaseValidator<NewInviteRequest> NewInviteValidator{ get; init; }
+    public BaseValidator<CampaignActivityRequest> CampaignActivityValidator{ get; init; }
 }

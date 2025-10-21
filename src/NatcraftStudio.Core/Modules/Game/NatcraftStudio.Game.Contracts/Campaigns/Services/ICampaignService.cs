@@ -26,7 +26,7 @@ public interface ICampaignService
     
     Task<Result<Guid>> ChangeCampaignActivityAsync(
         Guid campaignId,
-        CampaignActivityChangeRequest request,
+        CampaignActivityRequest request,
         CancellationToken cancellationToken);
 
     Task<Result<bool>> DeleteCampaignAsync(
@@ -34,35 +34,35 @@ public interface ICampaignService
         CancellationToken cancellationToken);
     
     Task<Result<PagedCampaignResponse>> GetCampaignsForUserAsync(
-        PagedGetCampaignRequest request, 
+        PagedCampaignRequest request, 
         CancellationToken cancellationToken);
 
     Task<Result<CampaignCacheResponse>> CacheCampaignProfileAsync(
-        CacheCampaignProfileRequest request,
+        CampaignProfileRequest request,
         CancellationToken cancellationToken);
     
     Task<Result<CampaignCacheResponse>> CacheCampaignPictureAsync(
-        CacheCampaignPictureRequest request,
+        CampaignPictureRequest request,
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> SendInviteAsync(
         Guid campaignId,
-        InviteSendRequest request, 
+        NewInviteRequest request, 
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> AcceptInviteAsync(
-        InviteStatusChangeRequest request,
+        InviteStatusRequest request,
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> DeclineInviteAsync(
-        InviteStatusChangeRequest request,
+        InviteStatusRequest request,
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> RetractInviteAsync(
-        InviteStatusChangeRequest request,
+        InviteStatusRequest request,
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> ResendInviteAsync(
-        InviteStatusChangeRequest request,
+        InviteStatusRequest request,
         CancellationToken cancellationToken);
 }

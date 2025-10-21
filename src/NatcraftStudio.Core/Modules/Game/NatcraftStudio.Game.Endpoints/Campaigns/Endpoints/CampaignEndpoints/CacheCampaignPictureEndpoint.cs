@@ -19,7 +19,7 @@ public class CacheCampaignPictureEndpoint
 
     public override async Task<Results<Ok<CampaignCacheResponse>, ProblemHttpResult>> ExecuteAsync(ApiFileRequest req, CancellationToken ct)
     {
-        var request = new CacheCampaignPictureRequest
+        var request = new CampaignPictureRequest
         {
             SessionId = req.SessionId!,
             ActionCode = req.ActionCode,
