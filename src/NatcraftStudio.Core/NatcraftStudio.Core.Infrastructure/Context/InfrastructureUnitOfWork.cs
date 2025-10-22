@@ -3,7 +3,7 @@ using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
 namespace NatcraftStudio.Core.Infrastructure.Context;
 
-public class InfrastructureUnitOfWork : UnitOfWork<IInfrastructureDbContext>
+public class InfrastructureUnitOfWork : BaseUnitOfWork, IInfrastructureUnitOfWork
 {
     public InfrastructureUnitOfWork(InfrastructureDbContext context) : base(context)
     {

@@ -6,7 +6,7 @@ namespace NatcraftStudio.Game.Application.__Common.Contexts;
 
 public interface IGameDbContext
 { 
-    public DbSet<Campaign> Campaigns { get; init; }
+    public DbSet<Campaign> Campaigns { get; set; }
 
-    public DbSet<Player> Players { get; init; }
+    public DbSet<Player> Players { get; set; }
 }

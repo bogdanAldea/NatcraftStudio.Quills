@@ -7,18 +7,18 @@ using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
 namespace NatcraftStudio.Catalog.Dal.Contexts;
 
-public class CatalogDbContext : AbstractDbContext, ICatalogDbContext
+public class CatalogDbContext : CoreContext, ICatalogDbContext
 {
     public CatalogDbContext(DbContextOptions<CatalogDbContext> options)
     : base(options) {}
     
     protected override string Schema => "CatalogDomain";
     
-    public DbSet<Library> Libraries { get; init; }
+    public DbSet<Library> Libraries { get; set; }
     
-    public DbSet<Asset> Assets { get; init; }
+    public DbSet<Asset> Assets { get; set; }
     
-    public DbSet<AssetDefinition> AssetDefinitions { get; init; }
+    public DbSet<AssetDefinition> AssetDefinitions { get; set; }
     
-    public DbSet<PropertyDefinition> PropertyDefinitions { get; init; }
+    public DbSet<PropertyDefinition> PropertyDefinitions { get; set; }
 }

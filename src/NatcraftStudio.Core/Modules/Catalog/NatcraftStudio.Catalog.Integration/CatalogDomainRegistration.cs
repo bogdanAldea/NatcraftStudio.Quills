@@ -9,6 +9,7 @@ using NatcraftStudio.Catalog.Dal.Repositories;
 using NatcraftStudio.Catalog.Domain.Assets.Repositories;
 using NatcraftStudio.Catalog.Domain.Definitions.Repositories;
 using NatcraftStudio.Catalog.Domain.Libraries.Repositories;
+using NatcraftStudio.Catalog.Domain.Templates.Repositories;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
@@ -39,6 +40,7 @@ public static class CatalogDomainRegistration
         services.AddScoped<ILibraryRepository, LibraryRepository>();
         services.AddScoped<IAssetRepository, AssetRepository>();
         services.AddScoped<IAssetDefinitionRepository, AssetDefinitionRepository>();
+        services.AddScoped<IAssetTemplateRepository, AssetTemplateRepository>();
         services.AddScoped<IPropertyDefinitionRepository, PropertyDefinitionRepository>();
         
         return services;
@@ -48,12 +50,15 @@ public static class CatalogDomainRegistration
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString("NatcraftDbContext");
-        services.AddDbContext<CatalogDbContext>(config => config.UseSqlServer(connectionString));
+        var connectionString = configuration.GetConnectionString("CatalogDbContext");
+        
+        services.AddDbContext<CatalogDbContext>(options => 
+            options.UseSqlServer(connectionString
+        ));
 
+        services.AddScoped<CoreContext>(sp => sp.GetRequiredService<CatalogDbContext>());
         services.AddScoped<ICatalogDbContext>(sp => sp.GetRequiredService<CatalogDbContext>());
-        services.AddScoped<AbstractDbContext>(sp => sp.GetRequiredService<CatalogDbContext>());
-        services.AddScoped<UnitOfWork<ICatalogDbContext>, CatalogUnitOfWork>();
+        services.AddScoped<ICatalogUnitOfWork, CatalogUnitOfWork>();
         
         return services;
     } 

@@ -7,11 +7,11 @@ namespace NatcraftStudio.Catalog.Application.__Common.Contexts;
 
 public interface ICatalogDbContext
 { 
-    public DbSet<Library> Libraries { get; init; }
+    public DbSet<Library> Libraries { get; set; }
 
-    public DbSet<Asset> Assets { get; init; }
+    public DbSet<Asset> Assets { get; set; }
 
-    public DbSet<AssetDefinition> AssetDefinitions { get; init; }
+    public DbSet<AssetDefinition> AssetDefinitions { get; set; }
 
-    public DbSet<PropertyDefinition> PropertyDefinitions { get; init; }
+    public DbSet<PropertyDefinition> PropertyDefinitions { get; set; }
 }

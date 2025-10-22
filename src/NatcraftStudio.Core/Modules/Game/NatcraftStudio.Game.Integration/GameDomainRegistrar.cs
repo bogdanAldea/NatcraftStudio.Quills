@@ -98,21 +98,15 @@ public static class GameDomainRegistrar
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString("NatcraftDbContext");
+        var connectionString = configuration.GetConnectionString("GameDbContext");
         services.AddDbContext<GameDbContext>((sp, opt) =>
         {
             opt.UseSqlServer(connectionString);
         });
         
-        services.AddScoped<GameDbContext>(sp =>
-            new GameDbContext(
-                sp.GetRequiredService<DbContextOptions<GameDbContext>>(),
-                sp.GetRequiredService<IOutboxWriter>()));
-        
-        services.AddScoped<AbstractDbContext>(sp => sp.GetRequiredService<GameDbContext>());
+        services.AddScoped<CoreContext>(sp => sp.GetRequiredService<GameDbContext>());
         services.AddScoped<IGameDbContext>(sp => sp.GetRequiredService<GameDbContext>());
-
-        services.AddScoped<UnitOfWork<IGameDbContext>, GameUnitOfWork>();
+        services.AddScoped<IGameUnitOfWork, GameUnitOfWork>();
         
         return services;
     } 

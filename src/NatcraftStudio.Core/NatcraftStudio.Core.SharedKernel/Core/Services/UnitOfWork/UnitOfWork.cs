@@ -2,11 +2,11 @@
 
 namespace NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 
-public abstract class BaseUnitOfWork
+public abstract class BaseUnitOfWork : IUnitOfWork
 {
-    private readonly AbstractDbContext _context;
+    private readonly CoreContext _context;
 
-    public BaseUnitOfWork(AbstractDbContext context)
+    public BaseUnitOfWork(CoreContext context)
     {
         _context = context;
         Console.WriteLine($"UOW ctx: {context.GetHashCode()}");
@@ -42,10 +42,17 @@ public abstract class BaseUnitOfWork
     }
 }
 
-public abstract class UnitOfWork<TDb> : BaseUnitOfWork
-    where TDb : class
+public class TestUnitOfWok : BaseUnitOfWork
 {
-    protected UnitOfWork(AbstractDbContext context) : base(context)
+    public TestUnitOfWok(CoreContext context) : base(context)
+    {
+    }
+}
+
+public abstract class UnitOfWork<TDb> : BaseUnitOfWork
+    where TDb : CoreContext
+{
+    protected UnitOfWork(TDb context) : base(context)
     {
     }
 }

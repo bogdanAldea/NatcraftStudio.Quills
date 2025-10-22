@@ -11,14 +11,14 @@ public class OutboxReader : IOutboxReader
 {
     private readonly IPublishEndpoint _publishEndpoint;
     private readonly IInfrastructureDbContext _infrastructureDbContext;
-    private readonly UnitOfWork<IInfrastructureDbContext> _unitOfWork;
+    private readonly IInfrastructureUnitOfWork _unitOfWork;
     
     private const int BatchSize = 10;
 
     public OutboxReader(
         IPublishEndpoint publishEndpoint, 
         IInfrastructureDbContext infrastructureDbContext,
-        UnitOfWork<IInfrastructureDbContext> unitOfWork)
+        IInfrastructureUnitOfWork unitOfWork)
     {
         _publishEndpoint = publishEndpoint;
         _infrastructureDbContext = infrastructureDbContext;

@@ -24,23 +24,23 @@ public class CampaignRequestValidator : BaseValidator<CampaignRequest>
             .WithMessage(CampaignValidationMessages.Synopsis.MinLengthNotReachedMessage)
             .MaximumLength(CampaignValidationConstants.Synopsis.MaxLength)
             .WithMessage(CampaignValidationMessages.Synopsis.MaxLengthExceededMessage);
-        
+
         RuleFor(request => request.Mode.Value)
             .NotNull()
-            .WithMessage(CampaignValidationMessages.Mode.IsRequiredMessage)
-            .IsInEnum()
-            .WithMessage(CampaignValidationMessages.Mode.NotValidEnumMessage);
-        
-        RuleFor(request => request.Publication.Value)
-            .NotNull()
-            .WithMessage(CampaignValidationMessages.Publication.IsRequiredMessage)
-            .IsInEnum()
-            .WithMessage(CampaignValidationMessages.Publication.NotValidEnumMessage);
-        
-        RuleFor(request => request.GmMemberType.Value)
-            .NotNull()
-            .WithMessage(CampaignValidationMessages.GmMemberType.IsRequiredMessage)
-            .IsInEnum()
-            .WithMessage(CampaignValidationMessages.GmMemberType.NotValidEnumMessage);
+            .WithMessage(CampaignValidationMessages.Mode.IsRequiredMessage);
+            /*.IsInEnum()
+            .WithMessage(CampaignValidationMessages.Mode.NotValidEnumMessage);*/
+
+            RuleFor(request => request.Publication.Value)
+                .NotNull()
+                .WithMessage(CampaignValidationMessages.Publication.IsRequiredMessage);
+            /*.IsInEnum()
+            .WithMessage(CampaignValidationMessages.Publication.NotValidEnumMessage);*/
+
+            RuleFor(request => request.GmMemberType.Value)
+                .NotNull()
+                .WithMessage(CampaignValidationMessages.GmMemberType.IsRequiredMessage);
+            /*.IsInEnum()
+            .WithMessage(CampaignValidationMessages.GmMemberType.NotValidEnumMessage);*/
     }
 }

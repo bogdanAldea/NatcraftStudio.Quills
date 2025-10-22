@@ -4,9 +4,10 @@ using NatcraftStudio.Game.Application.__Common.Contexts;
 
 namespace NatcraftStudio.Game.Dal.Contexts;
 
-public class GameUnitOfWork : UnitOfWork<IGameDbContext>
+public class GameUnitOfWork : BaseUnitOfWork, IGameUnitOfWork
 {
     public GameUnitOfWork(GameDbContext context) : base(context)
     {
+        Console.WriteLine($"GameDbContext unit of work : {base.GetHashCode()}");
     }
 }

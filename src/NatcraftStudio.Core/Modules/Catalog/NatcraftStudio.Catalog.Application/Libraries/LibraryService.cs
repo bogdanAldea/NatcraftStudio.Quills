@@ -22,11 +22,11 @@ public class LibraryService : ILibraryService
     private readonly IAssetDefinitionRepository _assetDefinitionRepository;
     private readonly IAssetTemplateRepository _assetTemplateRepository;
     private readonly IPropertyDefinitionRepository _propertyDefinitionRepository;
-    private readonly UnitOfWork<ICatalogDbContext> _unitOfWork;
+    private readonly ICatalogUnitOfWork _unitOfWork;
 
     public LibraryService(
         ILibraryRepository libraryRepository, 
-        UnitOfWork<ICatalogDbContext> unitOfWork, 
+        ICatalogUnitOfWork unitOfWork, 
         IPropertyDefinitionRepository propertyDefinitionRepository, 
         IAssetDefinitionRepository assetDefinitionRepository, 
         IAssetTemplateRepository assetTemplateRepository)

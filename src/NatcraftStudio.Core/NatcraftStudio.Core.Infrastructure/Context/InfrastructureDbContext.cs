@@ -4,9 +4,14 @@ using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
 namespace NatcraftStudio.Core.Infrastructure.Context;
 
-public class InfrastructureDbContext : AbstractDbContext, IInfrastructureDbContext
+public class InfrastructureDbContext : CoreContext, IInfrastructureDbContext
 {
-    public InfrastructureDbContext(DbContextOptions<InfrastructureDbContext> options, IOutboxWriter outboxWriter)
+    public InfrastructureDbContext(DbContextOptions<InfrastructureDbContext> options)
+        : base(options) { }
+
+    public InfrastructureDbContext(
+        DbContextOptions<InfrastructureDbContext> options,
+        IOutboxWriter outboxWriter)
         : base(options, outboxWriter) { }
     
     protected override string Schema => "Infrastructure";

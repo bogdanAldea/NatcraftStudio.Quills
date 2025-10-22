@@ -12,8 +12,6 @@ using NatcraftStudio.Core.SharedKernel.Core.Services.JsonMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
-using NatcraftStudio.Game.Application.__Common.Contexts;
-using NatcraftStudio.Game.Dal.Contexts;
 
 namespace NatcraftStudio.Core.Api.Registrars;
 
@@ -21,21 +19,20 @@ public static class InternalServicesRegistrar
 {
     public static WebApplicationBuilder ConfigureInternalServices(this WebApplicationBuilder builder)
     {
-        builder.Configuration.GetConnectionString("NatcraftDbContext");
-        
-        builder.Services.AddDbContext<InfrastructureDbContext>((sp, opt) =>
-        {
-            opt.UseSqlServer(builder.Configuration.GetConnectionString("NatcraftDbContext"));
-        });
-        
-        builder.Services.AddScoped<IInfrastructureDbContext, InfrastructureDbContext>();
+        builder.Services.AddScoped<IOutboxReader, OutboxReader>();
+        builder.Services.AddScoped<IOutboxWriter, OutboxWriter>();
         builder.Services.AddScoped<IUserSessionService, UserSessionService>();
         builder.Services.AddTransient<IJsonMapperService, JsonMapperService>();
         builder.Services.AddScoped<IFileStorageService, StaticFileStorageService>();
-        builder.Services.AddScoped<IOutboxReader, OutboxReader>();
-        builder.Services.AddScoped<IOutboxWriter, OutboxWriter>();
         builder.Services.AddScoped<EventMessageMapper>();
-        builder.Services.AddScoped<UnitOfWork<IInfrastructureDbContext>, InfrastructureUnitOfWork>();
+        
+        builder.Services.AddDbContext<InfrastructureDbContext>(options => 
+            options.UseSqlServer(builder.Configuration.GetConnectionString("InfrastructureDbContext"))
+        );
+        
+        builder.Services.AddScoped<IInfrastructureDbContext>(sp => sp.GetRequiredService<InfrastructureDbContext>());
+
+        builder.Services.AddScoped<IInfrastructureUnitOfWork, InfrastructureUnitOfWork>();
 
         builder.Services.AddHostedService<OutboxPublisher>();
         

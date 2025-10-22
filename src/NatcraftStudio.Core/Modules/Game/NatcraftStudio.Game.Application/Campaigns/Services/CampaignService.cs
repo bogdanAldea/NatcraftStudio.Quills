@@ -18,7 +18,7 @@ public partial class CampaignService : ICampaignService
 {
     private readonly ICampaignRepository _campaignRepository;
     private readonly IPlayerRepository _playerRepository;
-    private readonly UnitOfWork<IGameDbContext> _unitOfWork;
+    private readonly IGameUnitOfWork _unitOfWork;
     private readonly IGameDbContext _context;
     private readonly IUserSessionService _userSessionService;
     private readonly ICampaignConverter _campaignConverter;
@@ -28,7 +28,7 @@ public partial class CampaignService : ICampaignService
     public CampaignService(
         ICampaignRepository campaignRepository,
         IPlayerRepository playerRepository,
-        UnitOfWork<IGameDbContext> unitOfWork, 
+        IGameUnitOfWork unitOfWork, 
         IGameDbContext context, 
         IUserSessionService userSessionService, 
         ICampaignConverter campaignConverter, 
