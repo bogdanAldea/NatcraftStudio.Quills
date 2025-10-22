@@ -51,10 +51,11 @@ public static class CatalogDomainRegistration
         IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("CatalogDbContext");
+        if (string.IsNullOrWhiteSpace(connectionString))
+            throw new InvalidOperationException("Missing ConnectionStrings:CatalogDbContext");
         
         services.AddDbContext<CatalogDbContext>(options => 
-            options.UseSqlServer(connectionString
-        ));
+            options.UseSqlServer(connectionString));
 
         services.AddScoped<CoreContext>(sp => sp.GetRequiredService<CatalogDbContext>());
         services.AddScoped<ICatalogDbContext>(sp => sp.GetRequiredService<CatalogDbContext>());

@@ -99,6 +99,10 @@ public static class GameDomainRegistrar
         IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("GameDbContext");
+        
+        if (string.IsNullOrWhiteSpace(connectionString))
+            throw new InvalidOperationException("Missing ConnectionStrings:GameDbContext");
+        
         services.AddDbContext<GameDbContext>((sp, opt) =>
         {
             opt.UseSqlServer(connectionString);

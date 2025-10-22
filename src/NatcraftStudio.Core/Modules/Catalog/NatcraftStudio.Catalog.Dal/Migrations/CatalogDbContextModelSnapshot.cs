@@ -31,6 +31,9 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.Property<Guid>("AssetDefinitionId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("AssetTemplateId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("LibraryId")
                         .HasColumnType("uniqueidentifier");
 
@@ -59,39 +62,9 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.ToTable("AssetDefinitions", "CatalogDomain");
                 });
 
-            modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Definitions.Entities.AssetProperty", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("AssetDefinitionId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("DisplayOrder")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("IsRequired")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("MultiplicityCode")
-                        .HasColumnType("int");
-
-                    b.Property<Guid>("PropertyDefinitionId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AssetDefinitionId");
-
-                    b.ToTable("AssetProperty", "CatalogDomain");
-                });
-
             modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Definitions.Entities.PropertyDefinition", b =>
                 {
                     b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("AssetDefinitionId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("DefinedById")
@@ -148,6 +121,9 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("ActivityCode")
+                        .HasColumnType("int");
+
                     b.Property<Guid>("CampaignId")
                         .HasColumnType("uniqueidentifier");
 
@@ -164,6 +140,48 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Libraries", "CatalogDomain");
+                });
+
+            modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Properties.Entities.AssetProperty", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AssetTemplateId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsRequired")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MultiplicityCode")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PropertyDefinitionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AssetProperty", "CatalogDomain");
+                });
+
+            modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Templates.Entities.AssetTemplate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AssetDefinitionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AssetTemplates", "CatalogDomain");
                 });
 
             modelBuilder.Entity("NatcraftStudio.Core.SharedKernel.Core.Outbox.OutboxMessage", b =>
@@ -234,15 +252,6 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.Navigation("PropertyValues");
                 });
 
-            modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Definitions.Entities.AssetProperty", b =>
-                {
-                    b.HasOne("NatcraftStudio.Catalog.Domain.Definitions.Entities.AssetDefinition", null)
-                        .WithMany("Properties")
-                        .HasForeignKey("AssetDefinitionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Libraries.Entities.Folder", b =>
                 {
                     b.HasOne("NatcraftStudio.Catalog.Domain.Libraries.Entities.Library", null)
@@ -288,9 +297,30 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Definitions.Entities.AssetDefinition", b =>
+            modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Templates.Entities.AssetTemplate", b =>
                 {
-                    b.Navigation("Properties");
+                    b.OwnsOne("NatcraftStudio.Catalog.Domain.Templates.Entities.Source", "Source", b1 =>
+                        {
+                            b1.Property<Guid>("AssetTemplateId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<Guid>("CreatedById")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("CreatedByName")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("AssetTemplateId");
+
+                            b1.ToTable("TemplateSources", "CatalogDomain");
+
+                            b1.WithOwner()
+                                .HasForeignKey("AssetTemplateId");
+                        });
+
+                    b.Navigation("Source")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Libraries.Entities.Folder", b =>
