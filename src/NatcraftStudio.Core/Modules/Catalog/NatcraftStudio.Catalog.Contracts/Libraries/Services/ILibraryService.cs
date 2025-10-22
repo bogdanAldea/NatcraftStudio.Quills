@@ -32,11 +32,16 @@ public interface ILibraryService
         FolderRequest request,
         CancellationToken cancellationToken);
     
-    Task<Result<Guid>> UpdateFolder(
+    Task<Result<Guid>> RenameFolder(
+        Guid libraryIdGuid,
+        Guid folderIdGuid, 
+        FolderRenameRequest request,
+        CancellationToken cancellationToken);
+
+    Task<Guid> ChangeFolderPermissions(
         Guid libraryIdGuid,
         Guid folderIdGuid,
-        FolderRequest request,
-        CancellationToken cancellationToken);
+        IReadOnlyCollection<FolderPermissionRequest> request);
 
     Task<Result<bool>> DeleteFolder(
         Guid libraryIdGuid,

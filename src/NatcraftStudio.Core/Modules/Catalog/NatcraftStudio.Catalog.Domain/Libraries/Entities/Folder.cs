@@ -64,6 +64,7 @@ public class Folder : IEntity<FolderId>
             })
             .ToList();
         
+        _folderPermissions.Clear();
         _folderPermissions.AddRange(permissions);
         
         return this;

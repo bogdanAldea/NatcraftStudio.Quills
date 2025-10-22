@@ -93,6 +93,8 @@ public class Library : AggregateRoot, IEntity<LibraryId>
         
         var folderToUpdate = _folders
             .Single(folder => folder.Id == folderId);
+        
+        
 
         folderToUpdate.Update(model);
     }
