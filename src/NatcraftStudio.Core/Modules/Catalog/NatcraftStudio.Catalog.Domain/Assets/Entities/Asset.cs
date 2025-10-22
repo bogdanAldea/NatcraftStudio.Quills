@@ -13,6 +13,8 @@ public class Asset : AggregateRoot, IEntity<AssetId>
     public LibraryId LibraryId { get; private set; }
     public AssetDefinitionId AssetDefinitionId { get; private set; }
 
+    public AssetTemplateId AssetTemplateId { get; private set; }
+
     public IReadOnlyCollection<PropertyValue> PropertyValues => _propertyValues;
 
     public static Asset CreateCharacter(
