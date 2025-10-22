@@ -4,5 +4,5 @@ namespace NatcraftStudio.Catalog.Domain.Definitions.Repositories;
 
 public interface IPropertyDefinitionRepository
 {
-    IReadOnlyList<PropertyDefinition> CreatePropertyDefinitions(IReadOnlyList<PropertyDefinition> propertyDefinitions);
+    IReadOnlyCollection<PropertyDefinition> CreatePropertyDefinitions(IReadOnlyCollection<PropertyDefinition> propertyDefinitions);
 }

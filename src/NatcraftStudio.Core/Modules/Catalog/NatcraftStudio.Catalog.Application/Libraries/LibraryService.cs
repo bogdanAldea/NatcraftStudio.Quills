@@ -8,6 +8,8 @@ using NatcraftStudio.Catalog.Domain.Libraries.BuildModels;
 using NatcraftStudio.Catalog.Domain.Libraries.Entities;
 using NatcraftStudio.Catalog.Domain.Libraries.Enums;
 using NatcraftStudio.Catalog.Domain.Libraries.Repositories;
+using NatcraftStudio.Catalog.Domain.Templates.Entities;
+using NatcraftStudio.Catalog.Domain.Templates.Repositories;
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
@@ -18,6 +20,7 @@ public class LibraryService : ILibraryService
 {
     private readonly ILibraryRepository _libraryRepository;
     private readonly IAssetDefinitionRepository _assetDefinitionRepository;
+    private readonly IAssetTemplateRepository _assetTemplateRepository;
     private readonly IPropertyDefinitionRepository _propertyDefinitionRepository;
     private readonly UnitOfWork<ICatalogDbContext> _unitOfWork;
 
@@ -25,12 +28,14 @@ public class LibraryService : ILibraryService
         ILibraryRepository libraryRepository, 
         UnitOfWork<ICatalogDbContext> unitOfWork, 
         IPropertyDefinitionRepository propertyDefinitionRepository, 
-        IAssetDefinitionRepository assetDefinitionRepository)
+        IAssetDefinitionRepository assetDefinitionRepository, 
+        IAssetTemplateRepository assetTemplateRepository)
     {
         _libraryRepository = libraryRepository;
         _unitOfWork = unitOfWork;
         _propertyDefinitionRepository = propertyDefinitionRepository;
         _assetDefinitionRepository = assetDefinitionRepository;
+        _assetTemplateRepository = assetTemplateRepository;
     }
 
     public async Task<Result<Guid>> CreateDefaultLibrary(NewLibraryRequest request, CancellationToken cancellationToken)
@@ -40,8 +45,10 @@ public class LibraryService : ILibraryService
         try
         {
             var createdLibrary = CreateLibrary(request);
-            var assetDefinitions = CreateAssetDefinitions(new CampaignId(request.CampaignId));
-            CreatePropertyDefinitions(assetDefinitions);
+            var definitions = CreateAssetDefinitions(new CampaignId(request.CampaignId));
+            
+            CreateAssetTemplateForDefinitions(definitions);
+            CreatePropertyDefinitions();
             
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await _unitOfWork.CommitTransactionAsync(cancellationToken);
@@ -84,19 +91,24 @@ public class LibraryService : ILibraryService
         return assetDefinitions;
     }
 
-    private void CreatePropertyDefinitions(
-        IReadOnlyCollection<AssetDefinition> assetDefinitions)
+    private void CreateAssetTemplateForDefinitions(IReadOnlyCollection<AssetDefinition> assetDefinitions)
     {
-        var assetDefinitionProperties = new List<PropertyDefinition>();
+        var assetTemplates = new List<AssetTemplate>();
 
-        foreach (var assetDefinition in assetDefinitions)
+        foreach (var definition in assetDefinitions)
         {
-            var properties =
-                PropertyDefinition.CreateDefaultPropertyDefinitionsForAssetDefinition(assetDefinition.Id);
-                
-            assetDefinitionProperties.AddRange(properties);
+            var template = AssetTemplate.CreateSystemAssetTemplate(definition.Id, $"System {definition.Name}");
+            assetTemplates.Add(template);
         }
+        
+        _assetTemplateRepository.CreateAssetTemplates(assetTemplates);
+    }
+
+    private void CreatePropertyDefinitions()
+    {
+        var properties =
+            PropertyDefinition.CreateDefaultPropertyDefinitionsForAssetDefinition();
             
-        _propertyDefinitionRepository.CreatePropertyDefinitions(assetDefinitionProperties);
+        _propertyDefinitionRepository.CreatePropertyDefinitions(properties);
     }
 }

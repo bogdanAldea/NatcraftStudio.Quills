@@ -6,8 +6,6 @@ namespace NatcraftStudio.Catalog.Domain.Definitions.Entities;
 
 public class AssetDefinition : AggregateRoot, IEntity<AssetDefinitionId>
 {
-    private readonly List<AssetProperty> _properties = new();
-    
     public AssetDefinitionId Id { get; init; }
 
     public CampaignId CampaignId { get; init; }
@@ -16,8 +14,6 @@ public class AssetDefinition : AggregateRoot, IEntity<AssetDefinitionId>
     
     public string Name { get; init; } = null!;
     
-    public IReadOnlyList<AssetProperty> Properties => _properties;
-
     public static IReadOnlyList<AssetDefinition> CreateDefinitions(CampaignId campaignId)
     {
         return new List<AssetDefinition>()

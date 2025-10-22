@@ -18,8 +18,8 @@ public class AssetDefinitionConfiguration : IEntityTypeConfiguration<AssetDefini
             .HasConversion(id => id.Value, id => new CampaignId(id))
             .IsRequired();
         
-        builder.HasMany(assetDefinition => assetDefinition.Properties)
+        /*builder.HasMany(assetDefinition => assetDefinition.Properties)
             .WithOne()
-            .HasForeignKey(assetProperty => assetProperty.AssetDefinitionId);
+            .HasForeignKey(assetProperty => assetProperty.AssetTemplateId);*/
     }
 }

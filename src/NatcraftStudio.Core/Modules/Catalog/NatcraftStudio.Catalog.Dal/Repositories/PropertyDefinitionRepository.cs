@@ -13,7 +13,7 @@ public class PropertyDefinitionRepository : IPropertyDefinitionRepository
         _context = context;
     }
 
-    public IReadOnlyList<PropertyDefinition> CreatePropertyDefinitions(IReadOnlyList<PropertyDefinition> propertyDefinitions)
+    public IReadOnlyCollection<PropertyDefinition> CreatePropertyDefinitions(IReadOnlyCollection<PropertyDefinition> propertyDefinitions)
     {
         _context.AddRange(propertyDefinitions);
         return propertyDefinitions;

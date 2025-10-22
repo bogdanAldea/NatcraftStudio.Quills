@@ -21,6 +21,10 @@ public class AssetConfiguration : IEntityTypeConfiguration<Asset>
         builder.Property(asset => asset.AssetDefinitionId)
             .HasConversion(id => id.Value, id => new AssetDefinitionId(id))
             .IsRequired();
+        
+        builder.Property(asset => asset.AssetTemplateId)
+            .HasConversion(id => id.Value, id => new AssetTemplateId(id))
+            .IsRequired();
 
         builder.OwnsMany(asset => asset.PropertyValues, config =>
         {

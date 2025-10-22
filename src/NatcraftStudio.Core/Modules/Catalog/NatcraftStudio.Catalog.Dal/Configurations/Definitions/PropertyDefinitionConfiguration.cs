@@ -13,9 +13,5 @@ public class PropertyDefinitionConfiguration : IEntityTypeConfiguration<Property
         builder.HasKey(propertyDefinition => propertyDefinition.Id);
 
         builder.ConfigureEntityId<PropertyDefinition, PropertyDefinitionId>();
-        
-        builder.Property(propertyDefinition => propertyDefinition.AssetDefinitionId)
-            .HasConversion(id => id.Value, id => new AssetDefinitionId(id))
-            .IsRequired();
     }
 }
