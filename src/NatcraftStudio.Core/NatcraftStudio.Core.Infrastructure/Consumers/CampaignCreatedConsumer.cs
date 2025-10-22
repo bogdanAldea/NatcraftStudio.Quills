@@ -16,7 +16,7 @@ public class CampaignCreatedConsumer : IConsumer<CampaignCreatedEventMessage>
 
     public async Task Consume(ConsumeContext<CampaignCreatedEventMessage> context)
     {
-        var request = new NewLibraryRequest
+        var request = new LibraryRequest
         {
             CampaignId = context.Message.CampaignId,
         };

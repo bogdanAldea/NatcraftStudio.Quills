@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Reflection;
+using FastEndpoints;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NatcraftStudio.Catalog.Application.__Common.Contexts;
@@ -10,6 +12,7 @@ using NatcraftStudio.Catalog.Domain.Assets.Repositories;
 using NatcraftStudio.Catalog.Domain.Definitions.Repositories;
 using NatcraftStudio.Catalog.Domain.Libraries.Repositories;
 using NatcraftStudio.Catalog.Domain.Templates.Repositories;
+using NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 
@@ -25,7 +28,7 @@ public static class CatalogDomainRegistration
             .AddDbContext(configuration)
             .AddRepositories()
             .AddServices()
-            .AddFastEndpoints();
+            .AddEndpoints();
     }
     
     private static IServiceCollection AddServices(this IServiceCollection services)
@@ -64,13 +67,13 @@ public static class CatalogDomainRegistration
         return services;
     } 
     
-    private static IServiceCollection AddFastEndpoints(this IServiceCollection services)
+    private static IServiceCollection AddEndpoints(this IServiceCollection services)
     {
 
-        /*services.AddFastEndpoints(config =>
+        services.AddFastEndpoints(config =>
         {
-            config.Assemblies = new List<Assembly>() { typeof(SendInviteForCampaignEndpoint).Assembly };
-        });*/
+            config.Assemblies = new List<Assembly>() { typeof(CreateLibraryEndpoint).Assembly };
+        });
 
         return services;
     }

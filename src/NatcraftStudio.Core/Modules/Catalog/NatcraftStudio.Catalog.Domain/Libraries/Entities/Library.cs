@@ -2,6 +2,7 @@
 using NatcraftStudio.Catalog.Domain.Libraries.BuildModels;
 using NatcraftStudio.Catalog.Domain.Libraries.Enums;
 using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 
 namespace NatcraftStudio.Catalog.Domain.Libraries.Entities;
@@ -58,10 +59,47 @@ public class Library : AggregateRoot, IEntity<LibraryId>
 
     public Library Update(LibraryBuildModel model)
     {
+        if (ActivityCode == LibraryActivityCode.Deleted)
+            throw new DomainInvariantException("Cannot update a deleted library.");
+        
+        if (PublicationCode == PublicationCode.ToPublished && model.PublicationCode == PublicationCode.ToDraft)
+            throw new DomainInvariantException("Cannot draft a published library.");
+        
         Name = model.Name;
         PrivacyCode = model.PrivacyCode;
         PublicationCode = model.PublicationCode;
         
         return this;
+    }
+
+    public void ChangeActivityCode(LibraryActivityCode activityCode)
+    {
+        ActivityCode = activityCode;
+    }
+
+    public void AddFolder(FolderBuildModel model)
+    {
+        if (_folders.Any(folder => folder.Name == model.Name))
+            throw new DomainInvariantException("A folder with the same name already exists.");
+        
+        var folder = Folder.Create(model);
+        _folders.Add(folder);
+    }
+
+    public void UpdateFolder(FolderId folderId, FolderBuildModel model)
+    {
+        if (_folders.Any(folder => folder.Name == model.Name && folder.Id != folderId))
+            throw new DomainInvariantException("A folder with the same name already exists.");
+        
+        var folderToUpdate = _folders
+            .Single(folder => folder.Id == folderId);
+
+        folderToUpdate.Update(model);
+    }
+
+    public void RemoveFolder(FolderId folderId)
+    {
+        var folderToRemove = _folders.Single(folder => folder.Id == folderId);
+        _folders.Remove(folderToRemove);
     }
 }

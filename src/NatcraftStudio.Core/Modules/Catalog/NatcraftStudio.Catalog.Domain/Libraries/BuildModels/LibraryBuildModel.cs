@@ -10,6 +10,7 @@ public record LibraryBuildModel
     public required PrivacyCode PrivacyCode { get; init; }
 
     public required PublicationCode PublicationCode { get; init; }
+    
 
     public required string Name { get; init; }
 }

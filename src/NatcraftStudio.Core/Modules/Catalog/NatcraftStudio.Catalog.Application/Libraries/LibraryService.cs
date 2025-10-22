@@ -1,4 +1,5 @@
-﻿using NatcraftStudio.Catalog.Application.__Common.Contexts;
+﻿using Microsoft.EntityFrameworkCore;
+using NatcraftStudio.Catalog.Application.__Common.Contexts;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
 using NatcraftStudio.Catalog.Domain.__Common;
@@ -16,60 +17,32 @@ using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 
 namespace NatcraftStudio.Catalog.Application.Libraries;
 
-public class LibraryService : ILibraryService
+public partial class LibraryService : ILibraryService
 {
     private readonly ILibraryRepository _libraryRepository;
     private readonly IAssetDefinitionRepository _assetDefinitionRepository;
     private readonly IAssetTemplateRepository _assetTemplateRepository;
     private readonly IPropertyDefinitionRepository _propertyDefinitionRepository;
     private readonly ICatalogUnitOfWork _unitOfWork;
+    private readonly ICatalogDbContext _context;
 
     public LibraryService(
         ILibraryRepository libraryRepository, 
         ICatalogUnitOfWork unitOfWork, 
         IPropertyDefinitionRepository propertyDefinitionRepository, 
         IAssetDefinitionRepository assetDefinitionRepository, 
-        IAssetTemplateRepository assetTemplateRepository)
+        IAssetTemplateRepository assetTemplateRepository, 
+        ICatalogDbContext context)
     {
         _libraryRepository = libraryRepository;
         _unitOfWork = unitOfWork;
         _propertyDefinitionRepository = propertyDefinitionRepository;
         _assetDefinitionRepository = assetDefinitionRepository;
         _assetTemplateRepository = assetTemplateRepository;
+        _context = context;
     }
 
-    public async Task<Result<Guid>> CreateDefaultLibrary(NewLibraryRequest request, CancellationToken cancellationToken)
-    {
-        await _unitOfWork.BeginTransactionAsync(cancellationToken);
-        
-        try
-        {
-            var createdLibrary = CreateLibrary(request);
-            var definitions = CreateAssetDefinitions(new CampaignId(request.CampaignId));
-            
-            CreateAssetTemplateForDefinitions(definitions);
-            CreatePropertyDefinitions();
-            
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-            await _unitOfWork.CommitTransactionAsync(cancellationToken);
-            
-            return Result<Guid>.Success(Payload<Guid>.Create(
-                createdLibrary.Id.Value, "Library created successfully"));
-        }
-        catch (DomainInvariantException exception)
-        {
-            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
-            return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));
-        }
-
-        catch (Exception exception)
-        {
-            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
-            return Result<Guid>.Failure(Error.InternalServerError(exception.Message, exception));
-        }
-    }
-
-    private Library CreateLibrary(NewLibraryRequest request)
+    private Library CreateLibrary(LibraryRequest request)
     {
         var model = new LibraryBuildModel
         {
@@ -111,4 +84,39 @@ public class LibraryService : ILibraryService
             
         _propertyDefinitionRepository.CreatePropertyDefinitions(properties);
     }
+
+    private async Task<Library?> GetLibraryWithFoldersByIdAsync(LibraryId libraryId)
+    {
+        var library = await _context.Libraries
+            .Include(library => library.Folders)
+            .SingleOrDefaultAsync(library => library.Id == libraryId);
+        
+        return library;
+    }
+    
+    private async Task<Library?> GetLibraryByIdAsync(LibraryId libraryId)
+    {
+        var library = await _context.Libraries
+            .SingleOrDefaultAsync(library => library.Id == libraryId);
+        
+        return library;
+    }
+
+    private Result<T> HandleNotFoundFailure<T>(string message)
+    {
+        return Result<T>.Failure(
+            Error.NotFoundError(message));
+    }
+    
+    private Result<T> HandleInternalServerFailure<T>(Exception exception)
+        => Result<T>.Failure(
+            Error.InternalServerError(exception.Message, exception));
+    
+    private Result<T> HandleValidationFailure<T>(Exception exception)
+        => Result<T>.Failure(
+            Error.ValidationError(exception.Message, exception));
+    
+    private Result<T> HandleSuccess<T>(T data, string message)
+        => Result<T>.Success(
+            Payload<T>.Create(data, message));
 }

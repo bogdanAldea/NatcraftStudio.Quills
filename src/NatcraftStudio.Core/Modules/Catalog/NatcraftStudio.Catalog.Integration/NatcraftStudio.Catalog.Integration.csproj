@@ -9,6 +9,7 @@
     <ItemGroup>
       <ProjectReference Include="..\NatcraftStudio.Catalog.Dal\NatcraftStudio.Catalog.Dal.csproj" />
       <ProjectReference Include="..\NatcraftStudio.Catalog.Domain\NatcraftStudio.Catalog.Domain.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.Catalog.Endpoints\NatcraftStudio.Catalog.Endpoints.csproj" />
     </ItemGroup>
 
 </Project>

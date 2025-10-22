@@ -1,5 +1,6 @@
 ﻿using NatcraftStudio.Catalog.Application.__Common.Contexts;
 using NatcraftStudio.Catalog.Dal.Contexts;
+using NatcraftStudio.Catalog.Domain.__Common;
 using NatcraftStudio.Catalog.Domain.Libraries.Entities;
 using NatcraftStudio.Catalog.Domain.Libraries.Repositories;
 
@@ -18,5 +19,17 @@ public class LibraryRepository : ILibraryRepository
     {
         var result = _context.Libraries.Add(library);
         return result.Entity;
+    }
+
+    public Library UpdateLibrary(Library library)
+    {
+        var result = _context.Libraries.Update(library);
+        return result.Entity;
+    }
+
+    public bool DeleteLibrary(Library library)
+    {
+        _context.Libraries.Remove(library);
+        return true;
     }
 }

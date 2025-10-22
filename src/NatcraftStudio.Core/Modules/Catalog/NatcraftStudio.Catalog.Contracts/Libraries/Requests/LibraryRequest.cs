@@ -1,6 +1,6 @@
 ﻿namespace NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 
-public record NewLibraryRequest
+public record LibraryRequest
 {
     public string Name { get; init; } = "Untitled Library";
     public Guid CampaignId { get; init; }

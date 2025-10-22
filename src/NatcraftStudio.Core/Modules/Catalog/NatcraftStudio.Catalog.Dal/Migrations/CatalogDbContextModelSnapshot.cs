@@ -94,6 +94,10 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.Property<Guid>("LibraryId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("LibraryId");

@@ -1,6 +1,11 @@
-﻿namespace NatcraftStudio.Catalog.Domain.Libraries.Repositories;
+﻿using NatcraftStudio.Catalog.Domain.__Common;
+using NatcraftStudio.Catalog.Domain.Libraries.Entities;
+
+namespace NatcraftStudio.Catalog.Domain.Libraries.Repositories;
 
 public interface ILibraryRepository
 {
-    Entities.Library CreateLibrary(Entities.Library library);
+    Library CreateLibrary(Library library);
+    Library UpdateLibrary(Library library);
+    bool DeleteLibrary(Library library);
 }
