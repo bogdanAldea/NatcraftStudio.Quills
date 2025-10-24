@@ -1,0 +1,15 @@
+<a 
+[routerLinkActive]="'active'" 
+[routerLinkActiveOptions]="{exact:true}" 
+[routerLink]="getNavigationalLink().toDestination()" 
+class="link-shared-router-link flex as-column to-x-center">
+    <i 
+    class="link-icon" 
+    [ngClass]="getNavigationalLink().icon">
+    </i>
+
+    <span 
+    class="link-label">
+    {{link.label}}
+    </span>
+</a>

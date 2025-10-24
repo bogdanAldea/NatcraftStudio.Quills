@@ -1,0 +1,23 @@
+.lib-shared-sidebar-container {
+    height: 100%;
+    padding: 16px 16px;
+
+    .sidebar-logo-container {
+        .app-logo-icon {
+            color: orange;
+            font-size: 24px;
+        }
+    }
+
+    .sidebar-links-container {
+        height: 100%;
+        width: 100%;
+        padding: 40px 0;
+    }
+
+    .sidebar-menu-container {
+        .icon-main-menu {
+            color:grey;
+        }
+    }
+}

@@ -1,0 +1,21 @@
+<div class="app-shell-container flex as-row">
+
+    <div class="app-shell-navigation-container">
+        <div class="app-navigation-link-bar-container">
+            <natlib-sidebar />
+        </div>
+        <div class="app-navigation-info-bar-container">
+            <div class="app-navigation-infobar-links-container"></div>
+            <div class="app-navigation-infobar-image-container"></div>
+        </div>
+    </div>
+
+    <div class="app-shell-content-container">
+        <div class="app-content-top-bar"></div>
+        <div class="app-content-inner-content-container">
+                <div class="scrollable-container">
+                    <router-outlet />
+                </div>
+            </div>
+    </div>
+</div>

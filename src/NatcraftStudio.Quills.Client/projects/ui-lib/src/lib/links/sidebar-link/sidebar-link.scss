@@ -1,0 +1,38 @@
+
+
+
+.link-shared-router-link {
+    gap: 8px;
+    // padding: 8px;
+    border: 1px solid transparent;
+    transition: ease-in-out 0.4s;
+
+    .link-icon {
+        color: grey;
+        font-size: 14px;
+    }
+
+    .link-label {
+        color: grey;
+        font-size: 12px;
+    }
+
+    &:hover,
+    &.active {
+        cursor: pointer;
+        transition: ease-in-out 0.4s;
+
+        .link-icon {
+            color: orange;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            transition: ease-in-out 0.4s;
+        }
+
+        .link-label {
+            color: orange;
+            transition: ease-in-out 0.4s;
+        }
+    }
+}
