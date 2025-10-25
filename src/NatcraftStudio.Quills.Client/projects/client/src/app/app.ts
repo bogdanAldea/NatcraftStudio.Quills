@@ -1,15 +1,20 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, InfobarViewModel, IToolbarFacadeService, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
+import { ActivatedRoute, ActivatedRouteSnapshot, Data, NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { ExecutableLink, IGroup, ILink, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, InfobarViewModel, IToolbarFacadeService, LinkResult, NavigationalLink, NavigationSystemService, RouteContext, RouteParamStore, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
 import { linkGroups } from './app.links';
+import { MainNavigationContext, CampaignNavigationContext } from './app.contexts';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'nat-root',
-  imports: [RouterOutlet, Sidebar],
+  imports: [RouterOutlet, Sidebar, Imagebar, Topbar, Infobar],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   providers: [
     Sidebar,
+    Imagebar,
+    Topbar,
+    Infobar,
     SidebarFacadeService,
     TopbarFacadeService,
     InfobarFacadeService,
@@ -32,12 +37,119 @@ export class App {
   private readonly infobarFacade = 
     inject<IToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
 
-  private readonly picturebarFacade = 
+  private readonly imagebarFacade = 
     inject<IToolbarFacadeService<ImagebarViewModel>>(IMAGEBAR_FACADE);
 
+  constructor(
+    private router: Router, 
+    private route: ActivatedRoute,
+    private routeParams: RouteParamStore,
+    private navigationSystem: NavigationSystemService<IGroup<ILink<LinkResult>>>) {}
+
   ngOnInit() {
+    this.handleRouteChange();
+
+    this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe(() => this.handleRouteChange());
+  }
+
+  private handleRouteChange() {
+    const route = this.deepestRoute(this.route);
+
+    const params = this.collectAllParams(this.route.snapshot);
+
+    this._setRouteParamsToStore(params);
+
+    const routeContext = this._getRouteContext(
+      params, route.snapshot.data, this.router.url
+    )
+
+    this._setNavigationSystemContexts(routeContext);
+
+    this._setSidebarFacadeModel();
+
+    this._setTopbarFacadeModel();
+
+    this._setPicturebarFacadeModel();
+  }
+
+  private deepestRoute(route: ActivatedRoute): ActivatedRoute {
+    let current = route;
+    while (current.firstChild) current = current.firstChild;
+    return current;
+  }
+
+  private collectAllParams(snapshot: ActivatedRouteSnapshot): Record<string, any> {
+    const allParams: Record<string, any> = {};
+
+    let current: ActivatedRouteSnapshot | null = snapshot;
+    while (current) {
+      Object.assign(allParams, current.params);
+      current = current.firstChild!;
+    }
+
+    return allParams;
+  }
+
+  private _setRouteParamsToStore(params: Record<string, any>) {
+    this.routeParams.campaignId.set(params['campaignId'] ?? null);
+    this.routeParams.characterId.set(params['characterId'] ?? null);
+    this.routeParams.factionId.set(params['factionId'] ?? null);
+  }
+
+  private _getRouteContext(params: Record<string, any>, data: Data, url:string)
+    : RouteContext {
+    return {
+      url: url,
+      data: data,
+      params: params,
+      query: params
+    }
+  }
+
+  private _setNavigationSystemContexts(routeContext: RouteContext): void {
+    this.navigationSystem.clearContexts();
+    this.navigationSystem.registerContext(new MainNavigationContext(routeContext));
+    this.navigationSystem.registerContext(new CampaignNavigationContext(routeContext));
+  }
+
+  private _setSidebarFacadeModel() {
     this.sidebarFacade.setModel({
-      groups: linkGroups
+      groups: this.navigationSystem.getNavigationGroups()
     })
+  }
+
+  private _setTopbarFacadeModel() {
+    this.topbarFacade.setModel({
+      links: [
+        new NavigationalLink(
+          "ad72748f-566e-4dd3-a12f-706ad6ca233f",
+          "icon-settings",
+          "",
+          "settings"
+        ),
+
+        new NavigationalLink(
+          "2467357a-3ffe-45fe-a8c8-34552acd91e7",
+          "icon-notifications",
+          "",
+          "notifications"
+        ),
+
+        new ExecutableLink(
+          "22880e1d-45e7-4546-a6cd-9535d8355785",
+          "icon-sign-out",
+          "",
+          () => console.log('executed logout')
+        ),
+      ]
+    });
+  }
+
+  private _setPicturebarFacadeModel() {
+    this.imagebarFacade.setModel({
+      shouldShow: false
+    })    
   }
 }

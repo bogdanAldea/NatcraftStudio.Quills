@@ -1,0 +1,145 @@
+<div class="campaigns-form-page-container flex as-column">
+
+    <!-- <div class="form-container"></div> -->
+
+    <div class="form-container flex as-column to-x-center">
+
+        <div class="form-field-container flex as-row">
+            <div class="label-description-container flex as-column">
+                <h3 class="heading default-heading">
+                    Campaign Title
+                </h3>
+                <p class="paragraph default-paragraph medium-size">
+                    Define the core identity of your campaign — including its title,
+                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
+                </p>
+            </div>
+            <mat-form-field appearance="outline">
+                    <mat-label>Title</mat-label>
+                    <input class="input-test" matInput placeholder="Placeholder">
+            </mat-form-field>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-field-container flex as-row">
+            <div class="label-description-container flex as-column">
+                <h3 class="heading default-heading">
+                    Campaign Synopsis
+                </h3>
+                <p class="paragraph default-paragraph medium-size">
+                    Define the core identity of your campaign — including its title,
+                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
+                </p>
+            </div>
+            <mat-form-field appearance="outline">
+                    <mat-label>Title</mat-label>
+                    <textarea class="input-test" matInput placeholder="Placeholder"></textarea>
+            </mat-form-field>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-field-container flex as-row">
+            <div class="label-description-container flex as-column">
+                <h3 class="heading default-heading">
+                    Campaign Tags
+                </h3>
+                <p class="paragraph default-paragraph medium-size">
+                    Define the core identity of your campaign — including its title,
+                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
+                </p>
+            </div>
+            <mat-form-field appearance="outline">
+                    <mat-label>Title</mat-label>
+                    <input class="input-test" matInput placeholder="Placeholder">
+            </mat-form-field>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-field-container flex as-row">
+            <div class="label-description-container flex as-column">
+                <h3 class="heading default-heading">
+                    Select Mode
+                </h3>
+                <p class="paragraph default-paragraph medium-size">
+                    Define the core identity of your campaign — including its title,
+                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
+                </p>
+            </div>
+            <mat-form-field appearance="outline">
+                <mat-label>Mode</mat-label>
+                <mat-select>
+                    <mat-select-trigger>
+                        {{toppings.value?.[0] || ''}}
+                        @if ((toppings.value?.length || 0) > 1) {
+                            <span class="example-additional-selection">
+                            (+{{(toppings.value?.length || 0) - 1}} {{toppings.value?.length === 2 ? 'other' : 'others'}})
+                            </span>
+                        }
+                    </mat-select-trigger>
+                    @for (topping of toppingList; track topping) {
+                        <mat-option [value]="topping">{{topping}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-field-container flex as-row">
+            <div class="label-description-container flex as-column">
+                <h3 class="heading default-heading">
+                    Campaign Picture
+                </h3>
+                <p class="paragraph default-paragraph medium-size">
+                    Define the core identity of your campaign — including its title,
+                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
+                </p>
+            </div>
+            <mat-form-field appearance="outline">
+                    <mat-label>Title</mat-label>
+                    <textarea class="input-test" matInput placeholder="Placeholder"></textarea>
+            </mat-form-field>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-field-container flex as-row">
+            <div class="label-description-container flex as-column">
+                <h3 class="heading default-heading">
+                    Set Publication
+                </h3>
+                <p class="paragraph default-paragraph medium-size">
+                    Define the core identity of your campaign — including its title,
+                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
+                </p>
+            </div>
+            <div class="checkbox-container flex as-column">
+                <mat-checkbox class="checkbox-label">To Draft</mat-checkbox>
+                <mat-checkbox class="checkbox-label">To Published</mat-checkbox>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-field-container flex as-row">
+            <div class="label-description-container flex as-column">
+                <h3 class="heading default-heading">
+                    Game Master settings
+                </h3>
+                <p class="paragraph default-paragraph medium-size">
+                    Define the core identity of your campaign — including its title,
+                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
+                </p>
+            </div>
+            <div class="checkbox-container flex as-column">
+                <mat-checkbox class="checkbox-label">Single Game Master</mat-checkbox>
+                <mat-checkbox class="checkbox-label">Multi Game Masters</mat-checkbox>
+            </div>
+        </div>
+
+        <button matButton="tonal">Create</button>
+    </div>
+</div>

@@ -6,7 +6,7 @@ export class LinkGroupSet {
 }
 
 export class LinkGroupLabel {
-    public static General = "Main";
+    public static General = "General";
     public static Campaign = "Campaign";
     public static Library = "Library";
     public static Support = "Support";
@@ -56,6 +56,13 @@ export const linkGroups: IGroup<ILink<LinkResult>>[] = [
             ),
 
             new NavigationalLink(
+                "9de16026-c62b-4980-a8f0-8850ace06d13",
+                "icon-cloud-share",
+                "Libraries",
+                "libraries"
+            ),
+
+            new NavigationalLink(
                 "a578f7fb-cae0-4568-9c9b-f3a5b3980650",
                 "icon-invites-list",
                 "Invites",
@@ -68,32 +75,32 @@ export const linkGroups: IGroup<ILink<LinkResult>>[] = [
         "9ad3ad94-cf1e-4b09-8e51-96180743bcfe",
         LinkGroupLabel.Library,
         LinkGroupSet.Campaign,
-        1,
+        2,
         [
             new NavigationalLink(
                 "d90717d8-2673-4e0e-91d4-de678b865c7a",
-                "icon-overview",
+                "icon-characters",
                 "Characters",
                 "characters"
             ), 
 
             new NavigationalLink(
                 "6e828a76-7f7d-4b5d-afdf-00b4eac62bfc",
-                "icon-stories",
+                "icon-factions",
                 "Factions",
                 "factions"
             ),
 
             new NavigationalLink(
                 "446d943a-2b68-42f6-b9d7-08c10c975ae2",
-                "icon-invites-list",
+                "icon-locations",
                 "Locations",
                 "locations"
             ),
 
             new NavigationalLink(
                 "6bab0ee3-70e6-4b61-b496-153940ddc9a3",
-                "icon-invites-list",
+                "icon-artefacts",
                 "Artefacts",
                 "artefacts"
             ),
@@ -104,7 +111,7 @@ export const linkGroups: IGroup<ILink<LinkResult>>[] = [
         "ce097892-c9d6-406f-b75d-276da8022315",
         LinkGroupLabel.Support,
         LinkGroupSet.Main,
-        1,
+        9,
         [
             new NavigationalLink(
                 "31e1dc04-242a-44c4-b3c1-bf214b656c55",

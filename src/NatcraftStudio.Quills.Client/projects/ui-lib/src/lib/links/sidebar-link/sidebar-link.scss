@@ -8,12 +8,12 @@
     transition: ease-in-out 0.4s;
 
     .link-icon {
-        color: grey;
+        color: #ACA7A9;
         font-size: 14px;
     }
 
     .link-label {
-        color: grey;
+        color: #ACA7A9;
         font-size: 12px;
     }
 
@@ -23,15 +23,12 @@
         transition: ease-in-out 0.4s;
 
         .link-icon {
-            color: orange;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
+            color: #CAA687;
             transition: ease-in-out 0.4s;
         }
 
         .link-label {
-            color: orange;
+            color: #CAA687;
             transition: ease-in-out 0.4s;
         }
     }

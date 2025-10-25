@@ -5,13 +5,19 @@
             <natlib-sidebar />
         </div>
         <div class="app-navigation-info-bar-container">
-            <div class="app-navigation-infobar-links-container"></div>
-            <div class="app-navigation-infobar-image-container"></div>
+            <div class="app-navigation-infobar-links-container">
+                <natlib-infobar />
+            </div>
+            <div class="app-navigation-infobar-image-container">
+                <natlib-imagebar />
+            </div>
         </div>
     </div>
 
     <div class="app-shell-content-container">
-        <div class="app-content-top-bar"></div>
+        <div class="app-content-top-bar">
+            <natlib-topbar />
+        </div>
         <div class="app-content-inner-content-container">
                 <div class="scrollable-container">
                     <router-outlet />

@@ -1,1 +1,14 @@
-<p>infobar works!</p>
+<div class="lib-shared-infobar-container">
+  @if (viewModel | async; as model) {
+    @for(widget of model.widgets; track widget; let last = $last) {
+      <ng-container>
+          <ng-container *ngComponentOutlet="widget.component; inputs: widget.inputs"></ng-container>
+
+          @if(!last) {
+              <hr class="widget-divider">
+          }
+      </ng-container>
+    }
+  }
+</div>
+

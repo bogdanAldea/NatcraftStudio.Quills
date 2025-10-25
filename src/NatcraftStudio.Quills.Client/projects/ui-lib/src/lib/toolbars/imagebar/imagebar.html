@@ -1,1 +1,7 @@
-<p>imagebar works!</p>
+@if (viewModel | async; as model ) {
+  @if(model.shouldShow) {
+      <div class="lib-shared-imagebar-container">
+
+      </div>
+  }
+}

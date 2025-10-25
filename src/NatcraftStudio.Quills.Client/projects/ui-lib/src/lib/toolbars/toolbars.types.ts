@@ -1,16 +1,24 @@
 import { Injectable } from "@angular/core";
-import { IGroup, ILink, LinkResult } from "@nat/ui";
+import { Group, IGroup, ILink, LinkResult, Sidebar, SidebarLink } from "@nat/ui";
 import { BehaviorSubject, filter, Observable } from "rxjs";
+import { Widget } from "../widgets/widgets.types";
 
 export interface SidebarViewModel {
     groups?: IGroup<ILink<LinkResult>>[];
 }
 
-export interface TopbarViewModel {}
+export interface TopbarViewModel {
+    links: ILink<LinkResult>[];
+}
 
-export interface InfobarViewModel {}
+export interface InfobarViewModel<W extends Widget<any, any> = Widget<any, any>> {
+  widgets: ReadonlyArray<W>;
+}
 
-export interface ImagebarViewModel {}
+export interface ImagebarViewModel {
+    shouldShow: boolean;
+    picture?: string | undefined;
+}
 
 export interface IToolbarFacadeService<TViewModel> {
     getModel(): Observable<TViewModel>;
@@ -28,7 +36,6 @@ export class SidebarFacadeService implements IToolbarFacadeService<SidebarViewMo
     }
 
     setModel(model: SidebarViewModel): void {
-        console.log('in sidevar facade')
         this.model$.next(model);
     }
 }
@@ -65,7 +72,7 @@ export class InfobarFacadeService implements IToolbarFacadeService<InfobarViewMo
 
 @Injectable()
 export class ImagebarFacadeService implements IToolbarFacadeService<ImagebarViewModel> {
-    private readonly model$ = new BehaviorSubject<InfobarViewModel | null>(null);
+    private readonly model$ = new BehaviorSubject<ImagebarViewModel | null>(null);
     
     getModel(): Observable<ImagebarViewModel> {
         return this.model$.asObservable().pipe(

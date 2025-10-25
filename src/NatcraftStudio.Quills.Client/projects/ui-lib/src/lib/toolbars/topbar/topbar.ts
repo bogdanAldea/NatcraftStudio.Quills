@@ -1,11 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ILink, LinkResult, TopbarLink } from '@nat/ui';
+import { Observable } from 'rxjs';
+import { TOPBAR_FACADE } from '../toolbars.tokens';
+import { IToolbarFacadeService, TopbarViewModel } from '../toolbars.types';
+import { CommonModule } from '@angular/common';
+import { LinkRenderTemplate } from '../../links/link-render-template/link-render-template';
 
 @Component({
   selector: 'natlib-topbar',
-  imports: [],
+  imports: [
+    CommonModule,
+    TopbarLink,
+    LinkRenderTemplate
+  ],
   templateUrl: './topbar.html',
   styleUrl: './topbar.scss',
 })
 export class Topbar {
+  private facade = inject<IToolbarFacadeService<TopbarViewModel>>(TOPBAR_FACADE);
+  public viewModel: Observable<TopbarViewModel> | undefined;
+  breadcrumbs: string[] = ["Campaigns", "New Campaign"]
 
+  ngOnInit(): void {
+    this.viewModel = this.facade.getModel()
+  }
+
+  trackLink = (link: ILink<LinkResult>) => link.id; 
 }
