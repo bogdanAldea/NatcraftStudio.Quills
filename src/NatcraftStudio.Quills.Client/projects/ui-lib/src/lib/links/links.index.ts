@@ -6,4 +6,5 @@ export * from './links.params';
 
 export * from './sidebar-link/sidebar-link';
 export * from './topbar-link/topbar-link';
+export * from './quick-link/quick-link'
 export * from './link-group-template/link-group-template';

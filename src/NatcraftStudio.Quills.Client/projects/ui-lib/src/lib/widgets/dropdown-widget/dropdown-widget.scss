@@ -1,0 +1,16 @@
+@use '@angular/material' as mat;
+
+.ui-dropdown-widget-container {
+    width: 100%;
+
+    mat-form-field {
+        width: 100%;
+    }
+}
+
+.ui-dropdown-widget-container {
+  @include mat.form-field-overrides((
+    filled-container-color: transparent,
+    select-option-text-color: white
+  ));
+}

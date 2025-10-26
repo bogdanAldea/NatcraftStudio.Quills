@@ -1,10 +1,10 @@
 <div class="lib-shared-infobar-container">
   @if (viewModel | async; as model) {
-    @for(widget of model.widgets; track widget; let last = $last) {
+    @for(widget of model.widgets; track widget; let first = $first; let last = $last) {
       <ng-container>
           <ng-container *ngComponentOutlet="widget.component; inputs: widget.inputs"></ng-container>
 
-          @if(!last) {
+          @if(!first && !last) {
               <hr class="widget-divider">
           }
       </ng-container>

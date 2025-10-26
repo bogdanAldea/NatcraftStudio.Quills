@@ -1,6 +1,7 @@
 import { R } from "@angular/cdk/keycodes";
 import { Type } from "@angular/core";
 import { UrlTree } from "@angular/router";
+import { BaseLabeledGroup } from "./links.groups";
 
 export type NavigationalLinkResult = string | readonly string[] | UrlTree;
 export type ExecutableLinkResult = void;
@@ -12,6 +13,7 @@ export interface BaseLinkId {
 
 export interface BaseLinkLabel {
     readonly label: string;
+    readonly description?: string
 }
 
 export interface BaseLinkIcon {
@@ -39,18 +41,21 @@ export class NavigationalLink implements ILink<NavigationalLinkResult> {
     readonly id: string;
     readonly icon: string;
     readonly label: string;
+    readonly description?: string;
     readonly route: string;
 
     constructor(
         id: string,
         icon: string,
         label: string,
-        route: string) 
+        route: string,
+        description?: string,) 
     {
         this.id = id;
         this.icon = icon;
         this.label = label;
         this.route = route;
+        this.description = description
     }
 
     toDestination(): NavigationalLinkResult {
@@ -65,17 +70,20 @@ export class ExecutableLink implements ILink<ExecutableLinkResult> {
     readonly id: string;
     readonly icon: string;
     readonly label: string;
+    readonly description?: string;
     readonly action: () => void;
 
         constructor(
         id: string,
         icon: string,
         label: string,
-        action: () => void) 
+        action: () => void,
+        description?: string) 
     {
         this.id = id;
         this.icon = icon;
         this.label = label;
+        this.description = description;
         this.action = action;
     }
 

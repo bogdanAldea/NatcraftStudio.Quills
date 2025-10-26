@@ -1,0 +1,31 @@
+.infobar-quick-link-container {
+
+    .quick-link-label-icon {
+        gap: 8px;
+
+        .link-icon {
+            color: #595959;
+            font-size: 14px;
+        }
+
+        .link-label {
+            color: #ACA7A9;
+            font-size: 14px;
+            font-weight: 500;
+        }
+    }
+
+    .quick-link-description {
+        color: #747474;
+        font-size: 12px;
+        text-align: start;
+    }
+
+    &:hover {
+            cursor: pointer;
+
+            .quick-link-label-icon .link-label {
+                color: orange;
+            }
+        }
+}

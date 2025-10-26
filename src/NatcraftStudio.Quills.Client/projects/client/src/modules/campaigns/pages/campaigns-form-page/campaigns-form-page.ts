@@ -25,5 +25,5 @@ import { MatSelectModule } from '@angular/material/select';
 })
 export class CampaignsFormPage {
   toppings = new FormControl('');
-toppingList: string[] = ['Extra cheese', 'Mushroom', 'Onion', 'Pepperoni', 'Sausage', 'Tomato'];
+  toppingList: string[] = ['Extra cheese', 'Mushroom', 'Onion', 'Pepperoni', 'Sausage', 'Tomato'];
 }

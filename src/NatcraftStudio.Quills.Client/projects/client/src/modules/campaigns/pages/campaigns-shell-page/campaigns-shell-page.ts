@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { IToolbarFacadeService, InfobarViewModel, INFOBAR_FACADE, DropdownWidgetModel, QuickLinkWidgetModel, NavigationalLink, ExecutableLink } from '@nat/ui';
 
 @Component({
   selector: 'nat-campaigns-shell-page',
@@ -8,5 +9,55 @@ import { RouterModule } from '@angular/router';
   styleUrl: './campaigns-shell-page.scss',
 })
 export class CampaignsShellPage {
+  readonly infobarFacade = 
+      inject<IToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
 
+  ngOnInit() {
+
+    this.infobarFacade.setModel({
+      widgets: [
+        // new DropdownWidgetModel(
+        //   "dropdownWidgetId",
+        //   ["The Lord Of the Rings", "Path of Wildeborne"]
+        // ),
+
+        new QuickLinkWidgetModel(
+          "quickLinksWidgetId",
+          [
+            new NavigationalLink(
+              "1",
+              "icon-add",
+              "New Campaign",
+              "new",
+              "Define the core identity of your campaign including its title."
+            ),
+
+            new NavigationalLink(
+              "2",
+              "icon-search",
+              "Search Campaign",
+              "",
+              "Define the core identity of your campaign including its title."
+            ),
+
+            new ExecutableLink(
+              "3",
+              "icon-filters",
+              "Filters",
+              () => console.log(),
+              "Define the core identity of your campaign including its title."
+            ),
+
+            new NavigationalLink(
+              "4",
+              "icon-bin",
+              "Deleted",
+              "",
+              "Define the core identity of your campaign including its title."
+            )
+          ]
+        )
+      ]
+    })
+  }
 }
