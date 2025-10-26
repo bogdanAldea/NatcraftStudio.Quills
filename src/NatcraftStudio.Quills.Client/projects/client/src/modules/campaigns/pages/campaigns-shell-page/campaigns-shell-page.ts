@@ -13,6 +13,7 @@ export class CampaignsShellPage {
       inject<IToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
 
   ngOnInit() {
+    console.log('On Campaign Shell pAge')
 
     this.infobarFacade.setModel({
       widgets: [
@@ -29,6 +30,7 @@ export class CampaignsShellPage {
               "icon-add",
               "New Campaign",
               "new",
+              undefined,
               "Define the core identity of your campaign including its title."
             ),
 
@@ -37,6 +39,7 @@ export class CampaignsShellPage {
               "icon-search",
               "Search Campaign",
               "",
+              undefined,
               "Define the core identity of your campaign including its title."
             ),
 
@@ -53,6 +56,7 @@ export class CampaignsShellPage {
               "icon-bin",
               "Deleted",
               "",
+              undefined,
               "Define the core identity of your campaign including its title."
             )
           ]
@@ -60,4 +64,6 @@ export class CampaignsShellPage {
       ]
     })
   }
+
+  ngOnDestroy() {}
 }

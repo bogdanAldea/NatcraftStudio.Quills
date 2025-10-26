@@ -1,6 +1,6 @@
 import { R } from "@angular/cdk/keycodes";
 import { Type } from "@angular/core";
-import { UrlTree } from "@angular/router";
+import { Params, UrlTree } from "@angular/router";
 import { BaseLabeledGroup } from "./links.groups";
 
 export type NavigationalLinkResult = string | readonly string[] | UrlTree;
@@ -43,18 +43,21 @@ export class NavigationalLink implements ILink<NavigationalLinkResult> {
     readonly label: string;
     readonly description?: string;
     readonly route: string;
+    readonly queryParam?: Params
 
     constructor(
         id: string,
         icon: string,
         label: string,
         route: string,
+        queryParam?: Params,
         description?: string,) 
     {
         this.id = id;
         this.icon = icon;
         this.label = label;
         this.route = route;
+        this.queryParam = queryParam
         this.description = description
     }
 

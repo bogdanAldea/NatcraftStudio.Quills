@@ -1,6 +1,6 @@
 <a 
 [routerLinkActive]="'active'" 
-
+[queryParams]="getNavigationalLink().queryParam"
 [routerLink]="getNavigationalLink().toDestination()" 
 class="link-shared-router-link flex as-column to-x-center">
     <i 

@@ -81,28 +81,36 @@ export const linkGroups: IGroup<ILink<LinkResult>>[] = [
                 "d90717d8-2673-4e0e-91d4-de678b865c7a",
                 "icon-characters",
                 "Characters",
-                "characters"
+                "characters",
+                undefined,
+                "character"
             ), 
 
             new NavigationalLink(
                 "6e828a76-7f7d-4b5d-afdf-00b4eac62bfc",
                 "icon-factions",
                 "Factions",
-                "factions"
+                "factions",
+                undefined,
+                "faction"
             ),
 
             new NavigationalLink(
                 "446d943a-2b68-42f6-b9d7-08c10c975ae2",
                 "icon-locations",
                 "Locations",
-                "locations"
+                "locations",
+                undefined,
+                "location"
             ),
 
             new NavigationalLink(
                 "6bab0ee3-70e6-4b61-b496-153940ddc9a3",
                 "icon-artefacts",
                 "Artefacts",
-                "artefacts"
+                "artefacts",
+                undefined,
+                "artefact"
             ),
         ]
     ),
@@ -124,7 +132,7 @@ export const linkGroups: IGroup<ILink<LinkResult>>[] = [
                 "c8deacbb-88ed-465e-9f24-1496e8255a07",
                 "icon-releases",
                 "Releases",
-                "releases"
+                "release-notes"
             ),
         ]
     )        

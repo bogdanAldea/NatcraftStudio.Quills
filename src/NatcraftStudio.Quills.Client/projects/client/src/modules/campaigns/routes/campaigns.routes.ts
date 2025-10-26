@@ -10,49 +10,57 @@ export const CAMPAIGN_ROUTES: Route[] = [
         path: 'new',
         loadComponent: () => import('../pages/campaigns-form-page/campaigns-form-page').then(component => component.CampaignsFormPage)
     },
+]
+
+export const CAMPAIGN_DETAIL_ROUTES: Route[] = [
+    {
+        path: '',
+        redirectTo: 'overview',
+        pathMatch: 'full'
+    },
+    
+    {
+        path: 'overview',
+        loadComponent: () => import('../pages/campaigns-overview-page/campaigns-overview-page').then(component => component.CampaignsOverviewPage)
+    },
 
     {
-        path: ':campaignId',
-        children: [
-            {
-                path: 'overview',
-                loadComponent: () => import('../pages/campaigns-overview-page/campaigns-overview-page').then(component => component.CampaignsOverviewPage)
-            },
+        path: 'invites',
+        loadComponent: () => import('../../invites/pages/invites-shell-page/invites-shell-page').then(component => component.InvitesShellPage),
+        loadChildren: () => import('../../invites/routes/invites.routes').then(routes => routes.CAMPAIGN_INVITES_ROUTES)
+    },
 
-            {
-                path: 'invites',
-                loadChildren: () => import('../../invites/routes/invites.routes').then(routes => routes.CAMPAIGN_INVITES_ROUTES)
-            },
+    {
+        path: 'libraries',
+        loadChildren: () => import('../../libraries/routes/libraries.routes').then(routes => routes.LIBRATIES_ROUTES)
+    },
 
-            {
-                path: 'libraries',
-                loadChildren: () => import('../../libraries/routes/libraries.routes').then(routes => routes.LIBRATIES_ROUTES)
-            },
+    {
+        path: 'stories',
+        loadChildren: () => import('../../stories/routes/stories.routes').then(routes => routes.STORIES_ROUTES)
+    },
 
-            {
-                path: 'stories',
-                loadChildren: () => import('../../stories/routes/stories.routes').then(routes => routes.STORIES_ROUTES)
-            },
+    {
+        path: 'characters',
+        loadComponent: () => import('../../assets/pages/asset-shell-page/asset-shell-page').then(component => component.AssetShellPage),
+        loadChildren: () => import('../../assets/characters/routes/characters.routes').then(routes => routes.CHARACTERS_ROUTES)
+    },
 
-            {
-                path: 'characters',
-                loadChildren: () => import('../../assets/characters/routes/characters.routes').then(routes => routes.CHARACTERS_ROUTES)
-            },
+    {
+        path: 'factions',
+        loadComponent: () => import('../../assets/pages/asset-shell-page/asset-shell-page').then(component => component.AssetShellPage),
+        loadChildren: () => import('../../assets/factions/routes/factions.routes').then(routes => routes.FACTIONS_ROUTES)
+    },
 
-            {
-                path: 'factions',
-                loadChildren: () => import('../../assets/factions/routes/factions.routes').then(routes => routes.FACTIONS_ROUTES)
-            },
+    {
+        path: 'locations',
+        loadComponent: () => import('../../assets/pages/asset-shell-page/asset-shell-page').then(component => component.AssetShellPage),
+        loadChildren: () => import('../../assets/locations/routes/locations.routes').then(routes => routes.LOCATIONS_ROUTES)
+    },
 
-            {
-                path: 'locations',
-                loadChildren: () => import('../../assets/locations/routes/locations.routes').then(routes => routes.LOCATIONS_ROUTES)
-            },
-
-            {
-                path: 'artefacts',
-                loadChildren: () => import('../../assets/artefacts/routes/artefacts.routes').then(routes => routes.ARTEFACTS_ROUTES)
-            }
-        ]
+    {
+        path: 'artefacts',
+        loadComponent: () => import('../../assets/pages/asset-shell-page/asset-shell-page').then(component => component.AssetShellPage),
+        loadChildren: () => import('../../assets/artefacts/routes/artefacts.routes').then(routes => routes.ARTEFACTS_ROUTES)
     }
 ]

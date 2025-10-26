@@ -1,15 +1,16 @@
 @if (viewModel | async; as model) {
   <div class="lib-shared-sidebar-container flex as-column to-x-center to-y-between">
       <div class="sidebar-logo-container">
-          <i class="app-logo-icon icon-Vector"></i>
+          <i class="app-logo-icon icon-quills-logo-short"></i>
       </div>
       <div class="sidebar-links-container flex as-column to-y-between">
           @for (group of model.groups; track trackGroup(group) ) {
               <natlib-link-group-template [group]="group" />
           }
       </div>
-      <div class="sidebar-menu-container">
-          <!-- <i [ngClass]="model.footerLink?.icon" (click)="model.footerLink?.toDestination()"></i> -->
+      <div class="sidebar-version-container flex as-column to-x-center">
+          <small>Build Version</small>
+          <small>1.0.0</small>
       </div>
   </div>
 }

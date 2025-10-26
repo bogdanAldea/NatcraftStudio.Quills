@@ -8,6 +8,12 @@ export const USER_INVITES_ROUTES: Route[] = [
 ]
 
 export const CAMPAIGN_INVITES_ROUTES: Route[] = [
+    // {
+    //     path: '',
+    //     redirectTo: 'overview',
+    //     pathMatch: 'full'
+    // },
+
     {
         path: '',
         loadComponent: () => import('../pages/invites-sent-page/invites-sent-page').then(component => component.InvitesSentPage)
