@@ -1,1 +1,107 @@
-<p>invites-form-page works!</p>
+<div class="invites-form-page-container flex as-column to-x-center">
+    <div class="form-container flex as-column to-x-center">
+        <div class="form-controls-container flex as-column">
+            <div class="control-container flex as-column">
+                <h4 class="heading default-heading">
+                    User Email Address
+                </h4>
+                <p class="paragraph default-paragraph medium-size">
+                    Define the core identity of your campaign — including its title,
+                    synopsis, and thematic direction. This is the foundation that shapes the world your players will
+                    explore.
+                </p>
+                <mat-form-field appearance="outline">
+                    <mat-label>Campaign Title</mat-label>
+                    <input class="input-test" matInput placeholder="Campaign Title">
+                </mat-form-field>
+            </div>
+
+            <div class="control-container flex as-column">
+                <h4 class="heading default-heading">
+                    User Role In Campaign
+                    <i class="icon-help"></i>
+                </h4>
+                <p class="paragraph default-paragraph medium-size">
+                    Define the core identity of your campaign — including its title,
+                    synopsis, and thematic direction. This is the foundation that shapes the world your players will
+                    explore.
+                </p>
+                <mat-form-field class="role-selector" appearance="outline">
+                    <mat-label>Select Mode</mat-label>
+                    <mat-select>
+                        <mat-select-trigger>
+                            {{toppings.value?.[0] || ''}}
+                            @if ((toppings.value?.length || 0) > 1) {
+                            <span class="example-additional-selection">
+                                (+{{(toppings.value?.length || 0) - 1}} {{toppings.value?.length === 2 ? 'other' :
+                                'others'}})
+                            </span>
+                            }
+                        </mat-select-trigger>
+                        @for (topping of toppingList; track topping) {
+                        <mat-option [value]="topping">{{topping}}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+        </div>
+        <!-- <div class="form-field-container flex as-row">
+            <div class="label-description-container flex as-column">
+                <h3 class="heading default-heading">
+                    Invite someone to campaign
+                </h3>
+                <p class="paragraph default-paragraph medium-size">
+                    Define the core identity of your campaign — including its title,
+                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
+                </p>
+            </div>
+            <div class="form-controls-container flex as-column">
+                <div class="control-container flex as-column">
+                    <h4 class="heading default-heading">
+                        User Email Address
+                        <i class="icon-help"></i>
+                    </h4>
+                    <p class="paragraph default-paragraph medium-size">
+                        Define the core identity of your campaign — including its title,
+                        synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
+                    </p>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Campaign Title</mat-label>
+                        <input class="input-test" matInput placeholder="Campaign Title">
+                    </mat-form-field>
+                </div>
+                
+                 <div class="control-container flex as-column">
+                    <h4 class="heading default-heading">
+                        User Role In Campaign
+                        <i class="icon-help"></i>
+                    </h4>
+                    <p class="paragraph default-paragraph medium-size">
+                        Define the core identity of your campaign — including its title,
+                        synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
+                    </p>
+                    <mat-form-field class="role-selector" appearance="outline">
+                        <mat-label>Select Mode</mat-label>
+                        <mat-select>
+                            <mat-select-trigger>
+                                {{toppings.value?.[0] || ''}}
+                                @if ((toppings.value?.length || 0) > 1) {
+                                    <span class="example-additional-selection">
+                                    (+{{(toppings.value?.length || 0) - 1}} {{toppings.value?.length === 2 ? 'other' : 'others'}})
+                                    </span>
+                                }
+                            </mat-select-trigger>
+                            @for (topping of toppingList; track topping) {
+                                <mat-option [value]="topping">{{topping}}</mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                 </div>
+                
+            </div>
+        </div> -->
+    </div>
+
+    <button matButton="tonal">Send Invite</button>
+</div>

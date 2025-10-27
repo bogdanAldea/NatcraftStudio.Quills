@@ -1,4 +1,6 @@
-<div class="spinner-overlay"></div>
+@if (spinnerService.shouldShow$ | async ) {
+    <div class="spinner-overlay"></div>
+}
 <div class="app-shell-container flex as-row">
 
     <div class="app-shell-navigation-container">
@@ -25,10 +27,6 @@
                 </div>
                 
                 <natlib-spinner />
-                <!-- <div class="spinner-container flex as-row to-x-center to-y-center">
-                    <span class="loader"></span>
-                    <span>Saving. Please wait...</span>
-                </div> -->
             </div>
     </div>
 </div>

@@ -5,10 +5,18 @@ import { linkGroups } from './app.links';
 import { MainNavigationContext, CampaignNavigationContext } from './app.contexts';
 import { filter } from 'rxjs';
 import { SpinnerService } from '../../../ui-lib/src/lib/spinners/spinner/spinner.service';
+import { AsyncPipe, CommonModule } from '@angular/common';
 
 @Component({
   selector: 'nat-root',
-  imports: [RouterOutlet, Sidebar, Imagebar, Topbar, Infobar, Spinner],
+  imports: [
+    CommonModule,
+    RouterOutlet, 
+    Sidebar, 
+    Imagebar, 
+    Topbar, 
+    Infobar, 
+    Spinner],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   providers: [
