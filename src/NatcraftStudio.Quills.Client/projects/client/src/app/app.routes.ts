@@ -23,14 +23,52 @@ export const routes: Routes = [
 
             {
                 path: 'campaigns',
-                loadComponent: () => import('../modules/campaigns/pages/campaigns-shell-page/campaigns-shell-page').then(component => component.CampaignsShellPage),
                 loadChildren: () => import('../modules/campaigns/routes/campaigns.routes').then(routes => routes.CAMPAIGN_ROUTES)
             },
 
             {
                 path: 'campaigns/:campaignId',
-                loadComponent: () => import('../modules/campaigns/pages/campaigns-detail-shell-page/campaigns-detail-shell-page').then(component => component.CampaignsDetailShellPage),
-                loadChildren: () => import('../modules/campaigns/routes/campaigns.routes').then(routes => routes.CAMPAIGN_DETAIL_ROUTES)
+                children: [
+                    {
+                        path: '',
+                        loadChildren: () => import('../modules/campaigns/routes/campaigns.routes').then(routes => routes.CAMPAIGN_DETAIL_ROUTES)
+                    },
+
+                    {
+                        path: 'invites',
+                        loadChildren: () => import('../modules/invites/routes/invites.routes').then(routes => routes.CAMPAIGN_INVITES_ROUTES)
+                    },
+
+                    {
+                        path: 'stories',
+                        loadChildren: () => import('../modules/stories/routes/stories.routes').then(routes => routes.STORIES_ROUTES)
+                    },
+
+                    {
+                        path: 'libraries',
+                        loadChildren: () => import('../modules/libraries/routes/libraries.routes').then(routes => routes.LIBRATIES_ROUTES)
+                    },
+
+                    {
+                        path: 'characters',
+                        loadChildren: () => import('../modules/assets/characters/routes/characters.routes').then(routes => routes.CHARACTERS_ROUTES)
+                    },
+
+                    {
+                        path: 'factions',
+                        loadChildren: () => import('../modules/assets/factions/routes/factions.routes').then(routes => routes.FACTIONS_ROUTES)
+                    },
+
+                    {
+                        path: 'locations',
+                        loadChildren: () => import('../modules/assets/locations/routes/locations.routes').then(routes => routes.LOCATIONS_ROUTES)
+                    },
+
+                    {
+                        path: 'artefacts',
+                        loadChildren: () => import('../modules/assets/artefacts/routes/artefacts.routes').then(routes => routes.ARTEFACTS_ROUTES)
+                    }
+                ]
             },
 
             {
