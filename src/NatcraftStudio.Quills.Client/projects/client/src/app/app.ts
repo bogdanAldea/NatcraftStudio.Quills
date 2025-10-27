@@ -1,16 +1,18 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, Data, NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { ExecutableLink, IGroup, ILink, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, InfobarViewModel, IToolbarFacadeService, LinkResult, NavigationalLink, NavigationSystemService, RouteContext, RouteParamStore, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
+import { ExecutableLink, IGroup, ILink, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, InfobarViewModel, IToolbarFacadeService, LinkResult, NavigationalLink, NavigationSystemService, RouteContext, RouteParamStore, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
 import { linkGroups } from './app.links';
 import { MainNavigationContext, CampaignNavigationContext } from './app.contexts';
 import { filter } from 'rxjs';
+import { SpinnerService } from '../../../ui-lib/src/lib/spinners/spinner/spinner.service';
 
 @Component({
   selector: 'nat-root',
-  imports: [RouterOutlet, Sidebar, Imagebar, Topbar, Infobar],
+  imports: [RouterOutlet, Sidebar, Imagebar, Topbar, Infobar, Spinner],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   providers: [
+    Spinner,
     Sidebar,
     Imagebar,
     Topbar,
@@ -27,6 +29,8 @@ import { filter } from 'rxjs';
 })
 export class App {
   protected readonly title = signal('client');
+
+  protected spinnerService = inject(SpinnerService);
 
   private readonly sidebarFacade =
     inject<IToolbarFacadeService<SidebarViewModel>>(SIDEBAR_FACADE);
@@ -123,14 +127,14 @@ export class App {
   private _setTopbarFacadeModel() {
     this.topbarFacade.setModel({
       links: [
-        new NavigationalLink(
+        NavigationalLink.createNotScoped(
           "ad72748f-566e-4dd3-a12f-706ad6ca233f",
           "icon-settings",
           "",
           "settings"
         ),
 
-        new NavigationalLink(
+        NavigationalLink.createNotScoped(
           "2467357a-3ffe-45fe-a8c8-34552acd91e7",
           "icon-notifications",
           "",

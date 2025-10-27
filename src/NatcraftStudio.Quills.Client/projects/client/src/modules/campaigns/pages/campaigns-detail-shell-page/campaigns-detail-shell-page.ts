@@ -29,7 +29,7 @@ export class CampaignsDetailShellPage {
         new QuickLinkWidgetModel(
           "quickLinksWidgetId",
           [
-            new NavigationalLink(
+            NavigationalLink.createNotScoped(
               "1",
               "icon-add",
               "Edit Campaign",
@@ -38,7 +38,7 @@ export class CampaignsDetailShellPage {
               "Define the core identity of your campaign including its title."
             ),
 
-            new NavigationalLink(
+            NavigationalLink.createNotScoped(
               "2",
               "icon-search",
               "Search Campaign",
@@ -55,7 +55,7 @@ export class CampaignsDetailShellPage {
               "Define the core identity of your campaign including its title."
             ),
 
-            new NavigationalLink(
+            NavigationalLink.createNotScoped(
               "4",
               "icon-bin",
               "Deleted",

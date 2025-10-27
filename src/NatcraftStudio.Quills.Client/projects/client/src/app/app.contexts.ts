@@ -22,7 +22,7 @@ export class MainNavigationContext extends BaseNavigationContext<IGroup<ILink<Li
     }
 
     private _buildReconstructedLink(oldLink: ILink<LinkResult>): ILink<LinkResult> {
-        return new NavigationalLink(
+        return NavigationalLink.createNotScoped(
             oldLink.id,
             oldLink.icon,
             oldLink.label,
@@ -61,7 +61,7 @@ export class CampaignNavigationContext extends BaseNavigationContext<IGroup<ILin
     }
 
     private _buildReconstructedLink(oldLink: ILink<LinkResult>, campaignId: string): ILink<LinkResult> {
-        return new NavigationalLink(
+        return NavigationalLink.createNotScoped(
             oldLink.id,
             oldLink.icon,
             oldLink.label,

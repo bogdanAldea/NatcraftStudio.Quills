@@ -1,7 +1,5 @@
-import { R } from "@angular/cdk/keycodes";
 import { Type } from "@angular/core";
 import { Params, UrlTree } from "@angular/router";
-import { BaseLabeledGroup } from "./links.groups";
 
 export type NavigationalLinkResult = string | readonly string[] | UrlTree;
 export type ExecutableLinkResult = void;
@@ -9,6 +7,7 @@ export type LinkResult = NavigationalLinkResult | ExecutableLinkResult;
 
 export interface BaseLinkId {
     readonly id: string;
+    readonly isScoped: boolean;
 }
 
 export interface BaseLinkLabel {
@@ -39,6 +38,7 @@ export interface ILink<TResult> extends Link, IBaseLink<TResult>{}
 
 export class NavigationalLink implements ILink<NavigationalLinkResult> {
     readonly id: string;
+    readonly isScoped: boolean;
     readonly icon: string;
     readonly label: string;
     readonly description?: string;
@@ -47,6 +47,7 @@ export class NavigationalLink implements ILink<NavigationalLinkResult> {
 
     constructor(
         id: string,
+        isScoped: boolean,
         icon: string,
         label: string,
         route: string,
@@ -54,6 +55,7 @@ export class NavigationalLink implements ILink<NavigationalLinkResult> {
         description?: string,) 
     {
         this.id = id;
+        this.isScoped = isScoped
         this.icon = icon;
         this.label = label;
         this.route = route;
@@ -67,10 +69,49 @@ export class NavigationalLink implements ILink<NavigationalLinkResult> {
     getType(): Type<IBaseLink<NavigationalLinkResult>> {
         return NavigationalLink;
     }
+
+    static createScoped(
+        id: string,
+        icon: string,
+        label: string,
+        route: string,
+        queryParam?: Params,
+        description?: string,
+    ): ILink<NavigationalLinkResult> {
+        return new NavigationalLink(
+            id,
+            true,
+            icon,
+            label,
+            route,
+            queryParam,
+            description
+        );
+    }
+
+    static createNotScoped(
+        id: string,
+        icon: string,
+        label: string,
+        route: string,
+        queryParam?: Params,
+        description?: string,
+    ): ILink<NavigationalLinkResult> {
+        return new NavigationalLink(
+            id,
+            false,
+            icon,
+            label,
+            route,
+            queryParam,
+            description
+        );
+    }
 }
 
 export class ExecutableLink implements ILink<ExecutableLinkResult> {
     readonly id: string;
+    readonly isScoped: boolean;
     readonly icon: string;
     readonly label: string;
     readonly description?: string;
@@ -84,6 +125,7 @@ export class ExecutableLink implements ILink<ExecutableLinkResult> {
         description?: string) 
     {
         this.id = id;
+        this.isScoped = false;
         this.icon = icon;
         this.label = label;
         this.description = description;
