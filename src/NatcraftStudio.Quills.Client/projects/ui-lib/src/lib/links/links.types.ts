@@ -247,6 +247,33 @@ export class NavLinkContext extends BaseLinkContext<NavLinkOptions> {
       )
   }
 
+  static createTopbarLinkContext(
+    icon: string,
+    options: NavLinkOptions
+  ) {
+    return new NavLinkContext(
+    {
+        id: crypto.randomUUID(),
+        isScoped: false,
+        permissions: {
+            isRequired: false,
+        },
+        label: {
+            isRequired: false,
+        },
+        description: {
+            isRequired: false,
+        },
+        icon: {
+            isRequired: true,
+            value: icon
+        },
+    },
+    "nav-link",
+    options
+  )
+  }
+
   static createQuickLinkContext(
     permissions: any[], 
     label: string, 

@@ -54,8 +54,6 @@ export class Link {
 
     if (this.context instanceof DialogLinkContext) 
     {
-      console.log('context', this.context, this.context instanceof DialogLinkContext)
-
        this.dialog
       .open(this.context.options.component, {...(this.context.options.config ?? {}), data: this.context.options.data})
     }

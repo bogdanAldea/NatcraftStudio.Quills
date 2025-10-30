@@ -63,10 +63,6 @@ export class TopbarFacadeService implements IToolbarFacadeService<TopbarViewMode
 @Injectable({providedIn: 'root'})
 export class InfobarFacadeService implements IUpdatableToolbarFacadeService<InfobarViewModel> {
     private readonly model$ = new BehaviorSubject<InfobarViewModel>({widgets: []});
-
-    constructor() {
-        console.log('facade instance', crypto.randomUUID())
-    }
     
     getModel(): Observable<InfobarViewModel> {
         return this.model$.asObservable().pipe(

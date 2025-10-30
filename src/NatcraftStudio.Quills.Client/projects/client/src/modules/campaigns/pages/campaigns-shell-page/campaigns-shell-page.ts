@@ -88,15 +88,12 @@ export class CampaignsShellPage {
     })
 
     this.dropdownWidgerBus.selected$('campaignSelectorChannel').subscribe(x => {
-        console.log('selected X', x)
     })
 
     this.dropdownWidgerBus.selected$('librarySelectorChannel').subscribe(x => {
-        console.log('selected X', x)
     })
 
     this.dropdownWidgerBus.selected$('dialogChannel').subscribe(x => {
-        console.log('selected X', x)
     })
 
     // this.sub.add(

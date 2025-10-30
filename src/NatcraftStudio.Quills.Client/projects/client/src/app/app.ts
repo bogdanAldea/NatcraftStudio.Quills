@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, Data, NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, InfobarViewModel, IToolbarFacadeService, NavigationSystemService, RouteContext, RouteParamStore, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
+import { Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, InfobarViewModel, IToolbarFacadeService, NavigationSystemService, NavLinkContext, RouteContext, RouteParamStore, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
 import { filter } from 'rxjs';
 import { SpinnerService } from '../../../ui-lib/src/lib/spinners/spinner/spinner.service';
 import { CommonModule } from '@angular/common';
@@ -136,6 +136,24 @@ export class App {
   }
 
   private _setTopbarFacadeModel() {
+    this.topbarFacade.setModel({
+      links: [
+        NavLinkContext.createTopbarLinkContext(
+          "icon-notifications",
+          { route: "main/notifications" }
+        ),
+
+        NavLinkContext.createTopbarLinkContext(
+          "icon-settings",
+          { route: "main/settings" }
+        ),
+
+        NavLinkContext.createTopbarLinkContext(
+          "icon-sign-out",
+          { route: "main/settings" }
+        ),
+      ]
+    })
     // this.topbarFacade.setModel({
     //   links: [
     //     NavigationalLink.createNotScoped(

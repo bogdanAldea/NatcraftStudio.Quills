@@ -8,11 +8,9 @@
     </div>
     <div class="links-account-container flex as-row to-y-center to-x-end">
         <div class="links-container flex as-row to-x-center">
-            <!-- @for (link of model.links; track trackLink(link) ) {
-                <natlib-link-render-template [link]="link" >
-                  <natlib-topbar-link [link]="link" />
-                </natlib-link-render-template>
-            } -->
+            @for (link of model.links; track trackLink(link) ) {
+                <natlib-link [appearance]="'topbar-link'" [context]="link" />
+            }
         </div>
     </div>
   </div>

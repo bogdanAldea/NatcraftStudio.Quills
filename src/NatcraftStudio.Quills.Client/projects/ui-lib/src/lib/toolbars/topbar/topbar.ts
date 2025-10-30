@@ -5,13 +5,15 @@ import { TOPBAR_FACADE } from '../toolbars.tokens';
 import { IToolbarFacadeService, TopbarViewModel } from '../toolbars.types';
 import { CommonModule } from '@angular/common';
 import { LinkRenderTemplate } from '../../links/link-render-template/link-render-template';
+import { Link } from '../../links/link/link';
 
 @Component({
   selector: 'natlib-topbar',
   imports: [
     CommonModule,
     TopbarLink,
-    LinkRenderTemplate
+    LinkRenderTemplate,
+    Link
   ],
   templateUrl: './topbar.html',
   styleUrl: './topbar.scss',

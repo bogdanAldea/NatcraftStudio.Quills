@@ -18,8 +18,6 @@ export class CampaignsDetailShellPage {
         inject<IUpdatableToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
 
   ngOnInit() {
-    console.log('On Campaign Detail Shell Page')
-
     this.infobarFacade.patchModel({
       widgets: [
         new DropdownWidgetModel(
