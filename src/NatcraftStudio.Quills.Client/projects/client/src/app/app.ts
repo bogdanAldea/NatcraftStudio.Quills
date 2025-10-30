@@ -7,6 +7,12 @@ import { CommonModule } from '@angular/common';
 import { LinkGroupSet, sidebarLinkGroups } from './app.links';
 import { MainGroupNavigationContext, CampaignGroupNavigationContext } from './app.contexts';
 import { RoutingContextService } from '@nat/utils';
+import { CAMPAIGN_API_BASE_URL } from '../apis/game/campaigns';
+import { environment } from '../environments/environment.development';
+import { LIBRARY_API_BASE_URL } from '../apis/catalog/library';
+import { PLAYER_API_BASE_URL } from '../apis/game/players';
+import { STORY_API_BASE_URL } from '../apis/game/story';
+import { MAP_API_BASE_URL } from '../apis/atlas/map';
 
 @Component({
   selector: 'nat-root',
@@ -33,7 +39,12 @@ import { RoutingContextService } from '@nat/utils';
     { provide: SIDEBAR_FACADE, useExisting: SidebarFacadeService },
     { provide: TOPBAR_FACADE, useExisting:  TopbarFacadeService },
     { provide: INFOBAR_FACADE, useExisting: InfobarFacadeService },
-    { provide: IMAGEBAR_FACADE, useExisting: ImagebarFacadeService }
+    { provide: IMAGEBAR_FACADE, useExisting: ImagebarFacadeService },
+    { provide: CAMPAIGN_API_BASE_URL, useValue: environment.apiUrl },
+    { provide: PLAYER_API_BASE_URL, useValue: environment.apiUrl },
+    { provide: STORY_API_BASE_URL, useValue: environment.apiUrl },
+    { provide: MAP_API_BASE_URL, useValue: environment.apiUrl },
+    { provide: LIBRARY_API_BASE_URL, useValue: environment.apiUrl }
   ]
 })
 export class App {

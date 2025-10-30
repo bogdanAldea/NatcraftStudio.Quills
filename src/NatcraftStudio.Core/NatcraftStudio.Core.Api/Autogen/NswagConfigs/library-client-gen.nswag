@@ -78,7 +78,7 @@
       "templateDirectory": null,
       "serviceHost": null,
       "serviceSchemes": null,
-      "output": "../../../../../NatcraftStudio.Client/projects/shared/natcraft-util/src/lib/library/index.ts",
+      "output": "../../../../NatcraftStudio.Quills.Client/projects/client/src/apis/catalog/library/index.ts",
       "newLineBehavior": "Auto"
     }
   }

@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authenticationGuard } from '../authentication/authentication.guard';
 
 export const routes: Routes = [
     {
@@ -9,6 +10,7 @@ export const routes: Routes = [
 
     {
         path: 'main',
+        canActivate: [authenticationGuard],
         children: [
             {
                 path: '',

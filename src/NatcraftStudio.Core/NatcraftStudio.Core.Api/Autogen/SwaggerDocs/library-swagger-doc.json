@@ -56,6 +56,56 @@
         }
       }
     },
+    "/libraries/{libraryId}/activity": {
+      "patch": {
+        "tags": [
+          "Libraries"
+        ],
+        "operationId": "ChangeLibraryActivityEndpoint",
+        "parameters": [
+          {
+            "name": "libraryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "x-name": "LibraryActivityRequest",
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LibraryActivityRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "guid"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
     "/libraries/create": {
       "post": {
         "tags": [
@@ -83,6 +133,42 @@
                 "schema": {
                   "type": "string",
                   "format": "guid"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/libraries/{library}": {
+      "delete": {
+        "tags": [
+          "Libraries"
+        ],
+        "operationId": "DeleteLibraryEndpoint",
+        "parameters": [
+          {
+            "name": "library",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
                 }
               }
             }
@@ -173,6 +259,16 @@
             "format": "guid"
           },
           "permissionCode": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "LibraryActivityRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "activityCode": {
             "type": "integer",
             "format": "int32"
           }

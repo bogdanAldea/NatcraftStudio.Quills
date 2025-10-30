@@ -1,6 +1,8 @@
-@if (spinnerService.shouldShow$ | async ) {
+@if (spinnerService.visible$("localised") | async ) {
     <div class="spinner-overlay"></div>
 }
+
+<natlib-spinner spinnerId="global" />
 <div class="app-shell-container flex as-row">
 
     <div class="app-shell-navigation-container">
@@ -26,7 +28,7 @@
                     <router-outlet />
                 </div>
                 
-                <natlib-spinner />
+                <natlib-spinner spinnerId="localised" />
             </div>
     </div>
 </div>

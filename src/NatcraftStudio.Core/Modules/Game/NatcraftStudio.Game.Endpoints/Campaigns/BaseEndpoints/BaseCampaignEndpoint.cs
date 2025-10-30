@@ -19,10 +19,17 @@ public abstract class BaseCampaignEndpoint<TRequest, TResponse>
     public override void Configure()
     {
         Method();
-        Group<CampaignGroup>();
-        
+
         if (UploadFiles)
+        {
+            Group<IgnorableCampaignGroup>();
             AllowFileUploads();
+        }
+
+        else
+        {
+            Group<CampaignGroup>();
+        }
     }
 
     protected abstract void Method();

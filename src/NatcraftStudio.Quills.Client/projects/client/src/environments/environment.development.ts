@@ -3,7 +3,7 @@
 export const environment: Environment = {
   production: false,
   staging: true,
-  apiUrl: "https://localhost:7106",
+  apiUrl: "https://localhost:7294",
   authentication: {
     provider: {
       domain: "dev-6vdsi6xamzj1mpb8.us.auth0.com",
@@ -11,7 +11,7 @@ export const environment: Environment = {
     },
 
     params: {
-      audience: "https://localhost:7106",
+      audience: "https://localhost:7294",
       scope:"openid profile email",
       redirectUri: window.location.origin
     }

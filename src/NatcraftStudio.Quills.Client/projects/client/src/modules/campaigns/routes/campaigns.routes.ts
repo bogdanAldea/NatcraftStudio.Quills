@@ -1,4 +1,5 @@
 import { Route } from "@angular/router";
+import { unsavedChangesGuard } from "@nat/utils";
 
 export const CAMPAIGN_ROUTES: Route[] = [
     {
@@ -12,6 +13,7 @@ export const CAMPAIGN_ROUTES: Route[] = [
 
             {
                 path: 'new',
+                canDeactivate: [unsavedChangesGuard],
                 loadComponent: () => import('../pages/campaigns-form-page/campaigns-form-page').then(component => component.CampaignsFormPage)
             }
         ]

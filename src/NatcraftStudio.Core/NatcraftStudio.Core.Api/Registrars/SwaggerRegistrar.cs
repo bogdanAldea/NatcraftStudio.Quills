@@ -40,8 +40,10 @@ public static class SwaggerConfiguration
             s.Title = "Campaigns API";
             s.Version = "v1";
         };
-        
-        options.EndpointFilter = ep => ep.EndpointTags?.Contains("Campaigns") == true;
+
+        options.EndpointFilter = ep =>
+            ep.EndpointTags?.Contains("Campaigns") == true &&
+            ep.EndpointTags?.Contains("Ignore") != true;
     }
     
     private static void SetMapDocument(DocumentOptions options)
