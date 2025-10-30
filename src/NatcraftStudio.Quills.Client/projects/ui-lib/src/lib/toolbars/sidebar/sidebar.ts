@@ -11,7 +11,6 @@ import { Link } from '../../links/link/link';
   imports: [
     CommonModule,
     LinkGroupTemplate,
-    Link
   ],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',

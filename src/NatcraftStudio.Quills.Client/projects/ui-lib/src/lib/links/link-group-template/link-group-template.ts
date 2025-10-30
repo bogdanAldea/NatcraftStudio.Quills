@@ -6,7 +6,6 @@ import { Link } from '../link/link';
 @Component({
   selector: 'natlib-link-group-template',
   imports: [
-    SidebarLink,
     Link
   ],
   templateUrl: './link-group-template.html',

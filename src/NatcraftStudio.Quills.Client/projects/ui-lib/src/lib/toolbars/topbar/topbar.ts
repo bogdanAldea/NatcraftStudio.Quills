@@ -1,18 +1,15 @@
 import { Component, inject } from '@angular/core';
-import { BaseLinkContext, BaseLinkOptions, LinkResult, TopbarLink } from '@nat/ui';
+import { BaseLinkContext, BaseLinkOptions, TopbarLink } from '@nat/ui';
 import { Observable } from 'rxjs';
 import { TOPBAR_FACADE } from '../toolbars.tokens';
 import { IToolbarFacadeService, TopbarViewModel } from '../toolbars.types';
 import { CommonModule } from '@angular/common';
-import { LinkRenderTemplate } from '../../links/link-render-template/link-render-template';
 import { Link } from '../../links/link/link';
 
 @Component({
   selector: 'natlib-topbar',
   imports: [
     CommonModule,
-    TopbarLink,
-    LinkRenderTemplate,
     Link
   ],
   templateUrl: './topbar.html',
