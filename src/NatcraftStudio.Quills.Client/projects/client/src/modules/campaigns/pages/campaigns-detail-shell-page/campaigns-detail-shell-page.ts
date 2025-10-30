@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { IToolbarFacadeService, InfobarViewModel, INFOBAR_FACADE, ExecutableLink, NavigationalLink, QuickLinkWidgetModel, DropdownWidgetModel } from '@nat/ui';
+import { IToolbarFacadeService, InfobarViewModel, INFOBAR_FACADE, QuickLinkWidgetModel, DropdownWidgetModel, IUpdatableToolbarFacadeService } from '@nat/ui';
+
 
 @Component({
   selector: 'nat-campaigns-detail-shell-page',
@@ -14,65 +15,23 @@ import { IToolbarFacadeService, InfobarViewModel, INFOBAR_FACADE, ExecutableLink
 })
 export class CampaignsDetailShellPage {
   readonly infobarFacade = 
-        inject<IToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
+        inject<IUpdatableToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
 
   ngOnInit() {
     console.log('On Campaign Detail Shell Page')
 
-    this.infobarFacade.setModel({
+    this.infobarFacade.patchModel({
       widgets: [
         new DropdownWidgetModel(
-          "dropdownWidgetId",
+          "dropdownWidgetId1",
           ["The Lord Of the Rings", "Path of Wildeborne"]
         ),
 
-        new QuickLinkWidgetModel(
-          "quickLinksWidgetId",
-          [
-            NavigationalLink.createNotScoped(
-              "1",
-              "icon-add",
-              "Edit Campaign",
-              "new",
-              undefined,
-              "Define the core identity of your campaign including its title."
-            ),
-
-            NavigationalLink.createNotScoped(
-              "2",
-              "icon-search",
-              "Search Campaign",
-              "",
-              undefined,
-              "Define the core identity of your campaign including its title."
-            ),
-
-            new ExecutableLink(
-              "3",
-              "icon-filters",
-              "Filters",
-              () => console.log(),
-              "Define the core identity of your campaign including its title."
-            ),
-
-            NavigationalLink.createNotScoped(
-              "4",
-              "icon-bin",
-              "Deleted",
-              "",
-              undefined,
-              "Define the core identity of your campaign including its title."
-            )
-          ]
-        ),
-
         new DropdownWidgetModel(
-          "dropdownWidgetId",
+          "dropdownWidgetId2",
           ["The Lord Of the Rings", "Path of Wildeborne"]
         ),
       ]
     })
   }
-
-  ngOnDestroy() {}
-  }
+}

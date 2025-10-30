@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ILink, LinkResult, TopbarLink } from '@nat/ui';
+import { BaseLinkContext, BaseLinkOptions, LinkResult, TopbarLink } from '@nat/ui';
 import { Observable } from 'rxjs';
 import { TOPBAR_FACADE } from '../toolbars.tokens';
 import { IToolbarFacadeService, TopbarViewModel } from '../toolbars.types';
@@ -25,5 +25,5 @@ export class Topbar {
     this.viewModel = this.facade.getModel()
   }
 
-  trackLink = (link: ILink<LinkResult>) => link.id; 
+  trackLink = (link: BaseLinkContext<BaseLinkOptions>) => link.link.id; 
 }

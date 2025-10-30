@@ -16,7 +16,7 @@
   @include mat.select-overrides((
     panel-background-color: #17191A,
     focused-arrow-color: #CAA687,
-    enabled-trigger-text-color: red,
+    enabled-trigger-text-color: white,
   ));
 }
 
@@ -42,6 +42,15 @@
     tonal-container-color: #CAA687,
     tonal-container-shape: 4px,
     tonal-label-text-color: black
+  ));
+}
+
+:root {
+  @include mat.expansion-overrides((
+    header-text-color: white,
+    header-text-size: 12px,
+    container-background-color: transparent,
+    container-elevation-shadow: none,
   ));
 }
 

@@ -2,8 +2,8 @@
     <small class="group-label">{{group.label}}</small>    
 
     <div class="links-container flex as-column ">
-        @for (link of group.links; track link.id) {
-            <natlib-sidebar-link [link]="link" />
+        @for (link of group.links; track link.link.id) {
+            <natlib-link [context]="link" />
         }
     </div>   
 

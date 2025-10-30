@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { BaseIdGroup, BaseSortGroup } from "./links.groups";
-import { ILink, LinkResult } from "./links.types";
+import { Group } from "./links.groups";
+import { BaseLinkContext, BaseLinkOptions, NavLinkContext, NavLinkOptions } from "./links.types";
 
 export interface RouteContext {
     url: string;
@@ -9,35 +9,74 @@ export interface RouteContext {
     query:  Record<string, any>;
 }
 
-export abstract class BaseNavigationContext<TGroup> {
-    constructor(private routeContext: RouteContext) {}
+export abstract class BaseNavigationContext {
+    protected path: string = "";
+    protected groups: Group[];
+    protected set: string;
+    protected context: RouteContext;
+
+    constructor(
+        groups: Group[],
+        set: string,
+        context: RouteContext
+    ) {
+        this.groups = groups;
+        this.set = set;
+        this.context = context;
+        this.setAbsolutePath()
+    }
+
+    abstract setAbsolutePath(): void;
+
+    abstract isActive(): boolean;
 
     protected getFullPath(): string {
-        return this.routeContext.url;
+        return this.context.url;
     }
 
     protected getParam(key: string): string | null {
-        return this.routeContext.params[key];
+        return this.context.params[key];
     }
 
     protected getData<T>(key: string): T | undefined {
-        return this.routeContext.data[key];
+        return this.context.data[key];
     }
 
-    abstract isActive(): boolean;
+    protected transformLinks(links: BaseLinkContext<BaseLinkOptions>[]) {
+        return links
+            .filter(link => link.kind === 'nav-link' && !link.link.isScoped)
+            .map(link => {
+                var navLink = link as BaseLinkContext<NavLinkOptions>
+                return new NavLinkContext(navLink.link, navLink.kind, {route: `${this.path}/${navLink.options.route}`})
+            })
+    }
     
-    abstract getLinkGroups(): TGroup[] | undefined;
+    getLinksFromGroups(): Group[] {
+        return this.groups
+        .filter(group => group.groupSet === this.set)
+        .map(x => new Group(
+            x.id,
+            x.groupSet, 
+            x.label,
+            x.sortId,
+            this.transformLinks(x.links)
+        ))
+    }
+
+    protected getLinks(links: BaseLinkContext<BaseLinkOptions>[]): BaseLinkContext<BaseLinkOptions>[] {
+        return this.transformLinks(links);
+    }
 }
 
 @Injectable({providedIn: 'root'})
-export class NavigationSystemService<TGroup extends BaseSortGroup> {
-    private _contexts: BaseNavigationContext<TGroup>[] = [];
+export class NavigationSystemService {
+    private _contexts: BaseNavigationContext[] = [];
 
     clearContexts() {
         this._contexts = [];
     }
 
-    registerContext(context: BaseNavigationContext<TGroup>): void {
+    registerContext(context: BaseNavigationContext): void {
         const hasContextTypeRegistered = this._contexts
             .some(existing => existing instanceof (context as any).constructor);
 
@@ -45,15 +84,15 @@ export class NavigationSystemService<TGroup extends BaseSortGroup> {
             this._contexts.push(context);
     }
 
-    getNavigationGroups(): (TGroup)[] {
+    getNavigationGroups(): Group[] {
         return this._contexts
             .filter(context => { return context.isActive()} )
-            .flatMap(context => { return context.getLinkGroups() })
+            .flatMap(context => { return context.getLinksFromGroups()})
             .filter(group => group !== undefined)
             .sort((current, next) => current.sortId - next.sortId)
     }
 
-    getActiveContexts(): BaseNavigationContext<TGroup>[] {
+    getActiveContexts(): BaseNavigationContext[] {
         return this._contexts.filter(context => context.isActive());
     }
 }

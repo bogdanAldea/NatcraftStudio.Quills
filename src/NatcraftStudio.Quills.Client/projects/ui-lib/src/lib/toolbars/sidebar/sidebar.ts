@@ -3,13 +3,15 @@ import { Observable } from 'rxjs';
 import { SIDEBAR_FACADE } from '../toolbars.tokens';
 import { IToolbarFacadeService, SidebarViewModel } from '../toolbars.types';
 import { CommonModule } from '@angular/common';
-import { IGroup, ILink, LinkGroupTemplate, LinkResult } from '@nat/ui';
+import { IGroup, LinkGroupTemplate } from '@nat/ui';
+import { Link } from '../../links/link/link';
 
 @Component({
   selector: 'natlib-sidebar',
   imports: [
     CommonModule,
-    LinkGroupTemplate
+    LinkGroupTemplate,
+    Link
   ],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
@@ -22,5 +24,5 @@ export class Sidebar implements OnInit {
     this.viewModel = this.facade.getModel()
   }
 
-  trackGroup = (group: IGroup<ILink<LinkResult>>) => group.id; 
+  trackGroup = (group: IGroup) => group.id; 
 }

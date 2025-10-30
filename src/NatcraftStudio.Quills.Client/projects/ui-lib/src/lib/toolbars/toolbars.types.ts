@@ -1,18 +1,18 @@
 import { Injectable } from "@angular/core";
-import { Group, IGroup, ILink, LinkResult, Sidebar, SidebarLink } from "@nat/ui";
+import { BaseLinkContext, BaseLinkOptions, Group, IGroup, LinkResult, Sidebar, SidebarLink } from "@nat/ui";
 import { BehaviorSubject, filter, Observable } from "rxjs";
 import { Widget } from "../widgets/widgets.types";
 
 export interface SidebarViewModel {
-    groups?: IGroup<ILink<LinkResult>>[];
+    groups?: IGroup[];
 }
 
 export interface TopbarViewModel {
-    links: ILink<LinkResult>[];
+    links: BaseLinkContext<BaseLinkOptions>[];
 }
 
 export interface InfobarViewModel<W extends Widget<any, any> = Widget<any, any>> {
-  widgets: ReadonlyArray<W>;
+  widgets: W[];
 }
 
 export interface ImagebarViewModel {
@@ -23,6 +23,11 @@ export interface ImagebarViewModel {
 export interface IToolbarFacadeService<TViewModel> {
     getModel(): Observable<TViewModel>;
     setModel(model: TViewModel): void;
+}
+
+export interface IUpdatableToolbarFacadeService<TViewModel> extends IToolbarFacadeService<TViewModel> {
+    patchModel(patch: Partial<InfobarViewModel>): void;
+    updateWidget<T extends Widget<any, any>>(id: string,updater: (w: T) => T): void
 }
 
 @Injectable()
@@ -55,9 +60,13 @@ export class TopbarFacadeService implements IToolbarFacadeService<TopbarViewMode
     }
 }
 
-@Injectable()
-export class InfobarFacadeService implements IToolbarFacadeService<InfobarViewModel> {
-    private readonly model$ = new BehaviorSubject<InfobarViewModel | null>(null);
+@Injectable({providedIn: 'root'})
+export class InfobarFacadeService implements IUpdatableToolbarFacadeService<InfobarViewModel> {
+    private readonly model$ = new BehaviorSubject<InfobarViewModel>({widgets: []});
+
+    constructor() {
+        console.log('facade instance', crypto.randomUUID())
+    }
     
     getModel(): Observable<InfobarViewModel> {
         return this.model$.asObservable().pipe(
@@ -67,6 +76,36 @@ export class InfobarFacadeService implements IToolbarFacadeService<InfobarViewMo
 
     setModel(model: InfobarViewModel): void {
         this.model$.next(model);
+    }
+
+    patchModel(patch: Partial<InfobarViewModel>): void {
+        const curr = this.model$.value;
+        const nextWidgets = patch.widgets
+        ? this.mergeById(curr!.widgets, patch.widgets)
+        : curr!.widgets;
+
+        this.model$.next({ ...curr, ...patch, widgets: nextWidgets });
+    }
+
+    updateWidget<T extends Widget<any, any>>(
+        id: string,
+        updater: (w: T) => T
+    ): void {
+        const curr = this.model$.value;
+        const widgets = curr!.widgets.map(w => (w.id === id ? updater(w as T) : w));
+        this.model$.next({ ...curr, widgets });
+    }
+
+    private mergeById<T extends { id: string }>(
+        existing: T[],
+        incoming: Iterable<T>
+        ): T[] {
+        const map = new Map(existing.map(w => [w.id, w]));
+        for (const w of incoming) {
+            const prev = map.get(w.id);
+            map.set(w.id, prev ? { ...prev, ...w } : w);
+        }
+        return Array.from(map.values());
     }
 }
 

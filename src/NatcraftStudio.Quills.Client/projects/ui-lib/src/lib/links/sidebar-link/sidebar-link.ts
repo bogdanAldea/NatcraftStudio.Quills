@@ -1,21 +1,18 @@
 import { Component, Input } from '@angular/core';
-import { IBaseLink, ILink, LinkResult, NavigationalLink } from '../links.types';
+import { BaseLinkContext, BaseLinkOptions, NavLinkContext } from '../links.types';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { Link } from '../link/link';
 
 @Component({
   selector: 'natlib-sidebar-link',
   imports: [
     RouterModule, 
-    CommonModule
+    CommonModule,
   ],
   templateUrl: './sidebar-link.html',
   styleUrl: './sidebar-link.scss',
 })
 export class SidebarLink {
-  @Input() link!: ILink<LinkResult>
-
-    getNavigationalLink() {
-      return this.link as NavigationalLink;
-  }
+  @Input() link!: BaseLinkContext<BaseLinkOptions>;
 }

@@ -1,6 +1,8 @@
-export interface BaseIdGroup<TLink> {
+import { BaseLinkContext, BaseLinkOptions, Link } from "./links.types";
+
+export interface BaseIdGroup {
     readonly id: string;
-    readonly links: TLink[];
+    readonly links: BaseLinkContext<BaseLinkOptions>[];
     readonly groupSet: string;
 }
 
@@ -12,21 +14,21 @@ export interface BaseLabeledGroup {
     readonly label: string;
 }
 
-export interface IGroup<TLink> extends BaseIdGroup<TLink>, BaseLabeledGroup, BaseSortGroup {}
+export interface IGroup extends BaseIdGroup, BaseLabeledGroup, BaseSortGroup {}
 
-export class Group<TLink> implements IGroup<TLink> {
+export class Group implements IGroup {
     readonly id: string;
-    readonly links: TLink[];
     readonly groupSet: string;
     readonly label: string;
     readonly sortId: number;
+    readonly links: BaseLinkContext<BaseLinkOptions>[];
 
     constructor(
         id: string, 
-        label: string,
         groupSet: string,
+        label: string,
         sortId: number, 
-        links: TLink[]) 
+        links: BaseLinkContext<BaseLinkOptions>[]) 
     {
         this.id = id;
         this.links = links;

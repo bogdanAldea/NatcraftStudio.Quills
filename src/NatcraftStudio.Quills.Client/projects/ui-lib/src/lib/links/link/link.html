@@ -1,0 +1,13 @@
+<div class="ui-link-link-container" [ngClass]="appearance">
+    @if (_isContextNavLinkInstance()) {
+        <a class="anchor-link" [routerLink]="navLinkRoute">
+            <ng-container *ngComponentOutlet="cmp; inputs: { link: context }"></ng-container>
+        </a>
+    }
+
+    @else {
+        <button class="button-link" (click)="handleClick()">
+            <ng-container *ngComponentOutlet="cmp; inputs: { link: context }"></ng-container>
+        </button>
+    }
+</div>

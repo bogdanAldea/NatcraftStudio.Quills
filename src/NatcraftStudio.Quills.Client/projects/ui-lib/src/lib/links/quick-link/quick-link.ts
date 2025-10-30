@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { ILink, LinkResult } from '../links.types';
+import { BaseLinkContext, BaseLinkOptions } from '../links.types';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -11,5 +11,5 @@ import { CommonModule } from '@angular/common';
   styleUrl: './quick-link.scss',
 })
 export class QuickLink {
-  @Input() link: ILink<LinkResult> | undefined;
+  @Input() link: BaseLinkContext<BaseLinkOptions> | undefined;
 }

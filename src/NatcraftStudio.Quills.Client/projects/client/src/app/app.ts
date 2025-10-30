@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, Data, NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { ExecutableLink, IGroup, ILink, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, InfobarViewModel, IToolbarFacadeService, LinkResult, NavigationalLink, NavigationSystemService, RouteContext, RouteParamStore, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
-import { linkGroups } from './app.links';
-import { MainNavigationContext, CampaignNavigationContext } from './app.contexts';
+import { Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, InfobarViewModel, IToolbarFacadeService, NavigationSystemService, RouteContext, RouteParamStore, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
 import { filter } from 'rxjs';
 import { SpinnerService } from '../../../ui-lib/src/lib/spinners/spinner/spinner.service';
-import { AsyncPipe, CommonModule } from '@angular/common';
+import { CommonModule } from '@angular/common';
+import { LinkGroupSet, sidebarLinkGroups } from './app.links';
+import { MainGroupNavigationContext, CampaignGroupNavigationContext } from './app.contexts';
 
 @Component({
   selector: 'nat-root',
@@ -46,8 +46,8 @@ export class App {
   private readonly topbarFacade =
     inject<IToolbarFacadeService<TopbarViewModel>>(TOPBAR_FACADE);
 
-  private readonly infobarFacade = 
-    inject<IToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
+  // private readonly infobarFacade = 
+  //   inject<IToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
 
   private readonly imagebarFacade = 
     inject<IToolbarFacadeService<ImagebarViewModel>>(IMAGEBAR_FACADE);
@@ -56,7 +56,8 @@ export class App {
     private router: Router, 
     private route: ActivatedRoute,
     private routeParams: RouteParamStore,
-    private navigationSystem: NavigationSystemService<IGroup<ILink<LinkResult>>>) {}
+    private navigationSystem: NavigationSystemService
+  ) {}
 
   ngOnInit() {
     this.handleRouteChange();
@@ -122,8 +123,10 @@ export class App {
 
   private _setNavigationSystemContexts(routeContext: RouteContext): void {
     this.navigationSystem.clearContexts();
-    this.navigationSystem.registerContext(new MainNavigationContext(routeContext));
-    this.navigationSystem.registerContext(new CampaignNavigationContext(routeContext));
+    this.navigationSystem.registerContext(new MainGroupNavigationContext(sidebarLinkGroups, LinkGroupSet.Main, routeContext));
+    this.navigationSystem.registerContext(new CampaignGroupNavigationContext(sidebarLinkGroups, LinkGroupSet.Campaign, routeContext));
+
+    console.log(this.navigationSystem.getNavigationGroups())
   }
 
   private _setSidebarFacadeModel() {
@@ -133,30 +136,30 @@ export class App {
   }
 
   private _setTopbarFacadeModel() {
-    this.topbarFacade.setModel({
-      links: [
-        NavigationalLink.createNotScoped(
-          "ad72748f-566e-4dd3-a12f-706ad6ca233f",
-          "icon-settings",
-          "",
-          "settings"
-        ),
+    // this.topbarFacade.setModel({
+    //   links: [
+    //     NavigationalLink.createNotScoped(
+    //       "ad72748f-566e-4dd3-a12f-706ad6ca233f",
+    //       "icon-settings",
+    //       "",
+    //       "settings"
+    //     ),
 
-        NavigationalLink.createNotScoped(
-          "2467357a-3ffe-45fe-a8c8-34552acd91e7",
-          "icon-notifications",
-          "",
-          "notifications"
-        ),
+    //     NavigationalLink.createNotScoped(
+    //       "2467357a-3ffe-45fe-a8c8-34552acd91e7",
+    //       "icon-notifications",
+    //       "",
+    //       "notifications"
+    //     ),
 
-        new ExecutableLink(
-          "22880e1d-45e7-4546-a6cd-9535d8355785",
-          "icon-sign-out",
-          "",
-          () => console.log('executed logout')
-        ),
-      ]
-    });
+    //     new ExecutableLink(
+    //       "22880e1d-45e7-4546-a6cd-9535d8355785",
+    //       "icon-sign-out",
+    //       "",
+    //       () => console.log('executed logout')
+    //     ),
+    //   ]
+    // });
   }
 
   private _setPicturebarFacadeModel() {

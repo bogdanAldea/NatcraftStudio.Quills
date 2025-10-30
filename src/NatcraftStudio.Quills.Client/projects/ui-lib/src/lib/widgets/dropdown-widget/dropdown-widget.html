@@ -1,14 +1,14 @@
 <div class="ui-dropdown-widget-container">
     <mat-form-field appearance="fill">
         <mat-label>Select</mat-label>
-        <mat-select>
+        <mat-select [formControl]="control">
             <mat-select-trigger>
-                {{control.value?.[0] || ''}}
-                @if ((control.value?.length || 0) > 1) {
+                {{control.value || ''}}
+                <!-- @if ((control.value?.length || 0) > 1) {
                     <span class="example-additional-selection">
                     (+{{(control.value?.length || 0) - 1}} {{control.value?.length === 2 ? 'other' : 'others'}})
                     </span>
-                }
+                } -->
             </mat-select-trigger>
             @for (topping of items; track topping) {
                 <mat-option [value]="topping">{{topping}}</mat-option>

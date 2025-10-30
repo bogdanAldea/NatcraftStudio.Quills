@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { ILink, LinkResult } from '@nat/ui';
+import { BaseLinkContext, BaseLinkOptions } from '@nat/ui';
 
 @Component({
   selector: 'natlib-topbar-link',
@@ -11,5 +11,5 @@ import { ILink, LinkResult } from '@nat/ui';
   styleUrl: './topbar-link.scss',
 })
 export class TopbarLink {
-  @Input() link: ILink<LinkResult> | undefined;
+  @Input() link: BaseLinkContext<BaseLinkOptions> | undefined;
 }
