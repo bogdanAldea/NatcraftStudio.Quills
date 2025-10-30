@@ -10,13 +10,8 @@ import { Subscription } from 'rxjs';
   styleUrl: './campaigns-shell-page.scss',
 })
 export class CampaignsShellPage {
-  private sub = new Subscription();
-
-  readonly infobarFacade = 
-      inject<IToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
-
-  readonly dropdownWidgerBus = 
-      inject(WidgetServiceBus)
+  readonly infobarFacade = inject<IToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
+  readonly dropdownWidgerBus = inject(WidgetServiceBus)
 
   ngOnInit() {
     this.infobarFacade.setModel({
@@ -26,10 +21,6 @@ export class CampaignsShellPage {
           ["The Lord Of the Rings", "Path of Wildeborne"]
         ),
 
-        new DropdownWidgetModel(
-          "librarySelectorChannel",
-          ["Pantheon", "Lords"]
-        ),
         new QuickLinkWidgetModel(
           "quickLinksWidgetId",
           "Campaign",
@@ -83,7 +74,12 @@ export class CampaignsShellPage {
               }
             )
           ]
-        )
+        ),
+
+        new DropdownWidgetModel(
+          "librarySelectorChannel",
+          ["Pantheon", "Lords"]
+        ),
       ]
     })
 

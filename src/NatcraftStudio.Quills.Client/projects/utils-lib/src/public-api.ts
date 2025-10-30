@@ -1,1 +1,1 @@
-
+export * from './lib/routing/routing.index';
