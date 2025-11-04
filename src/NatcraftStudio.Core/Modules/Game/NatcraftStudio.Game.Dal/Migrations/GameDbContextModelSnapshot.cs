@@ -62,18 +62,21 @@ namespace NatcraftStudio.Game.Dal.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("Activity")
-                        .HasColumnType("int");
+                    b.Property<string>("Activity")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Mode")
-                        .HasColumnType("int");
+                    b.Property<string>("Mode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PictureUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Publication")
-                        .HasColumnType("int");
+                    b.Property<string>("Publication")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Synopsis")
                         .HasMaxLength(1000)
@@ -89,34 +92,7 @@ namespace NatcraftStudio.Game.Dal.Migrations
                     b.ToTable("Campaigns", "GameDomain");
                 });
 
-            modelBuilder.Entity("NatcraftStudio.Game.Domain.Campaigns.Entities.Member", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("CampaignId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("EmailAddress")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<int>("Role")
-                        .HasColumnType("int");
-
-                    b.Property<string>("UserIdentityId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CampaignId", "EmailAddress")
-                        .IsUnique();
-
-                    b.ToTable("Members", "GameDomain");
-                });
-
-            modelBuilder.Entity("NatcraftStudio.Game.Domain.Invites.Entities.Invite", b =>
+            modelBuilder.Entity("NatcraftStudio.Game.Domain.Campaigns.Entities.Invite", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
@@ -131,15 +107,46 @@ namespace NatcraftStudio.Game.Dal.Migrations
                     b.Property<int>("MemberRoleCode")
                         .HasColumnType("int");
 
-                    b.Property<int>("StatusCode")
-                        .HasColumnType("int");
+                    b.Property<string>("StatusCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CampaignId");
 
                     b.HasIndex("InvitedPersonEmail")
                         .IsUnique();
 
                     b.ToTable("Invites", "GameDomain");
+                });
+
+            modelBuilder.Entity("NatcraftStudio.Game.Domain.Campaigns.Entities.Member", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CampaignId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EmailAddress")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserIdentityId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CampaignId", "EmailAddress")
+                        .IsUnique();
+
+                    b.ToTable("Members", "GameDomain");
                 });
 
             modelBuilder.Entity("NatcraftStudio.Game.Domain.Players.Entities.Character", b =>
@@ -185,8 +192,9 @@ namespace NatcraftStudio.Game.Dal.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("EdgeCode")
-                        .HasColumnType("int");
+                    b.Property<string>("EdgeCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("FromElementId")
                         .HasColumnType("uniqueidentifier");
@@ -239,6 +247,15 @@ namespace NatcraftStudio.Game.Dal.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Stories", "GameDomain");
+                });
+
+            modelBuilder.Entity("NatcraftStudio.Game.Domain.Campaigns.Entities.Invite", b =>
+                {
+                    b.HasOne("NatcraftStudio.Game.Domain.Campaigns.Entities.Campaign", null)
+                        .WithMany("Invites")
+                        .HasForeignKey("CampaignId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("NatcraftStudio.Game.Domain.Campaigns.Entities.Member", b =>
@@ -304,6 +321,8 @@ namespace NatcraftStudio.Game.Dal.Migrations
 
             modelBuilder.Entity("NatcraftStudio.Game.Domain.Campaigns.Entities.Campaign", b =>
                 {
+                    b.Navigation("Invites");
+
                     b.Navigation("Members");
                 });
 

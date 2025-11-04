@@ -27,5 +27,8 @@ public class EdgeConfiguration : IEntityTypeConfiguration<Edge>
         builder.Property(edge => edge.FromElementId)
             .HasConversion(id => id.Value, id => new ElementId(id))
             .IsRequired();
+
+        builder.Property(edge => edge.EdgeCode)
+            .HasConversion<string>();
     }
 }

@@ -20,5 +20,8 @@ public class InviteConfiguration : IEntityTypeConfiguration<Invite>
 
         builder.HasIndex(invite => invite.InvitedPersonEmail)
             .IsUnique();
+
+        builder.Property(invite => invite.StatusCode)
+            .HasConversion<string>();
     }
 }

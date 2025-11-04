@@ -39,20 +39,28 @@ export class CampaignsShellPage {
               "icon-search",
               "Define the core identity of your campaign including its title.",
               { route: "" } 
+            ),
+
+            NavLinkContext.createQuickLinkContext(
+              [],
+              "Deleted",
+              "icon-bin",
+              "Define the core identity of your campaign including its title.",
+              { route: "deleted" } 
             )
           ]
         ),
 
         new QuickLinkWidgetModel(
           "quickLinksWidgetId2",
-          "Asset",
+          "Assets",
           [
             NavLinkContext.createQuickLinkContext(
               [],
               "New Campaign",
               "icon-add",
               "Define the core identity of your campaign including its title.",
-              { route: "new" } 
+              { route: "main/campaigns/new" } 
             ),
 
             NavLinkContext.createQuickLinkContext(
@@ -63,22 +71,74 @@ export class CampaignsShellPage {
               { route: "" } 
             ),
 
-            DialogLinkContext.createQuickLinkContext(
+            NavLinkContext.createQuickLinkContext(
               [],
-              "Search",
-              "icon-search",
+              "Deleted",
+              "icon-bin",
               "Define the core identity of your campaign including its title.",
-              {
-                component: DialogTemplate,
-                data: ""
-              }
+              { route: "deleted" } 
             )
           ]
         ),
 
-        new DropdownWidgetModel(
-          "librarySelectorChannel",
-          ["Pantheon", "Lords"]
+        new QuickLinkWidgetModel(
+          "quickLinksWidgetId",
+          "Campaign",
+          [
+            NavLinkContext.createQuickLinkContext(
+              [],
+              "New Campaign",
+              "icon-add",
+              "Define the core identity of your campaign including its title.",
+              { route: "main/campaigns/new" } 
+            ),
+
+            NavLinkContext.createQuickLinkContext(
+              [],
+              "Search Campaign",
+              "icon-search",
+              "Define the core identity of your campaign including its title.",
+              { route: "" } 
+            ),
+
+            NavLinkContext.createQuickLinkContext(
+              [],
+              "Deleted",
+              "icon-bin",
+              "Define the core identity of your campaign including its title.",
+              { route: "deleted" } 
+            )
+          ]
+        ),
+
+        new QuickLinkWidgetModel(
+          "quickLinksWidgetId",
+          "Campaign",
+          [
+            NavLinkContext.createQuickLinkContext(
+              [],
+              "New Campaign",
+              "icon-add",
+              "Define the core identity of your campaign including its title.",
+              { route: "main/campaigns/new" } 
+            ),
+
+            NavLinkContext.createQuickLinkContext(
+              [],
+              "Search Campaign",
+              "icon-search",
+              "Define the core identity of your campaign including its title.",
+              { route: "" } 
+            ),
+
+            NavLinkContext.createQuickLinkContext(
+              [],
+              "Deleted",
+              "icon-bin",
+              "Define the core identity of your campaign including its title.",
+              { route: "deleted" } 
+            )
+          ]
         ),
       ]
     })

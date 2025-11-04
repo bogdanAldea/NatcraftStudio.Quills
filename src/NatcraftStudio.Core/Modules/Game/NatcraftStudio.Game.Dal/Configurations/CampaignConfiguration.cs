@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Extensions;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
+using NatcraftStudio.Game.Domain.Campaigns.Enums;
 using NatcraftStudio.Game.Domain.Campaigns.Validations;
 
 namespace NatcraftStudio.Game.Dal.Configurations;
@@ -24,6 +25,15 @@ public class CampaignConfiguration : IEntityTypeConfiguration<Campaign>
         
         builder.Property(campaign => campaign.PictureUrl)
             .IsRequired();
+
+        builder.Property(campaign => campaign.Activity)
+            .HasConversion<string>();
+        
+        builder.Property(campaign => campaign.Publication)
+            .HasConversion<string>();
+        
+        builder.Property(campaign => campaign.Mode)
+            .HasConversion<string>();
         
         builder.HasMany(calendar => calendar.Members)
             .WithOne()

@@ -26,5 +26,8 @@ public class MemberConfiguration : IEntityTypeConfiguration<Member>
 
         builder.HasIndex(member => new {member.CampaignId, member.EmailAddress})
             .IsUnique();
+
+        builder.Property(member => member.Role)
+            .HasConversion<string>();
     }
 }

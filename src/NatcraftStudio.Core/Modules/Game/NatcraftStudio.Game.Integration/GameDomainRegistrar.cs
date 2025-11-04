@@ -103,10 +103,7 @@ public static class GameDomainRegistrar
         if (string.IsNullOrWhiteSpace(connectionString))
             throw new InvalidOperationException("Missing ConnectionStrings:GameDbContext");
         
-        services.AddDbContext<GameDbContext>((sp, opt) =>
-        {
-            opt.UseSqlServer(connectionString);
-        });
+        services.AddDbContext<GameDbContext>(opt => opt.UseSqlServer(connectionString));
         
         services.AddScoped<CoreContext>(sp => sp.GetRequiredService<GameDbContext>());
         services.AddScoped<IGameDbContext>(sp => sp.GetRequiredService<GameDbContext>());
@@ -117,7 +114,6 @@ public static class GameDomainRegistrar
     
     private static IServiceCollection AddFastEndpoints(this IServiceCollection services)
     {
-
         services.AddFastEndpoints(config =>
         {
             config.Assemblies = new List<Assembly>() { typeof(SendInviteForCampaignEndpoint).Assembly };
