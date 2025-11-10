@@ -322,6 +322,32 @@
         }
       }
     },
+    "/campaigns/requirements": {
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "GetCampaignRequirementsEndpoint",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignRequirementResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
     "/campaigns": {
       "get": {
         "tags": [
@@ -465,6 +491,114 @@
           },
           "activity": {
             "$ref": "#/components/schemas/IntVerbose"
+          }
+        }
+      },
+      "CampaignRequirementResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "titleRequirement": {
+            "$ref": "#/components/schemas/StringPropertyRequirement"
+          },
+          "synopsisRequirement": {
+            "$ref": "#/components/schemas/StringPropertyRequirement"
+          },
+          "pictureRequirement": {
+            "$ref": "#/components/schemas/StringPropertyRequirement"
+          },
+          "modeRequirement": {
+            "$ref": "#/components/schemas/CollectionPropertyRequirementOfIntVerbose"
+          },
+          "publicationRequirement": {
+            "$ref": "#/components/schemas/CollectionPropertyRequirementOfIntVerbose"
+          }
+        }
+      },
+      "StringPropertyRequirement": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfStringPropertyRequirementAndString"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "minimumLength": {
+                "$ref": "#/components/schemas/RequirementOfInt32"
+              },
+              "maximumLength": {
+                "$ref": "#/components/schemas/RequirementOfInt32"
+              }
+            }
+          }
+        ]
+      },
+      "RequirementOfInt32": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "errorMessage": {
+            "type": "string"
+          }
+        }
+      },
+      "AbstractPropertyRequirementOfStringPropertyRequirementAndString": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "RequirementOfBoolean": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "boolean"
+          },
+          "errorMessage": {
+            "type": "string"
+          }
+        }
+      },
+      "CollectionPropertyRequirementOfIntVerbose": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "options": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/IntVerbose"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
           }
         }
       },

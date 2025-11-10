@@ -32,3 +32,18 @@ public class AbstractPropertyRequirement<TRequirement, TValue>
         return (TRequirement)this;
     }
 }
+
+public abstract class ControlRequirement<T>
+{
+    public string Kind { get; set; }
+    public abstract T Value { get; set; }
+    public bool IsRequired { get; set; }
+    public string ErrorMessage { get; set; }
+    public string ControlName { get; set; }
+    public string ControlDescription { get; set; }
+    public bool HasControlInfo { get; set; }
+    public string ControlInfoMessage { get; set; }
+    public bool AllowsOptions { get; set; }
+    public List<string> Options { get; set; }
+}
+

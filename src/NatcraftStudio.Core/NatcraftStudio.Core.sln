@@ -1,5 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NatcraftStudio.Core.Api", "NatcraftStudio.Core.Api\NatcraftStudio.Core.Api.csproj", "{D5AAD197-E74F-4BA2-984F-808FA5C70D6A}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Modules", "Modules", "{BB3BF1D9-22A6-4CE5-928D-EA7277DE3F46}"
@@ -63,6 +66,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NatcraftStudio.Game.Endpoints", "Modules\Game\NatcraftStudio.Game.Endpoints\NatcraftStudio.Game.Endpoints.csproj", "{CF670E56-06AE-4345-BE86-2D01A2E9652E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NatcraftStudio.Game.Integration", "Modules\Game\NatcraftStudio.Game.Integration\NatcraftStudio.Game.Integration.csproj", "{05265239-177A-4FC6-8580-124748D16FD2}"
+EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{81DDED9D-158B-E303-5F62-77A2896D2A5A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -178,6 +183,13 @@ Global
 		{05265239-177A-4FC6-8580-124748D16FD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{05265239-177A-4FC6-8580-124748D16FD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{05265239-177A-4FC6-8580-124748D16FD2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{7BF4B699-7FE8-40FA-9BE2-594103A61629} = {BB3BF1D9-22A6-4CE5-928D-EA7277DE3F46}

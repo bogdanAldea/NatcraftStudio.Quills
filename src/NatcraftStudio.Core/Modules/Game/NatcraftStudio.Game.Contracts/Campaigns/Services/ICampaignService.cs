@@ -11,6 +11,10 @@ public interface ICampaignService
         Guid campaignIdGuid, 
         CancellationToken cancellationToken);
     
+    Task<Result<CampaignRequirementResponse>> GetCampaignRequirementsAsync(
+        Guid campaignIdGuid,
+        CancellationToken cancellationToken);
+    
     Task<Result<Guid>> CreateCampaignAsync(
         CampaignRequest request,
         CancellationToken cancellationToken);

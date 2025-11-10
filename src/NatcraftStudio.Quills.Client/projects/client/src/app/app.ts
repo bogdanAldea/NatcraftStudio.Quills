@@ -91,8 +91,6 @@ export class App {
     this.navigationSystem.clearContexts();
     this.navigationSystem.registerContext(new MainGroupNavigationContext(sidebarLinkGroups, LinkGroupSet.Main, routeContext));
     this.navigationSystem.registerContext(new CampaignGroupNavigationContext(sidebarLinkGroups, LinkGroupSet.Campaign, routeContext));
-
-    console.log(this.navigationSystem.getNavigationGroups())
   }
 
   private _setSidebarFacadeModel() {

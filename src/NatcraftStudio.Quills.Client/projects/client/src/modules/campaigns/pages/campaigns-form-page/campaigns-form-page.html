@@ -1,6 +1,7 @@
 <div class="campaigns-form-page-container flex as-column">
 
-    <div class="form-container flex as-column to-x-center">
+    @if (form) {
+        <form class="form-container flex as-column to-x-center" [formGroup]="form">
 
         <div class="form-field-container flex as-row">
             <div class="label-description-container flex as-column">
@@ -15,7 +16,7 @@
             </div>
             <mat-form-field appearance="outline">
                     <mat-label>Campaign Title</mat-label>
-                    <input class="input-test" matInput placeholder="Campaign Title">
+                    <input class="input-test" matInput placeholder="Campaign Title" formControlName="title">
             </mat-form-field>
         </div>
 
@@ -34,7 +35,7 @@
             </div>
             <mat-form-field appearance="outline">
                     <mat-label>Campaign Synopsis</mat-label>
-                    <textarea class="input-test" matInput placeholder="Your synopsis here..."></textarea>
+                    <textarea class="input-test" matInput placeholder="Your synopsis here..." formControlName="synopsis"></textarea>
             </mat-form-field>
         </div>
 
@@ -53,7 +54,7 @@
             </div>
             <mat-form-field appearance="outline">
                     <mat-label>Campaign Tags</mat-label>
-                    <input class="input-test" matInput placeholder="Campaign Tags">
+                    <input class="input-test" matInput placeholder="Campaign Tags" formControlName="themes">
             </mat-form-field>
         </div>
 
@@ -72,7 +73,7 @@
             </div>
             <mat-form-field appearance="outline">
                 <mat-label>Select Mode</mat-label>
-                <mat-select>
+                <mat-select formControlName="mode">
                     <mat-select-trigger>
                         {{toppings.value?.[0] || ''}}
                         @if ((toppings.value?.length || 0) > 1) {
@@ -101,7 +102,7 @@
                     synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
                 </p>
             </div>
-            <natlib-picture-field />
+            <natlib-picture-field/>
         </div>
 
         <div class="divider"></div>
@@ -143,5 +144,6 @@
         </div>
 
         <button matButton="tonal">Create</button>
-    </div>
+    </form>
+    }
 </div>
