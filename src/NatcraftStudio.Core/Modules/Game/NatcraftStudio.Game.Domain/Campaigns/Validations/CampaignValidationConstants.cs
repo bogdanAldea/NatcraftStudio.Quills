@@ -13,4 +13,10 @@ public class CampaignValidationConstants
         public const int MinLength = 20;
         public const int MaxLength = 1000;
     }
+    
+    public static class Tags
+    {
+        public const int MinLength = 2;
+        public const int MaxLength = 1000;
+    }
 }

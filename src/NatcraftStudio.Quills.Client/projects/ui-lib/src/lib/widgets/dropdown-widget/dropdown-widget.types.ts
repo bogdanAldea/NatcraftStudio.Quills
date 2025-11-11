@@ -1,10 +1,10 @@
 import { Widget } from "../widgets.types";
-import { DropdownWidget } from "./dropdown-widget";
+import { DropdownItem, DropdownWidget } from "./dropdown-widget";
 
-export class DropdownWidgetModel<T>
-  extends Widget<{ channelId: string, items: T[] }, typeof DropdownWidget> {
+export class DropdownWidgetModel
+  extends Widget<{ channelId: string, items: DropdownItem[] }, typeof DropdownWidget> {
 
-  constructor(channelId: string, items: T[]) {
+  constructor(channelId: string, items: DropdownItem[]) {
     super(channelId, DropdownWidget, { channelId, items });
   }
 }

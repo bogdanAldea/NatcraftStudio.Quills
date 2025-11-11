@@ -5,6 +5,9 @@ namespace NatcraftStudio.Game.Contracts.Campaigns.Requests;
 
 public record PagedCampaignRequest
 {
-    [FromQuery]
-    public required PagedRequest PagedRequest { get; init; }
+    [QueryParam]
+    public int PageSize { get; set; } = 6;
+
+    [QueryParam]
+    public int CurrentPage { get; set; } = 1;
 }

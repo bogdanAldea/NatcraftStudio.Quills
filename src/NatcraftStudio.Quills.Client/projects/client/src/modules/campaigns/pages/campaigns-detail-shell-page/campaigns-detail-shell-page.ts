@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { IToolbarFacadeService, InfobarViewModel, INFOBAR_FACADE, QuickLinkWidgetModel, DropdownWidgetModel, IUpdatableToolbarFacadeService } from '@nat/ui';
+import { InfobarViewModel, INFOBAR_FACADE, DropdownWidgetModel, IUpdatableToolbarFacadeService, DropdownItem, WidgetServiceBus } from '@nat/ui';
+import { CampaignProxy } from '../../proxies/campaign.proxy';
+import { map } from 'rxjs';
 
 
 @Component({
@@ -17,19 +19,31 @@ export class CampaignsDetailShellPage {
   readonly infobarFacade = 
         inject<IUpdatableToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
 
-  ngOnInit() {
-    this.infobarFacade.patchModel({
-      widgets: [
-        new DropdownWidgetModel(
-          "dropdownWidgetId1",
-          ["The Lord Of the Rings", "Path of Wildeborne"]
-        ),
+  readonly proxy = inject(CampaignProxy);
+  readonly dropdownWidgerBus = inject(WidgetServiceBus)
 
-        new DropdownWidgetModel(
-          "dropdownWidgetId2",
-          ["The Lord Of the Rings", "Path of Wildeborne"]
-        ),
-      ]
+  campaigns: DropdownItem[] = []
+
+  ngOnInit() {
+    this.proxy.getCampaigns(100, 1)
+      .pipe(
+        map(x => x.results.map(a => ({id: a.id, value: a.title})))
+      ).subscribe(a => {
+        this.campaigns = a;
+        this.infobarFacade.setModel({
+          widgets: [
+            new DropdownWidgetModel(
+              "campaignSelectorChannel",
+              this.campaigns
+            ),
+          ]
+        })
+      })
+
+    this.dropdownWidgerBus.selected$('campaignSelectorChannel').subscribe(x => {
+      if (x) {
+        this.proxy.getCampaignById(x.id).subscribe(x => console.log('fetched campaign', x))
+      }
     })
   }
 }

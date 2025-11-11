@@ -21,6 +21,13 @@ public class CampaignValidationMessages
         public const string MaxLengthExceededMessage = "Campaign Synopsis maximum length was exceeded.";
     }
 
+    public static class Tags
+    {
+        public const string IsRequiredMessage = "Campaign Tags is required";
+        public const string MinLengthNotReachedMessage = "Campaign Tags minimum length not reached.";
+        public const string MaxLengthExceededMessage = "Campaign Tags maximum length was exceeded.";
+    }
+
     public static class Picture
     {
         public const string IsRequiredMessage = "Campaign picture is required";

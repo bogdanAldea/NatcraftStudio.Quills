@@ -1,1 +1,11 @@
-<p>campaigns-list-page works!</p>
+@if (campaigns | async; as campaigns) {
+    <div class="cards-container flex as-row to-x-center to-y-center">
+        @for(campaign of campaigns; track campaign) {
+            <natlib-resource-card [model]="campaign" />
+        }
+    </div>
+
+    <div class="card-paginator-container">
+        <mat-paginator showFirstLastButtons [pageSize]="pageSize" [length]="resultsCount" (page)="changePage($event)" />
+    </div>
+}

@@ -16,101 +16,6 @@ export class CampaignsShellPage {
   ngOnInit() {
     this.infobarFacade.setModel({
       widgets: [
-        new DropdownWidgetModel(
-          "campaignSelectorChannel",
-          ["The Lord Of the Rings", "Path of Wildeborne"]
-        ),
-
-        new QuickLinkWidgetModel(
-          "quickLinksWidgetId",
-          "Campaign",
-          [
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "New Campaign",
-              "icon-add",
-              "Define the core identity of your campaign including its title.",
-              { route: "main/campaigns/new" } 
-            ),
-
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "Search Campaign",
-              "icon-search",
-              "Define the core identity of your campaign including its title.",
-              { route: "" } 
-            ),
-
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "Deleted",
-              "icon-bin",
-              "Define the core identity of your campaign including its title.",
-              { route: "deleted" } 
-            )
-          ]
-        ),
-
-        new QuickLinkWidgetModel(
-          "quickLinksWidgetId2",
-          "Assets",
-          [
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "New Campaign",
-              "icon-add",
-              "Define the core identity of your campaign including its title.",
-              { route: "main/campaigns/new" } 
-            ),
-
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "Search Campaign",
-              "icon-search",
-              "Define the core identity of your campaign including its title.",
-              { route: "" } 
-            ),
-
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "Deleted",
-              "icon-bin",
-              "Define the core identity of your campaign including its title.",
-              { route: "deleted" } 
-            )
-          ]
-        ),
-
-        new QuickLinkWidgetModel(
-          "quickLinksWidgetId",
-          "Campaign",
-          [
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "New Campaign",
-              "icon-add",
-              "Define the core identity of your campaign including its title.",
-              { route: "main/campaigns/new" } 
-            ),
-
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "Search Campaign",
-              "icon-search",
-              "Define the core identity of your campaign including its title.",
-              { route: "" } 
-            ),
-
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "Deleted",
-              "icon-bin",
-              "Define the core identity of your campaign including its title.",
-              { route: "deleted" } 
-            )
-          ]
-        ),
-
         new QuickLinkWidgetModel(
           "quickLinksWidgetId",
           "Campaign",
@@ -151,13 +56,5 @@ export class CampaignsShellPage {
 
     this.dropdownWidgerBus.selected$('dialogChannel').subscribe(x => {
     })
-
-    // this.sub.add(
-    //   this.dropdownWidgerBus.selected$('campaignSelectorChannel').subscribe(x => {
-    //     console.log('selected X', x)
-    //   })
-    // )
   }
-
-  // ngOnDestroy() {}
 }

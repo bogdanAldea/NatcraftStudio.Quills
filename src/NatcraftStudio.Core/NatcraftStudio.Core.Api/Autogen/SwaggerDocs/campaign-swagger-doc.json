@@ -356,19 +356,21 @@
         "operationId": "GetCampaignsEndpoint",
         "parameters": [
           {
-            "name": "pagedRequest",
+            "name": "pageSize",
             "in": "query",
             "required": true,
             "schema": {
-              "oneOf": [
-                {
-                  "$ref": "#/components/schemas/PagedRequest"
-                }
-              ]
-            },
-            "example": {
-              "pageSize": 0,
-              "currentPage": 0
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "currentPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
             }
           }
         ],
@@ -504,8 +506,11 @@
           "synopsisRequirement": {
             "$ref": "#/components/schemas/StringPropertyRequirement"
           },
-          "pictureRequirement": {
+          "tagsRequirement": {
             "$ref": "#/components/schemas/StringPropertyRequirement"
+          },
+          "pictureRequirement": {
+            "$ref": "#/components/schemas/FilePropertyRequirement"
           },
           "modeRequirement": {
             "$ref": "#/components/schemas/CollectionPropertyRequirementOfIntVerbose"
@@ -568,6 +573,29 @@
           },
           "errorMessage": {
             "type": "string"
+          }
+        }
+      },
+      "FilePropertyRequirement": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfFilePropertyRequirementAndString"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "AbstractPropertyRequirementOfFilePropertyRequirementAndString": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
           }
         }
       },
@@ -644,20 +672,6 @@
       "PagedCampaignRequest": {
         "type": "object",
         "additionalProperties": false
-      },
-      "PagedRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "pageSize": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "currentPage": {
-            "type": "integer",
-            "format": "int32"
-          }
-        }
       }
     },
     "securitySchemes": {

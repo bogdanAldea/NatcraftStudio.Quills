@@ -16,20 +16,26 @@ import { WidgetServiceBus } from '../widgets.service';
   templateUrl: './dropdown-widget.html',
   styleUrl: './dropdown-widget.scss',
 })
-export class DropdownWidget<T> {
+export class DropdownWidget {
   @Input()
   channelId = 'testId'
 
-  @Input() items: T[] = [];
-  control!: FormControl<T>;
+  @Input() items: DropdownItem[] = [];
+  control!: FormControl<DropdownItem>;
 
-  constructor(private bus: WidgetServiceBus<T>) {}
+  constructor(private bus: WidgetServiceBus<DropdownItem>) {}
 
   ngOnInit() {
     const initial = this.items[0];
+    console.log(this.items)
     this.control = new FormControl(initial, { nonNullable: true })
     this.bus.select(this.channelId, initial);
 
     this.control?.valueChanges.subscribe(v => this.bus.select(this.channelId, v));
   }
+}
+
+export interface DropdownItem {
+  id: string;
+  value: string
 }

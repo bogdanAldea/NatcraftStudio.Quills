@@ -83,7 +83,7 @@ public partial class CampaignService
 
     private void CreatePlayer(Campaign campaign, Member member, UserIdentityId userIdentityId)
     {
-        var player = Player.CreateAsync(
+        var player = Player.Create(
             campaign.Id, member.Id, userIdentityId);
 
         _playerRepository.CreatePlayer(player);

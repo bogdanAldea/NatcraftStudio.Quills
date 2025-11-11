@@ -7,13 +7,14 @@ import { provideAuth0 } from '@auth0/auth0-angular';
 import { environment } from '../environments/environment.development';
 import { CampaignApiClient, CAMPAIGN_API_BASE_URL } from '../apis/game/campaigns';
 import { authenticationInterceptor } from '../authentication/authentication.interceptor';
+import { spinnerInterceptor } from '@nat/ui';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([authenticationInterceptor])),
+    provideHttpClient(withInterceptors([authenticationInterceptor, spinnerInterceptor])),
     provideAuth0({
       domain: environment.authentication.provider.domain,
       clientId: environment.authentication.provider.clientId,

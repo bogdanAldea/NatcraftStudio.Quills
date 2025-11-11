@@ -11,8 +11,7 @@ public record CampaignApiRequest
     
     public required string Title { get; init; }
     public required string Synopsis { get; init; }
-    public required IntVerbose Mode { get; set; }
-    public required IntVerbose Publication { get; init; }
-    public required IntVerbose GmMemberType { get; init; }
-    public required IReadOnlyCollection<string> Tags { get; init; }
+    public required int Mode { get; set; }
+    public required int Publication { get; init; }
+    public required string Tags { get; init; }
 }

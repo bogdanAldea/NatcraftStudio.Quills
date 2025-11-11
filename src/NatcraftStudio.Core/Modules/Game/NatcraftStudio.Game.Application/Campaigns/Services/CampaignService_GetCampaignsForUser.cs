@@ -23,10 +23,11 @@ public partial class CampaignService
         
         var result = new PagedCampaignResponse
         {
-            CurrentPage = request.PagedRequest.CurrentPage,
-            PageSize = request.PagedRequest.PageSize,
+            CurrentPage = request.CurrentPage,
+            PageSize = request.PageSize,
             TotalResultCount = await campaigns.CountAsync(cancellationToken),
-            Results = campaigns.Paginate(request.PagedRequest).ToList()
+            Results = campaigns.Paginate(new PagedRequest{PageSize = request.PageSize, CurrentPage = request.CurrentPage})
+                .ToList()
         };
         
         return HandleSuccess(result, "Campaigns successfully retrieved.");

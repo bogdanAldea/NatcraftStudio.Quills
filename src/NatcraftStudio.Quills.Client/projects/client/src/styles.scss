@@ -41,7 +41,9 @@
   @include mat.button-overrides((
     tonal-container-color: #CAA687,
     tonal-container-shape: 4px,
-    tonal-label-text-color: black
+    tonal-label-text-color: black,
+    tonal-disabled-container-color: grey,
+    tonal-disabled-label-text-color: rgb(56, 56, 56)
   ));
 }
 
@@ -51,6 +53,15 @@
     header-text-size: 12px,
     container-background-color: transparent,
     container-elevation-shadow: none,
+  ));
+}
+
+:root {
+  @include mat.paginator-overrides((
+    container-text-color: grey,
+    enabled-icon-color: white,
+    disabled-icon-color: grey,
+    container-background-color: transparent,
   ));
 }
 

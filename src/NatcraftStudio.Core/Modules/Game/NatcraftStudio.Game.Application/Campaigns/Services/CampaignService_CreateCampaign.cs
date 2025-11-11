@@ -1,8 +1,11 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
+using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
+using NatcraftStudio.Game.Domain.Campaigns.Enums;
+using NatcraftStudio.Game.Domain.Players.Entities;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
@@ -12,6 +15,8 @@ public partial class CampaignService
         CampaignRequest request, 
         CancellationToken cancellationToken)
     {
+        await _unitOfWork.BeginTransactionAsync(cancellationToken);
+        
         try
         {
             await _aggregateValidator.ValidateCampaignRequest(request);
@@ -22,25 +27,71 @@ public partial class CampaignService
             {
                 Title = request.Title,
                 Synopsis = request.Synopsis,
-                Tags = request.Tags,
-                Mode = _campaignConverter.FromMode(request.Mode).Value,
-                Publication = _campaignConverter.FromPublication(request.Publication).Value,
+                Tags = request.Tags.Split(", "),
+                Mode = (ModeCode)request.Mode,
+                Publication = (PublicationCode)request.Publication,
                 PictureUrl = blob.Url
             };
 
             var campaign = Campaign.Create(buildModel);
+
+            if (buildModel.Mode == ModeCode.CampaignMode)
+            {
+                var memberBuildModel = new MemberBuildModel
+                {
+                    CampaignId = campaign.Id,
+                    EmailAddress = _userSessionService.GetEmail(),
+                    MemberRoleCode = MemberRoleCode.GameMaster,
+                    UserIdentityId = new UserIdentityId(_userSessionService.GetLogInIdentity())
+                };
+                
+                var member = campaign.AddGameMasterMemberAsync(memberBuildModel);
+                
+                var player = Player.Create(
+                    campaign.Id,
+                    member.Id,
+                    member.UserIdentityId
+                );
+
+                _playerRepository.CreatePlayer(player);
+            }
+            
+            if (buildModel.Mode != ModeCode.CampaignMode)
+            {
+                var memberBuildModel = new MemberBuildModel
+                {
+                    CampaignId = campaign.Id,
+                    EmailAddress = _userSessionService.GetEmail(),
+                    MemberRoleCode = MemberRoleCode.Player,
+                    UserIdentityId = new UserIdentityId(_userSessionService.GetLogInIdentity())
+                };
+                
+                var member = campaign.AddPlayerMemberAsync(memberBuildModel);
+
+                var player = Player.Create(
+                    campaign.Id,
+                    member.Id,
+                    member.UserIdentityId
+                );
+                
+                _playerRepository.CreatePlayer(player);
+            }
+            
             _campaignRepository.CreateCampaign(campaign);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await _unitOfWork.CommitTransactionAsync(cancellationToken);
             
             return HandleSuccess(campaign.Id.Value, "Campaign created successfully.");
         }
         catch (DomainInvariantException exception)
         {
+            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));
         }
         catch (Exception exception)
         {
+            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.InternalServerError(exception.Message, exception));
         }
     }

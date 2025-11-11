@@ -10,10 +10,11 @@ import { DomSanitizer, SafeStyle } from '@angular/platform-browser';
   styleUrl: './picture-field.scss',
 })
 export class PictureField {
-  @Input() form: FormGroup = new FormGroup({
-    file: new FormControl(),
-    url: new FormControl()
-  });
+  @Input() 
+  file!: FormControl;
+  
+  @Input() 
+  url!: FormControl;
 
   pictureAsUrl: string | null = null;
   safeBg: SafeStyle | undefined;
@@ -24,7 +25,7 @@ export class PictureField {
     private zone: NgZone,        
   ) {}
 
-  get picture() { return this.form.get('url')?.value; }
+  get picture() { return this.url?.value; }
 
   onImagePicked(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -36,7 +37,8 @@ export class PictureField {
     reader.onload = () => {
       this.zone.run(() => {
         this.pictureAsUrl = reader.result as string;
-        this.form.patchValue({ file, url: this.pictureAsUrl });
+        this.file.patchValue(file);
+        this.url.patchValue(this.pictureAsUrl);
         this.safeBg = this.sanitizer.bypassSecurityTrustStyle(`url('${this.picture}')`);
         this.cdr.markForCheck();
       });

@@ -32,7 +32,16 @@ public partial class CampaignService
                 CampaignValidationConstants.Synopsis.MaxLength,
                 CampaignValidationMessages.Synopsis.MaxLengthExceededMessage);
 
-        var pictureRequirement = new StringPropertyRequirement()
+        var tagsRequirement = new StringPropertyRequirement()
+            .Required(CampaignValidationMessages.Tags.IsRequiredMessage)
+            .WithMinimumLength(
+                CampaignValidationConstants.Tags.MinLength, 
+                CampaignValidationMessages.Tags.MinLengthNotReachedMessage)
+            .WithMaximumLength(
+                CampaignValidationConstants.Tags.MaxLength,
+                CampaignValidationMessages.Tags.MaxLengthExceededMessage);
+
+        var pictureRequirement = new FilePropertyRequirement()
             .Required(CampaignValidationMessages.Picture.IsRequiredMessage);
 
         var modeRequirement = new CollectionPropertyRequirement<IntVerbose>()
@@ -50,6 +59,7 @@ public partial class CampaignService
             TitleRequirement = titleRequirement,
             SynopsisRequirement = synopsisRequirement,
             PictureRequirement = pictureRequirement,
+            TagsRequirement = tagsRequirement,
             ModeRequirement = modeRequirement,
             PublicationRequirement = publicationRequirement
         };

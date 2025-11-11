@@ -1,17 +1,15 @@
-import { Validators, ValidatorFn } from '@angular/forms';
-import { BaseFormControl } from './control.abstract';
+import { Validators } from '@angular/forms';
+import { BaseFormControl, AbstractFormRequirement } from './control.abstract';
 
 export class SelectionFormControl<T> extends BaseFormControl<T> {
-  constructor(private readonly requirement?: any, defaultValue?: T) {
-    super(requirement, defaultValue as T);
-  }
+  public constructor(readonly requirement?: AbstractFormRequirement, value?: T) {
+        super(requirement, value)
 
-  protected override buildValidators(): ValidatorFn[] {
-    const v: ValidatorFn[] = [];
-    if (this.requirement?.isRequired?.value) {
-      v.push(this.withMessage(Validators.required, 'required', this.requirement.isRequired.errorMessage));
-    }
-    
-    return v;
-  }
+        this.setRequirementValidations({
+            isApplicable: requirement?.isRequired.value ?? false,
+            validatorFn: Validators.required,
+            error: "required",
+            message: requirement?.isRequired.errorMessage ?? ""
+        })
+     }
 }

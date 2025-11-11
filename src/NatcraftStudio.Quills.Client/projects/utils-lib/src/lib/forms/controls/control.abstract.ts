@@ -1,39 +1,105 @@
-import {
-  FormControl,
-  ValidatorFn,
-  ValidationErrors,
-  AbstractControl as NgAbstractControl,
-} from '@angular/forms';
+import { AbstractControlOptions, AsyncValidatorFn, FormControl, ValidationErrors, ValidatorFn } from "@angular/forms";
+import { ControlErrorHandler } from "../validations/error";
+import { ValidationRegistryHandler } from "../validations/validation";
+
+export interface ValidatorRegistrationContext {
+    isApplicable: boolean;
+    validatorFn: ValidatorFn;
+    error: string;
+    message: string;
+}
+
+export interface BaseRequirement<T> {
+    value: T;
+    errorMessage: string;
+}
+
+export interface BoolRequirement extends BaseRequirement<boolean> {}
+export interface IntRequirement extends BaseRequirement<number> {}
+
+export interface AbstractFormRequirement<T = any> {
+    isRequired: BoolRequirement;
+    isDisabled: BoolRequirement;
+    value?: T | undefined;
+}
+
+export interface StringRequirement<T = any> extends AbstractFormRequirement<T> {
+    minimumLength: IntRequirement;
+    maximumLength: IntRequirement;
+}
 
 export abstract class BaseFormControl<T> extends FormControl {
-  protected constructor(requirement?: any, defaultValue?: T) {
-    const initial = ((requirement as any)?.value ?? defaultValue) as T;
-    super(initial);
+  protected readonly _controlErrorHandler = new ControlErrorHandler();
+  protected readonly _validationRegistryHandler = new ValidationRegistryHandler();
 
-    this.setValidators(this.buildValidators());
-
-    const isDisabled = (requirement as any)?.isDisabled?.value === true;
-    if (isDisabled) this.disable({ emitEvent: false });
-
-    this.updateValueAndValidity({ emitEvent: false });
+  protected constructor(requirement?: AbstractFormRequirement<T>, value?: T) {
+      super(requirement?.value ?? value)
+      this.finalizeValidators();
   }
+    
 
-  protected abstract buildValidators(): ValidatorFn[];
-
-  protected withMessage(validator: ValidatorFn, errorKey: string, message: string): ValidatorFn {
-    return (control: NgAbstractControl): ValidationErrors | null => {
-      const result = validator(control);
-      if (result && (result as any)[errorKey]) {
-        return { [errorKey]: { ...(result as any)[errorKey], message } };
+  protected setRequirementValidations(context: ValidatorRegistrationContext): this {
+      if (context.isApplicable) {
+          this.registerValidatorWithMessage(
+              context.validatorFn,
+              context.error,
+              context.message
+          );
       }
-      return result;
-    };
+
+      this.setErrorMessage(
+          context.error,
+          context.message
+      );
+
+      this.finalizeValidators();
+      return this;
   }
 
-  public get error(): string {
-    if (!this.errors) return '';
-    const firstKey = Object.keys(this.errors)[0];
-    const err = (this.errors as any)[firstKey];
-    return (err && typeof err === 'object' && 'message' in err) ? err.message : firstKey;
+  protected finalizeValidators(baseOpts?: AbstractControlOptions | null): void {
+      const composed = this._validationRegistryHandler.composeOptions(baseOpts);
+
+      if (composed?.validators) 
+          super.setValidators(composed.validators);
+
+      if (composed?.asyncValidators) 
+          super.setAsyncValidators(composed.asyncValidators);
+
+      super.updateValueAndValidity({ emitEvent: false });
   }
+
+    protected registerValidator(validatorFn: ValidatorFn): void {
+        this._validationRegistryHandler.register(validatorFn);
+    }
+
+    protected registerAsyncValidator(asyncValidatorFn: AsyncValidatorFn): void {
+        this._validationRegistryHandler.registerAsync(asyncValidatorFn);
+    }
+
+    protected registerValidatorWithMessage(validator: ValidatorFn, key: string, message: string): void {
+        this._validationRegistryHandler.registerWithMessage(validator, key, message);
+    }
+
+    protected setErrorMessage(errorKey: string, message: string): void {
+        this._controlErrorHandler.errors = (this.errors ?? {}) as ValidationErrors;
+        this._controlErrorHandler.setMessage(errorKey, message);
+        super.setErrors(this._controlErrorHandler.errors);
+    }
+
+    protected clearError(errorKey: string): void {
+        this._controlErrorHandler.errors = (this.errors ?? {}) as ValidationErrors;
+        this._controlErrorHandler.clear(errorKey);
+        super.setErrors(this._controlErrorHandler.errors);
+    }
+
+    public get error(): string {
+        this._controlErrorHandler.errors = (this.errors ?? {}) as ValidationErrors;
+        console.log('first error',  this._controlErrorHandler.errors)
+        return this._controlErrorHandler.first;
+    }
+
+    public get errorMessages(): string[] {
+        this._controlErrorHandler.errors = (this.errors ?? {}) as ValidationErrors;
+        return this._controlErrorHandler.all;
+    }
 }

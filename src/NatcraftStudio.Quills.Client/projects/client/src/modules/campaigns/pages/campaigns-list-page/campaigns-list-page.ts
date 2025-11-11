@@ -1,11 +1,63 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { CampaignProxy } from '../../proxies/campaign.proxy';
+import { BehaviorSubject, catchError, combineLatest, distinctUntilChanged, map, Observable, of, switchMap } from 'rxjs';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { ResourceCard, ResourceCardViewModel, SnackbarService } from '@nat/ui';
+import { CommonModule } from '@angular/common';
+import { routes } from '../../../../app/app.routes';
 
 @Component({
   selector: 'nat-campaigns-list-page',
-  imports: [],
+  imports: [
+    CommonModule,
+    ResourceCard,
+    MatPaginatorModule
+  ],
+  providers: [
+    SnackbarService,
+  ],
   templateUrl: './campaigns-list-page.html',
   styleUrl: './campaigns-list-page.scss',
 })
 export class CampaignsListPage {
+  proxy = inject(CampaignProxy);
+  snackbar = inject(SnackbarService);
 
+  pageChange = new BehaviorSubject<PageEvent>({
+    pageIndex: 0,
+    length: 0,
+    pageSize: 4
+  });
+
+  pageSize = 4;
+  resultsCount = 0;
+  campaigns: Observable<ResourceCardViewModel[]> | undefined;
+
+  ngOnInit() {
+    this.campaigns = this.pageChange.pipe(
+      distinctUntilChanged((a, b) => a.pageIndex === b.pageIndex && a.pageSize === b.pageSize),
+      switchMap(({ pageIndex, pageSize }) =>
+        this.proxy.getCampaigns(pageSize, pageIndex + 1)
+      ),
+      map(x => {
+        this.pageSize = x.pageSize;
+        this.resultsCount = x.totalResultCount;
+        return x.results.map(campaign => ({
+          id: campaign.id,
+          name: campaign.title,
+          tags: "",
+          picture: campaign.pictureUrl,
+          route: campaign.id
+        }));
+      }),
+      catchError(() => {
+        this.snackbar.notify("Something went wrong.")
+        return of([])
+      })
+    )
+  }
+
+  changePage(event: PageEvent) {
+    this.pageChange.next(event);
+  }
 }

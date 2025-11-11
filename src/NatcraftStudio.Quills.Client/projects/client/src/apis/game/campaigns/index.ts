@@ -533,12 +533,16 @@ export class CampaignApiClient {
     /**
      * @return Success
      */
-    getCampaignsEndpoint(pagedRequest: PagedRequest): Observable<PagedCampaignResponse> {
+    getCampaignsEndpoint(pageSize: number, currentPage: number): Observable<PagedCampaignResponse> {
         let url_ = this.baseUrl + "/campaigns?";
-        if (pagedRequest === undefined || pagedRequest === null)
-            throw new globalThis.Error("The parameter 'pagedRequest' must be defined and cannot be null.");
+        if (pageSize === undefined || pageSize === null)
+            throw new globalThis.Error("The parameter 'pageSize' must be defined and cannot be null.");
         else
-            url_ += "pagedRequest=" + encodeURIComponent("" + pagedRequest) + "&";
+            url_ += "pageSize=" + encodeURIComponent("" + pageSize) + "&";
+        if (currentPage === undefined || currentPage === null)
+            throw new globalThis.Error("The parameter 'currentPage' must be defined and cannot be null.");
+        else
+            url_ += "currentPage=" + encodeURIComponent("" + currentPage) + "&";
         url_ = url_.replace(/[?&]$/, "");
 
         let options_ : any = {
@@ -681,7 +685,8 @@ export interface CampaignResponse {
 export interface CampaignRequirementResponse {
     titleRequirement: StringPropertyRequirement;
     synopsisRequirement: StringPropertyRequirement;
-    pictureRequirement: StringPropertyRequirement;
+    tagsRequirement: StringPropertyRequirement;
+    pictureRequirement: FilePropertyRequirement;
     modeRequirement: CollectionPropertyRequirementOfIntVerbose;
     publicationRequirement: CollectionPropertyRequirementOfIntVerbose;
 }
@@ -706,6 +711,14 @@ export interface RequirementOfBoolean {
     errorMessage: string;
 }
 
+export interface AbstractPropertyRequirementOfFilePropertyRequirementAndString {
+    isRequired: RequirementOfBoolean;
+    isDisabled: RequirementOfBoolean;
+}
+
+export interface FilePropertyRequirement extends AbstractPropertyRequirementOfFilePropertyRequirementAndString {
+}
+
 export interface AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
     isRequired: RequirementOfBoolean;
     isDisabled: RequirementOfBoolean;
@@ -727,11 +740,6 @@ export interface PagedCampaignResponse extends PagedResultOfCampaignResponse {
 }
 
 export interface PagedCampaignRequest {
-}
-
-export interface PagedRequest {
-    pageSize: number;
-    currentPage: number;
 }
 
 export class CampaignApiException extends Error {

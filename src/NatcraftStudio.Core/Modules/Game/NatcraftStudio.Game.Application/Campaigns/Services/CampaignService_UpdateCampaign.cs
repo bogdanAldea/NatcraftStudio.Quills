@@ -36,9 +36,9 @@ public partial class CampaignService
             {
                 Title = request.Title,
                 Synopsis = request.Synopsis,
-                Tags = request.Tags,
-                Mode = _campaignConverter.FromMode(request.Mode).Value,
-                Publication = _campaignConverter.FromPublication(request.Publication).Value,
+                Tags = request.Tags.Split(", "),
+                Mode = (ModeCode)request.Mode,
+                Publication = (PublicationCode)request.Publication,
                 PictureUrl = pictureUrl,
             };
 

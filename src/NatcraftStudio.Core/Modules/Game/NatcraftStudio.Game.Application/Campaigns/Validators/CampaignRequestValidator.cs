@@ -25,22 +25,17 @@ public class CampaignRequestValidator : BaseValidator<CampaignRequest>
             .MaximumLength(CampaignValidationConstants.Synopsis.MaxLength)
             .WithMessage(CampaignValidationMessages.Synopsis.MaxLengthExceededMessage);
 
-        RuleFor(request => request.Mode.Value)
+        RuleFor(request => request.Mode)
             .NotNull()
             .WithMessage(CampaignValidationMessages.Mode.IsRequiredMessage);
             /*.IsInEnum()
             .WithMessage(CampaignValidationMessages.Mode.NotValidEnumMessage);*/
 
-            RuleFor(request => request.Publication.Value)
+            RuleFor(request => request.Publication)
                 .NotNull()
                 .WithMessage(CampaignValidationMessages.Publication.IsRequiredMessage);
             /*.IsInEnum()
             .WithMessage(CampaignValidationMessages.Publication.NotValidEnumMessage);*/
-
-            RuleFor(request => request.GmMemberType.Value)
-                .NotNull()
-                .WithMessage(CampaignValidationMessages.GmMemberType.IsRequiredMessage);
-            /*.IsInEnum()
-            .WithMessage(CampaignValidationMessages.GmMemberType.NotValidEnumMessage);*/
+        
     }
 }

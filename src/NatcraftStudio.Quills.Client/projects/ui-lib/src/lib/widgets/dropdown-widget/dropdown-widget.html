@@ -3,15 +3,11 @@
         <mat-label>Select</mat-label>
         <mat-select [formControl]="control">
             <mat-select-trigger>
-                {{control.value || ''}}
-                <!-- @if ((control.value?.length || 0) > 1) {
-                    <span class="example-additional-selection">
-                    (+{{(control.value?.length || 0) - 1}} {{control.value?.length === 2 ? 'other' : 'others'}})
-                    </span>
-                } -->
+                {{control.value.value || ''}}
+
             </mat-select-trigger>
-            @for (topping of items; track topping) {
-                <mat-option [value]="topping">{{topping}}</mat-option>
+            @for (item of items; track item) {
+                <mat-option [value]="item">{{item.value}}</mat-option>
             }
         </mat-select>
     </mat-form-field>

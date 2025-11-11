@@ -18,7 +18,7 @@ public class Player : AggregateRoot, IEntity<PlayerId>
 
     public IReadOnlyCollection<Character> Characters => _characters;
 
-    public static Player CreateAsync(CampaignId campaignId, MemberId memberId, UserIdentityId userIdentityId)
+    public static Player Create(CampaignId campaignId, MemberId memberId, UserIdentityId userIdentityId)
     {
         var player = new Player
         {

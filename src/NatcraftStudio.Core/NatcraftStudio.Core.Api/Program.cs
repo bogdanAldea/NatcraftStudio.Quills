@@ -1,5 +1,6 @@
 using FastEndpoints;
 using FastEndpoints.Swagger;
+using Microsoft.AspNetCore.Http.Features;
 using NatcraftStudio.Catalog.Integration;
 using NatcraftStudio.Core.Api.Registrars;
 using NatcraftStudio.Game.Integration;
@@ -17,6 +18,16 @@ var builder = WebApplication
 builder.Services
     .AddGameDomain(builder.Configuration)
     .AddCatalogDomain(builder.Configuration);
+
+builder.Services.Configure<FormOptions>(config =>
+{
+    config.MultipartBodyLengthLimit = 256L * 1024 * 1024;
+});
+
+builder.WebHost.ConfigureKestrel(o =>
+{
+    o.Limits.MaxRequestBodySize = 256L * 1024 * 1024;
+});
 
 var app = builder.Build();
 

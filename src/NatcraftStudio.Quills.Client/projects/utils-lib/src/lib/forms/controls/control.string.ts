@@ -1,28 +1,29 @@
 import { Validators, ValidatorFn } from '@angular/forms';
-import { BaseFormControl } from './control.abstract';
+import { AbstractFormRequirement, BaseFormControl, StringRequirement } from './control.abstract';
 
 export class StringFormControl extends BaseFormControl<string> {
-  constructor(private readonly requirement?: any, defaultValue?: string) {
-    super(requirement, defaultValue ?? '');
-  }
+  public constructor(readonly requirement?: StringRequirement, value?: string) {
+        super(requirement, value)
 
-  protected override buildValidators(): ValidatorFn[] {
-    const v: ValidatorFn[] = [];
+        this.setRequirementValidations({
+            isApplicable: requirement?.isRequired.value ?? false,
+            validatorFn: Validators.required,
+            error: "required",
+            message: requirement?.isRequired.errorMessage ?? ""
+        });
+        
+        this.setRequirementValidations({
+            isApplicable: true,
+            validatorFn: Validators.minLength(requirement!.minimumLength.value),
+            error: "minlength",
+            message: requirement?.minimumLength.errorMessage ?? ""
+        });
 
-    if (this.requirement?.isRequired?.value) {
-      v.push(this.withMessage(Validators.required, 'required', this.requirement.isRequired.errorMessage));
+        this.setRequirementValidations({
+            isApplicable: true,
+            validatorFn: Validators.maxLength(requirement!.maximumLength.value),
+            error: "maxlength",
+            message: requirement?.maximumLength.errorMessage ?? ""
+        });
     }
-
-    const min = this.requirement?.minimumLength?.value;
-    if (typeof min === 'number') {
-      v.push(this.withMessage(Validators.minLength(min), 'minlength', this.requirement.minimumLength!.errorMessage));
-    }
-    
-    const max = this.requirement?.maximumLength?.value;
-    if (typeof max === 'number') {
-      v.push(this.withMessage(Validators.maxLength(max), 'maxlength', this.requirement.maximumLength!.errorMessage));
-    }
-
-    return v;
-  }
 }
