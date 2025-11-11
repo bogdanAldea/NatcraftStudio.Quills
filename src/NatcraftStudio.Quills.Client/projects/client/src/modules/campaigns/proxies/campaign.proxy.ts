@@ -2,7 +2,7 @@ import { inject, Injectable } from "@angular/core";
 import { CampaignApiClient, CampaignRequirementResponse, CampaignResponse, PagedCampaignResponse } from "../../../apis/game/campaigns";
 import { CampaignRequestModel } from "../forms/campaign.model";
 import { environment } from "../../../environments/environment.development";
-import { Observable, shareReplay } from "rxjs";
+import { Observable, of, shareReplay } from "rxjs";
 import { HttpClient } from "@angular/common/http";
 
 
@@ -14,8 +14,8 @@ export class CampaignProxy {
 
     private pagedCache = new Map<string, Observable<PagedCampaignResponse>>();
 
-    getCampaignRequirements(): Observable<CampaignRequirementResponse> {
-        return this.client.getCampaignRequirementsEndpoint();
+    getCampaignRequirements(id: string): Observable<CampaignRequirementResponse> {
+        return this.client.getCampaignRequirementsEndpoint(id);
     }
 
     getCampaigns(pageSize: number, currentPage: number): Observable<PagedCampaignResponse> {
@@ -31,8 +31,9 @@ export class CampaignProxy {
         return req$;
     }
 
-    getCampaignById(id: string) {
+    getCampaignById(id: string): Observable<CampaignResponse> {
         return this.client.getCampaignByIdEndpoint(id);
+        return of();
     }
 
     createCampaign(model: CampaignRequestModel): Observable<string> {
@@ -47,5 +48,19 @@ export class CampaignProxy {
         formData.append("Publication", String(model.publication.value));
 
         return this.httpClient.post<string>(`${this.apiUrl}/campaigns`, formData);
+    }
+
+    editCampaign(campaignId: string, model: CampaignRequestModel): Observable<string> {
+        const formData = new FormData();
+
+        formData.append("Title", model.title);
+        formData.append("Synopsis", model.synopsis);
+        formData.append("Tags", model.tags);
+        formData.append("PictureUrl", model.pictureUrl);
+        formData.append("PictureFile", model.pictureFile);
+        formData.append("Mode", String(model.mode.value));
+        formData.append("Publication", String(model.publication.value));
+
+        return this.httpClient.patch<string>(`${this.apiUrl}/campaigns/${campaignId}/update`, formData);
     }
 }

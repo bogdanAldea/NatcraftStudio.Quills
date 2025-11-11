@@ -2,8 +2,8 @@ import { Validators } from "@angular/forms"
 import { BaseFormControl, AbstractFormRequirement } from "./control.abstract"
 
 export class FileFormControl extends BaseFormControl<string> {
-  public constructor(readonly requirement?: AbstractFormRequirement, value?: string) {
-        super(requirement, value)
+  public constructor(readonly requirement?: AbstractFormRequirement) {
+        super(requirement)
 
         this.setRequirementValidations({
             isApplicable: requirement?.isRequired.value ?? false,

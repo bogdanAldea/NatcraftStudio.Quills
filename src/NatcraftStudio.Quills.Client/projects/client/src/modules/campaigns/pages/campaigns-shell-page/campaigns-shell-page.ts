@@ -48,12 +48,6 @@ export class CampaignsShellPage {
       ]
     })
 
-    this.dropdownWidgerBus.selected$('campaignSelectorChannel').subscribe(x => {
-    })
-
-    this.dropdownWidgerBus.selected$('librarySelectorChannel').subscribe(x => {
-    })
-
     this.dropdownWidgerBus.selected$('dialogChannel').subscribe(x => {
     })
   }

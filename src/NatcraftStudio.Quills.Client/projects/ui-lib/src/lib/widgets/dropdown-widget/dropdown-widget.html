@@ -1,4 +1,5 @@
-<div class="ui-dropdown-widget-container">
+@if(control) {
+    <div class="ui-dropdown-widget-container">
     <mat-form-field appearance="fill">
         <mat-label>Select</mat-label>
         <mat-select [formControl]="control">
@@ -12,3 +13,4 @@
         </mat-select>
     </mat-form-field>
 </div>
+}

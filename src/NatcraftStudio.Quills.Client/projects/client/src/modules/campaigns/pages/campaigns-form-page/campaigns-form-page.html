@@ -76,9 +76,9 @@
             </div>
             <mat-form-field appearance="outline">
                 <mat-label>Select Mode</mat-label>
-                <mat-select formControlName="mode">
+                <mat-select formControlName="mode" [compareWith]="compareIntVerbose">
                     <mat-select-trigger>
-                        {{form.mode.value.name || ''}}
+                        {{form.mode.value ? form.mode.value.name : 'Select'}}
                     </mat-select-trigger>
                     @for (mode of modes; track mode) {
                         <mat-option [value]="mode">{{mode.name}}</mat-option>
@@ -123,7 +123,7 @@
                 @for (publication of publications; track publication.value) {
                     <mat-checkbox 
                         class="checkbox-label" 
-                        [checked]="form.publication.value === publication.value"
+                        [checked]="form.publication.value?.value === publication.value"
                         (change)="form.onPublicationChange($event.checked, publication)"
                         >{{publication.name}}</mat-checkbox>
                 }

@@ -7,13 +7,14 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { PictureField, CommaSeparatedInputDirective, SnackbarService } from '@nat/ui';
+import { PictureField, CommaSeparatedInputDirective, SnackbarService, WidgetServiceBus } from '@nat/ui';
 import { CampaignRequirementResponse } from '../../../../apis/game/campaigns';
 import { CampaignForm } from '../../forms/campaigns.forms';
-import { Observable, tap } from 'rxjs';
+import { Observable, switchMap, tap } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { CampaignProxy } from '../../proxies/campaign.proxy';
 import { ActivatedRoute, Router } from '@angular/router';
+import { RouteContext, RouteParamStore, RoutingContextService } from '@nat/utils';
 
 @Component({
   selector: 'nat-campaigns-form-page',
@@ -38,45 +39,74 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrl: './campaigns-form-page.scss',
 })
 export class CampaignsFormPage {
-  proxy = inject(CampaignProxy);
-  snackbar = inject(SnackbarService);
-  router = inject(Router);
-  route = inject(ActivatedRoute);
+  readonly proxy = inject(CampaignProxy);
+  readonly snackbar = inject(SnackbarService);
+  readonly router = inject(Router);
+  readonly route = inject(ActivatedRoute);
+  readonly routing = inject(RoutingContextService)
+  readonly dropdownWidgerBus = inject(WidgetServiceBus)
+  readonly params = inject(RouteParamStore);
 
+  routeContext!: RouteContext;
   form: CampaignForm | undefined;
   data: Observable<CampaignRequirementResponse> | undefined;
   modes: any[] = [];
   publications: any[] = [];
 
   ngOnInit() {
-    this.data = this.proxy.getCampaignRequirements()
+    const params = this.routing.collectParams();
+    this.routeContext = this.routing.getRouteContext(params, this.route);
+
+    if (this.routeContext.data['isEditMode']) {
+      this.data = this.dropdownWidgerBus
+        .selected$('campaignSelectorChannel')
+        .pipe(
+          switchMap(x => this.proxy.getCampaignRequirements(x?.id ?? '')),
+          tap(req => {
+            this.form = new CampaignForm(req);
+            this.modes = req.modeRequirement.options;
+            this.publications = req.publicationRequirement.options;
+          })
+        );
+  } else {
+      this.data = this.proxy.getCampaignRequirements('')
       .pipe(
-        tap(x => this.form = new CampaignForm(x)),
-        tap(x => this.modes = x.modeRequirement.options),
-        tap(x => this.publications = x.publicationRequirement.options)
-      )
+        tap(req => {
+          this.form = new CampaignForm(req);
+          this.modes = req.modeRequirement.options;
+          this.publications = req.publicationRequirement.options;
+        })
+      );
+    }
   }
 
   hasUnsavedChanges(): boolean {
     return true;
   }
 
+  compareIntVerbose = (a?: { value: number } | null, b?: { value: number } | null) => 
+    a?.value === b?.value;
+
   submit() {
     if (this.form) {
       const request = this.form?.toRequest;
-      this.proxy.createCampaign(request).subscribe({
+      let delegate$: Observable<string>;
+
+      const request$ = this.routeContext.data['isEditMode'] === true
+        ? delegate$ = this.proxy.editCampaign(this.params.campaignId()!, request)
+        : delegate$ = this.proxy.createCampaign(request)
+
+      request$.subscribe({
         next: (x) => {
-          console.log('next', x)
-          this.snackbar.notify("Campaign Created Successfully");
-          this.router.navigate(['..'], { relativeTo: this.route });
+          this.snackbar.notify("Campaign saved successfully");
+          this.router.navigate(['../'], { relativeTo: this.route });
         },
         error: () => {
           this.snackbar.notify("Something went wrong.")
         }
       })
     }
-
     else
-    throw new Error("Error: Campaign form does not exist.")
+      throw new Error("Error: Campaign form does not exist.")
   }
 }

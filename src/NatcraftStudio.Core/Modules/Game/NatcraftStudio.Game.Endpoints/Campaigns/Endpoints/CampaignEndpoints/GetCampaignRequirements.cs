@@ -16,15 +16,16 @@ public class GetCampaignRequirementsEndpoint
 
     protected override void Method()
     {
-        Get("requirements");
+        Get("requirements/{campaignId?}");
     }
 
     public override async Task<Results<Ok<CampaignRequirementResponse>, ProblemHttpResult>> 
         ExecuteAsync(EmptyRequest req, CancellationToken ct)
     {
-        /*var campaignId = GetCampaignIdFromRoute();*/
         
-        var result = await _service.GetCampaignRequirementsAsync(Guid.NewGuid(), ct);
+        var campaignId = GetCampaignIdFromRoute();
+        
+        var result = await _service.GetCampaignRequirementsAsync(campaignId, ct);
         
         if (result.IsSuccess)
             return TypedResults.Ok(result.Payload.Value);

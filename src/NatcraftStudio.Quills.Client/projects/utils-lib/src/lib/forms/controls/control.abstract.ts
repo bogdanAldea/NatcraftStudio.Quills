@@ -32,8 +32,8 @@ export abstract class BaseFormControl<T> extends FormControl {
   protected readonly _controlErrorHandler = new ControlErrorHandler();
   protected readonly _validationRegistryHandler = new ValidationRegistryHandler();
 
-  protected constructor(requirement?: AbstractFormRequirement<T>, value?: T) {
-      super(requirement?.value ?? value)
+  protected constructor(requirement?: AbstractFormRequirement<T>) {
+      super(requirement?.value ?? null)
       this.finalizeValidators();
   }
     
@@ -94,7 +94,6 @@ export abstract class BaseFormControl<T> extends FormControl {
 
     public get error(): string {
         this._controlErrorHandler.errors = (this.errors ?? {}) as ValidationErrors;
-        console.log('first error',  this._controlErrorHandler.errors)
         return this._controlErrorHandler.first;
     }
 

@@ -322,12 +322,22 @@
         }
       }
     },
-    "/campaigns/requirements": {
+    "/campaigns/requirements/{campaignId}": {
       "get": {
         "tags": [
           "Campaigns"
         ],
         "operationId": "GetCampaignRequirementsEndpoint",
+        "parameters": [
+          {
+            "name": "campaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Success",
@@ -556,6 +566,10 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
           "isRequired": {
             "$ref": "#/components/schemas/RequirementOfBoolean"
           },
@@ -591,6 +605,10 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
           "isRequired": {
             "$ref": "#/components/schemas/RequirementOfBoolean"
           },
@@ -622,6 +640,14 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "value": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/IntVerbose"
+              }
+            ]
+          },
           "isRequired": {
             "$ref": "#/components/schemas/RequirementOfBoolean"
           },

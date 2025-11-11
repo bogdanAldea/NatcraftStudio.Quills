@@ -32,6 +32,7 @@ export const CAMPAIGN_DETAIL_ROUTES: Route[] = [
 
             {
                 path: 'edit',
+                data: {isEditMode: true},
                 loadComponent: () => import('../pages/campaigns-form-page/campaigns-form-page').then(component => component.CampaignsFormPage)
             },
 

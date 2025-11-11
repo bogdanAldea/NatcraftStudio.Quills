@@ -1,8 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, model } from '@angular/core';
 import { CampaignProxy } from '../../proxies/campaign.proxy';
 import { BehaviorSubject, catchError, combineLatest, distinctUntilChanged, map, Observable, of, switchMap } from 'rxjs';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-import { ResourceCard, ResourceCardViewModel, SnackbarService } from '@nat/ui';
+import { ResourceCard, ResourceCardViewModel, SnackbarService, WidgetServiceBus } from '@nat/ui';
 import { CommonModule } from '@angular/common';
 import { routes } from '../../../../app/app.routes';
 
@@ -22,6 +22,7 @@ import { routes } from '../../../../app/app.routes';
 export class CampaignsListPage {
   proxy = inject(CampaignProxy);
   snackbar = inject(SnackbarService);
+  readonly dropdownWidgerBus = inject(WidgetServiceBus)
 
   pageChange = new BehaviorSubject<PageEvent>({
     pageIndex: 0,

@@ -32,13 +32,13 @@ export class CampaignForm extends FormGroup {
 
     constructor(requirement: CampaignRequirementResponse, formBuilder: FormBuilder = new FormBuilder()) {
         super(formBuilder.group({
-            title: new StringFormControl(requirement.titleRequirement, ""),
-            synopsis: new StringFormControl(requirement.synopsisRequirement, ""),
-            tags: new StringFormControl(requirement.tagsRequirement, ""),
-            picture: new FileFormControl(requirement.pictureRequirement, ""),
-            pictureFile: new FileFormControl(requirement.pictureRequirement, ""),
-            mode: new SelectionFormControl(requirement.modeRequirement, ""),
-            publication: new SelectionFormControl(requirement.publicationRequirement, ""),
+            title: new StringFormControl(requirement.titleRequirement),
+            synopsis: new StringFormControl(requirement.synopsisRequirement),
+            tags: new StringFormControl(requirement.tagsRequirement),
+            picture: new FileFormControl(requirement.pictureRequirement),
+            pictureFile: new FileFormControl(requirement.pictureRequirement),
+            mode: new SelectionFormControl(requirement.modeRequirement),
+            publication: new SelectionFormControl(requirement.publicationRequirement),
         }).controls)
 
         this.title = this.get(CampaignForm.TITLE) as StringFormControl;
@@ -81,6 +81,6 @@ export class CampaignForm extends FormGroup {
             pictureUrl: this.picture.value,
             mode: this.mode.value,
             publication: this.publication.value
-        };
+        }
     }
 }

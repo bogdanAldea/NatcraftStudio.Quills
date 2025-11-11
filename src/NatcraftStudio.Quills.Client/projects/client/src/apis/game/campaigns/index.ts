@@ -475,8 +475,11 @@ export class CampaignApiClient {
     /**
      * @return Success
      */
-    getCampaignRequirementsEndpoint(): Observable<CampaignRequirementResponse> {
-        let url_ = this.baseUrl + "/campaigns/requirements";
+    getCampaignRequirementsEndpoint(campaignId: string): Observable<CampaignRequirementResponse> {
+        let url_ = this.baseUrl + "/campaigns/requirements/{campaignId}";
+        if (campaignId === undefined || campaignId === null)
+            throw new globalThis.Error("The parameter 'campaignId' must be defined.");
+        url_ = url_.replace("{campaignId}", encodeURIComponent("" + campaignId));
         url_ = url_.replace(/[?&]$/, "");
 
         let options_ : any = {
@@ -692,6 +695,7 @@ export interface CampaignRequirementResponse {
 }
 
 export interface AbstractPropertyRequirementOfStringPropertyRequirementAndString {
+    value: string | undefined;
     isRequired: RequirementOfBoolean;
     isDisabled: RequirementOfBoolean;
 }
@@ -712,6 +716,7 @@ export interface RequirementOfBoolean {
 }
 
 export interface AbstractPropertyRequirementOfFilePropertyRequirementAndString {
+    value: string | undefined;
     isRequired: RequirementOfBoolean;
     isDisabled: RequirementOfBoolean;
 }
@@ -720,6 +725,7 @@ export interface FilePropertyRequirement extends AbstractPropertyRequirementOfFi
 }
 
 export interface AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
+    value: IntVerbose | undefined;
     isRequired: RequirementOfBoolean;
     isDisabled: RequirementOfBoolean;
 }

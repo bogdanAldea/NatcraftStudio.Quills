@@ -1,4 +1,5 @@
-﻿using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
+﻿using Microsoft.EntityFrameworkCore;
+using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 using NatcraftStudio.Core.SharedKernel.Core.Requirements;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
@@ -53,6 +54,29 @@ public partial class CampaignService
             .Required(CampaignValidationMessages.Mode.IsRequiredMessage)
             .WithOptions(Campaign.PublicationCodes.Select(publication => 
                 _campaignConverter.FromPublicationDomain(publication)).ToList());
+        
+        var campaignId = new CampaignId(campaignIdGuid);
+        if (campaignId.Value != Guid.Empty)
+        {
+            var campaignToEdit = await _context.Campaigns
+                .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
+            
+            if (campaignToEdit is null)
+                return HandleNotFoundFailure<CampaignRequirementResponse>("Campaign was not found");
+
+            titleRequirement.WithValue(campaignToEdit.Title);
+            synopsisRequirement.WithValue(campaignToEdit.Synopsis);
+            tagsRequirement.WithValue("Dark, Fantasy, Adventure");
+            pictureRequirement.WithValue(campaignToEdit.PictureUrl);
+
+            var mode = Campaign.ModeCodes
+                .Single(mode => mode.Value == campaignToEdit.Mode);
+            modeRequirement.WithValue(_campaignConverter.FromModeDomain(mode));
+
+            var publication = Campaign.PublicationCodes
+                .Single(pub => pub.Value == campaignToEdit.Publication);
+            publicationRequirement.WithValue(_campaignConverter.FromPublicationDomain(publication));
+        }
 
         var requirements = new CampaignRequirementResponse
         {

@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { InfobarViewModel, INFOBAR_FACADE, DropdownWidgetModel, IUpdatableToolbarFacadeService, DropdownItem, WidgetServiceBus } from '@nat/ui';
 import { CampaignProxy } from '../../proxies/campaign.proxy';
-import { map } from 'rxjs';
+import { combineLatest, map, switchMap } from 'rxjs';
+import { RouteParamStore, RoutingContextService } from '@nat/utils';
 
 
 @Component({
@@ -16,11 +17,13 @@ import { map } from 'rxjs';
   styleUrl: './campaigns-detail-shell-page.scss',
 })
 export class CampaignsDetailShellPage {
-  readonly infobarFacade = 
-        inject<IUpdatableToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
-
+  readonly infobarFacade = inject<IUpdatableToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
   readonly proxy = inject(CampaignProxy);
   readonly dropdownWidgerBus = inject(WidgetServiceBus)
+  readonly router = inject(Router);
+  readonly route = inject(ActivatedRoute);
+  readonly routing = inject(RoutingContextService)
+  readonly store = inject(RouteParamStore);
 
   campaigns: DropdownItem[] = []
 
@@ -34,15 +37,17 @@ export class CampaignsDetailShellPage {
           widgets: [
             new DropdownWidgetModel(
               "campaignSelectorChannel",
-              this.campaigns
+              this.campaigns,
+              this.store.campaignId()!
             ),
           ]
+
         })
       })
 
     this.dropdownWidgerBus.selected$('campaignSelectorChannel').subscribe(x => {
       if (x) {
-        this.proxy.getCampaignById(x.id).subscribe(x => console.log('fetched campaign', x))
+        
       }
     })
   }

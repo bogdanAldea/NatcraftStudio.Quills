@@ -26,6 +26,10 @@ export class RoutingContextService {
         return allParams;
     }
 
+    getParamStore(): RouteParamStore {
+        return this._store;
+    }
+
     setParamsToStore(params: Record<string, any>): void {
         this._store.campaignId.set(params['campaignId'] ?? null);
         this._store.characterId.set(params['characterId'] ?? null);
@@ -34,10 +38,13 @@ export class RoutingContextService {
         this._store.libraryId.set(params['libraryId'] ?? null);
     }
 
-    getRouteContext(params: Record<string, any>, data: Data = this._route.snapshot.data, url:string = this._router.url): RouteContext {
+    getRouteContext(
+        params: Record<string, any>, 
+        route: ActivatedRoute = this._route, 
+        router: Router = this._router): RouteContext {
         return {
-            url: url,
-            data: data,
+            url: router.url,
+            data: route.snapshot.data,
             params: params,
             query: params
         }

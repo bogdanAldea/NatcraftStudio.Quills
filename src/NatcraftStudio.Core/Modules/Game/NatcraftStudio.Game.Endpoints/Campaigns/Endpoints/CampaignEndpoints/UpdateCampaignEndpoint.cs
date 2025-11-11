@@ -18,7 +18,7 @@ public class UpdateCampaignEndpoint
 
     protected override void Method()
     {
-        Patch("{campaignId}/edit");
+        Patch("{campaignId}/update");
     }
 
     public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(CampaignApiRequest req, CancellationToken ct)

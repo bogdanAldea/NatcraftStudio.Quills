@@ -33,10 +33,25 @@ public abstract class BaseCampaignEndpoint<TRequest, TResponse>
     }
 
     protected abstract void Method();
+
+    protected Guid GetCampaignIdFromQuery()
+    {
+        return Query<Guid>("campaignId", false);
+    }
+
+    protected Guid GetCampaignIdFromRoute()
+    {
+        try
+        {
+            return Route<Guid>("campaignId");
+        }
+        catch (Exception e)
+        {
+            return Guid.Empty;
+        }
+    }
     
-    protected Guid GetCampaignIdFromRoute() => Route<Guid>("campaignId");
-    
-    protected Guid GetInviteIdFromRoute()   => Route<Guid>("inviteId");
+    protected Guid GetInviteIdFromRoute() => Route<Guid>("inviteId");
 
     protected bool UploadFiles { get; set; } = false;
 }
