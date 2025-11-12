@@ -55,7 +55,8 @@ export class CampaignsFormPage {
   previewUrl: string | null | undefined;
 
   ngOnInit() {
-  this.routeContext = this.routing.getRouteContext(this.route);
+  const params = this.routing.collectParams();
+  this.routeContext = this.routing.getRouteContext(params, this.route);
 
   if (this.routeContext.data['isEditMode']) {
     const selectedCampaignId$ = this.dropdownWidgerBus

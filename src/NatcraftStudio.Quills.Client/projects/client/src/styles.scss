@@ -127,15 +127,13 @@ body {
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
-
-// .mat-mdc-form-field .mdc-text-field,
-// .mat-mdc-form-field .mdc-text-field--outlined {
-//   padding: 0 16px !important;
-//   border: 1px solid orange;
-//   border-radius: 2px;
-//   // background-color: rebeccapurple!important;
+// .app-content-inner-content-container {
+//         height: calc(100% - 60px);
+//         position: relative;
 // }
 
-// .mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
-//   transform: none!important;
+// .scrollable-container {
+//   padding: 40px;
+//   height: 100%;
+//   overflow-y: auto;
 // }
