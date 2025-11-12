@@ -1,7 +1,7 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, ChangeDetectorRef, NgZone } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
-import { DomSanitizer, SafeStyle } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
+import { Component, Input, ChangeDetectorRef, NgZone } from "@angular/core";
+import { FormControl } from "@angular/forms";
+import { SafeStyle, DomSanitizer } from "@angular/platform-browser";
 
 @Component({
   selector: 'natlib-picture-field',
@@ -10,22 +10,31 @@ import { DomSanitizer, SafeStyle } from '@angular/platform-browser';
   styleUrl: './picture-field.scss',
 })
 export class PictureField {
-  @Input() 
-  file!: FormControl;
-  
-  @Input() 
-  url!: FormControl;
+  @Input() file!: FormControl<File | null>;
 
-  pictureAsUrl: string | null = null;
-  safeBg: SafeStyle | undefined;
+  // plain input, not a FormControl
+  @Input() previewUrl: string | null | undefined = null;
+
+  private pictureAsUrl: string | null = null;
+  safeBg?: SafeStyle;
 
   constructor(
     private sanitizer: DomSanitizer,
     private cdr: ChangeDetectorRef,
-    private zone: NgZone,        
+    private zone: NgZone,
   ) {}
 
-  get picture() { return this.url?.value; }
+  // prefer local preview if user picked a file, else initial previewUrl from server
+  get picture(): string | null {
+    return this.pictureAsUrl ?? this.previewUrl ?? null;
+  }
+
+  ngOnChanges() {
+    // when parent sets/changes previewUrl, reflect it (unless user picked something)
+    if (!this.pictureAsUrl && this.previewUrl) {
+      this.safeBg = this.sanitizer.bypassSecurityTrustStyle(`url('${this.previewUrl}')`);
+    }
+  }
 
   onImagePicked(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -33,17 +42,14 @@ export class PictureField {
     if (!file) return;
 
     const reader = new FileReader();
-
     reader.onload = () => {
       this.zone.run(() => {
-        this.pictureAsUrl = reader.result as string;
-        this.file.patchValue(file);
-        this.url.patchValue(this.pictureAsUrl);
-        this.safeBg = this.sanitizer.bypassSecurityTrustStyle(`url('${this.picture}')`);
+        this.pictureAsUrl = reader.result as string;               // local preview only
+        this.file.patchValue(file);                                 // <-- File goes into form
+        this.safeBg = this.sanitizer.bypassSecurityTrustStyle(`url('${this.pictureAsUrl}')`);
         this.cdr.markForCheck();
       });
     };
-
     reader.readAsDataURL(file);
   }
 }

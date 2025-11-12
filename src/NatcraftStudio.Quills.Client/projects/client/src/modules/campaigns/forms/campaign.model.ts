@@ -5,7 +5,6 @@ export interface CampaignRequestModel {
     synopsis: string;
     tags: string;
     pictureFile: string;
-    pictureUrl: string;
     publication: IntVerbose;
     mode: IntVerbose;
 }

@@ -42,7 +42,6 @@ export class CampaignProxy {
         formData.append("Title", model.title);
         formData.append("Synopsis", model.synopsis);
         formData.append("Tags", model.tags);
-        formData.append("PictureUrl", model.pictureUrl);
         formData.append("PictureFile", model.pictureFile);
         formData.append("Mode", String(model.mode.value));
         formData.append("Publication", String(model.publication.value));
@@ -56,10 +55,12 @@ export class CampaignProxy {
         formData.append("Title", model.title);
         formData.append("Synopsis", model.synopsis);
         formData.append("Tags", model.tags);
-        formData.append("PictureUrl", model.pictureUrl);
-        formData.append("PictureFile", model.pictureFile);
         formData.append("Mode", String(model.mode.value));
         formData.append("Publication", String(model.publication.value));
+
+        if (model.pictureFile) {
+            formData.append("PictureFile", model.pictureFile);
+        }
 
         return this.httpClient.patch<string>(`${this.apiUrl}/campaigns/${campaignId}/update`, formData);
     }

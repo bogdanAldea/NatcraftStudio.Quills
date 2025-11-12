@@ -7,8 +7,6 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Requests;
 public record CampaignApiRequest
 {
     public IFormFile? PictureFile { get; init; }
-    public string PictureUrl { get; init; } = string.Empty;
-    
     public required string Title { get; init; }
     public required string Synopsis { get; init; }
     public required int Mode { get; set; }

@@ -689,8 +689,7 @@ export interface CampaignRequirementResponse {
     titleRequirement: StringPropertyRequirement;
     synopsisRequirement: StringPropertyRequirement;
     tagsRequirement: StringPropertyRequirement;
-    pictureFileRequirement: FilePropertyRequirement;
-    pictureUrlRequirement: StringPropertyRequirement;
+    pictureRequirement: FilePropertyRequirement;
     modeRequirement: CollectionPropertyRequirementOfIntVerbose;
     publicationRequirement: CollectionPropertyRequirementOfIntVerbose;
 }

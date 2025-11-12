@@ -25,7 +25,6 @@ export class CampaignForm extends FormGroup {
     public readonly title: StringFormControl;
     public readonly synopsis: StringFormControl;
     public readonly tags: StringFormControl;
-    public readonly picture: StringFormControl;
     public readonly pictureFile: FileFormControl;
     public readonly mode: SelectionFormControl<IntVerbose>;
     public readonly publication: SelectionFormControl<IntVerbose>;
@@ -35,8 +34,7 @@ export class CampaignForm extends FormGroup {
             title: new StringFormControl(requirement.titleRequirement),
             synopsis: new StringFormControl(requirement.synopsisRequirement),
             tags: new StringFormControl(requirement.tagsRequirement),
-            picture: new StringFormControl(requirement.pictureUrlRequirement),
-            pictureFile: new FileFormControl(requirement.pictureFileRequirement),
+            pictureFile: new FileFormControl(requirement.pictureRequirement),
             mode: new SelectionFormControl(requirement.modeRequirement),
             publication: new SelectionFormControl(requirement.publicationRequirement),
         }).controls)
@@ -44,7 +42,6 @@ export class CampaignForm extends FormGroup {
         this.title = this.get(CampaignForm.TITLE) as StringFormControl;
         this.synopsis = this.get(CampaignForm.SYNOPSIS) as StringFormControl;
         this.tags = this.get(CampaignForm.TAGS) as StringFormControl;
-        this.picture = this.get(CampaignForm.PICTURE) as StringFormControl;
         this.pictureFile = this.get(CampaignForm.PICTURE_FILE) as FileFormControl;
         this.mode = this.get(CampaignForm.MODE) as SelectionFormControl<IntVerbose>;
         this.publication = this.get(CampaignForm.PUBLICATIONS) as SelectionFormControl<IntVerbose>;
@@ -67,7 +64,7 @@ export class CampaignForm extends FormGroup {
         const tagsIsValid = this.tags.valid;
         const modeIsValid = this.mode.valid;
         const publicationIsValid = this.publication.valid;
-        const pictureIsValid = this.pictureFile.valid || this.picture.valid;
+        const pictureIsValid = this.pictureFile.valid
 
         return titleIsValid && synopsisIsValid && tagsIsValid && modeIsValid && publicationIsValid && pictureIsValid
     }
@@ -78,7 +75,6 @@ export class CampaignForm extends FormGroup {
             synopsis: this.synopsis.value,
             tags: this.tags.value,
             pictureFile: this.pictureFile.value,
-            pictureUrl: this.picture.value,
             mode: this.mode.value,
             publication: this.publication.value
         }

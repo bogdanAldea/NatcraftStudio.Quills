@@ -53,10 +53,11 @@ export class CampaignsFormPage {
   data: Observable<CampaignRequirementResponse> | undefined;
   modes: any[] = [];
   publications: any[] = [];
+  previewUrl: string | null | undefined;
 
   ngOnInit() {
   const params = this.routing.collectParams();
-  this.routeContext = this.routing.getRouteContext(params, this.route);
+  this.routeContext = this.routing.getRouteContext(this.route);
 
   if (this.routeContext.data['isEditMode']) {
     // Stream of valid, distinct campaign ids from the widget
@@ -74,6 +75,7 @@ export class CampaignsFormPage {
         this.form = new CampaignForm(requirements);
         this.modes = requirements.modeRequirement.options;
         this.publications = requirements.publicationRequirement.options;
+        this.previewUrl = requirements.pictureRequirement.value
       })
     );
   } else {
@@ -99,6 +101,7 @@ export class CampaignsFormPage {
   submit() {
     if (this.form) {
       const request = this.form?.toRequest;
+      console.log('submitted form')
       let delegate$: Observable<string>;
 
       const request$ = this.routeContext.data['isEditMode'] === true
