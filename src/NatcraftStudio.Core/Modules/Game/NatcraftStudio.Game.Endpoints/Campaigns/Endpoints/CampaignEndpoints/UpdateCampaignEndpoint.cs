@@ -32,7 +32,6 @@ public class UpdateCampaignEndpoint
             Tags = req.Tags,
             Mode = req.Mode,
             Publication = req.Publication,
-            PictureUrl = req.PictureUrl,
             PictureFile = req.PictureFile is not null
                 ? new FormFileAdapter
                 {

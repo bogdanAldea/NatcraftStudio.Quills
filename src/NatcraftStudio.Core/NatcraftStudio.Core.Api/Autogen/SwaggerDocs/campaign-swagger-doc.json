@@ -519,8 +519,11 @@
           "tagsRequirement": {
             "$ref": "#/components/schemas/StringPropertyRequirement"
           },
-          "pictureRequirement": {
+          "pictureFileRequirement": {
             "$ref": "#/components/schemas/FilePropertyRequirement"
+          },
+          "pictureUrlRequirement": {
+            "$ref": "#/components/schemas/StringPropertyRequirement"
           },
           "modeRequirement": {
             "$ref": "#/components/schemas/CollectionPropertyRequirementOfIntVerbose"

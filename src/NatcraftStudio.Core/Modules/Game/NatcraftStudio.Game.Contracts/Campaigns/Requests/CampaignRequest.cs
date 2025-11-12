@@ -6,7 +6,6 @@ namespace NatcraftStudio.Game.Contracts.Campaigns.Requests;
 public record CampaignRequest
 {
     public IApplicationFile? PictureFile { get; init; }
-    public string PictureUrl { get; init; } = string.Empty;
     
     public required string Title { get; init; }
     public required string Synopsis { get; init; }

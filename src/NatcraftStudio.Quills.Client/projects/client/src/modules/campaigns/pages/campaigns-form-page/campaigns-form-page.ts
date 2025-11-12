@@ -7,10 +7,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { PictureField, CommaSeparatedInputDirective, SnackbarService, WidgetServiceBus } from '@nat/ui';
+import { PictureField, CommaSeparatedInputDirective, SnackbarService, WidgetServiceBus, DropdownItem } from '@nat/ui';
 import { CampaignRequirementResponse } from '../../../../apis/game/campaigns';
 import { CampaignForm } from '../../forms/campaigns.forms';
-import { Observable, switchMap, tap } from 'rxjs';
+import { distinctUntilChanged, filter, map, Observable, switchMap, tap } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { CampaignProxy } from '../../proxies/campaign.proxy';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -32,8 +32,7 @@ import { RouteContext, RouteDataStore, RouteParamStore, RoutingContextService } 
     CommaSeparatedInputDirective
   ],
   providers: [
-    CampaignProxy, 
-    RoutingContextService,
+    CampaignProxy,
     SnackbarService
   ],
   templateUrl: './campaigns-form-page.html',
@@ -56,36 +55,45 @@ export class CampaignsFormPage {
   publications: any[] = [];
 
   ngOnInit() {
-    this.routeContext = this.routing.getRouteContext();
+  const params = this.routing.collectParams();
+  this.routeContext = this.routing.getRouteContext(params, this.route);
 
-    if (this.routeContext.data['isEditMode']) {
-      this.data = this.dropdownWidgerBus
-        .selected$('campaignSelectorChannel')
-        .pipe(
-          switchMap(x => this.proxy.getCampaignRequirements(x?.id ?? '')),
-          tap(req => {
-            this.form = new CampaignForm(req);
-            this.modes = req.modeRequirement.options;
-            this.publications = req.publicationRequirement.options;
-          })
-        );
-  } else {
-      this.data = this.proxy.getCampaignRequirements('')
+  if (this.routeContext.data['isEditMode']) {
+    // Stream of valid, distinct campaign ids from the widget
+    const selectedCampaignId$ = this.dropdownWidgerBus
+      .selected$('campaignSelectorChannel')
       .pipe(
-        tap(req => {
-          this.form = new CampaignForm(req);
-          this.modes = req.modeRequirement.options;
-          this.publications = req.publicationRequirement.options;
+        filter((item): item is DropdownItem => !!item && !!item.id),
+        map(item => item.id),
+        distinctUntilChanged()
+      );
+
+    this.data = selectedCampaignId$.pipe(
+      switchMap(campaignId => this.proxy.getCampaignRequirements(campaignId)),
+      tap(requirements => {
+        this.form = new CampaignForm(requirements);
+        this.modes = requirements.modeRequirement.options;
+        this.publications = requirements.publicationRequirement.options;
+      })
+    );
+  } else {
+    this.data = this.proxy.getCampaignRequirements('')
+      .pipe(
+        tap(requirements => {
+          this.form = new CampaignForm(requirements);
+          this.modes = requirements.modeRequirement.options;
+          this.publications = requirements.publicationRequirement.options;
         })
       );
-    }
   }
+}
+
 
   hasUnsavedChanges(): boolean {
     return true;
   }
 
-  compareIntVerbose = (a?: { value: number } | null, b?: { value: number } | null) => 
+  compareIntVerbose = (a?: { value: number } | null, b?: { value: number } | null) =>
     a?.value === b?.value;
 
   submit() {

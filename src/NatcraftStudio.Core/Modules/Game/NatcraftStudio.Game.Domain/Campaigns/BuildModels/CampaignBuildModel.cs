@@ -8,7 +8,7 @@ public sealed record CampaignBuildModel
 
     public string? Synopsis { get; init; }
 
-    public required string PictureUrl { get; init; }
+    public string? PictureUrl { get; init; }
 
     public required IReadOnlyCollection<string> Tags { get; set; }
 

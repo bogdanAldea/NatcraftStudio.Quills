@@ -22,7 +22,8 @@ export const appConfig: ApplicationConfig = {
         audience: environment.authentication.params.audience,
         scope: environment.authentication.params.scope,
         redirect_uri: environment.authentication.params.redirectUri
-      }
+      },
+      cacheLocation: 'localstorage',
     }),
 
     CampaignApiClient,

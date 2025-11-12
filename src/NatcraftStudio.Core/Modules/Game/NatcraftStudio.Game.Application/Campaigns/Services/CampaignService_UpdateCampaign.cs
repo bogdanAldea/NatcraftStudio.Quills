@@ -30,7 +30,13 @@ public partial class CampaignService
             if (campaignToBeUpdated.Activity == ActivityCode.Deleted)
                 return HandleInternalServerError<Guid>("Cannot update campaign that is deleted");
                 
-            var pictureUrl = await GetPictureUrl(request, cancellationToken);
+            string? newUrl = null;
+
+            if (request.PictureFile is not null)
+            {
+                var blob = await _fileStorageService.PrepareBlob(request.PictureFile, cancellationToken);
+                newUrl = blob.Url;
+            }
 
             var buildModel = new CampaignBuildModel
             {
@@ -39,7 +45,7 @@ public partial class CampaignService
                 Tags = request.Tags.Split(", "),
                 Mode = (ModeCode)request.Mode,
                 Publication = (PublicationCode)request.Publication,
-                PictureUrl = pictureUrl,
+                PictureUrl  = newUrl ?? campaignToBeUpdated.PictureUrl,
             };
 
             var campaign = campaignToBeUpdated.Update(buildModel);
@@ -59,14 +65,14 @@ public partial class CampaignService
         }
     }
 
-    private async Task<string> GetPictureUrl(CampaignRequest request, CancellationToken cancellationToken)
+    private async Task<string?> GetPictureUrl(CampaignRequest request, CancellationToken cancellationToken)
     {
-        if (request.PictureFile is not null && string.IsNullOrEmpty(request.PictureUrl))
+        if (request.PictureFile is not null)
         {
             var blob = await _fileStorageService.PrepareBlob(request.PictureFile, cancellationToken);
             return blob.Url;
         }
-        
-        return request.PictureUrl;
+
+        return null;
     }
 }
