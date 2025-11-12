@@ -13,6 +13,9 @@ import { RouteParamStore, RoutingContextService } from '@nat/utils';
     CommonModule,
     RouterModule
   ],
+  providers: [
+    RoutingContextService,
+  ],
   templateUrl: './campaigns-detail-shell-page.html',
   styleUrl: './campaigns-detail-shell-page.scss',
 })

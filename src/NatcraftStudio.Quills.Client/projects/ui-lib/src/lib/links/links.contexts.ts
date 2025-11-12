@@ -1,13 +1,7 @@
 import { Injectable } from "@angular/core";
 import { Group } from "./links.groups";
 import { BaseLinkContext, BaseLinkOptions, NavLinkContext, NavLinkOptions } from "./links.types";
-
-export interface RouteContext {
-    url: string;
-    params: Record<string, any>;
-    data:   Record<string, any>;
-    query:  Record<string, any>;
-}
+import { RouteContext } from '@nat/utils';
 
 export abstract class BaseNavigationContext {
     protected path: string = "";

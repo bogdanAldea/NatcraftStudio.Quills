@@ -1,12 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, ActivatedRouteSnapshot, Data, NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, IToolbarFacadeService, NavigationSystemService, NavLinkContext, RouteContext, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, IToolbarFacadeService, NavigationSystemService, NavLinkContext, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
 import { filter } from 'rxjs';
 import { SpinnerService } from '../../../ui-lib/src/lib/spinners/spinner/spinner.service';
 import { CommonModule } from '@angular/common';
 import { LinkGroupSet, sidebarLinkGroups } from './app.links';
 import { MainGroupNavigationContext, CampaignGroupNavigationContext } from './app.contexts';
-import { RoutingContextService } from '@nat/utils';
+import { RouteContext, RoutingContextService } from '@nat/utils';
 import { CAMPAIGN_API_BASE_URL } from '../apis/game/campaigns';
 import { environment } from '../environments/environment.development';
 import { LIBRARY_API_BASE_URL } from '../apis/catalog/library';
@@ -27,6 +27,7 @@ import { MAP_API_BASE_URL } from '../apis/atlas/map';
   templateUrl: './app.html',
   styleUrl: './app.scss',
   providers: [
+    RoutingContextService,
     Spinner,
     Sidebar,
     Imagebar,
@@ -78,8 +79,9 @@ export class App {
   private handleRouteChange() {
     this.routingContextService.deepestRoute();
     const params = this.routingContextService.collectParams();
-    const routeContext = this.routingContextService.getRouteContext(params);
+    const routeContext = this.routingContextService.getRouteContext();
     this.routingContextService.setParamsToStore(params);
+    this.routingContextService.setDataToStore();
 
     this._setNavigationSystemContexts(routeContext);
     this._setSidebarFacadeModel();

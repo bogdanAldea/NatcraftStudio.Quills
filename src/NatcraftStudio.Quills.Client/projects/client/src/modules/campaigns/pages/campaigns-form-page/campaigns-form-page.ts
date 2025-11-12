@@ -14,7 +14,7 @@ import { Observable, switchMap, tap } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { CampaignProxy } from '../../proxies/campaign.proxy';
 import { ActivatedRoute, Router } from '@angular/router';
-import { RouteContext, RouteParamStore, RoutingContextService } from '@nat/utils';
+import { RouteContext, RouteDataStore, RouteParamStore, RoutingContextService } from '@nat/utils';
 
 @Component({
   selector: 'nat-campaigns-form-page',
@@ -33,6 +33,7 @@ import { RouteContext, RouteParamStore, RoutingContextService } from '@nat/utils
   ],
   providers: [
     CampaignProxy, 
+    RoutingContextService,
     SnackbarService
   ],
   templateUrl: './campaigns-form-page.html',
@@ -46,6 +47,7 @@ export class CampaignsFormPage {
   readonly routing = inject(RoutingContextService)
   readonly dropdownWidgerBus = inject(WidgetServiceBus)
   readonly params = inject(RouteParamStore);
+  readonly dataStore = inject(RouteDataStore);
 
   routeContext!: RouteContext;
   form: CampaignForm | undefined;
@@ -54,8 +56,7 @@ export class CampaignsFormPage {
   publications: any[] = [];
 
   ngOnInit() {
-    const params = this.routing.collectParams();
-    this.routeContext = this.routing.getRouteContext(params, this.route);
+    this.routeContext = this.routing.getRouteContext();
 
     if (this.routeContext.data['isEditMode']) {
       this.data = this.dropdownWidgerBus
