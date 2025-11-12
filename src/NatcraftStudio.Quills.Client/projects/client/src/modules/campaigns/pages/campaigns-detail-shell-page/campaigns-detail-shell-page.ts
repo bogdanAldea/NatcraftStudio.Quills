@@ -46,7 +46,6 @@ export class CampaignsDetailShellPage {
     this.proxy.getCampaigns(100, 1)
       .pipe(map(x => x.results.map(a => ({ id: a.id, value: a.title }))))
       .subscribe(items => {
-        console.log('[Shell] list fetched', items.length);
         this.campaigns = items;
         this.infobarFacade.setModel({
           widgets: [
@@ -81,7 +80,7 @@ export class CampaignsDetailShellPage {
           [],
           "Overview",
           "icon-overview",
-          { route: "../overview" }
+          { route: "overview" }
         ),
 
         NavLinkContext.createExploreLinkContext(

@@ -11,6 +11,7 @@ export class MainGroupNavigationContext extends BaseNavigationContext {
 }
 
 export class CampaignGroupNavigationContext extends BaseNavigationContext {
+    
     override setAbsolutePath(): void {
         this.path = `main/campaigns/${this._campaignId}`;
     }

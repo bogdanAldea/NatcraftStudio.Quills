@@ -87,10 +87,6 @@ export class CampaignProxy {
   private refresh$ = new Subject<void>();
   private pagedCache = new Map<string, Observable<PagedCampaignResponse>>();
 
-  constructor() {
-    console.log('[CampaignProxy] ctor');
-  }
-
   getCampaignRequirements(id: string): Observable<CampaignRequirementResponse> {
     return this.client.getCampaignRequirementsEndpoint(id);
   }
@@ -99,8 +95,6 @@ export class CampaignProxy {
     const key = `${pageSize}_${currentPage}`;
     const cached$ = this.pagedCache.get(key);
     if (cached$) return cached$;
-
-    console.log('[CampaignProxy] create stream for', key);
 
     const stream$ = this.refresh$.pipe(
       startWith(void 0),
@@ -146,10 +140,6 @@ export class CampaignProxy {
       .patch<string>(`${this.apiUrl}/campaigns/${campaignId}/update`, formData)
       .pipe(
         tap(() => this.invalidateCampaignsCache()),
-        tap({
-        next: () => console.log('[CampaignProxy] edit ok -> invalidating'),
-        error: err => console.log('[CampaignProxy] edit error', err)
-      }),
     );
   }
 

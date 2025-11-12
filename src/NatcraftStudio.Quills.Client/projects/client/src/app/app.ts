@@ -81,7 +81,7 @@ export class App {
   private handleRouteChange() {
     this.routingContextService.deepestRoute();
     const params = this.routingContextService.collectParams();
-    const routeContext = this.routingContextService.getRouteContext();
+    const routeContext = this.routingContextService.getRouteContext(params);
     this.routingContextService.setParamsToStore(params);
     this.routingContextService.setDataToStore();
 

@@ -75,7 +75,6 @@ export class InfobarFacadeService implements IUpdatableToolbarFacadeService<Info
     }
 
     setModel(model: InfobarViewModel): void {
-        console.log('model to set', model)
         this.model$.next(model);
     }
 

@@ -20,8 +20,8 @@ export class RoutingContextService {
 
         let current: ActivatedRouteSnapshot | null = snapshot;
         while (current) {
-        Object.assign(allParams, current.params);
-        current = current.firstChild!;
+            Object.assign(allParams, current.params);
+            current = current.firstChild!;
         }
 
         return allParams;
@@ -45,12 +45,14 @@ export class RoutingContextService {
     }
 
     getRouteContext(
+        params: any,
         route: ActivatedRoute = this._route, 
         router: Router = this._router): RouteContext {
         return {
+            route: route,
             url: router.url,
             data: route.snapshot.data,
-            params: this._paramStore.toRecord()
+            params: params
         }
     }
 }
