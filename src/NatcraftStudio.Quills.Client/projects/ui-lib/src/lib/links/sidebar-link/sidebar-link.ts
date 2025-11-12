@@ -1,8 +1,7 @@
 import { Component, Input } from '@angular/core';
-import { BaseLinkContext, BaseLinkOptions, NavLinkContext } from '../links.types';
+import { BaseLinkContext, BaseLinkOptions } from '../links.types';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { Link } from '../link/link';
 
 @Component({
   selector: 'natlib-sidebar-link',

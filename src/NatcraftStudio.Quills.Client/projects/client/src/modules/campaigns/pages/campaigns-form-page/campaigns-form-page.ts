@@ -32,7 +32,6 @@ import { RouteContext, RouteDataStore, RouteParamStore, RoutingContextService } 
     CommaSeparatedInputDirective
   ],
   providers: [
-    CampaignProxy,
     SnackbarService
   ],
   templateUrl: './campaigns-form-page.html',
@@ -56,11 +55,9 @@ export class CampaignsFormPage {
   previewUrl: string | null | undefined;
 
   ngOnInit() {
-  const params = this.routing.collectParams();
   this.routeContext = this.routing.getRouteContext(this.route);
 
   if (this.routeContext.data['isEditMode']) {
-    // Stream of valid, distinct campaign ids from the widget
     const selectedCampaignId$ = this.dropdownWidgerBus
       .selected$('campaignSelectorChannel')
       .pipe(
@@ -76,7 +73,6 @@ export class CampaignsFormPage {
         this.modes = requirements.modeRequirement.options;
         this.publications = requirements.publicationRequirement.options;
         this.previewUrl = requirements.pictureRequirement.url
-        console.log('tap image', requirements.pictureRequirement.value)
       })
     );
   } else {
@@ -91,7 +87,6 @@ export class CampaignsFormPage {
   }
 }
 
-
   hasUnsavedChanges(): boolean {
     return true;
   }
@@ -102,7 +97,6 @@ export class CampaignsFormPage {
   submit() {
     if (this.form) {
       const request = this.form?.toRequest;
-      console.log('submitted form')
       let delegate$: Observable<string>;
 
       const request$ = this.routeContext.data['isEditMode'] === true

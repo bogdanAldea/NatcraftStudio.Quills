@@ -15,6 +15,10 @@ export interface InfobarViewModel<W extends Widget<any, any> = Widget<any, any>>
   widgets: W[];
 }
 
+export interface ExplorebarViewModel {
+    links: BaseLinkContext<BaseLinkOptions>[];
+}
+
 export interface ImagebarViewModel {
     shouldShow: boolean;
     picture?: string | undefined;
@@ -71,6 +75,7 @@ export class InfobarFacadeService implements IUpdatableToolbarFacadeService<Info
     }
 
     setModel(model: InfobarViewModel): void {
+        console.log('model to set', model)
         this.model$.next(model);
     }
 
@@ -118,4 +123,20 @@ export class ImagebarFacadeService implements IToolbarFacadeService<ImagebarView
     setModel(model: ImagebarViewModel): void {
         this.model$.next(model);
     }
+}
+
+@Injectable()
+export class ExplorebarFacadeService implements IToolbarFacadeService<ExplorebarViewModel> {
+    private readonly model$ = new BehaviorSubject<ExplorebarViewModel | null>(null);
+    
+    getModel(): Observable<ExplorebarViewModel> {
+        return this.model$.asObservable().pipe(
+            filter((v): v is ExplorebarViewModel => v !== null)
+        );
+    }
+
+    setModel(model: ExplorebarViewModel): void {
+        this.model$.next(model);
+    }
+
 }

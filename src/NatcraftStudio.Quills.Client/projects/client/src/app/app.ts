@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, IToolbarFacadeService, NavigationSystemService, NavLinkContext, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
+import { Explorebar, EXPLOREBAR_FACADE, ExplorebarFacadeService, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, IToolbarFacadeService, NavigationSystemService, NavLinkContext, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
 import { filter } from 'rxjs';
 import { SpinnerService } from '../../../ui-lib/src/lib/spinners/spinner/spinner.service';
 import { CommonModule } from '@angular/common';
@@ -33,6 +33,7 @@ import { MAP_API_BASE_URL } from '../apis/atlas/map';
     Imagebar,
     Topbar,
     Infobar,
+    Explorebar,
     SidebarFacadeService,
     TopbarFacadeService,
     InfobarFacadeService,
@@ -41,6 +42,7 @@ import { MAP_API_BASE_URL } from '../apis/atlas/map';
     { provide: TOPBAR_FACADE, useExisting:  TopbarFacadeService },
     { provide: INFOBAR_FACADE, useExisting: InfobarFacadeService },
     { provide: IMAGEBAR_FACADE, useExisting: ImagebarFacadeService },
+    { provide: EXPLOREBAR_FACADE, useClass: ExplorebarFacadeService },
     { provide: CAMPAIGN_API_BASE_URL, useValue: environment.apiUrl },
     { provide: PLAYER_API_BASE_URL, useValue: environment.apiUrl },
     { provide: STORY_API_BASE_URL, useValue: environment.apiUrl },

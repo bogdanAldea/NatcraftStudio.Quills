@@ -1,5 +1,5 @@
 import { InjectionToken } from "@angular/core";
-import { ImagebarViewModel, InfobarViewModel, IToolbarFacadeService, SidebarViewModel, TopbarViewModel } from "./toolbars.types";
+import { ExplorebarViewModel, ImagebarViewModel, InfobarViewModel, IToolbarFacadeService, SidebarViewModel, TopbarViewModel } from "./toolbars.types";
 
 export const SIDEBAR_FACADE =
   new InjectionToken<IToolbarFacadeService<SidebarViewModel>>('SIDEBAR_FACADE');
@@ -12,3 +12,6 @@ export const IMAGEBAR_FACADE =
 
 export const INFOBAR_FACADE =
   new InjectionToken<IToolbarFacadeService<InfobarViewModel>>('INFOBAR_FACADE');
+
+export const EXPLOREBAR_FACADE =
+  new InjectionToken<IToolbarFacadeService<ExplorebarViewModel>>('EXPLOREBAR_FACADE');

@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { IGroup } from '../links.groups';
-import { BaseLinkContext, BaseLinkOptions, NavLinkContext, SidebarLink } from '../links.index';
 import { Link } from '../link/link';
+import { BaseLinkContext, BaseLinkOptions, NavLinkContext } from '@nat/ui';
 
 @Component({
   selector: 'natlib-link-group-template',

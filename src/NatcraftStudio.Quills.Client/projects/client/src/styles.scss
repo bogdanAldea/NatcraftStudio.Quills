@@ -4,6 +4,9 @@
 :root {
   @include mat.form-field-overrides((
     filled-container-color: #1F2125,
+    filled-focus-active-indicator-color: #b8a18e88,
+    filled-focus-active-indicator-height: 1px,
+    filled-focus-label-text-color: #CAA687,
     outlined-hover-outline-color: #CAA687,
     outlined-focus-outline-color: #CAA687,
     outlined-input-text-color: #ACA7A9,

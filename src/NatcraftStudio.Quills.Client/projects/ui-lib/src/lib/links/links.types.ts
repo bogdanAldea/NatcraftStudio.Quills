@@ -168,6 +168,36 @@ export class NavLinkContext extends BaseLinkContext<NavLinkOptions> {
         options
       )
     }
+
+    static createExploreLinkContext(
+    permissions: any[], 
+    label: string, 
+    icon: string,
+    options: NavLinkOptions) : BaseLinkContext<BaseLinkOptions> {
+      return new NavLinkContext(
+        {
+          id: crypto.randomUUID(),
+            isScoped: false,
+            permissions: {
+                isRequired: true,
+                value: permissions,
+            },
+            label: {
+                isRequired: true,
+                value: label
+            },
+            description: {
+                isRequired: false
+            },
+            icon: {
+                isRequired: true,
+                value: icon
+            },
+        },
+        "explorebar-link",
+        options
+      )
+    }
 }
 
 export class DialogLinkContext<TData, TComponent> extends BaseLinkContext<DialogLinkOptions<TData, TComponent>> {

@@ -3,17 +3,22 @@ import { BaseLinkContext, BaseLinkOptions, DialogLinkContext, NavLinkContext } f
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { QuickLink, SidebarLink, TopbarLink } from '../links.index';
+import { SidebarLink } from '../sidebar-link/sidebar-link';
+import { TopbarLink } from '../topbar-link/topbar-link';
+import { QuickLink } from '../quick-link/quick-link';
+import { ExplorebarLink } from '../explorebar-link/explorebar-link';
 
 export type LinkAppearance =
   | 'sidebar-link'
   | 'topbar-link'
   | 'quick-link'
+  | 'explorebar-link'
 
 const COMPONENT_MAP = {
   'sidebar-link': SidebarLink,
   'topbar-link': TopbarLink,
   'quick-link': QuickLink,
+  'explorebar-link': ExplorebarLink
 } as const;
 
 @Component({

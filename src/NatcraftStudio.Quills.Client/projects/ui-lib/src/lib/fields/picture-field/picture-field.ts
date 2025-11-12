@@ -32,7 +32,6 @@ export class PictureField {
   ngOnInit() {
     if (!this.pictureAsUrl && this.previewUrl) {
       this.setBgFrom(this.previewUrl);
-      console.log('bt safe', this.previewUrl, this.pictureAsUrl)
     }
   }
 
