@@ -75,7 +75,8 @@ export class CampaignsFormPage {
         this.form = new CampaignForm(requirements);
         this.modes = requirements.modeRequirement.options;
         this.publications = requirements.publicationRequirement.options;
-        this.previewUrl = requirements.pictureRequirement.value
+        this.previewUrl = requirements.pictureRequirement.url
+        console.log('tap image', requirements.pictureRequirement.value)
       })
     );
   } else {

@@ -83,6 +83,7 @@ export class CampaignsDetailShellPage {
     this.proxy.getCampaigns(100, 1)
       .pipe(map(x => x.results.map(a => ({ id: a.id, value: a.title }))))
       .subscribe(items => {
+        console.log('is triggered')
         this.campaigns = items;
         this.infobarFacade.setModel({
           widgets: [
@@ -95,7 +96,6 @@ export class CampaignsDetailShellPage {
         });
       });
 
-    // When the user picks another campaign, update the URL to the same child route (e.g. 'edit')
     this.dropdownWidgerBus.selected$('campaignSelectorChannel').pipe(
       filter((i): i is DropdownItem => !!i && !!i.id),
       map(i => i.id),
@@ -106,10 +106,9 @@ export class CampaignsDetailShellPage {
         ?? this.route.snapshot.firstChild?.routeConfig?.path
         ?? 'overview';
 
-      // Navigate to /main/campaigns/:campaignId/<child>
       this.router.navigate(['../', newId, childSegment], {
-        relativeTo: this.route.parent,   // parent is the ':campaignId' segment’s parent
-        replaceUrl: true                 // optional: avoid polluting history
+        relativeTo: this.route.parent,   
+        replaceUrl: true                 
       });
     });
   }

@@ -67,7 +67,9 @@ public partial class CampaignService
             titleRequirement.WithValue(campaignToEdit.Title);
             synopsisRequirement.WithValue(campaignToEdit.Synopsis);
             tagsRequirement.WithValue("Dark, Fantasy, Adventure");
-            pictureRequirement = new FilePropertyRequirement();
+            pictureRequirement = new FilePropertyRequirement()
+                .WithUrl($"{_fileStorageService.GetLocation()}{campaignToEdit.PictureUrl}");
+                
 
             var mode = Campaign.ModeCodes
                 .Single(mode => mode.Value == campaignToEdit.Mode);

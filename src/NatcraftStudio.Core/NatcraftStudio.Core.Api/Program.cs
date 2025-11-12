@@ -1,6 +1,7 @@
 using FastEndpoints;
 using FastEndpoints.Swagger;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.Extensions.FileProviders;
 using NatcraftStudio.Catalog.Integration;
 using NatcraftStudio.Core.Api.Registrars;
 using NatcraftStudio.Game.Integration;
@@ -38,6 +39,22 @@ var app = builder.Build();
 }*/
 
 app.UseCors("CorsPolicy");
+
+var uploadsPath = Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "uploads");
+
+app.UseStaticFiles(); // for normal wwwroot
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsPath),
+    RequestPath = "/uploads",               // maps /uploads/* to wwwroot/uploads/*
+    ServeUnknownFileTypes = false,          // keep this false for safety
+    OnPrepareResponse = ctx =>
+    {
+        // Optional: cache 7 days
+        ctx.Context.Response.Headers.CacheControl = "public,max-age=604800,immutable";
+    }
+});
 
 app.UseRouting();
 

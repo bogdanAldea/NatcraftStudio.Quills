@@ -722,6 +722,7 @@ export interface AbstractPropertyRequirementOfFilePropertyRequirementAndString {
 }
 
 export interface FilePropertyRequirement extends AbstractPropertyRequirementOfFilePropertyRequirementAndString {
+    url: string;
 }
 
 export interface AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
