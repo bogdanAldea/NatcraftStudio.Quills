@@ -101,8 +101,10 @@
                     synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
                 </p>
             </div>
-            <natlib-picture-field [file]="form.pictureFile" [previewUrl]="previewUrl" />
-            <mat-error>{{form.pictureFile.error}}</mat-error>
+            <div class="picture-field flex as-column">
+                <natlib-picture-field [file]="form.pictureFile" [previewUrl]="previewUrl" />
+                <mat-error>{{form.pictureFile.error}}</mat-error>
+            </div>
         </div>
 
         <div class="divider"></div>

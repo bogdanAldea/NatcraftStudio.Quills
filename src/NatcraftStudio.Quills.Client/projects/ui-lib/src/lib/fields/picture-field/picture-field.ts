@@ -12,10 +12,10 @@ import { SafeStyle, DomSanitizer } from "@angular/platform-browser";
 export class PictureField {
   @Input() file!: FormControl<File | null>;
 
-  // plain input, not a FormControl
+  // Plain string input with server URL (e.g. "/uploads/kaedvar-test.jpg")
   @Input() previewUrl: string | null | undefined = null;
 
-  private pictureAsUrl: string | null = null;
+  private pictureAsUrl: string | null = null; // local preview (data URL)
   safeBg?: SafeStyle;
 
   constructor(
@@ -24,15 +24,21 @@ export class PictureField {
     private zone: NgZone,
   ) {}
 
-  // prefer local preview if user picked a file, else initial previewUrl from server
-  get picture(): string | null {
-    return this.pictureAsUrl ?? this.previewUrl ?? null;
+  private setBgFrom(url: string) {
+    this.safeBg = this.sanitizer.bypassSecurityTrustStyle(`url('${url}')`);
+    this.cdr.markForCheck();
+  }
+
+  ngOnInit() {
+    if (!this.pictureAsUrl && this.previewUrl) {
+      this.setBgFrom(this.previewUrl);
+      console.log('bt safe', this.previewUrl, this.pictureAsUrl)
+    }
   }
 
   ngOnChanges() {
-    // when parent sets/changes previewUrl, reflect it (unless user picked something)
     if (!this.pictureAsUrl && this.previewUrl) {
-      this.safeBg = this.sanitizer.bypassSecurityTrustStyle(`url('${this.previewUrl}')`);
+      this.setBgFrom(this.previewUrl);
     }
   }
 
@@ -44,10 +50,9 @@ export class PictureField {
     const reader = new FileReader();
     reader.onload = () => {
       this.zone.run(() => {
-        this.pictureAsUrl = reader.result as string;               // local preview only
-        this.file.patchValue(file);                                 // <-- File goes into form
-        this.safeBg = this.sanitizer.bypassSecurityTrustStyle(`url('${this.pictureAsUrl}')`);
-        this.cdr.markForCheck();
+        this.pictureAsUrl = reader.result as string; // local data URL for preview
+        this.file.patchValue(file);                  // only the File goes to the form
+        this.setBgFrom(reader.result as string);
       });
     };
     reader.readAsDataURL(file);

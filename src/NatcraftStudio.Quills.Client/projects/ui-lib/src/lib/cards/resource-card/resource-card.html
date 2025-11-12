@@ -1,7 +1,8 @@
 @if (model) {
     <div class="natlib-resource-card-container">
         <div class="natlib-resource-card-wrapper">
-            <div class="picture-overlay-container"></div>
+            <div class="picture-overlay-container" [style.background-image]="'url(' + model.picture + ')'">
+            </div>
             <div class="resource-data-container flex as-column to-y-end to-x-center">
                 <h4 class="card-name">{{ model.name }}</h4>
                 <small class="card-tags">Dark | Fantasy | Adventure</small>
