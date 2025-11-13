@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
-import { BehaviorSubject, Observable } from "rxjs";
+import { BehaviorSubject, distinctUntilChanged, filter, map, Observable } from "rxjs";
+import { DropdownItem } from "./widgets.index";
 
 @Injectable({ providedIn: 'root' })
 export class WidgetServiceBus<T> {
@@ -9,7 +10,7 @@ export class WidgetServiceBus<T> {
     this.subject(id).next(value);
   }
 
-    selected$(id: string): Observable<T | undefined> {
+  selected$(id: string): Observable<T | undefined> {
     return this.subject(id).asObservable() as Observable<T | undefined>;
   }
 

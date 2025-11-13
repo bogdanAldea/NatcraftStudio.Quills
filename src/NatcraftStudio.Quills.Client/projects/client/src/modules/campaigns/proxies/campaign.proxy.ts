@@ -153,6 +153,10 @@ export class CampaignProxy {
     return this.client.sendInviteForCampaignEndpoint(campaignId, model);
   }
 
+  getSentInvites(campaignId: string, pageSize: number, currentPage: number) {
+    return this.client.getSendInvitesEndpoint(campaignId, pageSize, currentPage);
+  }
+
   private invalidateCampaignsCache(): void {
     this.pagedCache.clear();
     this.refresh$.next();

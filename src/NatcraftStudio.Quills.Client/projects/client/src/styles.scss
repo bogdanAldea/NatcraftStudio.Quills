@@ -72,6 +72,14 @@
   ));
 }
 
+:root {
+  @include mat.table-overrides((
+    background-color: #17191A,
+    header-headline-color: grey,
+    row-item-label-text-color: white
+  ));
+}
+
 .divider {
   width: 100%;
   height: 1px;
