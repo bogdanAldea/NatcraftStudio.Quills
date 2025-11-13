@@ -1,4 +1,4 @@
-import { IntVerbose } from "../../../apis/game/campaigns";
+import { IntVerbose } from "../../../../apis/game/campaigns";
 
 export interface CampaignRequestModel {
     title: string;

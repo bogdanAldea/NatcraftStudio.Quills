@@ -156,6 +156,67 @@ export class CampaignApiClient {
     /**
      * @return Success
      */
+    getInviteRequirementsEndpoint(campaignId: string): Observable<InviteRequirementResponse> {
+        let url_ = this.baseUrl + "/campaigns/{campaignId}/invites/requirements";
+        if (campaignId === undefined || campaignId === null)
+            throw new globalThis.Error("The parameter 'campaignId' must be defined.");
+        url_ = url_.replace("{campaignId}", encodeURIComponent("" + campaignId));
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetInviteRequirementsEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetInviteRequirementsEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<InviteRequirementResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<InviteRequirementResponse>;
+        }));
+    }
+
+    protected processGetInviteRequirementsEndpoint(response: HttpResponseBase): Observable<InviteRequirementResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as InviteRequirementResponse;
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<InviteRequirementResponse>(null as any);
+    }
+
+    /**
+     * @return Success
+     */
     resendInviteForCampaignEndpoint(campaignId: string, inviteId: string): Observable<string> {
         let url_ = this.baseUrl + "/campaigns/{campaignId}/invites/{inviteId}/resend";
         if (campaignId === undefined || campaignId === null)
@@ -661,6 +722,46 @@ export class CampaignApiClient {
     }
 }
 
+export interface InviteRequirementResponse {
+    emailAddressRequirement: EmailPropertyRequirement;
+    campaignRoleRequirement: CollectionPropertyRequirementOfIntVerbose;
+}
+
+export interface AbstractPropertyRequirementOfEmailPropertyRequirementAndString {
+    value: string | undefined;
+    isRequired: RequirementOfBoolean;
+    isDisabled: RequirementOfBoolean;
+}
+
+export interface EmailPropertyRequirement extends AbstractPropertyRequirementOfEmailPropertyRequirementAndString {
+    emailAddress: RequirementOfString;
+}
+
+export interface RequirementOfString {
+    value: string | undefined;
+    errorMessage: string;
+}
+
+export interface RequirementOfBoolean {
+    value: boolean;
+    errorMessage: string;
+}
+
+export interface AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
+    value: IntVerbose | undefined;
+    isRequired: RequirementOfBoolean;
+    isDisabled: RequirementOfBoolean;
+}
+
+export interface CollectionPropertyRequirementOfIntVerbose extends AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
+    options: IntVerbose[];
+}
+
+export interface IntVerbose {
+    name: string;
+    value: number;
+}
+
 export interface NewInviteRequest {
     memberRoleCode: number;
     invitedPersonEmail: string;
@@ -670,15 +771,11 @@ export interface CampaignActivityRequest {
     activity: IntVerbose;
 }
 
-export interface IntVerbose {
-    name: string;
-    value: number;
-}
-
 export interface CampaignResponse {
     id: string;
     title: string;
     synopsis: string;
+    tags: string;
     pictureUrl: string;
     mode: IntVerbose;
     publication: IntVerbose;
@@ -703,15 +800,11 @@ export interface AbstractPropertyRequirementOfStringPropertyRequirementAndString
 export interface StringPropertyRequirement extends AbstractPropertyRequirementOfStringPropertyRequirementAndString {
     minimumLength: RequirementOfInt32;
     maximumLength: RequirementOfInt32;
+    emailAddress: RequirementOfString;
 }
 
 export interface RequirementOfInt32 {
     value: number;
-    errorMessage: string;
-}
-
-export interface RequirementOfBoolean {
-    value: boolean;
     errorMessage: string;
 }
 
@@ -723,16 +816,6 @@ export interface AbstractPropertyRequirementOfFilePropertyRequirementAndString {
 
 export interface FilePropertyRequirement extends AbstractPropertyRequirementOfFilePropertyRequirementAndString {
     url: string;
-}
-
-export interface AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
-    value: IntVerbose | undefined;
-    isRequired: RequirementOfBoolean;
-    isDisabled: RequirementOfBoolean;
-}
-
-export interface CollectionPropertyRequirementOfIntVerbose extends AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
-    options: IntVerbose[];
 }
 
 export interface PagedResultOfCampaignResponse {

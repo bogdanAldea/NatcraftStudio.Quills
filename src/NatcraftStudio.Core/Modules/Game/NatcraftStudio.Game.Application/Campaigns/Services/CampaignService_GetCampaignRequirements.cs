@@ -82,7 +82,7 @@ public partial class CampaignService
                 CampaignValidationMessages.Tags.MaxLengthExceededMessage);
         
         if (campaign is not null)
-            tagsRequirement.WithValue("Dark, Fantasy, Adventure");
+            tagsRequirement.WithValue(string.Join(", ", campaign.Tags));
         
         return tagsRequirement;
     }

@@ -35,9 +35,16 @@ public class CampaignConfiguration : IEntityTypeConfiguration<Campaign>
         builder.Property(campaign => campaign.Mode)
             .HasConversion<string>();
         
-        builder.HasMany(calendar => calendar.Members)
+        builder.HasMany(campaign => campaign.Members)
             .WithOne()
             .HasForeignKey(member => member.CampaignId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.OwnsMany(campaign => campaign.Tags, config =>
+        {
+            config.ToTable("CampaignTags");
+            config.Property(tag => tag.OwnerId).HasConversion(id => id.Value, id => new CampaignId { Value = id });
+            config.WithOwner().HasForeignKey(x => x.OwnerId);
+        });
     }
 }

@@ -12,7 +12,8 @@ import { WidgetServiceBus } from '../widgets.service';
 })
 export class DropdownWidget implements OnInit, OnChanges {
   @Input() channelId = '';
-    @Input() selectedId = '';
+  @Input() selectedId = '';
+  @Input() label = '';
   @Input() items: DropdownItem[] = [];
 
   control = new FormControl<DropdownItem | null>(null);

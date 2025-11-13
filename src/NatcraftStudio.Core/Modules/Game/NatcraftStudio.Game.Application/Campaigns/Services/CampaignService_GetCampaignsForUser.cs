@@ -5,6 +5,7 @@ using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
+using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
@@ -19,6 +20,10 @@ public partial class CampaignService
         var campaigns = _context.Campaigns
             .Include(campaign => campaign.Members)
             .Where(campaign => campaign.Members.Any(member => member.UserIdentityId == userIdentityId))
+            .Where(campaign =>
+                campaign.Members.Any(m => m.UserIdentityId == userIdentityId && m.Role == MemberRoleCode.GameMaster)
+                || campaign.Publication == PublicationCode.ToPublished
+            )
             .Select(campaign => _campaignConverter.From(campaign, _fileStorageService.GetLocation()));
         
         var result = new PagedCampaignResponse

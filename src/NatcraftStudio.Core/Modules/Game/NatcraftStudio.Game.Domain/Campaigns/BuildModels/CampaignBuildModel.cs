@@ -8,11 +8,11 @@ public sealed record CampaignBuildModel
 
     public string? Synopsis { get; init; }
 
-    public string? PictureUrl { get; init; }
-
-    public required IReadOnlyCollection<string> Tags { get; set; }
+    public string PictureUrl { get; init; } = null!;
 
     public required ModeCode Mode { get; init; }
 
     public required PublicationCode Publication { get; init; }
+    
+    public required IReadOnlyCollection<string> Tags { get; init; }
 }

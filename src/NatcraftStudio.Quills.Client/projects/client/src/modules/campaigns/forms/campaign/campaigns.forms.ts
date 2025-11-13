@@ -1,7 +1,7 @@
 import { FileFormControl, SelectionFormControl, StringFormControl } from "@nat/utils"
-import { CampaignRequirementResponse, IntVerbose } from "../../../apis/game/campaigns";
 import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
 import { CampaignRequestModel } from "./campaign.model";
+import { IntVerbose, CampaignRequirementResponse } from "../../../../apis/game/campaigns";
 
 type CampaignFormModel = {
     title: StringFormControl;

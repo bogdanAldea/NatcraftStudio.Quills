@@ -5,6 +5,8 @@ using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
 using NatcraftStudio.Game.Domain.Campaigns.Events;
+using NatcraftStudio.Game.Domain.Campaigns.ValueObjects;
+using NatcraftStudio.Game.Domain.Stories.Entities;
 
 namespace NatcraftStudio.Game.Domain.Campaigns.Entities;
 
@@ -12,6 +14,7 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
 {
     private readonly List<Member> _members = new();
     private readonly List<Invite> _invites = new();
+    private readonly List<CampaignTag> _tags = new();
 
     public static VerboseRequired<CampaignCreationStepCode>[] CreationStepCodes =>
     [
@@ -45,6 +48,8 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
 
     public IReadOnlyCollection<Invite> Invites => _invites;
 
+    public IReadOnlyCollection<CampaignTag> Tags => _tags;
+
     public CampaignId Id { get; init; }
     
     public string Title { get; private set; } = null!;
@@ -71,6 +76,11 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
             Publication = model.Publication,
             Activity = ActivityCode.InProgress,
         };
+
+        var tags = model.Tags
+            .Select(value => new CampaignTag { OwnerId = newCampaign.Id, Value = value });
+        
+        newCampaign._tags.AddRange(tags);
         
         newCampaign.AddDomainEvent(new CampaignCreatedEvent
         {
@@ -87,11 +97,17 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         if (Publication == PublicationCode.ToPublished && model.Publication == PublicationCode.ToDraft)
             throw new DomainInvariantException("A campaign that has already been published cannot be changed to Draft.");
         
+        var tags = model.Tags
+            .Select(value => new CampaignTag { OwnerId = Id, Value = value });
+        
         PictureUrl = model.PictureUrl;
         Title = model.Title;
         Synopsis = model.Synopsis;
         Mode = model.Mode;
         Publication = model.Publication;
+        
+        _tags.Clear();
+        _tags.AddRange(tags);
         
         return this;
     }

@@ -51,8 +51,9 @@ export class CampaignsDetailShellPage {
           widgets: [
             new DropdownWidgetModel(
               'campaignSelectorChannel',
+              this.store.campaignId()!,
+              'Select Campaign',
               this.campaigns,
-              this.store.campaignId()!
             ),
           ]
         });

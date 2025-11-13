@@ -5,12 +5,18 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ResourceCard, ResourceCardViewModel, SnackbarService, WidgetServiceBus } from '@nat/ui';
 import { CommonModule } from '@angular/common';
 import { routes } from '../../../../app/app.routes';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'nat-campaigns-list-page',
   imports: [
     CommonModule,
     ResourceCard,
+
+    MatButton,
+    MatIcon,
     MatPaginatorModule
   ],
   providers: [
@@ -20,8 +26,11 @@ import { routes } from '../../../../app/app.routes';
   styleUrl: './campaigns-list-page.scss',
 })
 export class CampaignsListPage {
-  proxy = inject(CampaignProxy);
-  snackbar = inject(SnackbarService);
+  private readonly proxy = inject(CampaignProxy);
+  private readonly snackbar = inject(SnackbarService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
   readonly dropdownWidgerBus = inject(WidgetServiceBus)
 
   pageChange = new BehaviorSubject<PageEvent>({
@@ -46,7 +55,7 @@ export class CampaignsListPage {
         return x.results.map(campaign => ({
           id: campaign.id,
           name: campaign.title,
-          tags: "",
+          tags: campaign.tags,
           picture: campaign.pictureUrl,
           route: campaign.id
         }));
@@ -60,5 +69,9 @@ export class CampaignsListPage {
 
   changePage(event: PageEvent) {
     this.pageChange.next(event);
+  }
+
+  goToCreate() {
+    this.router.navigate(['new'], { relativeTo: this.route })
   }
 }

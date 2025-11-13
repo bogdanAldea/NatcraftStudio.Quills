@@ -13,6 +13,7 @@ import { LIBRARY_API_BASE_URL } from '../apis/catalog/library';
 import { PLAYER_API_BASE_URL } from '../apis/game/players';
 import { STORY_API_BASE_URL } from '../apis/game/story';
 import { MAP_API_BASE_URL } from '../apis/atlas/map';
+import { MatIconRegistry } from '@angular/material/icon';
 
 @Component({
   selector: 'nat-root',
@@ -53,6 +54,7 @@ import { MAP_API_BASE_URL } from '../apis/atlas/map';
 export class App {
   protected readonly title = signal('client');
 
+  private inconRegistry = inject(MatIconRegistry);
   protected spinnerService = inject(SpinnerService);
 
   private readonly sidebarFacade =
@@ -71,6 +73,8 @@ export class App {
   ) {}
 
   ngOnInit() {
+    this.inconRegistry.registerFontClassAlias('icomoon')
+
     this.handleRouteChange();
 
     this.router.events

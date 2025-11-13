@@ -6,6 +6,8 @@ public class StringPropertyRequirement
     public Requirement<int> MinimumLength { get; private set; } = new();
 
     public Requirement<int> MaximumLength { get; private set; } = new();
+    
+    public Requirement<string> EmailAddress { get; private set; } = new();
 
     public StringPropertyRequirement WithMinimumLength(int length, string error)
     {
@@ -20,6 +22,14 @@ public class StringPropertyRequirement
     {
         MaximumLength = new Requirement<int>()
             .WithValue(length)
+            .WithErrorMessage(errorMessage);
+        
+        return this;
+    }
+
+    public StringPropertyRequirement AsEmailAddress(string errorMessage)
+    {
+        EmailAddress = new Requirement<string>()
             .WithErrorMessage(errorMessage);
         
         return this;

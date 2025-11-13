@@ -28,6 +28,10 @@ export interface StringRequirement<T = any> extends AbstractFormRequirement<T> {
     maximumLength: IntRequirement;
 }
 
+export interface EmailRequirement<T = any> extends AbstractFormRequirement<T> {
+   emailAddress: BaseRequirement<T>;
+}
+
 export abstract class BaseFormControl<T> extends FormControl {
   protected readonly _controlErrorHandler = new ControlErrorHandler();
   protected readonly _validationRegistryHandler = new ValidationRegistryHandler();
