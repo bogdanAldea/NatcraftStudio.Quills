@@ -15,6 +15,29 @@ public partial class CampaignService
         Guid campaignIdGuid, 
         CancellationToken cancellationToken)
     {
+        var campaignId = new CampaignId(campaignIdGuid);
+        
+        var campaignToEdit = await _context.Campaigns
+            .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
+
+        var requirements = new CampaignRequirementResponse
+        {
+            TitleRequirement = GetTitleRequirement(campaignToEdit),
+            SynopsisRequirement = GetSynopsisRequirement(campaignToEdit),
+            PictureRequirement = GetPictureRequirement(campaignToEdit),
+            TagsRequirement = GetTagsRequirement(campaignToEdit),
+            ModeRequirement = GetModeRequirement(campaignToEdit),
+            PublicationRequirement = GetPublicationRequirement(campaignToEdit)
+        };
+        
+        var result = Result<CampaignRequirementResponse>.Success(
+            Payload<CampaignRequirementResponse>.Create(requirements, "Requirements received"));
+        
+        return await Task.FromResult(result);
+    }
+
+    private StringPropertyRequirement GetTitleRequirement(Campaign? campaign)
+    {
         var titleRequirement = new StringPropertyRequirement()
             .Required(CampaignValidationMessages.Title.IsRequiredMessage)
             .WithMinimumLength(
@@ -24,6 +47,14 @@ public partial class CampaignService
                 CampaignValidationConstants.Title.MaxLength,
                 CampaignValidationMessages.Title.MaxLengthExceededMessage);
         
+        if (campaign is not null)
+            titleRequirement.WithValue(campaign.Title);
+        
+        return titleRequirement;
+    }
+
+    private StringPropertyRequirement GetSynopsisRequirement(Campaign? campaign)
+    {
         var synopsisRequirement = new StringPropertyRequirement()
             .Required(CampaignValidationMessages.Synopsis.IsRequiredMessage)
             .WithMinimumLength(
@@ -32,7 +63,15 @@ public partial class CampaignService
             .WithMaximumLength(
                 CampaignValidationConstants.Synopsis.MaxLength,
                 CampaignValidationMessages.Synopsis.MaxLengthExceededMessage);
+        
+        if (campaign is not null)
+            synopsisRequirement.WithValue(campaign.Synopsis);
+        
+        return synopsisRequirement;
+    }
 
+    private StringPropertyRequirement GetTagsRequirement(Campaign? campaign)
+    {
         var tagsRequirement = new StringPropertyRequirement()
             .Required(CampaignValidationMessages.Tags.IsRequiredMessage)
             .WithMinimumLength(
@@ -41,58 +80,64 @@ public partial class CampaignService
             .WithMaximumLength(
                 CampaignValidationConstants.Tags.MaxLength,
                 CampaignValidationMessages.Tags.MaxLengthExceededMessage);
+        
+        if (campaign is not null)
+            tagsRequirement.WithValue("Dark, Fantasy, Adventure");
+        
+        return tagsRequirement;
+    }
 
+    private FilePropertyRequirement GetPictureRequirement(Campaign? campaign)
+    {
         var pictureRequirement = new FilePropertyRequirement()
             .Required(CampaignValidationMessages.Picture.IsRequiredMessage);
+        
+        if (campaign is not null) 
+            pictureRequirement = new FilePropertyRequirement()
+                .WithUrl($"{_fileStorageService.GetLocation()}{campaign.PictureUrl}");
+        
+        return pictureRequirement;
+    }
 
+    private CollectionPropertyRequirement<IntVerbose> GetModeRequirement(Campaign? campaign)
+    {
+        var options = Campaign.ModeCodes
+            .Select(mode => _campaignConverter.FromModeDomain(mode))
+            .ToList();
+        
         var modeRequirement = new CollectionPropertyRequirement<IntVerbose>()
             .Required(CampaignValidationMessages.Mode.IsRequiredMessage)
-            .WithOptions(Campaign.ModeCodes.Select(mode => 
-                _campaignConverter.FromModeDomain(mode)).ToList());
-        
-        var publicationRequirement = new CollectionPropertyRequirement<IntVerbose>()
-            .Required(CampaignValidationMessages.Mode.IsRequiredMessage)
-            .WithOptions(Campaign.PublicationCodes.Select(publication => 
-                _campaignConverter.FromPublicationDomain(publication)).ToList());
-        
-        var campaignId = new CampaignId(campaignIdGuid);
-        if (campaignId.Value != Guid.Empty)
+            .WithOptions(options);
+
+        if (campaign is not null)
         {
-            var campaignToEdit = await _context.Campaigns
-                .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
-            
-            if (campaignToEdit is null)
-                return HandleNotFoundFailure<CampaignRequirementResponse>("Campaign was not found");
-
-            titleRequirement.WithValue(campaignToEdit.Title);
-            synopsisRequirement.WithValue(campaignToEdit.Synopsis);
-            tagsRequirement.WithValue("Dark, Fantasy, Adventure");
-            pictureRequirement = new FilePropertyRequirement()
-                .WithUrl($"{_fileStorageService.GetLocation()}{campaignToEdit.PictureUrl}");
-                
-
             var mode = Campaign.ModeCodes
-                .Single(mode => mode.Value == campaignToEdit.Mode);
+                .Single(mode => mode.Value == campaign.Mode);
+            
             modeRequirement.WithValue(_campaignConverter.FromModeDomain(mode));
-
-            var publication = Campaign.PublicationCodes
-                .Single(pub => pub.Value == campaignToEdit.Publication);
-            publicationRequirement.WithValue(_campaignConverter.FromPublicationDomain(publication));
         }
-
-        var requirements = new CampaignRequirementResponse
+        
+        return modeRequirement;
+    }
+    
+    private CollectionPropertyRequirement<IntVerbose> GetPublicationRequirement(Campaign? campaign)
+    {
+        var options = Campaign.PublicationCodes
+            .Select(publication => _campaignConverter.FromPublicationDomain(publication))
+            .ToList();
+        
+        var modeRequirement = new CollectionPropertyRequirement<IntVerbose>()
+            .Required(CampaignValidationMessages.Publication.IsRequiredMessage)
+            .WithOptions(options);
+        
+        if (campaign is not null)
         {
-            TitleRequirement = titleRequirement,
-            SynopsisRequirement = synopsisRequirement,
-            PictureRequirement = pictureRequirement,
-            TagsRequirement = tagsRequirement,
-            ModeRequirement = modeRequirement,
-            PublicationRequirement = publicationRequirement
-        };
+            var publication = Campaign.PublicationCodes
+                .Single(code => code.Value == campaign.Publication);
+            
+            modeRequirement.WithValue(_campaignConverter.FromPublicationDomain(publication));
+        }
         
-        var result = Result<CampaignRequirementResponse>.Success(
-            Payload<CampaignRequirementResponse>.Create(requirements, "Requirements received"));
-        
-        return await Task.FromResult(result);
+        return modeRequirement;
     }
 }

@@ -128,8 +128,9 @@
                         (change)="form.onPublicationChange($event.checked, publication)"
                         >{{publication.name}}</mat-checkbox>
                 }
+
+                <mat-error>{{form.publication.error}}</mat-error>
             </div>
-            <mat-error>{{form.publication.error}}</mat-error>
         </div>
 
         <button matButton="tonal" [disabled]="!form.valid" (click)="submit()">Create</button>
