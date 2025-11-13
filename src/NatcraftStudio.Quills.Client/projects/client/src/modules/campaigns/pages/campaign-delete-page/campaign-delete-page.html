@@ -1,1 +1,16 @@
-<p>campaign-delete-page works!</p>
+@if (selectedCampaign$ | async; as campaign) {
+    <div class="campaign-detail-shell-delete-container">
+        <div class="inner-wrapper flex as-row to-x-between">
+
+            <div class="message-container flex as-column to-x-start">
+                <h3 class="heading-text">Delete {{campaign.title}} campaign</h3>
+                <p class="message-text">Once confirmed, this operation can't be undone!</p>
+            </div>
+
+            <div class="action-container">
+                <button matButton="tonal">Delete Campaign</button>
+            </div>
+
+        </div>
+    </div>
+}

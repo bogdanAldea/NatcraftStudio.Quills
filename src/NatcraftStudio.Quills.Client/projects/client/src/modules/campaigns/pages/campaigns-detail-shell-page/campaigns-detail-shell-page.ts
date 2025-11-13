@@ -94,7 +94,7 @@ export class CampaignsDetailShellPage {
           [],
           "Settings",
           "icon-settings",
-          { route: "settings" }
+          { route: "delete" }
         ),
       ]
     })
