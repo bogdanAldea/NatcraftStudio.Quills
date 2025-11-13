@@ -1,0 +1,20 @@
+.lib-shared-topbar-link-container {
+    transition: ease-in-out 0.4s;
+    border: 1px solid rgba(128, 128, 128, 0.233);
+    border-radius: 4px;
+    padding: 8px;
+
+    i {
+        color: grey;
+        font-size: 14px;
+    }
+
+    &:hover {
+        cursor: pointer;
+        
+        i {
+            color: orange;
+            transition: ease-in-out 0.4s;
+        }
+    }
+}

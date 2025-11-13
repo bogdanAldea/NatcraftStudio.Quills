@@ -1,0 +1,35 @@
+@if (spinnerService.visible$("global") | async ) {
+    <div class="spinner-overlay"></div>
+}
+
+<natlib-spinner spinnerId="global" />
+<div class="app-shell-container flex as-row">
+
+    <div class="app-shell-navigation-container">
+        <div class="app-navigation-link-bar-container">
+            <natlib-sidebar />
+        </div>
+        <div class="app-navigation-info-bar-container">
+            <div class="app-navigation-infobar-links-container">
+                <natlib-infobar />
+            </div>
+            <div class="app-navigation-infobar-image-container">
+                <natlib-imagebar />
+            </div>
+        </div>
+    </div>
+
+    <div class="app-shell-content-container">
+        <div class="app-content-top-bar">
+            <natlib-topbar />
+        </div>
+        <div class="app-content-inner-content-container">
+                <!-- <div class="scrollable-container">
+                    <router-outlet />
+                </div> -->
+                <router-outlet />
+                
+                <natlib-spinner spinnerId="localised" />
+            </div>
+    </div>
+</div>

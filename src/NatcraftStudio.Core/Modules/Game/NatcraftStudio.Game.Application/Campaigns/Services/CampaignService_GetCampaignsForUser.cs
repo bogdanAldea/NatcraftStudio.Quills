@@ -1,0 +1,35 @@
+﻿using Microsoft.EntityFrameworkCore;
+using NatcraftStudio.Core.SharedKernel.Core.Helpers.Pagination;
+using NatcraftStudio.Core.SharedKernel.Core.Results;
+using NatcraftStudio.Game.Contracts.Campaigns.Requests;
+using NatcraftStudio.Game.Contracts.Campaigns.Responses;
+using NatcraftStudio.Game.Domain.__Common.Identifiers;
+using NatcraftStudio.Game.Domain.Campaigns.Entities;
+
+namespace NatcraftStudio.Game.Application.Campaigns.Services;
+
+public partial class CampaignService
+{
+    public async Task<Result<PagedCampaignResponse>> GetCampaignsForUserAsync(
+        PagedCampaignRequest request, 
+        CancellationToken cancellationToken)
+    {
+        UserIdentityId userIdentityId = new UserIdentityId(_userSessionService.GetLogInIdentity());
+
+        var campaigns = _context.Campaigns
+            .Include(campaign => campaign.Members)
+            .Where(campaign => campaign.Members.Any(member => member.UserIdentityId == userIdentityId))
+            .Select(campaign => _campaignConverter.From(campaign, _fileStorageService.GetLocation()));
+        
+        var result = new PagedCampaignResponse
+        {
+            CurrentPage = request.CurrentPage,
+            PageSize = request.PageSize,
+            TotalResultCount = await campaigns.CountAsync(cancellationToken),
+            Results = campaigns.Paginate(new PagedRequest{PageSize = request.PageSize, CurrentPage = request.CurrentPage})
+                .ToList()
+        };
+        
+        return HandleSuccess(result, "Campaigns successfully retrieved.");
+    }
+}

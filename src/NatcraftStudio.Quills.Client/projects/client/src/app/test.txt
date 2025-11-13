@@ -1,0 +1,93 @@
+Campaigns Root Quick Links:
+ - Create (nav)
+ - Search (exec)
+ - Filters (exec)
+ - Deleted (nav)
+ - Refresh (exec)
+
+Campaign Detail Quick Links:
+ - Edit (nav)
+
+My Invites Root Quick Links
+
+Campaign Root Inforbar
+ - link:
+    - Create (nav)
+    - Search (exec)
+    - Filters (exec)
+    - Deleted (nav)
+    - Refresh (exec)
+
+Campaign Detail Inforbar
+ - switch dropdown (campaign)
+ - links:
+    - Edit (nav)
+ - library dropdown
+
+Asset Root Inforbar
+ - switch dropdown (campaign)
+ - links:
+    - Create (nav)
+    - Search (exec)
+    - Filters (exec)
+    - Deleted (nav)
+    - Refresh (exec)
+ - library dropdown
+
+Asset Detail Inforbar
+ - switch dropdown (campaign)
+ - switch dropdown (asset)
+ - links:
+    - Edit (nav)
+    - Entries
+    - Settings (nav)
+ - library dropdown
+
+Asset Entries Infobar
+ - switch dropdown (campaign)
+ - switch dropdown (asset)
+ - links:
+    - New Entry (exec)
+    - History of entry (nav)
+    - Archived (nav)
+ - library dropdown
+ - folder system
+
+ routes:
+   ----- CAMPAIGNS -----
+   /campaigns
+      - route through shell component
+      - children: list, new, archived
+   /campaigns/:id
+      - route through shell component
+      - children: overview, edit, delete
+
+   ----- INVITES -----
+   /campaigns/:id/invites
+      - route through shell component
+      - childre: new, sent
+
+   ----- LIBRARIES -----
+   /campaigns/:id/libraries
+      - route: through shell component
+      - children: list, new, archived
+   /campaigns/:id/libraries/:id
+      - route: through shell component
+      - children: overview, edit, delete
+
+   ----- STORIES -----
+   /campaigns/:id/stories
+      - route: through shell component
+      - children: list, new, archived
+   /campaigns/:id/stories/:id
+      - route: through shell component
+      - children: overview, edit, delete
+
+   ----- ASSETS -----
+   /campaigns/:id/assets
+      - route: through shell component
+      - children: list, new, archived
+   /campaigns/:id/assets/:id
+      - route: through shell component
+      - children: overview, entries, map, edit, delete
+   

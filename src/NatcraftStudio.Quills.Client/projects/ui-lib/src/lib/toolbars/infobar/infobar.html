@@ -1,0 +1,14 @@
+<div class="lib-shared-infobar-container flex as-column">
+  @if (viewModel | async; as model) {
+    @for(widget of model.widgets; track widget.id; let first = $first; let last = $last) {
+      <ng-container>
+          <ng-container *ngComponentOutlet="widget.component; inputs: widget.inputs"></ng-container>
+
+          <!-- @if(!first && !last) {
+              <hr class="widget-divider">
+          } -->
+      </ng-container>
+    }
+  }
+</div>
+

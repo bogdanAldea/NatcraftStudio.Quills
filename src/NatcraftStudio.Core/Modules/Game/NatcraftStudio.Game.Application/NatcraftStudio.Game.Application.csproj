@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\NatcraftStudio.Game.Contracts\NatcraftStudio.Game.Contracts.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.Game.Domain\NatcraftStudio.Game.Domain.csproj" />
+    </ItemGroup>
+
+</Project>

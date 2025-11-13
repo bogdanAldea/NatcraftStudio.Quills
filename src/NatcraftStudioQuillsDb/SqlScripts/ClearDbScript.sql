@@ -1,0 +1,7 @@
+DELETE FROM [NatcraftStudio.Core.Database.Development].[GameDomain].[Campaigns]
+DELETE FROM [NatcraftStudio.Core.Database.Development].[GameDomain].[Players]
+DELETE FROM [NatcraftStudio.Core.Database.Development].[Infrastructure].[OutboxMessages]
+DELETE FROM [NatcraftStudio.Core.Database.Development].[CatalogDomain].[Libraries]
+DELETE FROM [NatcraftStudio.Core.Database.Development].[CatalogDomain].[PropertyDefinitions]
+DELETE FROM [NatcraftStudio.Core.Database.Development].[CatalogDomain].[AssetDefinitions]
+DELETE FROM [NatcraftStudio.Core.Database.Development].[CatalogDomain].[AssetTemplates]

@@ -1,0 +1,139 @@
+@use '@angular/material' as mat;
+
+
+:root {
+  @include mat.form-field-overrides((
+    filled-container-color: #1F2125,
+    filled-focus-active-indicator-color: #b8a18e88,
+    filled-focus-active-indicator-height: 1px,
+    filled-focus-label-text-color: #CAA687,
+    outlined-hover-outline-color: #CAA687,
+    outlined-focus-outline-color: #CAA687,
+    outlined-input-text-color: #ACA7A9,
+    outlined-focus-label-text-color: #CAA687,
+    select-option-text-color: white
+  ));
+}
+
+:root {
+  @include mat.select-overrides((
+    panel-background-color: #17191A,
+    focused-arrow-color: #CAA687,
+    enabled-trigger-text-color: white,
+  ));
+}
+
+:root {
+  @include mat.checkbox-overrides((
+    label-text-color: white,
+    // unselected-hover-state-layer-color: red,
+
+    selected-checkmark-color: white,
+    selected-focus-icon-color: #CAA687,
+    selected-icon-color: #CAA687,
+
+    unselected-focus-icon-color: grey,
+    unselected-hover-icon-color: grey,
+    unselected-pressed-state-layer-color: #CAA687,
+    selected-focus-state-layer-color: #CAA687,
+    selected-pressed-icon-color: grey,
+  ));
+}
+
+:root {
+  @include mat.button-overrides((
+    tonal-container-color: #CAA687,
+    tonal-container-shape: 4px,
+    tonal-label-text-color: black,
+    tonal-disabled-container-color: grey,
+    tonal-disabled-label-text-color: rgb(56, 56, 56)
+  ));
+}
+
+:root {
+  @include mat.expansion-overrides((
+    header-text-color: white,
+    header-text-size: 12px,
+    container-background-color: transparent,
+    container-elevation-shadow: none,
+  ));
+}
+
+:root {
+  @include mat.paginator-overrides((
+    container-text-color: grey,
+    enabled-icon-color: white,
+    disabled-icon-color: grey,
+    container-background-color: transparent,
+  ));
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(66, 66, 66, 0.452);
+}
+
+mat-option {
+  color: white!important;
+  &:hover {
+    background-color: #1F2125!important;
+    color: white!important;
+  }
+}
+
+textarea {
+  min-height: 200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0,
+}
+
+html, body { height: 100%; }
+
+html {
+  
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+  color: white;
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+}
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+// .app-content-inner-content-container {
+//         height: calc(100% - 60px);
+//         position: relative;
+// }
+
+// .scrollable-container {
+//   padding: 40px;
+//   height: 100%;
+//   overflow-y: auto;
+// }

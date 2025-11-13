@@ -1,0 +1,13 @@
+<div class="ui-lib-picture-field-container">
+  <div
+    class="overlay-background-container absolute-container"
+    [style.background-image]="safeBg"
+  ></div>
+
+  <div class="upload-button-container absolute-container flex as-row to-x-center to-y-center">
+    <label for="upload" class="upload-button">
+      <i class="icon-file icon-file-outlined"></i>
+    </label>
+    <input id="upload" type="file" accept="image/*" (change)="onImagePicked($event)">
+  </div>
+</div>

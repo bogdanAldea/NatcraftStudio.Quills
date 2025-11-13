@@ -1,0 +1,21 @@
+// .app-content-inner-content-container {
+//         height: calc(100% - 60px);
+//         position: relative;
+// }
+
+// .scrollable-container {
+//   padding: 40px;
+//   height: 100%;
+//   height: calc(100% - 60px);
+//   overflow-y: auto;
+// }
+
+.campaign-detail-shell-page {
+    height: 100%;
+
+    .campaign-detail-inner-content-container {
+        height: 100%;
+        overflow-y: auto;
+        padding: 40px 24px;
+    }
+}

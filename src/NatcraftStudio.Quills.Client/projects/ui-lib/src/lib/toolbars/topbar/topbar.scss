@@ -1,0 +1,22 @@
+.lib-shared-topbar-container {
+    height: 60px;
+    padding: 0 24px;
+
+    .breadcrumbs-container {
+        width: 100%;
+        gap: 8px;
+        font-size: 12px;
+
+        .path, .arrow {
+            color: grey;
+
+            &.last {
+                color: #dfdcdd;
+            }
+        }
+    }
+
+    .links-container {
+        gap: 16px;
+    }
+}
