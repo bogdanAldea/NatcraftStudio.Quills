@@ -1,5 +1,5 @@
 {
-  "x-generator": "NSwag v14.6.1.0 (NJsonSchema v11.5.1.0 (Newtonsoft.Json v13.0.0.0))",
+  "x-generator": "NSwag v14.6.2.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))",
   "openapi": "3.0.0",
   "info": {
     "title": "Campaigns API",
@@ -83,6 +83,96 @@
                 "schema": {
                   "type": "string",
                   "format": "guid"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/campaigns/{campaignId}/invites/requirements": {
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "GetInviteRequirementsEndpoint",
+        "parameters": [
+          {
+            "name": "campaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteRequirementResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/campaigns/{campaignId}/invites": {
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "GetSendInvitesEndpoint",
+        "parameters": [
+          {
+            "name": "campaignId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "currentPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedSentInviteResponse"
                 }
               }
             }
@@ -443,6 +533,193 @@
   },
   "components": {
     "schemas": {
+      "InviteRequirementResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "emailAddressRequirement": {
+            "$ref": "#/components/schemas/EmailPropertyRequirement"
+          },
+          "campaignRoleRequirement": {
+            "$ref": "#/components/schemas/CollectionPropertyRequirementOfIntVerbose"
+          }
+        }
+      },
+      "EmailPropertyRequirement": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfEmailPropertyRequirementAndString"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "emailAddress": {
+                "$ref": "#/components/schemas/RequirementOfString"
+              }
+            }
+          }
+        ]
+      },
+      "RequirementOfString": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "errorMessage": {
+            "type": "string"
+          }
+        }
+      },
+      "AbstractPropertyRequirementOfEmailPropertyRequirementAndString": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "RequirementOfBoolean": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "boolean"
+          },
+          "errorMessage": {
+            "type": "string"
+          }
+        }
+      },
+      "CollectionPropertyRequirementOfIntVerbose": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "options": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/IntVerbose"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "IntVerbose": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/IntVerbose"
+              }
+            ]
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "PagedSentInviteResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PagedResultOfSentInviteResponse"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PagedResultOfSentInviteResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "totalResultCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPagesCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SentInviteResponse"
+            }
+          }
+        }
+      },
+      "SentInviteResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "inviteId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "campaignId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "emailAddress": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/IntVerbose"
+          },
+          "campaignRole": {
+            "$ref": "#/components/schemas/IntVerbose"
+          }
+        }
+      },
+      "PagedCampaignRequest": {
+        "type": "object",
+        "additionalProperties": false
+      },
       "NewInviteRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -465,19 +742,6 @@
           }
         }
       },
-      "IntVerbose": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "integer",
-            "format": "int32"
-          }
-        }
-      },
       "CampaignResponse": {
         "type": "object",
         "additionalProperties": false,
@@ -490,6 +754,9 @@
             "type": "string"
           },
           "synopsis": {
+            "type": "string"
+          },
+          "tags": {
             "type": "string"
           },
           "pictureUrl": {
@@ -544,6 +811,9 @@
               },
               "maximumLength": {
                 "$ref": "#/components/schemas/RequirementOfInt32"
+              },
+              "emailAddress": {
+                "$ref": "#/components/schemas/RequirementOfString"
               }
             }
           }
@@ -578,18 +848,6 @@
           }
         }
       },
-      "RequirementOfBoolean": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "value": {
-            "type": "boolean"
-          },
-          "errorMessage": {
-            "type": "string"
-          }
-        }
-      },
       "FilePropertyRequirement": {
         "allOf": [
           {
@@ -613,45 +871,6 @@
           "value": {
             "type": "string",
             "nullable": true
-          },
-          "isRequired": {
-            "$ref": "#/components/schemas/RequirementOfBoolean"
-          },
-          "isDisabled": {
-            "$ref": "#/components/schemas/RequirementOfBoolean"
-          }
-        }
-      },
-      "CollectionPropertyRequirementOfIntVerbose": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose"
-          },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "options": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/IntVerbose"
-                }
-              }
-            }
-          }
-        ]
-      },
-      "AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "value": {
-            "nullable": true,
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/IntVerbose"
-              }
-            ]
           },
           "isRequired": {
             "$ref": "#/components/schemas/RequirementOfBoolean"
@@ -699,10 +918,6 @@
             }
           }
         }
-      },
-      "PagedCampaignRequest": {
-        "type": "object",
-        "additionalProperties": false
       }
     },
     "securitySchemes": {

@@ -17,6 +17,8 @@ public interface ICampaignConverter
     
     IntVerbose FromStepDomain(IVerbose<CampaignCreationStepCode> step);
     
+    IntVerbose FromInviteStatusDomain(IVerbose<InviteStatusCode> status);
+    
     EnumVerbose<PublicationCode> FromPublication(IVerbose<int> publication);
     
     EnumVerbose<MemberRoleCode> FromMemberRole(IVerbose<int> memberRole);

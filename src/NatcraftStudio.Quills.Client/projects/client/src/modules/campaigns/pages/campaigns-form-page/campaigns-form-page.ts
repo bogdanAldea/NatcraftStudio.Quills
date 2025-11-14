@@ -9,12 +9,13 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { PictureField, CommaSeparatedInputDirective, SnackbarService, WidgetServiceBus, DropdownItem } from '@nat/ui';
 import { CampaignRequirementResponse } from '../../../../apis/game/campaigns';
-import { CampaignForm } from '../../forms/campaigns.forms';
 import { distinctUntilChanged, filter, map, Observable, switchMap, tap } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { CampaignProxy } from '../../proxies/campaign.proxy';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RouteContext, RouteDataStore, RouteParamStore, RoutingContextService } from '@nat/utils';
+import { HttpErrorResponse } from '@angular/common/http';
+import { CampaignForm } from '../../forms/campaign/campaigns.forms';
 
 @Component({
   selector: 'nat-campaigns-form-page',
@@ -106,11 +107,12 @@ export class CampaignsFormPage {
 
       request$.subscribe({
         next: (x) => {
+          console.log('save success', x)
           this.snackbar.notify("Campaign saved successfully");
           this.router.navigate(['../'], { relativeTo: this.route });
         },
-        error: () => {
-          this.snackbar.notify("Something went wrong.")
+        error: (response: HttpErrorResponse) => {
+          this.snackbar.notify(`Error: ${response.error.detail}`)
         }
       })
     }

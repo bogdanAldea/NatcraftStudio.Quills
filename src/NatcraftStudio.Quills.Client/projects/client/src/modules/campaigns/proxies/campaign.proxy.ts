@@ -71,13 +71,15 @@ import {
   CampaignApiClient,
   CampaignRequirementResponse,
   CampaignResponse,
+  InviteRequirementResponse,
+  NewInviteRequest,
   PagedCampaignResponse
 } from "../../../apis/game/campaigns";
-import { CampaignRequestModel } from "../forms/campaign.model";
 import { environment } from "../../../environments/environment.development";
 import { Observable, Subject, of } from "rxjs";
 import { HttpClient } from "@angular/common/http";
 import { shareReplay, startWith, switchMap, tap } from "rxjs/operators";
+import { CampaignRequestModel } from "../forms/campaign/campaign.model";
 
 @Injectable({ providedIn: 'root' })
 export class CampaignProxy {
@@ -89,6 +91,10 @@ export class CampaignProxy {
 
   getCampaignRequirements(id: string): Observable<CampaignRequirementResponse> {
     return this.client.getCampaignRequirementsEndpoint(id);
+  }
+
+  getInviteRequirements(campaignId: string): Observable<InviteRequirementResponse> {
+    return this.client.getInviteRequirementsEndpoint(campaignId);
   }
 
   getCampaigns(pageSize: number, currentPage: number): Observable<PagedCampaignResponse> {
@@ -141,6 +147,22 @@ export class CampaignProxy {
       .pipe(
         tap(() => this.invalidateCampaignsCache()),
     );
+  }
+
+  sendInvite(campaignId: string, model: NewInviteRequest): Observable<string> {
+    return this.client.sendInviteForCampaignEndpoint(campaignId, model);
+  }
+
+  getSentInvites(campaignId: string, pageSize: number, currentPage: number) {
+    return this.client.getSendInvitesEndpoint(campaignId, pageSize, currentPage);
+  }
+
+  resendInvite(campaignId: string, inviteId: string) {
+    return this.client.resendInviteForCampaignEndpoint(campaignId, inviteId);
+  }
+
+  retractInvite(campaignId: string, inviteId: string) {
+    return this.client.retractInviteForCampaignEndpoint(campaignId, inviteId);
   }
 
   private invalidateCampaignsCache(): void {

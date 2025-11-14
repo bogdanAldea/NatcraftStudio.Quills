@@ -249,6 +249,34 @@ namespace NatcraftStudio.Game.Dal.Migrations
                     b.ToTable("Stories", "GameDomain");
                 });
 
+            modelBuilder.Entity("NatcraftStudio.Game.Domain.Campaigns.Entities.Campaign", b =>
+                {
+                    b.OwnsMany("NatcraftStudio.Game.Domain.Campaigns.ValueObjects.CampaignTag", "Tags", b1 =>
+                        {
+                            b1.Property<Guid>("OwnerId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int");
+
+                            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<int>("Id"));
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("OwnerId", "Id");
+
+                            b1.ToTable("CampaignTags", "GameDomain");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OwnerId");
+                        });
+
+                    b.Navigation("Tags");
+                });
+
             modelBuilder.Entity("NatcraftStudio.Game.Domain.Campaigns.Entities.Invite", b =>
                 {
                     b.HasOne("NatcraftStudio.Game.Domain.Campaigns.Entities.Campaign", null)

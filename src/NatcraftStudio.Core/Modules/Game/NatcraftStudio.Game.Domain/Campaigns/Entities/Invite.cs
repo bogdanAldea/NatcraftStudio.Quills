@@ -35,6 +35,7 @@ public class Invite : AggregateRoot, IEntity<InviteId>
             CampaignId = model.CampaignId,
             StatusCode = InviteStatusCode.Pending,
             InvitedPersonEmail = model.InvitedPersonEmail,
+            MemberRoleCode = model.MemberRoleCode,
         };
         
         return inviteToSend;

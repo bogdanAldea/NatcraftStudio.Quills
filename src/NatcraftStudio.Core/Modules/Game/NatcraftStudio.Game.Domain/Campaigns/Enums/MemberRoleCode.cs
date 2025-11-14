@@ -3,6 +3,5 @@
 public enum MemberRoleCode
 {
     GameMaster,
-    CoGameMaster,
     Player
 }

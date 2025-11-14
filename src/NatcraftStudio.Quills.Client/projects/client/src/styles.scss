@@ -46,7 +46,11 @@
     tonal-container-shape: 4px,
     tonal-label-text-color: black,
     tonal-disabled-container-color: grey,
-    tonal-disabled-label-text-color: rgb(56, 56, 56)
+    tonal-disabled-label-text-color: rgb(56, 56, 56),
+
+    filled-container-color: #17191A,
+    filled-container-shape: 4px,
+    filled-label-text-color: #CAA687
   ));
 }
 
@@ -65,6 +69,18 @@
     enabled-icon-color: white,
     disabled-icon-color: grey,
     container-background-color: transparent,
+  ));
+}
+
+:root {
+  @include mat.table-overrides((
+    background-color: #17191A,
+    header-headline-color: grey,
+    header-headline-size: 12px,
+    header-headline-weight: 300,
+    row-item-label-text-color: white,
+    row-item-outline-color: rgba(128, 128, 128, 0.123),
+    row-item-outline-width: 2px
   ));
 }
 

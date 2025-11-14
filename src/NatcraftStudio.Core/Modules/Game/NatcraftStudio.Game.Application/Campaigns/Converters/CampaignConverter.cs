@@ -52,6 +52,15 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
+    public IntVerbose FromInviteStatusDomain(IVerbose<InviteStatusCode> status)
+    {
+        return new IntVerbose
+        {
+            Name = status.Name,
+            Value = (int)status.Value
+        };
+    }
+
     public EnumVerbose<PublicationCode> FromPublication(IVerbose<int> publication)
     {
         return new EnumVerbose<PublicationCode>
@@ -104,10 +113,12 @@ public class CampaignConverter : ICampaignConverter
             Id = campaign.Id.Value,
             Title = campaign.Title,
             Synopsis = campaign.Synopsis!,
+            Tags = string.Join(" | ", campaign.Tags.Select(t => t.Value)),
             PictureUrl = $"{location}{campaign.PictureUrl}",
             Publication = FromPublicationDomain(publication),
             Mode = FromModeDomain(mode),
-            Activity = FromActivityDomain(activity)
+            Activity = FromActivityDomain(activity),
+            
         };
     }
 }

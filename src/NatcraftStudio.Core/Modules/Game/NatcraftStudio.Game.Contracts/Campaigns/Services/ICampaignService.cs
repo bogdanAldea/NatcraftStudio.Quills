@@ -36,6 +36,15 @@ public interface ICampaignService
     Task<Result<PagedCampaignResponse>> GetCampaignsForUserAsync(
         PagedCampaignRequest request, 
         CancellationToken cancellationToken);
+
+    Task<Result<InviteRequirementResponse>> GetInviteRequirementsAsync(
+        Guid campaignIdGuid,
+        CancellationToken cancellationToken);
+    
+    Task<Result<PagedSentInviteResponse>> GetSentInvitesAsync(
+        Guid campaignIdGuid,
+        PagedCampaignRequest request,
+        CancellationToken cancellationToken);
     
     Task<Result<Guid>> SendInviteAsync(
         Guid campaignId,
