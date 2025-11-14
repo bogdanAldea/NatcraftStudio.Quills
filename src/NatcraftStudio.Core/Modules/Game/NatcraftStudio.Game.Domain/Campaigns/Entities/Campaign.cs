@@ -163,8 +163,7 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         }
 
         if (Mode == ModeCode.MultiplayerMode
-            && (model.MemberRoleCode == MemberRoleCode.GameMaster ||
-                model.MemberRoleCode == MemberRoleCode.CoGameMaster))
+            && model.MemberRoleCode == MemberRoleCode.GameMaster)
         {
             throw new DomainInvariantException("Multiplayer Campaigns cannot have Game Masters.");
         }

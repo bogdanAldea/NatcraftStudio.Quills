@@ -844,9 +844,10 @@ export interface PagedSentInviteResponse extends PagedResultOfSentInviteResponse
 
 export interface SentInviteResponse {
     inviteId: string;
+    campaignId: string;
     emailAddress: string;
-    status: string;
-    campaignRole: string;
+    status: IntVerbose;
+    campaignRole: IntVerbose;
 }
 
 export interface PagedCampaignRequest {

@@ -82,7 +82,7 @@ public partial class CampaignService
                 CampaignValidationMessages.Tags.MaxLengthExceededMessage);
         
         if (campaign is not null)
-            tagsRequirement.WithValue(string.Join(", ", campaign.Tags));
+            tagsRequirement.WithValue(string.Join(", ", campaign.Tags.Select(tag => tag.Value)));
         
         return tagsRequirement;
     }

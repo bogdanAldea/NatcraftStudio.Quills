@@ -72,8 +72,7 @@ public partial class CampaignService
             EmailAddress = acceptedInvite.InvitedPersonEmail
         };
         
-        if (acceptedInvite.MemberRoleCode == MemberRoleCode.CoGameMaster ||
-            acceptedInvite.MemberRoleCode == MemberRoleCode.GameMaster)
+        if (acceptedInvite.MemberRoleCode == MemberRoleCode.GameMaster)
         {
             return campaign.AddGameMasterMemberAsync(memberBuildModel);
         }

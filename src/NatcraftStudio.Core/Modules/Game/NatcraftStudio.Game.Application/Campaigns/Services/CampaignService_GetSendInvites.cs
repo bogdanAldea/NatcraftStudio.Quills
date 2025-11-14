@@ -29,11 +29,12 @@ public partial class CampaignService
             .Select(invite => new SentInviteResponse
             {
                 InviteId = invite.Id.Value,
+                CampaignId = invite.CampaignId.Value,
                 EmailAddress = invite.InvitedPersonEmail,
-                Status = Invite.InviteStatusCodes
-                    .Single(code => code.Value == invite.StatusCode).Name,
-                CampaignRole = Member.MemberRoleCodes
-                    .Single(code => code.Value == invite.MemberRoleCode).Name
+                Status = _campaignConverter.FromInviteStatusDomain(Invite.InviteStatusCodes
+                    .Single(code => code.Value == invite.StatusCode)),
+                CampaignRole = _campaignConverter.FromMemberRoleDomain(Member.MemberRoleCodes
+                    .Single(code => code.Value == invite.MemberRoleCode))
             })
             .AsQueryable();
 

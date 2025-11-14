@@ -8,7 +8,8 @@ public record PagedSentInviteResponse : PagedResult<SentInviteResponse>;
 public record SentInviteResponse
 {
     public required Guid InviteId { get; init; }
+    public required Guid CampaignId { get; init; }
     public required string EmailAddress { get; init; }
-    public required string Status { get; init; }
-    public required string CampaignRole { get; init; }
+    public required IntVerbose Status { get; init; }
+    public required IntVerbose CampaignRole { get; init; }
 }

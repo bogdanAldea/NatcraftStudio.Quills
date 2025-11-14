@@ -76,7 +76,11 @@
   @include mat.table-overrides((
     background-color: #17191A,
     header-headline-color: grey,
-    row-item-label-text-color: white
+    header-headline-size: 12px,
+    header-headline-weight: 300,
+    row-item-label-text-color: white,
+    row-item-outline-color: rgba(128, 128, 128, 0.123),
+    row-item-outline-width: 2px
   ));
 }
 

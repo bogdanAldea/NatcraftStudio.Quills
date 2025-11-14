@@ -701,14 +701,18 @@
             "type": "string",
             "format": "guid"
           },
+          "campaignId": {
+            "type": "string",
+            "format": "guid"
+          },
           "emailAddress": {
             "type": "string"
           },
           "status": {
-            "type": "string"
+            "$ref": "#/components/schemas/IntVerbose"
           },
           "campaignRole": {
-            "type": "string"
+            "$ref": "#/components/schemas/IntVerbose"
           }
         }
       },

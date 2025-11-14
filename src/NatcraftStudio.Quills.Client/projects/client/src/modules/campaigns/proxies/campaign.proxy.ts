@@ -157,6 +157,14 @@ export class CampaignProxy {
     return this.client.getSendInvitesEndpoint(campaignId, pageSize, currentPage);
   }
 
+  resendInvite(campaignId: string, inviteId: string) {
+    return this.client.resendInviteForCampaignEndpoint(campaignId, inviteId);
+  }
+
+  retractInvite(campaignId: string, inviteId: string) {
+    return this.client.retractInviteForCampaignEndpoint(campaignId, inviteId);
+  }
+
   private invalidateCampaignsCache(): void {
     this.pagedCache.clear();
     this.refresh$.next();

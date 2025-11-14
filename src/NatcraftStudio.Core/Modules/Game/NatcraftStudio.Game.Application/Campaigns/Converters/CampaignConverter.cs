@@ -52,6 +52,15 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
+    public IntVerbose FromInviteStatusDomain(IVerbose<InviteStatusCode> status)
+    {
+        return new IntVerbose
+        {
+            Name = status.Name,
+            Value = (int)status.Value
+        };
+    }
+
     public EnumVerbose<PublicationCode> FromPublication(IVerbose<int> publication)
     {
         return new EnumVerbose<PublicationCode>

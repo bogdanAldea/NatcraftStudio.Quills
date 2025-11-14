@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { DropdownWidgetModel, DropdownItem, WidgetServiceBus, INFOBAR_FACADE, InfobarViewModel, IUpdatableToolbarFacadeService } from '@nat/ui';
+import { DropdownWidgetModel, DropdownItem, WidgetServiceBus, INFOBAR_FACADE, InfobarViewModel, IUpdatableToolbarFacadeService, QuickLinkWidgetModel } from '@nat/ui';
 import { RoutingContextService, RouteParamStore } from '@nat/utils';
 import { map, filter, distinctUntilChanged } from 'rxjs';
 import { CampaignProxy } from '../../../campaigns/proxies/campaign.proxy';
