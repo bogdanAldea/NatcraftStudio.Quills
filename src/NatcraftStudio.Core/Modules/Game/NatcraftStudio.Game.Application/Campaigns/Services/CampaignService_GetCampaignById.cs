@@ -18,7 +18,7 @@ public partial class CampaignService
         
         Campaign? campaign = await GetCampaignById(campaignId, cancellationToken);
 
-        if (campaign is null || campaign.Publication != PublicationCode.ToPublished)
+        if (campaign is null)
             return HandleNotFoundFailure<CampaignResponse>($"Campaign with id {campaignIdGuid} not found.");
 
         var result = _campaignConverter.From(campaign, _fileStorageService.GetLocation());

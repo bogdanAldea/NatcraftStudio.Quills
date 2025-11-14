@@ -14,11 +14,13 @@ export const CAMPAIGN_INVITES_ROUTES: Route[] = [
         children: [
             {
                 path: '',
+                data: { breadcrumb: 'Sent' },
                 loadComponent: () => import('../pages/invites-sent-page/invites-sent-page').then(component => component.InvitesSentPage)
             },
 
                 {
                 path: 'new',
+                data: { breadcrumb: 'New' },
                 loadComponent: () => import('../pages/invites-form-page/invites-form-page').then(component => component.InvitesFormPage)
             }
         ]
