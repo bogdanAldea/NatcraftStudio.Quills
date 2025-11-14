@@ -55,6 +55,13 @@ export class CampaignsDetailShellPage {
               'Select Campaign',
               this.campaigns,
             ),
+
+            new DropdownWidgetModel(
+              'librarySelectorChannel',
+              this.store.campaignId()!,
+              'Select Library',
+              [],
+            ),
           ]
         });
       });

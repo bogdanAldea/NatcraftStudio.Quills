@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { DropdownWidgetModel, DropdownItem, WidgetServiceBus, INFOBAR_FACADE, InfobarViewModel, IUpdatableToolbarFacadeService, QuickLinkWidgetModel } from '@nat/ui';
+import { DropdownWidgetModel, DropdownItem, WidgetServiceBus, INFOBAR_FACADE, InfobarViewModel, IUpdatableToolbarFacadeService, QuickLinkWidgetModel, NavLinkContext } from '@nat/ui';
 import { RoutingContextService, RouteParamStore } from '@nat/utils';
 import { map, filter, distinctUntilChanged } from 'rxjs';
 import { CampaignProxy } from '../../../campaigns/proxies/campaign.proxy';
@@ -23,9 +23,12 @@ export class InvitesShellPage {
   readonly routing = inject(RoutingContextService);
   readonly store = inject(RouteParamStore);
 
-    campaigns: DropdownItem[] = [];
+  campaigns: DropdownItem[] = [];
+  // url = this.route.url.subscribe(x => console.log('url', x))
 
   ngOnInit() {
+      console.log(this.route.pathFromRoot)
+
       this.proxy.getCampaigns(100, 1)
         .pipe(map(x => x.results.map(a => ({ id: a.id, value: a.title }))))
         .subscribe(items => {
@@ -37,6 +40,28 @@ export class InvitesShellPage {
                 this.store.campaignId()!,
                 'Select Campaign',
                 this.campaigns,
+              ),
+
+              new QuickLinkWidgetModel(
+                "invitesQuickLinksId",
+                'Invites',
+                [
+                  NavLinkContext.createQuickLinkContext(
+                    [],
+                    'New',
+                    'icon-add',
+                    'Send a new invite to user to join your campaign.',
+                    {route: `main/campaigns/${this.store.campaignId()}/invites/new`}
+                  ),
+
+                  NavLinkContext.createQuickLinkContext(
+                    [],
+                    'View',
+                    'icon-search',
+                    'See all invites sent for this campaign.',
+                    {route: `main/campaigns/${this.store.campaignId()}/invites`}
+                  )
+                ]
               ),
             ]
           });
