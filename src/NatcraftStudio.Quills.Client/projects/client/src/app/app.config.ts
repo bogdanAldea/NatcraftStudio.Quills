@@ -8,6 +8,7 @@ import { environment } from '../environments/environment.development';
 import { CampaignApiClient, CAMPAIGN_API_BASE_URL } from '../apis/game/campaigns';
 import { authenticationInterceptor } from '../authentication/authentication.interceptor';
 import { spinnerInterceptor } from '@nat/ui';
+import { LIBRARY_API_BASE_URL, LibraryApiClient } from '../apis/catalog/library';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -27,6 +28,8 @@ export const appConfig: ApplicationConfig = {
     }),
 
     CampaignApiClient,
+    LibraryApiClient,
     { provide: CAMPAIGN_API_BASE_URL, useValue: environment.apiUrl },
+    { provide: LIBRARY_API_BASE_URL, useValue: environment.apiUrl }
   ]
 };
