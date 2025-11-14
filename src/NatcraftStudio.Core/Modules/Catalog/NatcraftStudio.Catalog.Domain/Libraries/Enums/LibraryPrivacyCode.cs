@@ -1,7 +1,7 @@
 ﻿namespace NatcraftStudio.Catalog.Domain.Libraries.Enums;
 
-public enum PublicationCode
+public enum LibraryPrivacyCode
 {
-    ToPublished,
-    ToDraft
+    Private,
+    Public
 }

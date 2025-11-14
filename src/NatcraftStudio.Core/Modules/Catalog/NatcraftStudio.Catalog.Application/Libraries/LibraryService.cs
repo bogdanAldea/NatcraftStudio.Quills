@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NatcraftStudio.Catalog.Application.__Common.Contexts;
+using NatcraftStudio.Catalog.Application.Libraries.Converters;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
 using NatcraftStudio.Catalog.Domain.__Common;
@@ -22,24 +23,24 @@ public partial class LibraryService : ILibraryService
     private readonly ILibraryRepository _libraryRepository;
     private readonly IAssetDefinitionRepository _assetDefinitionRepository;
     private readonly IAssetTemplateRepository _assetTemplateRepository;
-    private readonly IPropertyDefinitionRepository _propertyDefinitionRepository;
     private readonly ICatalogUnitOfWork _unitOfWork;
     private readonly ICatalogDbContext _context;
+    private readonly ILibraryConverter _libraryConverter;
 
     public LibraryService(
         ILibraryRepository libraryRepository, 
         ICatalogUnitOfWork unitOfWork, 
-        IPropertyDefinitionRepository propertyDefinitionRepository, 
         IAssetDefinitionRepository assetDefinitionRepository, 
         IAssetTemplateRepository assetTemplateRepository, 
-        ICatalogDbContext context)
+        ICatalogDbContext context, 
+        ILibraryConverter libraryConverter)
     {
         _libraryRepository = libraryRepository;
         _unitOfWork = unitOfWork;
-        _propertyDefinitionRepository = propertyDefinitionRepository;
         _assetDefinitionRepository = assetDefinitionRepository;
         _assetTemplateRepository = assetTemplateRepository;
         _context = context;
+        _libraryConverter = libraryConverter;
     }
 
     private Library CreateLibrary(LibraryRequest request)
@@ -48,8 +49,8 @@ public partial class LibraryService : ILibraryService
         {
             CampaignId = new CampaignId(request.CampaignId),
             Name = request.Name,
-            PublicationCode = (PublicationCode)request.PublicationCode,
-            PrivacyCode = (PrivacyCode)request.PrivacyCode,
+            LibraryPublicationCode = (LibraryPublicationCode)request.PublicationCode,
+            LibraryPrivacyCode = (LibraryPrivacyCode)request.PrivacyCode,
         };
         
         var library = Library.Create(model);
@@ -77,18 +78,10 @@ public partial class LibraryService : ILibraryService
         _assetTemplateRepository.CreateAssetTemplates(assetTemplates);
     }
 
-    private void CreatePropertyDefinitions()
-    {
-        var properties =
-            PropertyDefinition.CreateDefaultPropertyDefinitionsForAssetDefinition();
-            
-        _propertyDefinitionRepository.CreatePropertyDefinitions(properties);
-    }
-
     private async Task<Library?> GetLibraryWithFoldersByIdAsync(LibraryId libraryId)
     {
         var library = await _context.Libraries
-            .Include(library => library.Folders)
+            .Include(library => library.Permissions)
             .SingleOrDefaultAsync(library => library.Id == libraryId);
         
         return library;

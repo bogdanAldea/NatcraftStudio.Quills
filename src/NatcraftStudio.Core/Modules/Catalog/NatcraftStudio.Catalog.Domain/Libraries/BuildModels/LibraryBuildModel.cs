@@ -7,9 +7,9 @@ public record LibraryBuildModel
 {
     public required CampaignId CampaignId { get; init; }
 
-    public required PrivacyCode PrivacyCode { get; init; }
+    public required LibraryPrivacyCode LibraryPrivacyCode { get; init; }
 
-    public required PublicationCode PublicationCode { get; init; }
+    public required LibraryPublicationCode LibraryPublicationCode { get; init; }
     
 
     public required string Name { get; init; }

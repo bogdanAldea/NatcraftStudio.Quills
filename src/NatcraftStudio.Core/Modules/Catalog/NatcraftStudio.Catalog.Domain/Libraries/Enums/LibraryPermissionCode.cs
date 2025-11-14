@@ -1,6 +1,6 @@
 ﻿namespace NatcraftStudio.Catalog.Domain.Libraries.Enums;
 
-public enum FolderPermissionCode
+public enum LibraryPermissionCode
 {
     CanRead,
     CanWrite,

@@ -9,18 +9,18 @@ namespace NatcraftStudio.Catalog.Domain.Libraries.Entities;
 
 public class Library : AggregateRoot, IEntity<LibraryId>
 {
-    private readonly List<Folder> _folders = new();
+    private readonly List<LibraryPermission> _permissions = new();
     
-    public static EnumVerbose<PrivacyCode>[] PrivacyCodes =>
+    public static EnumVerbose<LibraryPrivacyCode>[] PrivacyCodes =>
     [
-        new EnumVerbose<PrivacyCode>() { Name = "Private", Value = PrivacyCode.Private },
-        new EnumVerbose<PrivacyCode>() { Name = "Public", Value = PrivacyCode.Public },
+        new EnumVerbose<LibraryPrivacyCode>() { Name = "Private", Value = LibraryPrivacyCode.Private },
+        new EnumVerbose<LibraryPrivacyCode>() { Name = "Public", Value = LibraryPrivacyCode.Public },
     ];
 
-    public static EnumVerbose<PublicationCode>[] PublicationCodes =>
+    public static EnumVerbose<LibraryPublicationCode>[] PublicationCodes =>
     [
-        new EnumVerbose<PublicationCode>() { Name = "To Draft", Value = PublicationCode.ToDraft },
-        new EnumVerbose<PublicationCode>() { Name = "To Published", Value = PublicationCode.ToPublished },
+        new EnumVerbose<LibraryPublicationCode>() { Name = "To Draft", Value = LibraryPublicationCode.ToDraft },
+        new EnumVerbose<LibraryPublicationCode>() { Name = "To Published", Value = LibraryPublicationCode.ToPublished },
     ];
     
     public static EnumVerbose<LibraryActivityCode>[] ActivityCodes =>
@@ -29,19 +29,26 @@ public class Library : AggregateRoot, IEntity<LibraryId>
         new EnumVerbose<LibraryActivityCode>() { Name = "Deleted", Value = LibraryActivityCode.Deleted },
     ];
     
+    public static readonly EnumVerbose<LibraryPermissionCode>[] PermissionCodes =
+    [
+        new EnumVerbose<LibraryPermissionCode> { Name = "Can Read", Value = LibraryPermissionCode.CanRead },
+        new EnumVerbose<LibraryPermissionCode> { Name = "Can Write", Value = LibraryPermissionCode.CanWrite },
+        new EnumVerbose<LibraryPermissionCode> { Name = "Can Delete", Value = LibraryPermissionCode.CanDelete },
+    ];
+    
     public LibraryId Id { get; init; }
 
     public CampaignId CampaignId { get; init; }
 
-    public PrivacyCode PrivacyCode { get; private set; }
+    public LibraryPrivacyCode LibraryPrivacyCode { get; private set; }
 
-    public PublicationCode PublicationCode { get; private set; }
+    public LibraryPublicationCode LibraryPublicationCode { get; private set; }
 
     public LibraryActivityCode ActivityCode { get; private set; }
 
     public string Name { get; private set; } = null!;
 
-    public IReadOnlyCollection<Folder> Folders => _folders;
+    public IReadOnlyCollection<LibraryPermission> Permissions => _permissions;
 
     public static Library Create(LibraryBuildModel model)
     {
@@ -50,8 +57,8 @@ public class Library : AggregateRoot, IEntity<LibraryId>
             Id = new LibraryId(Guid.NewGuid()),
             CampaignId = model.CampaignId,
             Name = model.Name,
-            PrivacyCode = model.PrivacyCode,
-            PublicationCode = model.PublicationCode,
+            LibraryPrivacyCode = model.LibraryPrivacyCode,
+            LibraryPublicationCode = model.LibraryPublicationCode,
         };
         
         return library;
@@ -62,12 +69,12 @@ public class Library : AggregateRoot, IEntity<LibraryId>
         if (ActivityCode == LibraryActivityCode.Deleted)
             throw new DomainInvariantException("Cannot update a deleted library.");
         
-        if (PublicationCode == PublicationCode.ToPublished && model.PublicationCode == PublicationCode.ToDraft)
+        if (LibraryPublicationCode == LibraryPublicationCode.ToPublished && model.LibraryPublicationCode == LibraryPublicationCode.ToDraft)
             throw new DomainInvariantException("Cannot draft a published library.");
         
         Name = model.Name;
-        PrivacyCode = model.PrivacyCode;
-        PublicationCode = model.PublicationCode;
+        LibraryPrivacyCode = model.LibraryPrivacyCode;
+        LibraryPublicationCode = model.LibraryPublicationCode;
         
         return this;
     }
@@ -75,33 +82,5 @@ public class Library : AggregateRoot, IEntity<LibraryId>
     public void ChangeActivityCode(LibraryActivityCode activityCode)
     {
         ActivityCode = activityCode;
-    }
-
-    public void AddFolder(FolderBuildModel model)
-    {
-        if (_folders.Any(folder => folder.Name == model.Name))
-            throw new DomainInvariantException("A folder with the same name already exists.");
-        
-        var folder = Folder.Create(model);
-        _folders.Add(folder);
-    }
-
-    public void UpdateFolder(FolderId folderId, FolderBuildModel model)
-    {
-        if (_folders.Any(folder => folder.Name == model.Name && folder.Id != folderId))
-            throw new DomainInvariantException("A folder with the same name already exists.");
-        
-        var folderToUpdate = _folders
-            .Single(folder => folder.Id == folderId);
-        
-        
-
-        folderToUpdate.Update(model);
-    }
-
-    public void RemoveFolder(FolderId folderId)
-    {
-        var folderToRemove = _folders.Single(folder => folder.Id == folderId);
-        _folders.Remove(folderToRemove);
     }
 }

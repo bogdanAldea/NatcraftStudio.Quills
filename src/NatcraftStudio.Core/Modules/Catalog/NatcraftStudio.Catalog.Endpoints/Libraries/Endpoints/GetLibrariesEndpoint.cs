@@ -1,29 +1,31 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
+using NatcraftStudio.Catalog.Contracts.Libraries.Responses;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
 using NatcraftStudio.Catalog.Endpoints.Libraries.BaseEndpoints;
 
 namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
 
-public class AddFolderEndpoint
-    : BaseLibraryEndpointWithRequest<FolderRequest, Guid>
+public class GetLibrariesEndpoint
+    : BaseLibraryEndpoint<PagedLibraryRequest, PagedLibraryResponse> 
 {
-    public AddFolderEndpoint(ILibraryService service) : base(service)
+    public GetLibrariesEndpoint(ILibraryService service) : base(service)
     {
     }
 
     protected override void Method()
     {
-        Post("{libraryId}/folders");
+        Get("");
     }
 
-    public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(FolderRequest req, CancellationToken ct)
+    public override async Task<Results<Ok<PagedLibraryResponse>, ProblemHttpResult>> ExecuteAsync(
+        PagedLibraryRequest req, 
+        CancellationToken ct)
     {
-        var libraryId = GetLibraryIdFromRoute();
-
-        var result = await _service.AddFolder(libraryId, req, ct);
         
+        var result = await _service.GetLibrariesAsync(req, ct);
+
         if (result.IsSuccess)
         {
             return TypedResults.Ok(result.Payload.Value);

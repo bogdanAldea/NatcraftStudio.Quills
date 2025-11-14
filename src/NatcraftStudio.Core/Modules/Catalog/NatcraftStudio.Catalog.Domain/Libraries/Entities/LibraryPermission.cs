@@ -3,9 +3,9 @@ using NatcraftStudio.Catalog.Domain.Libraries.Enums;
 
 namespace NatcraftStudio.Catalog.Domain.Libraries.Entities;
 
-public record FolderPermission
+public record LibraryPermission
 {
-    public required FolderId FolderId { get; init; }
+    public required LibraryId LibraryId { get; init; }
     public required MemberId MemberId { get; init; }
-    public required FolderPermissionCode PermissionCode { get; init; }
+    public required LibraryPermissionCode PermissionCode { get; init; }
 }
