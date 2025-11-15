@@ -12,6 +12,10 @@ using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 using NatcraftStudio.Game.Application.__Common.Contexts;
 using NatcraftStudio.Game.Application.__Common.Events;
 using NatcraftStudio.Game.Application.Campaigns.Converters;
+using NatcraftStudio.Game.Application.Campaigns.Converters.CampaignConverter;
+using NatcraftStudio.Game.Application.Campaigns.Converters.GameDomainConverter;
+using NatcraftStudio.Game.Application.Campaigns.Converters.InviteConverter;
+using NatcraftStudio.Game.Application.Campaigns.Converters.MemberConverter;
 using NatcraftStudio.Game.Application.Campaigns.Services;
 using NatcraftStudio.Game.Application.Campaigns.Validators;
 using NatcraftStudio.Game.Application.Campaigns.Validators.Composite;
@@ -68,6 +72,9 @@ public static class GameDomainRegistrar
     private static IServiceCollection AddConverters(this IServiceCollection services)
     {
         services.AddScoped<ICampaignConverter, CampaignConverter>();
+        services.AddScoped<IInviteConverter, InviteConverter>();
+        services.AddScoped<IMemberConverter, MemberConverter>();
+        services.AddScoped<IGameDomainConverter, GameDomainConverter>();
         
         return services;
     }

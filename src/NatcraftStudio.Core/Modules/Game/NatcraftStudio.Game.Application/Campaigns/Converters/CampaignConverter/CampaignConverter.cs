@@ -3,11 +3,11 @@ using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
-namespace NatcraftStudio.Game.Application.Campaigns.Converters;
+namespace NatcraftStudio.Game.Application.Campaigns.Converters.CampaignConverter;
 
 public class CampaignConverter : ICampaignConverter
 {
-    public IntVerbose FromPublicationDomain(IVerbose<PublicationCode> publication)
+    public IntVerbose From(EnumVerbose<PublicationCode> publication)
     {
         return new IntVerbose
         {
@@ -16,7 +16,7 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
-    public IntVerbose FromModeDomain(IVerbose<ModeCode> mode)
+    public IntVerbose From(EnumVerbose<ModeCode> mode)
     {
         return new IntVerbose
         {
@@ -25,7 +25,7 @@ public class CampaignConverter : ICampaignConverter
         };
     }
     
-    public IntVerbose FromMemberRoleDomain(IVerbose<MemberRoleCode> mode)
+    public IntVerbose From(EnumVerbose<MemberRoleCode> mode)
     {
         return new IntVerbose
         {
@@ -34,7 +34,7 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
-    public IntVerbose FromActivityDomain(IVerbose<ActivityCode> activity)
+    public IntVerbose From(EnumVerbose<ActivityCode> activity)
     {
         return new IntVerbose
         {
@@ -43,7 +43,7 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
-    public IntVerbose FromStepDomain(IVerbose<CampaignCreationStepCode> step)
+    public IntVerbose From(EnumVerbose<CampaignCreationStepCode> step)
     {
         return new IntVerbose
         {
@@ -52,7 +52,7 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
-    public IntVerbose FromInviteStatusDomain(IVerbose<InviteStatusCode> status)
+    public IntVerbose From(EnumVerbose<InviteStatusCode> status)
     {
         return new IntVerbose
         {
@@ -61,7 +61,7 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
-    public EnumVerbose<PublicationCode> FromPublication(IVerbose<int> publication)
+    public EnumVerbose<PublicationCode> FromPublication(IntVerbose publication)
     {
         return new EnumVerbose<PublicationCode>
         {
@@ -70,7 +70,7 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
-    public EnumVerbose<MemberRoleCode> FromMemberRole(IVerbose<int> memberRole)
+    public EnumVerbose<MemberRoleCode> FromMemberRole(IntVerbose memberRole)
     {
         return new EnumVerbose<MemberRoleCode>
         {
@@ -79,7 +79,7 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
-    public EnumVerbose<ActivityCode> FromActivity(IVerbose<int> activity)
+    public EnumVerbose<ActivityCode> FromActivity(IntVerbose activity)
     {
         return new EnumVerbose<ActivityCode>
         {
@@ -88,7 +88,7 @@ public class CampaignConverter : ICampaignConverter
         };
     }
 
-    public EnumVerbose<ModeCode> FromMode(IVerbose<int> mode)
+    public EnumVerbose<ModeCode> FromMode(IntVerbose mode)
     {
         return new EnumVerbose<ModeCode>
         {
@@ -115,9 +115,9 @@ public class CampaignConverter : ICampaignConverter
             Synopsis = campaign.Synopsis!,
             Tags = string.Join(" | ", campaign.Tags.Select(t => t.Value)),
             PictureUrl = $"{location}{campaign.PictureUrl}",
-            Publication = FromPublicationDomain(publication),
-            Mode = FromModeDomain(mode),
-            Activity = FromActivityDomain(activity),
+            Publication = From(publication),
+            Mode = From(mode),
+            Activity = From(activity),
             Players = campaign.Members.Select(member => member.Id.Value.ToString()).ToList()
         };
     }

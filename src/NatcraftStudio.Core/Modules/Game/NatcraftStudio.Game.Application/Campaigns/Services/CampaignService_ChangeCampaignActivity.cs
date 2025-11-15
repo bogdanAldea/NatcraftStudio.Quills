@@ -26,7 +26,7 @@ public partial class CampaignService
             if (campaign == null)
                 return HandleNotFoundFailure<Guid>($"Campaign with id {campaignIdGuid} not found.");
 
-            var convertedActivity = _campaignConverter.FromActivity(request.Activity);
+            var convertedActivity = _gameDomainConverter.FromActivity(request.Activity);
 
             campaign.ChangeActivityStatus(convertedActivity.Value);
 

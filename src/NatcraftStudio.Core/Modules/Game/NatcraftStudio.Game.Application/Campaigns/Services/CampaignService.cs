@@ -5,6 +5,7 @@ using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Game.Application.__Common.Contexts;
 using NatcraftStudio.Game.Application.Campaigns.Converters;
+using NatcraftStudio.Game.Application.Campaigns.Converters.GameDomainConverter;
 using NatcraftStudio.Game.Application.Campaigns.Validators.Composite;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
@@ -21,7 +22,7 @@ public partial class CampaignService : ICampaignService
     private readonly IGameUnitOfWork _unitOfWork;
     private readonly IGameDbContext _context;
     private readonly IUserSessionService _userSessionService;
-    private readonly ICampaignConverter _campaignConverter;
+    private readonly IGameDomainConverter _gameDomainConverter;
     private readonly ICampaignAggregateValidator _aggregateValidator;
     private readonly IFileStorageService _fileStorageService;
 
@@ -31,18 +32,18 @@ public partial class CampaignService : ICampaignService
         IGameUnitOfWork unitOfWork, 
         IGameDbContext context, 
         IUserSessionService userSessionService, 
-        ICampaignConverter campaignConverter, 
         ICampaignAggregateValidator aggregateValidator,
-        IFileStorageService fileStorageService)
+        IFileStorageService fileStorageService, 
+        IGameDomainConverter gameDomainConverter)
     {
         _campaignRepository = campaignRepository;
         _playerRepository = playerRepository;
         _unitOfWork = unitOfWork;
         _context = context;
         _userSessionService = userSessionService;
-        _campaignConverter = campaignConverter;
         _aggregateValidator = aggregateValidator;
         _fileStorageService = fileStorageService;
+        _gameDomainConverter = gameDomainConverter;
     }
 
     private Result<T> HandleSuccess<T>(T value, string message)

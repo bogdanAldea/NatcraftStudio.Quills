@@ -31,9 +31,9 @@ public partial class CampaignService
                 InviteId = invite.Id.Value,
                 CampaignId = invite.CampaignId.Value,
                 EmailAddress = invite.InvitedPersonEmail,
-                Status = _campaignConverter.FromInviteStatusDomain(Invite.InviteStatusCodes
+                Status = _gameDomainConverter.From(Invite.InviteStatusCodes
                     .Single(code => code.Value == invite.StatusCode)),
-                CampaignRole = _campaignConverter.FromMemberRoleDomain(Member.MemberRoleCodes
+                CampaignRole = _gameDomainConverter.From(Member.MemberRoleCodes
                     .Single(code => code.Value == invite.MemberRoleCode))
             })
             .AsQueryable();

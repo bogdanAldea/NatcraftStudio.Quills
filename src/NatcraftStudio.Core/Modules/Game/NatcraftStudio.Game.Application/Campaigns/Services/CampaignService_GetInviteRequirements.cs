@@ -49,7 +49,7 @@ public partial class CampaignService
                     campaign.Mode == ModeCode.CampaignMode || 
                     code.Value != MemberRoleCode.GameMaster                               
             )
-            .Select(code => _campaignConverter.FromMemberRoleDomain(code))  
+            .Select(code => _gameDomainConverter.From(code))  
             .ToList();
         
         return new CollectionPropertyRequirement<IntVerbose>()

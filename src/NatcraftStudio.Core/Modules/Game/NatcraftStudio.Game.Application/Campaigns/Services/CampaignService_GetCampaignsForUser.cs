@@ -25,7 +25,7 @@ public partial class CampaignService
                 || campaign.Publication == PublicationCode.ToPublished
             )
             .OrderBy(campaign => campaign.Title)
-            .Select(campaign => _campaignConverter.From(campaign, _fileStorageService.GetLocation()));
+            .Select(campaign => _gameDomainConverter.From(campaign, _fileStorageService.GetLocation()));
         
         var result = new PagedCampaignResponse
         {
