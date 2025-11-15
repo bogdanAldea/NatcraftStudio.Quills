@@ -14,7 +14,7 @@ import { RoutingContextService, RouteParamStore, RouteDataStore, RouteContext } 
 import { CampaignProxy } from '../../../campaigns/proxies/campaign.proxy';
 import { InviteForm } from '../../forms/invite.forms';
 import { IntVerbose, InviteRequirementResponse } from '../../../../apis/game/campaigns';
-import { distinctUntilChanged, filter, map, Observable, switchMap, tap } from 'rxjs';
+import { distinctUntilChanged, filter, map, MonoTypeOperatorFunction, Observable, OperatorFunction, switchMap, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { InvitesProxy } from '../../proxies/invites.proxy';
 
@@ -22,11 +22,11 @@ import { InvitesProxy } from '../../proxies/invites.proxy';
   selector: 'nat-invites-form-page',
   imports: [
     CommonModule,
-    MatFormFieldModule, 
-    MatInputModule, 
-    MatIconModule, 
-    MatSelectModule, 
-    MatCheckboxModule, 
+    MatFormFieldModule,
+    MatInputModule,
+    MatIconModule,
+    MatSelectModule,
+    MatCheckboxModule,
     ReactiveFormsModule,
     MatButtonModule,
     MatDividerModule
@@ -53,33 +53,42 @@ export class InvitesFormPage implements OnInit {
   roles: IntVerbose[] = []
 
   ngOnInit() {
-    const selectedCampaignId$ = this.dropdownWidgerBus
+    this.data = this._selectedCampaignId$().pipe(
+      this._getInviteRequirements$(),
+      this._setProperties$()
+    );
+  }
+
+  private _selectedCampaignId$() {
+    return this.dropdownWidgerBus
       .selected$('campaignSelectorChannel')
       .pipe(
         filter((item): item is DropdownItem => !!item && !!item.id),
         map(item => item.id),
         distinctUntilChanged()
       );
+  }
 
-    this.data = selectedCampaignId$.pipe(
-      switchMap(campaignId => this.proxy.getInviteRequirements(campaignId)),
-      tap(requirements => {
+  private _getInviteRequirements$(): OperatorFunction<string, InviteRequirementResponse> {
+    return switchMap((campaignId: string) => this.proxy.getInviteRequirements(campaignId))
+  }
+
+  private _setProperties$(): MonoTypeOperatorFunction<InviteRequirementResponse> {
+    return tap((requirements: InviteRequirementResponse) => {
         this.form = new InviteForm(requirements);
         this.roles = requirements.campaignRoleRequirement.options
       })
-    );
   }
 
-  compareIntVerbose = (a?: { value: number } | null, b?: { value: number } | null) =>
-    a?.value === b?.value;
+  compareIntVerbose = (current?: { value: number } | null, next?: { value: number } | null) =>
+    current?.value === next?.value;
 
   submit() {
     if (this.form) {
       const request = this.form?.toRequest;
 
       this.proxy.sendInvite(this.params.campaignId()!, request).subscribe({
-        next: (x) => {
-          console.log('save success', x)
+        next: () => {
           this.snackbar.notify("Invite sent successfully");
           this.router.navigate(['../'], { relativeTo: this.route });
         },

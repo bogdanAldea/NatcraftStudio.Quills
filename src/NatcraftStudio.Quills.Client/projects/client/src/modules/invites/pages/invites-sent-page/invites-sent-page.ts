@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CampaignProxy } from '../../../campaigns/proxies/campaign.proxy';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-import { BehaviorSubject, combineLatest, distinctUntilChanged, filter, map, merge, Observable, shareReplay, startWith, Subject, switchMap, take, tap } from 'rxjs';
+import { BehaviorSubject, combineLatest, distinctUntilChanged, filter, map, merge, Observable, OperatorFunction, shareReplay, startWith, Subject, switchMap, take, tap } from 'rxjs';
 import { PagedSentInviteResponse } from '../../../../apis/game/campaigns';
 import { DropdownItem, WidgetServiceBus } from '@nat/ui';
 import { CommonModule } from '@angular/common';
@@ -25,7 +25,6 @@ import { InvitesProxy } from '../../proxies/invites.proxy';
 export class InvitesSentPage implements OnInit {
   private readonly proxy = inject(InvitesProxy);
   private readonly dropdownWidgerBus = inject(WidgetServiceBus)
-  // private readonly refresh$ = new Subject<void>();
 
   columns: string[] = ['position', 'emailAddress', 'campaignRole', 'status', 'action'];
 
@@ -38,29 +37,35 @@ export class InvitesSentPage implements OnInit {
   pageSize = 10;
   resultsCount = 0;
   invites: Observable<PagedSentInviteResponse> | undefined;
-  
+
   ngOnInit(): void {
-    const selectedCampaignId$ = this.dropdownWidgerBus
+    this.invites = combineLatest([this._selectedCampaignId$(), this._pageChanged$()])
+      .pipe(
+        this._getSendInvites())
+      .pipe(
+        tap(result => this.pageSize = result.pageSize),
+        tap(result => this.resultsCount = result.totalResultCount)
+      )
+  }
+
+  private _getSendInvites(): OperatorFunction<[string, PageEvent], PagedSentInviteResponse> {
+    return switchMap(([id, paged]) => this.proxy.getSentInvites(id, paged.pageSize, paged.pageIndex + 1));
+  }
+
+  private _selectedCampaignId$(): Observable<string> {
+    return this.dropdownWidgerBus
       .selected$('campaignSelectorChannel')
       .pipe(
         filter((item): item is DropdownItem => !!item && !!item.id),
         map(item => item.id),
         distinctUntilChanged()
       );
+  }
 
-    const pageChange$ = this.pageChange
-      .pipe(
-        distinctUntilChanged((a, b) => a.pageIndex === b.pageIndex && a.pageSize === b.pageSize)
-      )
-
-    this.invites = combineLatest([selectedCampaignId$, pageChange$])
-      .pipe(
-        switchMap(([id, paged]) => this.proxy.getSentInvites(id, paged.pageSize, paged.pageIndex + 1)
-          .pipe(
-            tap(result => this.pageSize = result.pageSize),
-            tap(result => this.resultsCount = result.totalResultCount)
-          )
-      ))
+  private _pageChanged$(): Observable<PageEvent> {
+    return this.pageChange
+      .pipe(distinctUntilChanged((current, next) =>
+        current.pageIndex === next.pageIndex && current.pageSize === next.pageSize))
   }
 
   changePage(event: PageEvent) {
@@ -70,7 +75,7 @@ export class InvitesSentPage implements OnInit {
   changeInviteStatus(status: number, inviteId: string, campaignId: string): void {
     let action$: Observable<string>;
 
-    switch(status) {
+    switch (status) {
       case 0:
         action$ = this.proxy.resendInvite(campaignId, inviteId)
         break;
@@ -89,7 +94,7 @@ export class InvitesSentPage implements OnInit {
   }
 
   getInviteStatusChipClass(status: number): string {
-    switch(status) {
+    switch (status) {
       case 0:
         return 'pending-status-chip';
       case 1:
