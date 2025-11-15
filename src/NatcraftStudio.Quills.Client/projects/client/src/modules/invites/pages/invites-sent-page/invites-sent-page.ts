@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatButton } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
+import { InvitesProxy } from '../../proxies/invites.proxy';
 
 @Component({
   selector: 'nat-invites-sent-page',
@@ -22,21 +23,20 @@ import { MatChipsModule } from '@angular/material/chips';
   styleUrl: './invites-sent-page.scss',
 })
 export class InvitesSentPage implements OnInit {
-  private readonly proxy = inject(CampaignProxy);
+  private readonly proxy = inject(InvitesProxy);
   private readonly dropdownWidgerBus = inject(WidgetServiceBus)
-  private readonly refresh$ = new Subject<void>();
+  // private readonly refresh$ = new Subject<void>();
 
   columns: string[] = ['position', 'emailAddress', 'campaignRole', 'status', 'action'];
 
   pageChange = new BehaviorSubject<PageEvent>({
     pageIndex: 0,
     length: 0,
-    pageSize: 4
+    pageSize: 10
   });
 
-  pageSize = 4;
+  pageSize = 10;
   resultsCount = 0;
-
   invites: Observable<PagedSentInviteResponse> | undefined;
   
   ngOnInit(): void {
@@ -53,20 +53,14 @@ export class InvitesSentPage implements OnInit {
         distinctUntilChanged((a, b) => a.pageIndex === b.pageIndex && a.pageSize === b.pageSize)
       )
 
-    const x = combineLatest([selectedCampaignId$, pageChange$])
+    this.invites = combineLatest([selectedCampaignId$, pageChange$])
       .pipe(
-        switchMap(([id, paged]) => this.proxy.getSentInvites(id, paged.pageSize, paged.pageIndex)
+        switchMap(([id, paged]) => this.proxy.getSentInvites(id, paged.pageSize, paged.pageIndex + 1)
           .pipe(
             tap(result => this.pageSize = result.pageSize),
             tap(result => this.resultsCount = result.totalResultCount)
           )
       ))
-    
-    this.invites = this.refresh$.pipe(
-      startWith(void 0),
-      switchMap(() => x),
-      shareReplay({ bufferSize: 1, refCount: true })
-    )
   }
 
   changePage(event: PageEvent) {
@@ -87,7 +81,7 @@ export class InvitesSentPage implements OnInit {
         throw new Error('Error: Status for invite is not valid.')
     }
 
-    action$.subscribe(() => this.refresh$.next());
+    action$.subscribe(() => this.proxy.invalidate());
   }
 
   getCampaignRoleChipClass(role: number): string {

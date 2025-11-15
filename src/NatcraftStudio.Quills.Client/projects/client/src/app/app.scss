@@ -12,6 +12,9 @@
   height: 100vh;
   display: flex;
   background-color: #1d1e1f;
+  background-image: url("/assets/ui-lib/backgrounds/dotted-background.png");
+  background-size: cover;
+  background-position: center center;
 
   .app-shell-navigation-container {
     background-color: #23262B;

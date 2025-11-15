@@ -40,8 +40,8 @@ public partial class CampaignService
 
         var result = new PagedSentInviteResponse
         {
-            CurrentPage = 1,
-            PageSize = 10,
+            CurrentPage = request.CurrentPage,
+            PageSize = request.PageSize,
             TotalResultCount = sendInvites.Count(),
             Results = sendInvites.Paginate(
                 new PagedRequest { PageSize = request.PageSize, CurrentPage = request.CurrentPage })

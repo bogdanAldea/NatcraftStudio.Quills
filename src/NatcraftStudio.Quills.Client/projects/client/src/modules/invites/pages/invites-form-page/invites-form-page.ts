@@ -16,6 +16,7 @@ import { InviteForm } from '../../forms/invite.forms';
 import { IntVerbose, InviteRequirementResponse } from '../../../../apis/game/campaigns';
 import { distinctUntilChanged, filter, map, Observable, switchMap, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
+import { InvitesProxy } from '../../proxies/invites.proxy';
 
 @Component({
   selector: 'nat-invites-form-page',
@@ -37,7 +38,7 @@ import { HttpErrorResponse } from '@angular/common/http';
   styleUrl: './invites-form-page.scss',
 })
 export class InvitesFormPage implements OnInit {
-  readonly proxy = inject(CampaignProxy);
+  readonly proxy = inject(InvitesProxy);
   readonly snackbar = inject(SnackbarService);
   readonly router = inject(Router);
   readonly route = inject(ActivatedRoute);

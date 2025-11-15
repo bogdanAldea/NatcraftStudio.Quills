@@ -1,5 +1,6 @@
 import { inject, Injectable } from "@angular/core";
 import {
+  CAMPAIGN_API_BASE_URL,
   CampaignApiClient,
   CampaignRequirementResponse,
   CampaignResponse,
@@ -12,24 +13,20 @@ import { Observable, Subject, of } from "rxjs";
 import { HttpClient } from "@angular/common/http";
 import { shareReplay, startWith, switchMap, tap } from "rxjs/operators";
 import { CampaignRequestModel } from "../forms/campaign/campaign.model";
+import { LocalCache } from "@nat/utils";
 
 @Injectable({ providedIn: 'root' })
 export class CampaignProxy {
   private client = inject(CampaignApiClient);
   private httpClient = inject(HttpClient);
-  private apiUrl: string = environment.apiUrl;
+  private apiUrl = inject(CAMPAIGN_API_BASE_URL);
   
   private camapaignCache = new LocalCache<string, CampaignResponse>();
   private pagedCache = new LocalCache<string, PagedCampaignResponse>();
   private requirementsCache = new LocalCache<string, CampaignRequirementResponse>();
-  private inviteRequirementsCache = new LocalCache<string, InviteRequirementResponse>();
 
   getCampaignRequirements(id: string): Observable<CampaignRequirementResponse> {
     return this.requirementsCache.get(id, () => this.client.getCampaignRequirementsEndpoint(id))
-  }
-
-  getInviteRequirements(campaignId: string): Observable<InviteRequirementResponse> {
-    return this.inviteRequirementsCache.get(campaignId, () => this.client.getInviteRequirementsEndpoint(campaignId))
   }
 
   getCampaigns(pageSize: number, currentPage: number): Observable<PagedCampaignResponse> {
@@ -74,49 +71,7 @@ export class CampaignProxy {
     );
   }
 
-  sendInvite(campaignId: string, model: NewInviteRequest): Observable<string> {
-    return this.client.sendInviteForCampaignEndpoint(campaignId, model);
-  }
-
-  getSentInvites(campaignId: string, pageSize: number, currentPage: number) {
-    return this.client.getSendInvitesEndpoint(campaignId, pageSize, currentPage);
-  }
-
-  resendInvite(campaignId: string, inviteId: string) {
-    return this.client.resendInviteForCampaignEndpoint(campaignId, inviteId);
-  }
-
-  retractInvite(campaignId: string, inviteId: string) {
-    return this.client.retractInviteForCampaignEndpoint(campaignId, inviteId);
-  }
-
   private invalidateCampaignsCache(): void {
     this.pagedCache.invalidate()
-  }
-}
-
-
-export class LocalCache<TKey, TValue> {
-  private refresh$ = new Subject<void>();
-  private store = new Map<TKey, Observable<TValue>>;
-
-  get(key: TKey, delegate: () => Observable<TValue>) {
-    const cached$ = this.store.get(key);
-
-    if (cached$) return cached$;
-
-    const stream$ = this.refresh$.pipe(
-      startWith(void 0),
-      switchMap(() => delegate()),
-      shareReplay({ bufferSize: 1, refCount: true })
-    );
-
-    this.store.set(key, stream$);
-    return stream$;
-  }
-
-  invalidate(): void {
-    this.store.clear();
-    this.refresh$.next();
   }
 }
