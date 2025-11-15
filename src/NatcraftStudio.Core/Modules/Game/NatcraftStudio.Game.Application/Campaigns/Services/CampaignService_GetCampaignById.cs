@@ -21,7 +21,7 @@ public partial class CampaignService
         if (campaign is null)
             return HandleNotFoundFailure<CampaignResponse>($"Campaign with id {campaignIdGuid} not found.");
 
-        var result = _gameDomainConverter.From(campaign, _fileStorageService.GetLocation());
+        var result = _campaignAggregateConverter.From(campaign, _fileStorageService.GetLocation());
         
         return HandleSuccess(result, "Campaign successfully retrieved.");
     }

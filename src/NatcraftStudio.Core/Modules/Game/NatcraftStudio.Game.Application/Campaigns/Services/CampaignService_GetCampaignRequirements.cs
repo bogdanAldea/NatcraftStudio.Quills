@@ -17,7 +17,7 @@ public partial class CampaignService
     {
         var campaignId = new CampaignId(campaignIdGuid);
         
-        var campaignToEdit = await _context.Campaigns
+        var campaignToEdit = await _gameDbContext.Campaigns
             .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
 
         var requirements = new CampaignRequirementResponse
@@ -96,7 +96,7 @@ public partial class CampaignService
     private CollectionPropertyRequirement<IntVerbose> GetModeRequirement(Campaign? campaign)
     {
         var options = Campaign.ModeCodes
-            .Select(mode => _gameDomainConverter.From(mode))
+            .Select(mode => _campaignAggregateConverter.From(mode))
             .ToList();
         
         var modeRequirement = new CollectionPropertyRequirement<IntVerbose>()
@@ -108,7 +108,7 @@ public partial class CampaignService
             var mode = Campaign.ModeCodes
                 .Single(mode => mode.Value == campaign.Mode);
             
-            modeRequirement.WithValue(_gameDomainConverter.From(mode));
+            modeRequirement.WithValue(_campaignAggregateConverter.From(mode));
         }
         
         return modeRequirement;
@@ -117,7 +117,7 @@ public partial class CampaignService
     private CollectionPropertyRequirement<IntVerbose> GetPublicationRequirement(Campaign? campaign)
     {
         var options = Campaign.PublicationCodes
-            .Select(publication => _gameDomainConverter.From(publication))
+            .Select(publication => _campaignAggregateConverter.From(publication))
             .ToList();
         
         var modeRequirement = new CollectionPropertyRequirement<IntVerbose>()
@@ -129,7 +129,7 @@ public partial class CampaignService
             var publication = Campaign.PublicationCodes
                 .Single(code => code.Value == campaign.Publication);
             
-            modeRequirement.WithValue(_gameDomainConverter.From(publication));
+            modeRequirement.WithValue(_campaignAggregateConverter.From(publication));
         }
         
         return modeRequirement;

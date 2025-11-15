@@ -1,7 +1,7 @@
 ﻿using NatcraftStudio.Game.Domain.Players.Entities;
 
 namespace NatcraftStudio.Game.Domain.Players.Repositories;
-public interface IPlayerRepository
+public interface IPlayerAggregateRepository
 {
     Player CreatePlayer(Player player);
 }

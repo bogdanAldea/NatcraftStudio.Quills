@@ -15,7 +15,7 @@ public partial class CampaignService
         InviteStatusRequest request,
         CancellationToken cancellationToken)
     {
-        await _unitOfWork.BeginTransactionAsync(cancellationToken);
+        await _gameUnitOfWork.BeginTransactionAsync(cancellationToken);
 
         await _aggregateValidator.ValidateInviteStatus(request);
         
@@ -34,23 +34,23 @@ public partial class CampaignService
             var createdMember = CreateMember(acceptedInvite, campaign, userIdentityId);
             CreatePlayer(campaign, createdMember, userIdentityId);
 
-            _campaignRepository.UpdateCampaign(campaign);
+            _campaignAggregateRepository.UpdateCampaign(campaign);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-            await _unitOfWork.CommitTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.SaveChangesAsync(cancellationToken);
+            await _gameUnitOfWork.CommitTransactionAsync(cancellationToken);
             
             return HandleSuccess(acceptedInvite.Id.Value, "Invite accepted successfully.");
         }
         catch (DomainInvariantException exception)
         {
-            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.RollBackTransactionAsync(cancellationToken);
             
             return Result<Guid>.Failure(
                 Error.ValidationError(exception.Message, exception));
         }
         catch (Exception exception)
         {
-            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.RollBackTransactionAsync(cancellationToken);
             
             return Result<Guid>.Failure(
                 Error.InternalServerError(exception.Message, exception));
@@ -85,6 +85,6 @@ public partial class CampaignService
         var player = Player.Create(
             campaign.Id, member.Id, userIdentityId);
 
-        _playerRepository.CreatePlayer(player);
+        _playerAggregateRepository.CreatePlayer(player);
     }
 }

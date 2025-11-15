@@ -8,13 +8,13 @@ using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Converters.GameDomainConverter;
 
-public class GameDomainConverter : IGameDomainConverter
+public class CampaignAggregateConverter : ICampaignAggregateConverter
 {
     private readonly ICampaignConverter _campaignConverter;
     private readonly IInviteConverter _inviteConverter;
     private readonly IMemberConverter _memberConverter;
 
-    public GameDomainConverter(
+    public CampaignAggregateConverter(
         ICampaignConverter campaignConverter, 
         IInviteConverter inviteConverter, 
         IMemberConverter memberConverter)

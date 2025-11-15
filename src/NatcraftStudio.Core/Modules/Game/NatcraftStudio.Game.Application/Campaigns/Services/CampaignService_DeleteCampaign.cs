@@ -23,7 +23,7 @@ public partial class CampaignService
             
             campaign.SoftDelete();
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await _gameUnitOfWork.SaveChangesAsync(cancellationToken);
             
             return HandleSuccess(true, "Campaign successfully deleted.");
         }

@@ -17,33 +17,33 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services;
 
 public partial class CampaignService : ICampaignService
 {
-    private readonly ICampaignRepository _campaignRepository;
-    private readonly IPlayerRepository _playerRepository;
-    private readonly IGameUnitOfWork _unitOfWork;
-    private readonly IGameDbContext _context;
-    private readonly IUserSessionService _userSessionService;
-    private readonly IGameDomainConverter _gameDomainConverter;
+    private readonly ICampaignAggregateConverter _campaignAggregateConverter;
     private readonly ICampaignAggregateValidator _aggregateValidator;
+    private readonly ICampaignAggregateRepository _campaignAggregateRepository;
+    private readonly IPlayerAggregateRepository _playerAggregateRepository;
+    private readonly IGameUnitOfWork _gameUnitOfWork;
+    private readonly IGameDbContext _gameDbContext;
+    private readonly IUserSessionService _userSessionService;
     private readonly IFileStorageService _fileStorageService;
 
     public CampaignService(
-        ICampaignRepository campaignRepository,
-        IPlayerRepository playerRepository,
-        IGameUnitOfWork unitOfWork, 
-        IGameDbContext context, 
+        ICampaignAggregateConverter campaignAggregateConverter,
+        ICampaignAggregateRepository campaignAggregateRepository,
+        IPlayerAggregateRepository playerAggregateRepository,
+        IGameUnitOfWork gameUnitOfWork, 
+        IGameDbContext gameDbContext, 
         IUserSessionService userSessionService, 
         ICampaignAggregateValidator aggregateValidator,
-        IFileStorageService fileStorageService, 
-        IGameDomainConverter gameDomainConverter)
+        IFileStorageService fileStorageService)
     {
-        _campaignRepository = campaignRepository;
-        _playerRepository = playerRepository;
-        _unitOfWork = unitOfWork;
-        _context = context;
+        _campaignAggregateRepository = campaignAggregateRepository;
+        _playerAggregateRepository = playerAggregateRepository;
+        _gameUnitOfWork = gameUnitOfWork;
+        _gameDbContext = gameDbContext;
         _userSessionService = userSessionService;
         _aggregateValidator = aggregateValidator;
         _fileStorageService = fileStorageService;
-        _gameDomainConverter = gameDomainConverter;
+        _campaignAggregateConverter = campaignAggregateConverter;
     }
 
     private Result<T> HandleSuccess<T>(T value, string message)
@@ -64,13 +64,13 @@ public partial class CampaignService : ICampaignService
     
     private async Task<Campaign?> GetCampaignById(CampaignId campaignId, CancellationToken cancellationToken)
     {
-        return await _context.Campaigns
+        return await _gameDbContext.Campaigns
             .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
     }
     
     private async Task<Campaign?> GetCampaignWithInvitesAsync(CampaignId campaignId, CancellationToken cancellationToken)
     {
-        return await _context.Campaigns
+        return await _gameDbContext.Campaigns
             .Include(campaign => campaign.Invites)
             .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
     }

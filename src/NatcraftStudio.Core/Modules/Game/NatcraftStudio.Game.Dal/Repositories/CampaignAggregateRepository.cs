@@ -5,9 +5,9 @@ using NatcraftStudio.Game.Domain.Campaigns.Repositories;
 
 namespace NatcraftStudio.Game.Dal.Repositories;
 
-public class CampaignRepository : BaseRepository, ICampaignRepository
+public class CampaignAggregateRepository : BaseRepository, ICampaignAggregateRepository
 {
-    public CampaignRepository(IGameDbContext context) : base(context)
+    public CampaignAggregateRepository(IGameDbContext context) : base(context)
     { }
 
     public Campaign CreateCampaign(Campaign campaign)

@@ -4,9 +4,9 @@ using NatcraftStudio.Game.Domain.Players.Repositories;
 
 namespace NatcraftStudio.Game.Dal.Repositories;
 
-public class PlayerRepository : BaseRepository, IPlayerRepository
+public class PlayerAggregateRepository : BaseRepository, IPlayerAggregateRepository
 {
-    public PlayerRepository(IGameDbContext context) : base(context)
+    public PlayerAggregateRepository(IGameDbContext context) : base(context)
     {
     }
 

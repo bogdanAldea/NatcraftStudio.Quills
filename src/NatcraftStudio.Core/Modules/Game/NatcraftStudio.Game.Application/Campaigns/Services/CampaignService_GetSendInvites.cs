@@ -17,7 +17,7 @@ public partial class CampaignService
     {
         var campaignId = new CampaignId(campaignIdGuid);
         
-        var campaign = await _context.Campaigns
+        var campaign = await _gameDbContext.Campaigns
             .AsNoTracking()
             .Include(campaign => campaign.Invites)
             .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
@@ -31,9 +31,9 @@ public partial class CampaignService
                 InviteId = invite.Id.Value,
                 CampaignId = invite.CampaignId.Value,
                 EmailAddress = invite.InvitedPersonEmail,
-                Status = _gameDomainConverter.From(Invite.InviteStatusCodes
+                Status = _campaignAggregateConverter.From(Invite.InviteStatusCodes
                     .Single(code => code.Value == invite.StatusCode)),
-                CampaignRole = _gameDomainConverter.From(Member.MemberRoleCodes
+                CampaignRole = _campaignAggregateConverter.From(Member.MemberRoleCodes
                     .Single(code => code.Value == invite.MemberRoleCode))
             })
             .AsQueryable();

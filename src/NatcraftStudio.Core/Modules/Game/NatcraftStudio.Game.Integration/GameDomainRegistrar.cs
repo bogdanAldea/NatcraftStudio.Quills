@@ -62,8 +62,8 @@ public static class GameDomainRegistrar
     
     private static IServiceCollection AddRepositories(this IServiceCollection services)
     {
-        services.AddScoped<ICampaignRepository, CampaignRepository>();
-        services.AddScoped<IPlayerRepository, PlayerRepository>();
+        services.AddScoped<ICampaignAggregateRepository, CampaignAggregateRepository>();
+        services.AddScoped<IPlayerAggregateRepository, PlayerAggregateRepository>();
         services.AddScoped<IStoryRepository, StoryRepository>();
         
         return services;
@@ -74,7 +74,7 @@ public static class GameDomainRegistrar
         services.AddScoped<ICampaignConverter, CampaignConverter>();
         services.AddScoped<IInviteConverter, InviteConverter>();
         services.AddScoped<IMemberConverter, MemberConverter>();
-        services.AddScoped<IGameDomainConverter, GameDomainConverter>();
+        services.AddScoped<ICampaignAggregateConverter, CampaignAggregateConverter>();
         
         return services;
     }
