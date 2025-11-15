@@ -42,7 +42,7 @@ public partial class CampaignService
             {
                 Title = request.Title,
                 Synopsis = request.Synopsis,
-                Tags = request.Tags.Split(", "),
+                Tags = request.Tags,
                 Mode = (ModeCode)request.Mode,
                 Publication = (PublicationCode)request.Publication,
                 PictureUrl  = newUrl ?? campaignToBeUpdated.PictureUrl,

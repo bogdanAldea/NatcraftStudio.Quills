@@ -770,6 +770,12 @@
           },
           "activity": {
             "$ref": "#/components/schemas/IntVerbose"
+          },
+          "players": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -784,7 +790,7 @@
             "$ref": "#/components/schemas/StringPropertyRequirement"
           },
           "tagsRequirement": {
-            "$ref": "#/components/schemas/StringPropertyRequirement"
+            "$ref": "#/components/schemas/ChipPropertyRequirementOfString"
           },
           "pictureRequirement": {
             "$ref": "#/components/schemas/FilePropertyRequirement"
@@ -839,6 +845,36 @@
           "value": {
             "type": "string",
             "nullable": true
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "ChipPropertyRequirementOfString": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfChipPropertyRequirementOfStringAndListOfString"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "AbstractPropertyRequirementOfChipPropertyRequirementOfStringAndListOfString": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
           },
           "isRequired": {
             "$ref": "#/components/schemas/RequirementOfBoolean"

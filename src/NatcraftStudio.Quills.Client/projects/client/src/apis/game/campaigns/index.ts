@@ -871,12 +871,13 @@ export interface CampaignResponse {
     mode: IntVerbose;
     publication: IntVerbose;
     activity: IntVerbose;
+    players: string[];
 }
 
 export interface CampaignRequirementResponse {
     titleRequirement: StringPropertyRequirement;
     synopsisRequirement: StringPropertyRequirement;
-    tagsRequirement: StringPropertyRequirement;
+    tagsRequirement: ChipPropertyRequirementOfString;
     pictureRequirement: FilePropertyRequirement;
     modeRequirement: CollectionPropertyRequirementOfIntVerbose;
     publicationRequirement: CollectionPropertyRequirementOfIntVerbose;
@@ -897,6 +898,15 @@ export interface StringPropertyRequirement extends AbstractPropertyRequirementOf
 export interface RequirementOfInt32 {
     value: number;
     errorMessage: string;
+}
+
+export interface AbstractPropertyRequirementOfChipPropertyRequirementOfStringAndListOfString {
+    value: string[] | undefined;
+    isRequired: RequirementOfBoolean;
+    isDisabled: RequirementOfBoolean;
+}
+
+export interface ChipPropertyRequirementOfString extends AbstractPropertyRequirementOfChipPropertyRequirementOfStringAndListOfString {
 }
 
 export interface AbstractPropertyRequirementOfFilePropertyRequirementAndString {

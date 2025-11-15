@@ -1,137 +1,101 @@
 <div class="campaigns-form-page-container flex as-column">
-    @let x = data | async;  
+    @let x = data | async;
     @if (x && form) {
-        <form class="form-container flex as-column to-x-center" [formGroup]="form">
+    <form class="form-container flex as-column to-x-center" [formGroup]="form">
 
-        <div class="form-field-container flex as-row">
-            <div class="label-description-container flex as-column">
-                <h3 class="heading default-heading">
-                    Campaign Title
-                    <i class="icon-help"></i>
-                </h3>
-                <p class="paragraph default-paragraph medium-size">
-                    Define the core identity of your campaign — including its title,
-                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
-                </p>
-            </div>
+        <natlib-form-field-template 
+            label="Campaign Synopsis"
+            description="Define the core identity of your campaign — including its title,
+                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
+
             <mat-form-field appearance="outline">
-                    <mat-label>Campaign Title</mat-label>
-                    <input class="input-test" matInput placeholder="Campaign Title" formControlName="title">
-                    <mat-error>{{form.title.error}}</mat-error>
+                <mat-label>Campaign Title</mat-label>
+                <input class="input-test" matInput placeholder="Campaign Title" formControlName="title">
+                <mat-error>{{form.title.error}}</mat-error>
             </mat-form-field>
-        </div>
+        </natlib-form-field-template>
 
-        <div class="divider"></div>
+        <natlib-form-field-template 
+            label="Campaign Synopsis"
+            description="Define the core identity of your campaign — including its title,
+                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
 
-        <div class="form-field-container flex as-row">
-            <div class="label-description-container flex as-column">
-                <h3 class="heading default-heading">
-                    Campaign Synopsis
-                    <i class="icon-help"></i>
-                </h3>
-                <p class="paragraph default-paragraph medium-size">
-                    Define the core identity of your campaign — including its title,
-                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
-                </p>
-            </div>
             <mat-form-field appearance="outline">
-                    <mat-label>Campaign Synopsis</mat-label>
-                    <textarea class="input-test" matInput placeholder="Your synopsis here..." formControlName="synopsis"></textarea>
-                    <mat-error>{{form.synopsis.error}}</mat-error>
+                <mat-label>Campaign Synopsis</mat-label>
+                <textarea class="input-test" matInput placeholder="Your synopsis here..."
+                    formControlName="synopsis"></textarea>
+                <mat-error>{{form.synopsis.error}}</mat-error>
             </mat-form-field>
-        </div>
+        </natlib-form-field-template>
 
-        <div class="divider"></div>
+        <natlib-form-field-template 
+            label="Campaign Tags"
+            description="Define the core identity of your campaign — including its title,
+                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
 
-        <div class="form-field-container flex as-row">
-            <div class="label-description-container flex as-column">
-                <h3 class="heading default-heading">
-                    Campaign Tags
-                    <i class="icon-help"></i>
-                </h3>
-                <p class="paragraph default-paragraph medium-size">
-                    Define the core identity of your campaign — including its title,
-                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
-                </p>
-            </div>
             <mat-form-field appearance="outline">
-                    <mat-label>Campaign Tags</mat-label>
-                    <input class="input-test" commaSpace matInput placeholder="Campaign Tags" formControlName="tags">
-                    <mat-error>{{form.tags.error}}</mat-error>
-            </mat-form-field>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="form-field-container flex as-row">
-            <div class="label-description-container flex as-column">
-                <h3 class="heading default-heading">
-                    Select Mode
-                    <i class="icon-help"></i>
-                </h3>
-                <p class="paragraph default-paragraph medium-size">
-                    Define the core identity of your campaign — including its title,
-                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
-                </p>
-            </div>
-            <mat-form-field appearance="outline">
-                <mat-label>Select Mode</mat-label>
-                <mat-select formControlName="mode" [compareWith]="compareIntVerbose">
-                    <mat-select-trigger>
-                        {{form.mode.value ? form.mode.value.name : 'Select'}}
-                    </mat-select-trigger>
-                    @for (mode of modes; track mode) {
-                        <mat-option [value]="mode">{{mode.name}}</mat-option>
+                <mat-label>Campaign Tags</mat-label>
+                <mat-chip-grid #reactiveChipGrid aria-label="Enter reactive form keywords" formControlName="tags">
+                    @for (tag of chipHelper.items; track tag) {
+                    <mat-chip-row (removed)="chipHelper.removeChipItem(tag)">
+                        {{tag}}
+                        <button matChipRemove>
+                            <mat-icon>cancel</mat-icon>
+                        </button>
+                    </mat-chip-row>
                     }
-                </mat-select>
-                <mat-error>{{form.mode.error}}</mat-error>
+                </mat-chip-grid>
+                <input placeholder="New tag..." [matChipInputFor]="reactiveChipGrid"
+                    (matChipInputTokenEnd)="chipHelper.addChipItem($event)" />
+                <mat-error>{{form.tags.error}}</mat-error>
             </mat-form-field>
-        </div>
+        </natlib-form-field-template>
 
-        <div class="divider"></div>
+        <natlib-form-field-template 
+            label="Campaign Picture"
+            description="Define the core identity of your campaign — including its title,
+                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
 
-        <div class="form-field-container flex as-row">
-            <div class="label-description-container flex as-column">
-                <h3 class="heading default-heading">
-                    Campaign Picture
-                    <i class="icon-help"></i>
-                </h3>
-                <p class="paragraph default-paragraph medium-size">
-                    Define the core identity of your campaign — including its title,
-                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
-                </p>
-            </div>
             <div class="picture-field flex as-column">
                 <natlib-picture-field [file]="form.pictureFile" [previewUrl]="previewUrl" />
                 <mat-error>{{form.pictureFile.error}}</mat-error>
             </div>
-        </div>
+        </natlib-form-field-template>
 
-        <div class="divider"></div>
+        <natlib-form-field-template 
+            label="Select Campaign Mode"
+            description="Define the core identity of your campaign — including its title,
+                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
 
-        <div class="form-field-container flex as-row">
-            <div class="label-description-container flex as-column">
-                <h3 class="heading default-heading">
-                    Set Publication
-                    <i class="icon-help"></i>
-                </h3>
-                <p class="paragraph default-paragraph medium-size">
-                    Define the core identity of your campaign — including its title,
-                    synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.
-                </p>
-            </div>
+            <mat-form-field appearance="outline">
+                <mat-label>Select Mode</mat-label>
+                <mat-select formControlName="mode" [compareWith]="dropdownHelper.compare">
+                    <mat-select-trigger>
+                        {{form.mode.value ? form.mode.value.name : 'Select'}}
+                    </mat-select-trigger>
+                    @for (mode of modes; track mode) {
+                    <mat-option [value]="mode">{{mode.name}}</mat-option>
+                    }
+                </mat-select>
+                <mat-error>{{form.mode.error}}</mat-error>
+            </mat-form-field>
+        </natlib-form-field-template>
+
+        <natlib-form-field-template 
+            label="Campaign Publication"
+            description="Define the core identity of your campaign — including its title,
+                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
+
             <div class="checkbox-container flex as-column">
                 @for (publication of publications; track publication.value) {
-                    <mat-checkbox 
-                        class="checkbox-label" 
-                        [checked]="form.publication.value?.value === publication.value"
-                        (change)="form.onPublicationChange($event.checked, publication)"
-                        >{{publication.name}}</mat-checkbox>
+                <mat-checkbox class="checkbox-label" [checked]="form.publication.value?.value === publication.value"
+                    (change)="form.onPublicationChange($event.checked, publication)">{{publication.name}}</mat-checkbox>
                 }
 
                 <mat-error>{{form.publication.error}}</mat-error>
             </div>
-        </div>
+        </natlib-form-field-template>
+
 
         <button matButton="tonal" [disabled]="!form.valid" (click)="submit()">Create</button>
     </form>

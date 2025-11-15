@@ -70,19 +70,13 @@ public partial class CampaignService
         return synopsisRequirement;
     }
 
-    private StringPropertyRequirement GetTagsRequirement(Campaign? campaign)
+    private ChipPropertyRequirement<string> GetTagsRequirement(Campaign? campaign)
     {
-        var tagsRequirement = new StringPropertyRequirement()
-            .Required(CampaignValidationMessages.Tags.IsRequiredMessage)
-            .WithMinimumLength(
-                CampaignValidationConstants.Tags.MinLength, 
-                CampaignValidationMessages.Tags.MinLengthNotReachedMessage)
-            .WithMaximumLength(
-                CampaignValidationConstants.Tags.MaxLength,
-                CampaignValidationMessages.Tags.MaxLengthExceededMessage);
+        var tagsRequirement = new ChipPropertyRequirement<string>()
+            .Required(CampaignValidationMessages.Tags.IsRequiredMessage);
         
         if (campaign is not null)
-            tagsRequirement.WithValue(string.Join(", ", campaign.Tags.Select(tag => tag.Value)));
+            tagsRequirement.WithValue(campaign.Tags.Select(tag => tag.Value).ToList());
         
         return tagsRequirement;
     }

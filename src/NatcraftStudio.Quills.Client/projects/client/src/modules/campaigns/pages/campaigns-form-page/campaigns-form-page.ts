@@ -7,7 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { PictureField, CommaSeparatedInputDirective, SnackbarService, WidgetServiceBus, DropdownItem } from '@nat/ui';
+import { PictureField, SnackbarService, WidgetServiceBus, DropdownItem, FormFieldTemplate, DropdownHelper, ChipHelper } from '@nat/ui';
 import { CampaignRequirementResponse } from '../../../../apis/game/campaigns';
 import { distinctUntilChanged, filter, map, Observable, switchMap, tap } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -16,6 +16,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { RouteContext, RouteDataStore, RouteParamStore, RoutingContextService } from '@nat/utils';
 import { HttpErrorResponse } from '@angular/common/http';
 import { CampaignForm } from '../../forms/campaign/campaigns.forms';
+import { MatChipsModule } from '@angular/material/chips';
 
 @Component({
   selector: 'nat-campaigns-form-page',
@@ -29,8 +30,9 @@ import { CampaignForm } from '../../forms/campaign/campaigns.forms';
     ReactiveFormsModule,
     MatButtonModule,
     MatDividerModule,
+    MatChipsModule,
     PictureField,
-    CommaSeparatedInputDirective
+    FormFieldTemplate
   ],
   providers: [
     SnackbarService
@@ -48,11 +50,15 @@ export class CampaignsFormPage {
   readonly params = inject(RouteParamStore);
   readonly dataStore = inject(RouteDataStore);
 
+  readonly dropdownHelper = DropdownHelper;
+  chipHelper!: ChipHelper;
+
   routeContext!: RouteContext;
   form: CampaignForm | undefined;
   data: Observable<CampaignRequirementResponse> | undefined;
   modes: any[] = [];
   publications: any[] = [];
+  tags: string[] = [];
   previewUrl: string | null | undefined;
 
   ngOnInit() {
@@ -72,9 +78,11 @@ export class CampaignsFormPage {
       switchMap(campaignId => this.proxy.getCampaignRequirements(campaignId)),
       tap(requirements => {
         this.form = new CampaignForm(requirements);
+        this.tags = requirements.tagsRequirement.value ?? [];
+        this.chipHelper = new ChipHelper(this.form.tags, this.tags);
         this.modes = requirements.modeRequirement.options;
         this.publications = requirements.publicationRequirement.options;
-        this.previewUrl = requirements.pictureRequirement.url
+        this.previewUrl = requirements.pictureRequirement.url;
       })
     );
   } else {
@@ -82,6 +90,8 @@ export class CampaignsFormPage {
       .pipe(
         tap(requirements => {
           this.form = new CampaignForm(requirements);
+          this.tags = requirements.tagsRequirement.value ?? [],
+          this.chipHelper = new ChipHelper(this.form.tags, this.tags)
           this.modes = requirements.modeRequirement.options;
           this.publications = requirements.publicationRequirement.options;
         })
@@ -100,6 +110,8 @@ export class CampaignsFormPage {
     if (this.form) {
       const request = this.form?.toRequest;
       let delegate$: Observable<string>;
+
+      console.log('tags', this.form.tags)
 
       const request$ = this.routeContext.data['isEditMode'] === true
         ? delegate$ = this.proxy.editCampaign(this.params.campaignId()!, request)

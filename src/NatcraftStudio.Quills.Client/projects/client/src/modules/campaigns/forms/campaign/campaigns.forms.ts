@@ -1,4 +1,4 @@
-import { FileFormControl, SelectionFormControl, StringFormControl } from "@nat/utils"
+import { ChipFormControl, FileFormControl, SelectionFormControl, StringFormControl } from "@nat/utils"
 import { FormArray, FormBuilder, FormGroup } from "@angular/forms";
 import { CampaignRequestModel } from "./campaign.model";
 import { IntVerbose, CampaignRequirementResponse } from "../../../../apis/game/campaigns";
@@ -33,7 +33,7 @@ export class CampaignForm extends FormGroup {
         super(formBuilder.group({
             title: new StringFormControl(requirement.titleRequirement),
             synopsis: new StringFormControl(requirement.synopsisRequirement),
-            tags: new StringFormControl(requirement.tagsRequirement),
+            tags: new ChipFormControl(requirement.tagsRequirement),
             pictureFile: new FileFormControl(requirement.pictureRequirement),
             mode: new SelectionFormControl(requirement.modeRequirement),
             publication: new SelectionFormControl(requirement.publicationRequirement),

@@ -18,7 +18,7 @@
         }
     </div>
 
-    @if(resultsCount > 4) {
+    @if(resultsCount > pageSize) {
         <div class="card-paginator-container">
             <mat-paginator showFirstLastButtons [pageSize]="pageSize" [length]="resultsCount" (page)="changePage($event)"/>
         </div>

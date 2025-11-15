@@ -36,10 +36,10 @@ export class CampaignsListPage {
   pageChange = new BehaviorSubject<PageEvent>({
     pageIndex: 0,
     length: 0,
-    pageSize: 4
+    pageSize: 3
   });
 
-  pageSize = 4;
+  pageSize = 3;
   resultsCount = 0;
   campaigns: Observable<ResourceCardViewModel[]> | undefined;
 
@@ -55,8 +55,12 @@ export class CampaignsListPage {
         return x.results.map(campaign => ({
           id: campaign.id,
           name: campaign.title,
+          synopsis: campaign.synopsis,
+          activity: campaign.activity.name,
+          mode: campaign.mode.name[0],
           tags: campaign.tags,
           picture: campaign.pictureUrl,
+          players: campaign.players,
           route: campaign.id
         }));
       }),

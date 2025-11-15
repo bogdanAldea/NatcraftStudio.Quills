@@ -118,7 +118,7 @@ public class CampaignConverter : ICampaignConverter
             Publication = FromPublicationDomain(publication),
             Mode = FromModeDomain(mode),
             Activity = FromActivityDomain(activity),
-            
+            Players = campaign.Members.Select(member => member.Id.Value.ToString()).ToList()
         };
     }
 }

@@ -100,6 +100,7 @@ export class CampaignProxy {
   getCampaigns(pageSize: number, currentPage: number): Observable<PagedCampaignResponse> {
     const key = `${pageSize}_${currentPage}`;
     const cached$ = this.pagedCache.get(key);
+
     if (cached$) return cached$;
 
     const stream$ = this.refresh$.pipe(

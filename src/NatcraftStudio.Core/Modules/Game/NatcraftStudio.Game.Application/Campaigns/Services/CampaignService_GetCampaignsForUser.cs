@@ -24,6 +24,7 @@ public partial class CampaignService
                 campaign.Members.Any(m => m.UserIdentityId == userIdentityId && m.Role == MemberRoleCode.GameMaster)
                 || campaign.Publication == PublicationCode.ToPublished
             )
+            .OrderBy(campaign => campaign.Title)
             .Select(campaign => _campaignConverter.From(campaign, _fileStorageService.GetLocation()));
         
         var result = new PagedCampaignResponse
