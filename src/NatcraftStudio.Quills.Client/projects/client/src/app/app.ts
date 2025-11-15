@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { Explorebar, EXPLOREBAR_FACADE, ExplorebarFacadeService, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, IToolbarFacadeService, NavigationSystemService, NavLinkContext, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
+import { DelegateLinkContext, Explorebar, EXPLOREBAR_FACADE, ExplorebarFacadeService, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, IToolbarFacadeService, NavigationSystemService, NavLinkContext, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
 import { filter } from 'rxjs';
 import { SpinnerService } from '../../../ui-lib/src/lib/spinners/spinner/spinner.service';
 import { CommonModule } from '@angular/common';
@@ -14,6 +14,7 @@ import { PLAYER_API_BASE_URL } from '../apis/game/players';
 import { STORY_API_BASE_URL } from '../apis/game/story';
 import { MAP_API_BASE_URL } from '../apis/atlas/map';
 import { MatIconRegistry } from '@angular/material/icon';
+import { AuthenticationService } from '../authentication/authentication.service';
 
 @Component({
   selector: 'nat-root',
@@ -65,6 +66,8 @@ export class App {
 
   private readonly imagebarFacade = 
     inject<IToolbarFacadeService<ImagebarViewModel>>(IMAGEBAR_FACADE);
+
+  private readonly auth = inject(AuthenticationService);
 
   constructor(
     private router: Router,
@@ -120,9 +123,9 @@ export class App {
           { route: "main/settings" }
         ),
 
-        NavLinkContext.createTopbarLinkContext(
+        DelegateLinkContext.createTopbarLinkContext(
           "icon-sign-out",
-          { route: "main/settings" }
+          { delegate: () => this.auth.signout() }
         ),
       ]
     })

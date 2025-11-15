@@ -71,7 +71,7 @@ export class CampaignProxy {
     );
   }
 
-  private invalidateCampaignsCache(): void {
+  invalidateCampaignsCache(): void {
     this.pagedCache.invalidate()
   }
 }

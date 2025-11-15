@@ -1,5 +1,5 @@
 import { Component, inject, Input } from '@angular/core';
-import { BaseLinkContext, BaseLinkOptions, DialogLinkContext, NavLinkContext } from '../links.types';
+import { BaseLinkContext, BaseLinkOptions, DelegateLinkContext, DialogLinkContext, NavLinkContext } from '../links.types';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -48,8 +48,20 @@ export class Link {
       case 'dialog-link':
         this._handleDialogLink();
         break;
+      case 'delegate-link':
+        this.delegate()
+        break;
       default:
         throw new Error('Error: Invalid link context kind.')
+    }
+  }
+
+  private delegate() {
+    if (this.context instanceof DelegateLinkContext)
+      this.context.options.delegate();
+
+    else {
+      throw new Error(`Error: Invalid link context for dialog. Instance is`);
     }
   }
 

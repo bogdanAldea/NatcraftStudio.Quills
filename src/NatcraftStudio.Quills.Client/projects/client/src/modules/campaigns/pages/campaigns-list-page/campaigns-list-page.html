@@ -1,7 +1,7 @@
 @if (campaigns | async; as campaigns) {
     <div class="cards-container flex as-row to-x-center to-y-center">
         @if(resultsCount > 0) {
-            @for(campaign of campaigns; track campaign) {
+            @for(campaign of campaigns; track campaign.id) {
                 <natlib-resource-card [model]="campaign"/>
             }
         }
