@@ -1,5 +1,5 @@
 <div class="invites-form-page-container flex as-column to-x-center">
-    @let requirements = data | async; 
+    @let requirements = data | async;
 
     @if(requirements && form) {
     <form class="form-container flex as-column to-x-center" [formGroup]="form">
@@ -13,11 +13,13 @@
                     synopsis, and thematic direction. This is the foundation that shapes the world your players will
                     explore.
                 </p>
-                <mat-form-field appearance="outline">
-                    <mat-label>Email Address</mat-label>
-                    <input class="input-test" matInput placeholder="Email Address" formControlName="emailAddress">
-                    <mat-error>{{form.emailAddress.error}}</mat-error>
-                </mat-form-field>
+                <div class="mat-form-field-background">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Email Address</mat-label>
+                        <input class="input-test" matInput placeholder="Email Address" formControlName="emailAddress">
+                        <mat-error>{{form.emailAddress.error}}</mat-error>
+                    </mat-form-field>
+                </div>
             </div>
 
             <div class="control-container flex as-column">
@@ -30,18 +32,21 @@
                     synopsis, and thematic direction. This is the foundation that shapes the world your players will
                     explore.
                 </p>
-                <mat-form-field  appearance="outline">
-                <mat-label>Select Mode</mat-label>
-                <mat-select formControlName="campaignRole" [compareWith]="compareIntVerbose">
-                    <mat-select-trigger>
-                        {{form.campaignRole.value ? form.campaignRole.value.name : 'Select'}}
-                    </mat-select-trigger>
-                    @for (role of roles; track role.value) {
-                        <mat-option [value]="role">{{role.name}}</mat-option>
-                    }
-                </mat-select>
-                <mat-error>{{form.campaignRole.error}}</mat-error>
-            </mat-form-field>
+                <div class="mat-form-field-background">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Select Mode</mat-label>
+                        <mat-select formControlName="campaignRole" [compareWith]="compareIntVerbose">
+                            <mat-select-trigger>
+                                {{form.campaignRole.value ? form.campaignRole.value.name : 'Select'}}
+                            </mat-select-trigger>
+                            @for (role of roles; track role.value) {
+                            <mat-option [value]="role">{{role.name}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>{{form.campaignRole.error}}</mat-error>
+                    </mat-form-field>
+                </div>
+
             </div>
 
         </div>

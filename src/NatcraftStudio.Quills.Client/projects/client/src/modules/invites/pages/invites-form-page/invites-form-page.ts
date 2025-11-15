@@ -42,10 +42,10 @@ export class InvitesFormPage implements OnInit {
   readonly snackbar = inject(SnackbarService);
   readonly router = inject(Router);
   readonly route = inject(ActivatedRoute);
-  readonly routing = inject(RoutingContextService)
+  // readonly routing = inject(RoutingContextService)
   readonly dropdownWidgerBus = inject(WidgetServiceBus)
   readonly params = inject(RouteParamStore);
-  readonly dataStore = inject(RouteDataStore);
+  // readonly dataStore = inject(RouteDataStore);
 
   routeContext!: RouteContext;
   form: InviteForm | undefined;
@@ -61,7 +61,7 @@ export class InvitesFormPage implements OnInit {
 
   private _selectedCampaignId$() {
     return this.dropdownWidgerBus
-      .selected$('campaignSelectorChannel')
+      .selected$(WidgetServiceBus.CAMPAIGN_SELECTOR_CHANNEL)
       .pipe(
         filter((item): item is DropdownItem => !!item && !!item.id),
         map(item => item.id),

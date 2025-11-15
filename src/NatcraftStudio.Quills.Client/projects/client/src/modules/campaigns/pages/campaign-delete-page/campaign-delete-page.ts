@@ -23,7 +23,8 @@ export class CampaignDeletePage {
   selectedCampaign$: Observable<CampaignResponse> | undefined;
 
   ngOnInit() {
-    const selectedCampaignId$ = this.dropdownWidgerBus.selected$("campaignSelectorChannel")
+    const selectedCampaignId$ = this.dropdownWidgerBus
+    .selected$(WidgetServiceBus.CAMPAIGN_SELECTOR_CHANNEL)
       .pipe(
         filter((campaign: DropdownItem) => !!campaign && !!campaign.id),
         map((campaign: DropdownItem) => campaign.id),

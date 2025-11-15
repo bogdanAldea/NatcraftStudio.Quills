@@ -30,7 +30,11 @@
     }
 
     .app-navigation-info-bar-container {
-      background-color: #17191A;
+       background: linear-gradient(
+            110deg,
+            #121212 20%,
+            #232323 100%
+        );
       height: inherit;
       width: 280px;
       border-radius: 20px;

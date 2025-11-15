@@ -8,11 +8,13 @@
             description="Define the core identity of your campaign — including its title,
                 synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
 
-            <mat-form-field appearance="outline">
-                <mat-label>Campaign Title</mat-label>
-                <input class="input-test" matInput placeholder="Campaign Title" formControlName="title">
-                <mat-error>{{form.title.error}}</mat-error>
-            </mat-form-field>
+            <div class="mat-form-field-background">
+                <mat-form-field appearance="outline">
+                    <mat-label>Campaign Title</mat-label>
+                    <input class="input-test" matInput placeholder="Campaign Title" formControlName="title">
+                    <mat-error>{{form.title.error}}</mat-error>
+                </mat-form-field>
+            </div>
         </natlib-form-field-template>
 
         <natlib-form-field-template 
@@ -20,12 +22,14 @@
             description="Define the core identity of your campaign — including its title,
                 synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
 
-            <mat-form-field appearance="outline">
-                <mat-label>Campaign Synopsis</mat-label>
-                <textarea class="input-test" matInput placeholder="Your synopsis here..."
-                    formControlName="synopsis"></textarea>
-                <mat-error>{{form.synopsis.error}}</mat-error>
-            </mat-form-field>
+            <div class="mat-form-field-background as-textarea">
+                <mat-form-field appearance="outline">
+                    <mat-label>Campaign Synopsis</mat-label>
+                    <textarea class="input-test" matInput placeholder="Your synopsis here..."
+                        formControlName="synopsis"></textarea>
+                    <mat-error>{{form.synopsis.error}}</mat-error>
+                </mat-form-field>
+            </div>
         </natlib-form-field-template>
 
         <natlib-form-field-template 
@@ -33,22 +37,25 @@
             description="Define the core identity of your campaign — including its title,
                 synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
 
-            <mat-form-field appearance="outline">
-                <mat-label>Campaign Tags</mat-label>
-                <mat-chip-grid #reactiveChipGrid aria-label="Enter reactive form keywords" formControlName="tags">
-                    @for (tag of chipHelper.items; track tag) {
-                    <mat-chip-row (removed)="chipHelper.removeChipItem(tag)">
-                        {{tag}}
-                        <button matChipRemove>
-                            <mat-icon>cancel</mat-icon>
-                        </button>
-                    </mat-chip-row>
-                    }
-                </mat-chip-grid>
-                <input placeholder="New tag..." [matChipInputFor]="reactiveChipGrid"
-                    (matChipInputTokenEnd)="chipHelper.addChipItem($event)" />
-                <mat-error>{{form.tags.error}}</mat-error>
-            </mat-form-field>
+            <div class="mat-form-field-background">
+                <mat-form-field appearance="outline">
+                    <mat-label>Campaign Tags</mat-label>
+                    <mat-chip-grid #reactiveChipGrid aria-label="Enter reactive form keywords" formControlName="tags">
+                        @for (tag of chipHelper.items; track tag) {
+                        <mat-chip-row (removed)="chipHelper.removeChipItem(tag)">
+                            {{tag}}
+                            <button matChipRemove>
+                                <mat-icon>cancel</mat-icon>
+                            </button>
+                        </mat-chip-row>
+                        }
+                    </mat-chip-grid>
+                    <input placeholder="New tag..." [matChipInputFor]="reactiveChipGrid"
+                        (matChipInputTokenEnd)="chipHelper.addChipItem($event)" />
+                    <mat-error>{{form.tags.error}}</mat-error>
+                </mat-form-field>
+            </div>
+            
         </natlib-form-field-template>
 
         <natlib-form-field-template 
@@ -67,18 +74,20 @@
             description="Define the core identity of your campaign — including its title,
                 synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
 
-            <mat-form-field appearance="outline">
-                <mat-label>Select Mode</mat-label>
-                <mat-select formControlName="mode" [compareWith]="dropdownHelper.compare">
-                    <mat-select-trigger>
-                        {{form.mode.value ? form.mode.value.name : 'Select'}}
-                    </mat-select-trigger>
-                    @for (mode of modes; track mode.value) {
-                    <mat-option [value]="mode">{{mode.name}}</mat-option>
-                    }
-                </mat-select>
-                <mat-error>{{form.mode.error}}</mat-error>
-            </mat-form-field>
+            <div class="mat-form-field-background">
+                <mat-form-field appearance="outline">
+                    <mat-label>Select Mode</mat-label>
+                    <mat-select formControlName="mode" [compareWith]="dropdownHelper.compare">
+                        <mat-select-trigger>
+                            {{form.mode.value ? form.mode.value.name : 'Select'}}
+                        </mat-select-trigger>
+                        @for (mode of modes; track mode.value) {
+                        <mat-option [value]="mode">{{mode.name}}</mat-option>
+                        }
+                    </mat-select>
+                    <mat-error>{{form.mode.error}}</mat-error>
+                </mat-form-field>
+            </div>
         </natlib-form-field-template>
 
         <natlib-form-field-template 

@@ -174,13 +174,12 @@ body {
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
-// .app-content-inner-content-container {
-//         height: calc(100% - 60px);
-//         position: relative;
-// }
+.mat-form-field-background {
+  height: calc(100% - 24px);
+  width: 100%;
+  background: #1d1e1f;
 
-// .scrollable-container {
-//   padding: 40px;
-//   height: 100%;
-//   overflow-y: auto;
-// }
+  &.as-textarea {
+    height: calc(100% - 20px)
+  }
+}

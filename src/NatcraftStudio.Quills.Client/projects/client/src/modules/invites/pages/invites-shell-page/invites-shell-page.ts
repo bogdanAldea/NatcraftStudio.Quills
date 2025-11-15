@@ -24,50 +24,50 @@ export class InvitesShellPage {
   readonly store = inject(RouteParamStore);
 
   campaigns: DropdownItem[] = [];
-  // url = this.route.url.subscribe(x => console.log('url', x))
 
   ngOnInit() {
-      console.log(this.route.pathFromRoot)
+    console.log(this.route.pathFromRoot)
 
-      this.proxy.getCampaigns(100, 1)
-        .pipe(map(x => x.results.map(a => ({ id: a.id, value: a.title }))))
-        .subscribe(items => {
-          this.campaigns = items;
-          this.infobarFacade.setModel({
-            widgets: [
-              new DropdownWidgetModel(
-                'campaignSelectorChannel',
-                this.store.campaignId()!,
-                'Select Campaign',
-                this.campaigns,
-              ),
+    this.proxy.getCampaigns(100, 1)
+      .pipe(map(x => x.results.map(a => ({ id: a.id, value: a.title }))))
+      .subscribe(items => {
+        this.campaigns = items;
+        this.infobarFacade.setModel({
+          widgets: [
+            new DropdownWidgetModel(
+              WidgetServiceBus.CAMPAIGN_SELECTOR_CHANNEL,
+              this.store.campaignId()!,
+              'Select Campaign',
+              this.campaigns,
+            ),
 
-              new QuickLinkWidgetModel(
-                "invitesQuickLinksId",
-                'Invites',
-                [
-                  NavLinkContext.createQuickLinkContext(
-                    [],
-                    'New',
-                    'icon-add',
-                    'Send a new invite to user to join your campaign.',
-                    {route: `main/campaigns/${this.store.campaignId()}/invites/new`}
-                  ),
+            new QuickLinkWidgetModel(
+              "invitesQuickLinksId",
+              'Invites',
+              [
+                NavLinkContext.createQuickLinkContext(
+                  [],
+                  'New',
+                  'icon-add',
+                  'Send a new invite to user to join your campaign.',
+                  { route: `main/campaigns/${this.store.campaignId()}/invites/new` }
+                ),
 
-                  NavLinkContext.createQuickLinkContext(
-                    [],
-                    'View',
-                    'icon-search',
-                    'See all invites sent for this campaign.',
-                    {route: `main/campaigns/${this.store.campaignId()}/invites`}
-                  )
-                ]
-              ),
-            ]
-          });
+                NavLinkContext.createQuickLinkContext(
+                  [],
+                  'Sent',
+                  'icon-search',
+                  'See all invites sent for this campaign.',
+                  { route: `main/campaigns/${this.store.campaignId()}/invites` }
+                )
+              ]
+            ),
+          ]
         });
+      });
 
-      this.dropdownWidgerBus.selected$('campaignSelectorChannel').pipe(
+    this.dropdownWidgerBus.selected$(WidgetServiceBus.CAMPAIGN_SELECTOR_CHANNEL)
+      .pipe(
         filter((i): i is DropdownItem => !!i && !!i.id),
         map(i => i.id),
         distinctUntilChanged()
@@ -78,8 +78,8 @@ export class InvitesShellPage {
           ?? '/invites/new';
 
         this.router.navigate(['../invites', childSegment], {
-          relativeTo: this.route.parent,   
-          replaceUrl: true                 
+          relativeTo: this.route.parent,
+          replaceUrl: true
         });
       });
   }

@@ -54,7 +54,7 @@ export class InvitesSentPage implements OnInit {
 
   private _selectedCampaignId$(): Observable<string> {
     return this.dropdownWidgerBus
-      .selected$('campaignSelectorChannel')
+      .selected$(WidgetServiceBus.CAMPAIGN_SELECTOR_CHANNEL)
       .pipe(
         filter((item): item is DropdownItem => !!item && !!item.id),
         map(item => item.id),
