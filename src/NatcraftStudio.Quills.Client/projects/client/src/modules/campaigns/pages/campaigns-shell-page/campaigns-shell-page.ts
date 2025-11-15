@@ -37,6 +37,14 @@ export class CampaignsShellPage {
 
             NavLinkContext.createQuickLinkContext(
               [],
+              "Refresh",
+              "icon-refresh",
+              "Define the core identity of your campaign including its title.",
+              { route: "" } 
+            ),
+
+            NavLinkContext.createQuickLinkContext(
+              [],
               "Deleted",
               "icon-bin",
               "Define the core identity of your campaign including its title.",

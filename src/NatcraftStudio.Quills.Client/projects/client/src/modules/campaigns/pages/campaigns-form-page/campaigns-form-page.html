@@ -73,7 +73,7 @@
                     <mat-select-trigger>
                         {{form.mode.value ? form.mode.value.name : 'Select'}}
                     </mat-select-trigger>
-                    @for (mode of modes; track mode) {
+                    @for (mode of modes; track mode.value) {
                     <mat-option [value]="mode">{{mode.name}}</mat-option>
                     }
                 </mat-select>

@@ -94,7 +94,7 @@ export class CampaignsDetailShellPage {
         NavLinkContext.createExploreLinkContext(
           [],
           "Edit",
-          "icon-notifications",
+          "icon-edit",
           { route: "edit" }
         ),
 
