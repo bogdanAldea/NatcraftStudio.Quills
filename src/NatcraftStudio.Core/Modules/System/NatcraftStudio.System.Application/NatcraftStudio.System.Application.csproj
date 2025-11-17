@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\NatcraftStudio.Core.SharedKernel\NatcraftStudio.Core.SharedKernel.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.System.Contracts\NatcraftStudio.System.Contracts.csproj" />
+      <ProjectReference Include="..\NatcraftStudio.System.Domain\NatcraftStudio.System.Domain.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Accounts\Converters\" />
+    </ItemGroup>
+
+</Project>
