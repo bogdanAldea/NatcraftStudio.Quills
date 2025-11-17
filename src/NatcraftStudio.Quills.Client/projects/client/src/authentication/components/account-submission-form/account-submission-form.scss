@@ -1,0 +1,63 @@
+.account-submission-form-container {
+    height: 100%;
+    width: 100%;
+
+    .app-logo-container {
+        color: #CAA687;
+        font-size: 24px;
+    }
+
+    .app-form-container {
+        gap: 40px;
+
+        background: linear-gradient(
+            135deg,
+            #1f1f1f 20%,
+            #232323 100%
+        );
+
+        border: 1px solid rgba(128, 128, 128, 0.144);
+        padding: 80px;
+
+        .heading-container {
+            .welcome-text {
+                text-transform: uppercase;
+                font-size: 12px;
+                font-weight: 400;
+                color: #938D97;
+            }
+            .cta-text {
+                color: white;
+                font-size: 16px;
+                font-weight: 500;
+            }
+        }
+
+        .form-container {
+            width: 100%;
+        }
+
+        .cta-container {
+            width: 100%;
+
+            .question-text, .logout-text, .icon-sign-out {
+                font-size: 12px;
+                text-align: start;
+            }
+
+            .logout-text {
+                gap: 4px;
+                color: #CAA687
+            }
+
+            .question-text {
+                color: #938D97;
+            }
+        }
+    }
+
+    .app-footer-container {
+        color: #938D97;
+        text-align: center;
+    }
+}

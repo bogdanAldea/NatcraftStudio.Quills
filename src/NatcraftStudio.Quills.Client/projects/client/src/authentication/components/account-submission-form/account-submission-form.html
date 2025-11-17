@@ -1,0 +1,44 @@
+@let requirements = data | async;
+
+@if (requirements && form) {
+    <div class="account-submission-form-container flex as-column to-x-center to-y-between">
+
+        <div class="app-logo-container">
+            <i class="icon-Vector"></i>
+        </div>
+
+        <div class="app-form-container flex as-column to-x-center">
+            <div class="heading-container flex as-column to-x-center">
+                <h3 class="welcome-text">Welcome</h3>
+                <h2 class="cta-text">Complete your account registration</h2>
+            </div>
+
+            <form class="form-container flex as-column" [formGroup]="form">
+                <mat-form-field appearance="outline">
+                    <mat-label>First Name</mat-label>
+                    <input class="input-test" matInput placeholder="Enter your first name" formControlName="firstName">
+                    <mat-error>{{form.firstName.error}}</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>First Name</mat-label>
+                    <input class="input-test" matInput placeholder="Enter your first name" formControlName="lastName">
+                    <mat-error>{{form.lastName.error}}</mat-error>
+                </mat-form-field>
+
+                <button matButton="tonal" [disabled]="!form.valid" (click)="submit()">Submit</button>
+            </form>
+
+            <div class="cta-container flex as-row to-x-start" style="gap: 8px;">
+                <p class="question-text">Want to change the account?</p>
+                <p class="logout-text flex as-row to-y-center">Logout <i class="icon-sign-out"></i></p>
+            </div>
+        </div>
+
+        <div class="app-footer-container flex as-column to-x-center to-y-center">
+            <p>Build Version 1.0.0</p>
+            <p>© 2025 Natcraft Studio. All rights reserved.</p>
+        </div>
+
+    </div>
+}

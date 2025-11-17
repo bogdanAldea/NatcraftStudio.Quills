@@ -144,6 +144,122 @@ export class AccountApiClient {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @return Success
+     */
+    getAccountEndpoint(): Observable<AccountResponse> {
+        let url_ = this.baseUrl + "/accounts";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAccountEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAccountEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<AccountResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<AccountResponse>;
+        }));
+    }
+
+    protected processGetAccountEndpoint(response: HttpResponseBase): Observable<AccountResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as AccountResponse;
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @return Success
+     */
+    getAccountRequirementEndpoint(): Observable<AccountRequirementResponse> {
+        let url_ = this.baseUrl + "/accounts/requirements";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAccountRequirementEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAccountRequirementEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<AccountRequirementResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<AccountRequirementResponse>;
+        }));
+    }
+
+    protected processGetAccountRequirementEndpoint(response: HttpResponseBase): Observable<AccountRequirementResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as AccountRequirementResponse;
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 export interface AccountResponse {
@@ -157,6 +273,38 @@ export interface AccountResponse {
 export interface AccountRequest {
     firstName: string;
     lastName: string;
+}
+
+export interface AccountRequirementResponse {
+    firstName: StringPropertyRequirement;
+    lastName: StringPropertyRequirement;
+}
+
+export interface AbstractPropertyRequirementOfStringPropertyRequirementAndString {
+    value: string | undefined;
+    isRequired: RequirementOfBoolean;
+    isDisabled: RequirementOfBoolean;
+}
+
+export interface StringPropertyRequirement extends AbstractPropertyRequirementOfStringPropertyRequirementAndString {
+    minimumLength: RequirementOfInt32;
+    maximumLength: RequirementOfInt32;
+    emailAddress: RequirementOfString;
+}
+
+export interface RequirementOfInt32 {
+    value: number;
+    errorMessage: string;
+}
+
+export interface RequirementOfString {
+    value: string | undefined;
+    errorMessage: string;
+}
+
+export interface RequirementOfBoolean {
+    value: boolean;
+    errorMessage: string;
 }
 
 export class AccountApiException extends Error {

@@ -4,7 +4,6 @@
   left: 0;
   height: 100vh;
   width: 100%;
-  // background-color: #17191A;
   z-index: 99;
 }
 
@@ -12,6 +11,19 @@
   height: 100vh;
   display: flex;
   background-color: #1d1e1f;
+
+  nat-account-submission-form {
+    height: 100%;
+    width: 100%;
+  }
+
+  &.first-login {
+    background-image: url("/assets/ui-lib/backgrounds/mask-dot-background.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 16px 0;
+  }
 
 
   .app-shell-navigation-container {

@@ -3,6 +3,8 @@
 
 :root {
   @include mat.form-field-overrides((
+    container-text-size: 14px,
+    outlined-label-text-size: 14px,
     filled-container-color: #1F2125,
     filled-focus-active-indicator-color: #b8a18e88,
     filled-focus-active-indicator-height: 1px,

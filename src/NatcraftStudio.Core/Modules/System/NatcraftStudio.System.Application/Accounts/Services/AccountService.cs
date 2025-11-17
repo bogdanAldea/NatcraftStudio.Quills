@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using NatcraftStudio.Core.SharedKernel.Core.Requirements;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.System.Application.__Common;
@@ -30,7 +31,7 @@ public class AccountService : IAccountService
         _systemDbContext = systemDbContext;
     }
 
-    public async Task<Result<bool>> VerifyAccountFirstLogin(CancellationToken cancellationToken)
+    public async Task<Result<bool>> VerifyAccountFirstLoginAsync(CancellationToken cancellationToken)
     {
         try
         {
@@ -51,7 +52,54 @@ public class AccountService : IAccountService
         }
     }
 
-    public async Task<Result<AccountResponse>> CreateAccount(
+    public async Task<Result<AccountRequirementResponse>> GetAccountRequirementAsync(CancellationToken cancellationToken)
+    {
+        var requirement = new AccountRequirementResponse
+        {
+            FirstName = new StringPropertyRequirement()
+                .Required("First name is required")
+                .WithMinimumLength(2, "First name too short")
+                .WithMaximumLength(100, "First name too long"),
+   
+            LastName = new StringPropertyRequirement()
+                .Required("Last name is required")
+                .WithMinimumLength(2, "Last name too short")
+                .WithMaximumLength(100, "Last name too long")
+        };
+        
+        return await Task.FromResult(Result<AccountRequirementResponse>.Success(
+            Payload<AccountRequirementResponse>.Create(requirement, "")));
+    }
+
+    public async Task<Result<AccountResponse?>> GetAccountAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var identityId = new UserIdentityId(_userSessionService.GetLogInIdentity());
+
+            var account = await _systemDbContext.Accounts
+                .AsNoTracking()
+                .SingleOrDefaultAsync(account => account.UserIdentityId == identityId, cancellationToken);
+            
+            var response = account != null ? new AccountResponse
+            {
+                Id = account.Id.Value,
+                FirstName = account.FirstName,
+                LastName = account.LastName,
+                Email = account.Email,
+                Initials = account.Initials,
+            } : null;
+            
+            return Result<AccountResponse?>.Success(
+                Payload<AccountResponse?>.Create(response, "Account created successfully."));
+        }
+        catch (Exception e)
+        {
+            return Result<AccountResponse?>.Failure(Error.InternalServerError(e.Message));
+        }
+    }
+
+    public async Task<Result<AccountResponse>> CreateAccountAsync(
         AccountRequest accountRequest,
         CancellationToken cancellationToken)
     {

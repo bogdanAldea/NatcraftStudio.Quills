@@ -22,7 +22,7 @@ public class CheckAccountFirstLoginEndpoint
         EmptyRequest req, 
         CancellationToken ct)
     {
-        var result = await _service.VerifyAccountFirstLogin(ct);
+        var result = await _service.VerifyAccountFirstLoginAsync(ct);
         
         if (result.IsSuccess)
         {

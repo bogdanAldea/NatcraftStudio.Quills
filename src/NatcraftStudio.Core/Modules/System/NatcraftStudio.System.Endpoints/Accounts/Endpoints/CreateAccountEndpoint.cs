@@ -23,7 +23,7 @@ public class CreateAccountEndpoint
         AccountRequest req, 
         CancellationToken ct)
     {
-        var result = await _service.CreateAccount(req, ct);
+        var result = await _service.CreateAccountAsync(req, ct);
         
         if (result.IsSuccess)
         {

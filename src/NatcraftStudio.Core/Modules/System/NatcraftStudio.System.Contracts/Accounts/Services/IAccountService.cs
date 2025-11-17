@@ -6,9 +6,16 @@ namespace NatcraftStudio.System.Contracts.Accounts.Services;
 
 public interface IAccountService
 {
-    Task<Result<bool>> VerifyAccountFirstLogin(CancellationToken cancellationToken);
+    Task<Result<bool>> VerifyAccountFirstLoginAsync(
+        CancellationToken cancellationToken);
     
-    Task<Result<AccountResponse>> CreateAccount(
+    Task<Result<AccountRequirementResponse>> GetAccountRequirementAsync(
+        CancellationToken cancellationToken);
+    
+    Task<Result<AccountResponse?>> GetAccountAsync(
+        CancellationToken cancellationToken);
+    
+    Task<Result<AccountResponse>> CreateAccountAsync(
         AccountRequest accountRequest,
         CancellationToken cancellationToken);
 }

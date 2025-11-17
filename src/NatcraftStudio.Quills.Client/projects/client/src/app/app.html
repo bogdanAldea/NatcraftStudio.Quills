@@ -3,7 +3,12 @@
 }
 
 <natlib-spinner spinnerId="global" />
-<div class="app-shell-container flex as-row">
+
+@let isAuth = authManagement.isAuthenticated$ | async;
+@let hasFirstLogin = authManagement.hasFirstLogin$ | async;
+
+@if (isAuth && hasFirstLogin) {
+    <div class="app-shell-container flex as-row">
 
     <div class="app-shell-navigation-container">
         <div class="app-navigation-link-bar-container">
@@ -24,12 +29,15 @@
             <natlib-topbar />
         </div>
         <div class="app-content-inner-content-container">
-                <!-- <div class="scrollable-container">
-                    <router-outlet />
-                </div> -->
                 <router-outlet />
-                
                 <natlib-spinner spinnerId="localised" />
             </div>
     </div>
 </div>
+} 
+
+@else if (isAuth && !hasFirstLogin) {
+    <div class="app-shell-container first-login flex as-column to-x-center">
+        <nat-account-submission-form />
+    </div>
+}

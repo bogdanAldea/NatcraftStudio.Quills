@@ -15,17 +15,28 @@ import { STORY_API_BASE_URL } from '../apis/game/story';
 import { MAP_API_BASE_URL } from '../apis/atlas/map';
 import { MatIconRegistry } from '@angular/material/icon';
 import { AuthenticationService } from '../authentication/authentication.service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatButtonModule } from '@angular/material/button';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { AccountSubmissionForm } from "../authentication/components/account-submission-form/account-submission-form";
 
 @Component({
   selector: 'nat-root',
   imports: [
     CommonModule,
-    RouterOutlet, 
-    Sidebar, 
-    Imagebar, 
-    Topbar, 
-    Infobar, 
-    Spinner],
+    RouterOutlet,
+    Sidebar,
+    Imagebar,
+    Topbar,
+    Infobar,
+    Spinner,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    ReactiveFormsModule,
+    AccountSubmissionForm
+],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   providers: [
@@ -54,9 +65,11 @@ import { AuthenticationService } from '../authentication/authentication.service'
 })
 export class App {
   protected readonly title = signal('client');
+  protected spinnerService = inject(SpinnerService);
+
+  public readonly authManagement = inject(AuthenticationService);
 
   private inconRegistry = inject(MatIconRegistry);
-  protected spinnerService = inject(SpinnerService);
 
   private readonly sidebarFacade =
     inject<IToolbarFacadeService<SidebarViewModel>>(SIDEBAR_FACADE);
