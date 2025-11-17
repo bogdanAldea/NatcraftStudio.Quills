@@ -46,6 +46,7 @@
     <ItemGroup>
       <ProjectReference Include="..\Modules\Catalog\NatcraftStudio.Catalog.Integration\NatcraftStudio.Catalog.Integration.csproj" />
       <ProjectReference Include="..\Modules\Game\NatcraftStudio.Game.Integration\NatcraftStudio.Game.Integration.csproj" />
+      <ProjectReference Include="..\Modules\System\NatcraftStudio.System.Integration\NatcraftStudio.System.Integration.csproj" />
       <ProjectReference Include="..\NatcraftStudio.Core.Infrastructure\NatcraftStudio.Core.Infrastructure.csproj" />
       <ProjectReference Include="..\NatcraftStudio.Core.SharedKernel\NatcraftStudio.Core.SharedKernel.csproj" />
     </ItemGroup>
@@ -56,6 +57,7 @@
         <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/map-client-gen.nswag /variables:Configuration=$(Configuration)" />
         <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/player-client-gen.nswag /variables:Configuration=$(Configuration)" />
         <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/story-client-gen.nswag /variables:Configuration=$(Configuration)" />
+        <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/account-client-gen.nswag /variables:Configuration=$(Configuration)" />
     </Target>
 
 </Project>

@@ -5,6 +5,7 @@ using Microsoft.Extensions.FileProviders;
 using NatcraftStudio.Catalog.Integration;
 using NatcraftStudio.Core.Api.Registrars;
 using NatcraftStudio.Game.Integration;
+using NatcraftStudio.System.Integration;
 
 var builder = WebApplication
     .CreateBuilder(args)
@@ -17,6 +18,7 @@ var builder = WebApplication
     .ConfigureMassTransit();
 
 builder.Services
+    .AddSystemDomain(builder.Configuration)
     .AddGameDomain(builder.Configuration)
     .AddCatalogDomain(builder.Configuration);
 

@@ -11,7 +11,8 @@ public static class SwaggerConfiguration
             .SwaggerDocument(SetLibraryDocument)
             .SwaggerDocument(SetMapDocument)
             .SwaggerDocument(SetPlayerDocument)
-            .SwaggerDocument(SetStoryDocument);
+            .SwaggerDocument(SetStoryDocument)
+            .SwaggerDocument(SetAccountDocument);
         
         return builder;
     }
@@ -86,5 +87,19 @@ public static class SwaggerConfiguration
         };
         
         options.EndpointFilter = ep => ep.EndpointTags?.Contains("Players") == true;
+    }
+    
+    private static void SetAccountDocument(DocumentOptions options)
+    {
+        options.ShortSchemaNames = true;
+        
+        options.DocumentSettings = s =>
+        {
+            s.DocumentName = "Accounts Api";
+            s.Title = "Accounts API";
+            s.Version = "v1";
+        };
+        
+        options.EndpointFilter = ep => ep.EndpointTags?.Contains("Accounts") == true;
     }
 }
