@@ -18,9 +18,14 @@ public class LibraryConfiguration : IEntityTypeConfiguration<Library>
             .HasConversion(id => id.Value, id => new CampaignId(id))
             .IsRequired();
 
-        builder.HasMany(library => library.Folders)
-            .WithOne()
-            .HasForeignKey(folder => folder.LibraryId)
-            .OnDelete(DeleteBehavior.Cascade);
+        builder.OwnsMany(library => library.Permissions, config =>
+        {
+            config.ToTable("LibraryPermissions");
+            config.WithOwner().HasForeignKey("LibraryId");
+            config.Property(permission => permission.LibraryId)
+                .HasConversion(id => id.Value, id => new LibraryId(id));
+            config.Property(permission => permission.MemberId)
+                .HasConversion(id => id.Value, id => new MemberId(id));
+        });
     }
 }

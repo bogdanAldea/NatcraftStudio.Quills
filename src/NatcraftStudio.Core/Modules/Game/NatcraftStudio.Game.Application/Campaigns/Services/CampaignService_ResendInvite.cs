@@ -25,23 +25,23 @@ public partial class CampaignService
         
             campaign.ResendInvite(inviteId);
 
-            _campaignRepository.UpdateCampaign(campaign);
+            _campaignAggregateRepository.UpdateCampaign(campaign);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-            await _unitOfWork.CommitTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.SaveChangesAsync(cancellationToken);
+            await _gameUnitOfWork.CommitTransactionAsync(cancellationToken);
             
             return HandleSuccess(inviteId.Value, "Invite resent successfully for campaign.");
         }
         catch (DomainInvariantException exception)
         {
-            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.RollBackTransactionAsync(cancellationToken);
             
             return Result<Guid>.Failure(
                 Error.ValidationError(exception.Message, exception));
         }
         catch (Exception exception)
         {
-            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.RollBackTransactionAsync(cancellationToken);
             
             return Result<Guid>.Failure(
                 Error.InternalServerError(exception.Message, exception));

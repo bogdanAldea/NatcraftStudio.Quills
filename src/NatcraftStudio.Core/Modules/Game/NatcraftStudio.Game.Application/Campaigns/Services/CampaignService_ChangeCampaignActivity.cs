@@ -26,11 +26,11 @@ public partial class CampaignService
             if (campaign == null)
                 return HandleNotFoundFailure<Guid>($"Campaign with id {campaignIdGuid} not found.");
 
-            var convertedActivity = _campaignConverter.FromActivity(request.Activity);
+            var convertedActivity = _campaignAggregateConverter.FromActivity(request.Activity);
 
             campaign.ChangeActivityStatus(convertedActivity.Value);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await _gameUnitOfWork.SaveChangesAsync(cancellationToken);
             
             return HandleSuccess(campaign.Id.Value, "Campaign activity changed successfully.");
         }

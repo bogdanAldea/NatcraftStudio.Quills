@@ -1,7 +1,7 @@
 import { inject, Inject, Injectable } from "@angular/core";
 import { MatSnackBar } from "@angular/material/snack-bar";
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class SnackbarService {
     private _snackbar = inject(MatSnackBar);
 

@@ -6,5 +6,5 @@ namespace NatcraftStudio.Catalog.Domain.Libraries.BuildModels;
 public record FolderPermissionBuildModel
 {
     public required MemberId MemberId { get; init; }
-    public required FolderPermissionCode PermissionCode { get; init; }
+    public required LibraryPermissionCode PermissionCode { get; init; }
 }

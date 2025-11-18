@@ -15,6 +15,4 @@ public interface ICatalogDbContext
     public DbSet<AssetDefinition> AssetDefinitions { get; set; }
 
     public DbSet<AssetTemplate> AssetTemplates { get; set; }
-
-    public DbSet<PropertyDefinition> PropertyDefinitions { get; set; }
 }

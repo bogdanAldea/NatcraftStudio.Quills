@@ -6,56 +6,6 @@
     "version": "v1"
   },
   "paths": {
-    "/libraries/{libraryId}/folders": {
-      "post": {
-        "tags": [
-          "Libraries"
-        ],
-        "operationId": "AddFolderEndpoint",
-        "parameters": [
-          {
-            "name": "libraryId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "x-name": "FolderRequest",
-          "description": "",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/FolderRequest"
-              }
-            }
-          },
-          "required": true,
-          "x-position": 1
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string",
-                  "format": "guid"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          }
-        }
-      }
-    },
     "/libraries/{libraryId}/activity": {
       "patch": {
         "tags": [
@@ -182,6 +132,77 @@
         }
       }
     },
+    "/libraries": {
+      "get": {
+        "tags": [
+          "Libraries"
+        ],
+        "operationId": "GetLibrariesEndpoint",
+        "parameters": [
+          {
+            "name": "campaignId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "guid"
+            }
+          },
+          {
+            "name": "withPageSize",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "withCurrentPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "currentPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedLibraryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
     "/libraries/{libraryId}/update": {
       "patch": {
         "tags": [
@@ -235,35 +256,6 @@
   },
   "components": {
     "schemas": {
-      "FolderRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "permissions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FolderPermissionRequest"
-            }
-          }
-        }
-      },
-      "FolderPermissionRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "memberId": {
-            "type": "string",
-            "format": "guid"
-          },
-          "permissionCode": {
-            "type": "integer",
-            "format": "int32"
-          }
-        }
-      },
       "LibraryActivityRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -294,6 +286,85 @@
             "format": "int32"
           }
         }
+      },
+      "PagedLibraryResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PagedResultOfLibraryResponse"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PagedResultOfLibraryResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "totalResultCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPagesCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibraryResponse"
+            }
+          }
+        }
+      },
+      "LibraryResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "guid"
+          },
+          "campaignId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "publication": {
+            "$ref": "#/components/schemas/IntVerbose"
+          },
+          "activity": {
+            "$ref": "#/components/schemas/IntVerbose"
+          }
+        }
+      },
+      "IntVerbose": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PagedLibraryRequest": {
+        "type": "object",
+        "additionalProperties": false
       }
     },
     "securitySchemes": {

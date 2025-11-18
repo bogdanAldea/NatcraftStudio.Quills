@@ -18,7 +18,7 @@ public partial class CampaignService
     {
         var campaignId = new CampaignId(campaignIdGuid);
         
-        var campaign = await _context.Campaigns
+        var campaign = await _gameDbContext.Campaigns
             .AsNoTracking()
             .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
 
@@ -49,7 +49,7 @@ public partial class CampaignService
                     campaign.Mode == ModeCode.CampaignMode || 
                     code.Value != MemberRoleCode.GameMaster                               
             )
-            .Select(code => _campaignConverter.FromMemberRoleDomain(code))  
+            .Select(code => _campaignAggregateConverter.From(code))  
             .ToList();
         
         return new CollectionPropertyRequirement<IntVerbose>()

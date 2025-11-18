@@ -69,6 +69,20 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NatcraftStudio.Game.Integra
 EndProject
 Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{81DDED9D-158B-E303-5F62-77A2896D2A5A}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "System", "System", "{40E237B7-55CE-4EAA-BC87-653594B96BEE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NatcraftStudio.System.Domain", "Modules\System\NatcraftStudio.System.Domain\NatcraftStudio.System.Domain.csproj", "{2A376404-3D80-4A26-8CD2-227631F20913}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NatcraftStudio.System.Application", "Modules\System\NatcraftStudio.System.Application\NatcraftStudio.System.Application.csproj", "{39441ED2-D3DA-4C4A-8C7C-27EBA549BD6D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NatcraftStudio.System.Contracts", "Modules\System\NatcraftStudio.System.Contracts\NatcraftStudio.System.Contracts.csproj", "{129E1EE0-F3A6-415C-9525-8B9EF3817D34}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NatcraftStudio.System.Dal", "Modules\System\NatcraftStudio.System.Dal\NatcraftStudio.System.Dal.csproj", "{59BBE322-2E47-4E2D-909E-ABAD53CBA3B7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NatcraftStudio.System.Endpoints", "Modules\System\NatcraftStudio.System.Endpoints\NatcraftStudio.System.Endpoints.csproj", "{F072FE62-EC6D-4865-B5CE-BA7057E1D09F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NatcraftStudio.System.Integration", "Modules\System\NatcraftStudio.System.Integration\NatcraftStudio.System.Integration.csproj", "{48B6F85A-C971-4CCA-810F-311C8BEC2063}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -187,6 +201,30 @@ Global
 		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A376404-3D80-4A26-8CD2-227631F20913}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A376404-3D80-4A26-8CD2-227631F20913}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A376404-3D80-4A26-8CD2-227631F20913}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A376404-3D80-4A26-8CD2-227631F20913}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39441ED2-D3DA-4C4A-8C7C-27EBA549BD6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39441ED2-D3DA-4C4A-8C7C-27EBA549BD6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39441ED2-D3DA-4C4A-8C7C-27EBA549BD6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39441ED2-D3DA-4C4A-8C7C-27EBA549BD6D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{129E1EE0-F3A6-415C-9525-8B9EF3817D34}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{129E1EE0-F3A6-415C-9525-8B9EF3817D34}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{129E1EE0-F3A6-415C-9525-8B9EF3817D34}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{129E1EE0-F3A6-415C-9525-8B9EF3817D34}.Release|Any CPU.Build.0 = Release|Any CPU
+		{59BBE322-2E47-4E2D-909E-ABAD53CBA3B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59BBE322-2E47-4E2D-909E-ABAD53CBA3B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59BBE322-2E47-4E2D-909E-ABAD53CBA3B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{59BBE322-2E47-4E2D-909E-ABAD53CBA3B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F072FE62-EC6D-4865-B5CE-BA7057E1D09F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F072FE62-EC6D-4865-B5CE-BA7057E1D09F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F072FE62-EC6D-4865-B5CE-BA7057E1D09F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F072FE62-EC6D-4865-B5CE-BA7057E1D09F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{48B6F85A-C971-4CCA-810F-311C8BEC2063}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{48B6F85A-C971-4CCA-810F-311C8BEC2063}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{48B6F85A-C971-4CCA-810F-311C8BEC2063}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{48B6F85A-C971-4CCA-810F-311C8BEC2063}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -220,5 +258,12 @@ Global
 		{804968B2-7DB5-4740-B068-DC7EB236C976} = {5B919DB5-2C09-4BAE-B3ED-692118B434B3}
 		{CF670E56-06AE-4345-BE86-2D01A2E9652E} = {5B919DB5-2C09-4BAE-B3ED-692118B434B3}
 		{05265239-177A-4FC6-8580-124748D16FD2} = {5B919DB5-2C09-4BAE-B3ED-692118B434B3}
+		{40E237B7-55CE-4EAA-BC87-653594B96BEE} = {BB3BF1D9-22A6-4CE5-928D-EA7277DE3F46}
+		{2A376404-3D80-4A26-8CD2-227631F20913} = {40E237B7-55CE-4EAA-BC87-653594B96BEE}
+		{39441ED2-D3DA-4C4A-8C7C-27EBA549BD6D} = {40E237B7-55CE-4EAA-BC87-653594B96BEE}
+		{129E1EE0-F3A6-415C-9525-8B9EF3817D34} = {40E237B7-55CE-4EAA-BC87-653594B96BEE}
+		{59BBE322-2E47-4E2D-909E-ABAD53CBA3B7} = {40E237B7-55CE-4EAA-BC87-653594B96BEE}
+		{F072FE62-EC6D-4865-B5CE-BA7057E1D09F} = {40E237B7-55CE-4EAA-BC87-653594B96BEE}
+		{48B6F85A-C971-4CCA-810F-311C8BEC2063} = {40E237B7-55CE-4EAA-BC87-653594B96BEE}
 	EndGlobalSection
 EndGlobal

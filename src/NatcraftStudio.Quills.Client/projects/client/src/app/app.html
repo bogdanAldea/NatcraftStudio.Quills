@@ -1,35 +1,49 @@
-@if (spinnerService.visible$("global") | async ) {
+@let session = session$ | async;
+@let spinner = spinnerService.visible$("global") | async;
+
+@if (!session) {
+  <div class="app-shell-container loading flex as-column to-x-center">
+    <natlib-spinner spinnerId="global" />
+  </div>
+} @else {
+
+  @if (spinner) {
     <div class="spinner-overlay"></div>
-}
+  }
 
-<natlib-spinner spinnerId="global" />
-<div class="app-shell-container flex as-row">
+  <natlib-spinner spinnerId="global" />
 
-    <div class="app-shell-navigation-container">
+  @if (session.isAuth && session.hasFirstLogin) {
+    <div class="app-shell-container flex as-row">
+
+      <div class="app-shell-navigation-container">
         <div class="app-navigation-link-bar-container">
-            <natlib-sidebar />
+          <natlib-sidebar />
         </div>
         <div class="app-navigation-info-bar-container">
-            <div class="app-navigation-infobar-links-container">
-                <natlib-infobar />
-            </div>
-            <div class="app-navigation-infobar-image-container">
-                <natlib-imagebar />
-            </div>
+          <div class="app-navigation-infobar-links-container">
+            <natlib-infobar />
+          </div>
+          <div class="app-navigation-infobar-image-container">
+            <natlib-imagebar />
+          </div>
         </div>
-    </div>
+      </div>
 
-    <div class="app-shell-content-container">
+      <div class="app-shell-content-container">
         <div class="app-content-top-bar">
-            <natlib-topbar />
+          <natlib-topbar />
         </div>
         <div class="app-content-inner-content-container">
-                <!-- <div class="scrollable-container">
-                    <router-outlet />
-                </div> -->
-                <router-outlet />
-                
-                <natlib-spinner spinnerId="localised" />
-            </div>
+          <router-outlet />
+          <natlib-spinner spinnerId="localised" />
+        </div>
+      </div>
     </div>
-</div>
+  } @else if (session.isAuth && !session.hasFirstLogin) {
+    <div class="app-shell-container first-login flex as-column to-x-center">
+      <nat-account-submission-form />
+    </div>
+  }
+
+}

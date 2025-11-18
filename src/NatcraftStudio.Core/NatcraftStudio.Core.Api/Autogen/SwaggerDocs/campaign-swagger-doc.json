@@ -494,6 +494,35 @@
         }
       }
     },
+    "/campaigns/member-profiles": {
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "GetUserMemberProfiles",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemberResponse"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
     "/campaigns/{campaignId}/delete": {
       "patch": {
         "tags": [
@@ -770,6 +799,12 @@
           },
           "activity": {
             "$ref": "#/components/schemas/IntVerbose"
+          },
+          "players": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -784,7 +819,7 @@
             "$ref": "#/components/schemas/StringPropertyRequirement"
           },
           "tagsRequirement": {
-            "$ref": "#/components/schemas/StringPropertyRequirement"
+            "$ref": "#/components/schemas/ChipPropertyRequirementOfString"
           },
           "pictureRequirement": {
             "$ref": "#/components/schemas/FilePropertyRequirement"
@@ -839,6 +874,36 @@
           "value": {
             "type": "string",
             "nullable": true
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "ChipPropertyRequirementOfString": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfChipPropertyRequirementOfStringAndListOfString"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "AbstractPropertyRequirementOfChipPropertyRequirementOfStringAndListOfString": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
           },
           "isRequired": {
             "$ref": "#/components/schemas/RequirementOfBoolean"
@@ -916,6 +981,26 @@
             "items": {
               "$ref": "#/components/schemas/CampaignResponse"
             }
+          }
+        }
+      },
+      "MemberResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "memberId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "campaignId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "memberRole": {
+            "$ref": "#/components/schemas/IntVerbose"
+          },
+          "userIdentityId": {
+            "type": "string"
           }
         }
       }

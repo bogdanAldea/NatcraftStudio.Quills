@@ -13,7 +13,7 @@ public partial class CampaignService
     {
         await _aggregateValidator.ValidateNewInvite(request);
         
-        await _unitOfWork.BeginTransactionAsync(cancellationToken);
+        await _gameUnitOfWork.BeginTransactionAsync(cancellationToken);
         
         try
         {
@@ -27,22 +27,22 @@ public partial class CampaignService
             var model = CreateInvite(request, campaignId);
             var invite = campaign.SendInviteForUser(model);
             
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-            await _unitOfWork.CommitTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.SaveChangesAsync(cancellationToken);
+            await _gameUnitOfWork.CommitTransactionAsync(cancellationToken);
             
             return HandleSuccess(invite.Id.Value, "Invite sent successfully for campaign.");
 
         }
         catch (DomainInvariantException exception)
         {
-            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.RollBackTransactionAsync(cancellationToken);
             
             return Result<Guid>.Failure(
                 Error.ValidationError(exception.Message, exception));
         }
         catch (Exception exception)
         {
-            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.RollBackTransactionAsync(cancellationToken);
             
             return Result<Guid>.Failure(
                 Error.InternalServerError(exception.Message, exception));

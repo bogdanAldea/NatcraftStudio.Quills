@@ -1,6 +1,8 @@
-import { BaseNavigationContext } from "@nat/ui";
+import { BaseNavigationContext, Group } from "@nat/ui";
 
 export class MainGroupNavigationContext extends BaseNavigationContext {
+    override setFilters() {
+    }
     override setAbsolutePath(): void {
         this.path = "main"
     }
@@ -11,6 +13,13 @@ export class MainGroupNavigationContext extends BaseNavigationContext {
 }
 
 export class CampaignGroupNavigationContext extends BaseNavigationContext {
+    override setFilters() {
+        const member = this.roles.find(role => role.campaignId === this._campaignId);
+
+        this.filters = [
+            (group: Group) => group.permissions.some(permission => member?.role === permission)
+        ]
+    }
     
     override setAbsolutePath(): void {
         this.path = `main/campaigns/${this._campaignId}`;

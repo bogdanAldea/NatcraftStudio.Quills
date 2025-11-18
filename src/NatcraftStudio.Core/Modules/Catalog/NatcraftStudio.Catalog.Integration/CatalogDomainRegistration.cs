@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NatcraftStudio.Catalog.Application.__Common.Contexts;
 using NatcraftStudio.Catalog.Application.Libraries;
+using NatcraftStudio.Catalog.Application.Libraries.Converters;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
 using NatcraftStudio.Catalog.Dal.Contexts;
 using NatcraftStudio.Catalog.Dal.Repositories;
@@ -34,6 +35,7 @@ public static class CatalogDomainRegistration
     private static IServiceCollection AddServices(this IServiceCollection services)
     {
         services.AddScoped<ILibraryService, LibraryService>();
+        services.AddScoped<ILibraryConverter, LibraryConverter>();
         
         return services;
     } 
@@ -44,7 +46,6 @@ public static class CatalogDomainRegistration
         services.AddScoped<IAssetRepository, AssetRepository>();
         services.AddScoped<IAssetDefinitionRepository, AssetDefinitionRepository>();
         services.AddScoped<IAssetTemplateRepository, AssetTemplateRepository>();
-        services.AddScoped<IPropertyDefinitionRepository, PropertyDefinitionRepository>();
         
         return services;
     } 

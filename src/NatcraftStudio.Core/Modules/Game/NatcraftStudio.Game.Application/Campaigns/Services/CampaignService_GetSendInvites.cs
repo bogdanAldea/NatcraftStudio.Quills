@@ -17,7 +17,7 @@ public partial class CampaignService
     {
         var campaignId = new CampaignId(campaignIdGuid);
         
-        var campaign = await _context.Campaigns
+        var campaign = await _gameDbContext.Campaigns
             .AsNoTracking()
             .Include(campaign => campaign.Invites)
             .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
@@ -31,17 +31,17 @@ public partial class CampaignService
                 InviteId = invite.Id.Value,
                 CampaignId = invite.CampaignId.Value,
                 EmailAddress = invite.InvitedPersonEmail,
-                Status = _campaignConverter.FromInviteStatusDomain(Invite.InviteStatusCodes
+                Status = _campaignAggregateConverter.From(Invite.InviteStatusCodes
                     .Single(code => code.Value == invite.StatusCode)),
-                CampaignRole = _campaignConverter.FromMemberRoleDomain(Member.MemberRoleCodes
+                CampaignRole = _campaignAggregateConverter.From(Member.MemberRoleCodes
                     .Single(code => code.Value == invite.MemberRoleCode))
             })
             .AsQueryable();
 
         var result = new PagedSentInviteResponse
         {
-            CurrentPage = 1,
-            PageSize = 10,
+            CurrentPage = request.CurrentPage,
+            PageSize = request.PageSize,
             TotalResultCount = sendInvites.Count(),
             Results = sendInvites.Paginate(
                 new PagedRequest { PageSize = request.PageSize, CurrentPage = request.CurrentPage })

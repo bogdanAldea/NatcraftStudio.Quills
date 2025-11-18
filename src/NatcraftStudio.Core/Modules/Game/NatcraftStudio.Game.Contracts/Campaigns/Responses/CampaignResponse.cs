@@ -12,4 +12,5 @@ public record CampaignResponse
     public required IntVerbose Mode { get; init; }
     public required IntVerbose Publication { get; init; }
     public required IntVerbose Activity { get; init; }
+    public required IReadOnlyCollection<string> Players { get; set; }
 }

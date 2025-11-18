@@ -32,8 +32,8 @@ public partial class LibraryService
             {
                 Name = request.Name,
                 CampaignId = new CampaignId(request.CampaignId),
-                PublicationCode = (PublicationCode)request.PublicationCode,
-                PrivacyCode = (PrivacyCode)request.PrivacyCode,
+                LibraryPublicationCode = (LibraryPublicationCode)request.PublicationCode,
+                LibraryPrivacyCode = (LibraryPrivacyCode)request.PrivacyCode,
             };
 
             library.Update(buildModel);

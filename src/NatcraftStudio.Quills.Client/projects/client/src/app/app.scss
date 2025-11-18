@@ -4,7 +4,6 @@
   left: 0;
   height: 100vh;
   width: 100%;
-  // background-color: #17191A;
   z-index: 99;
 }
 
@@ -12,6 +11,20 @@
   height: 100vh;
   display: flex;
   background-color: #1d1e1f;
+
+  nat-account-submission-form {
+    height: 100%;
+    width: 100%;
+  }
+
+  &.first-login {
+    background-image: url("/assets/ui-lib/backgrounds/mask-dot-background.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 16px 0;
+  }
+
 
   .app-shell-navigation-container {
     background-color: #23262B;
@@ -27,7 +40,11 @@
     }
 
     .app-navigation-info-bar-container {
-      background-color: #17191A;
+       background: linear-gradient(
+            110deg,
+            #121212 20%,
+            #232323 100%
+        );
       height: inherit;
       width: 280px;
       border-radius: 20px;
@@ -53,6 +70,11 @@
       width: 100%;
       display: flex;
       flex-direction: column;
+
+      background-image: url("/assets/ui-lib/backgrounds/mask-dot-background.png");
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
 
       .app-content-top-bar {
         height: 60px;

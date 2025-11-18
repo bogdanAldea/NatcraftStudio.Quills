@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Reflection.Metadata;
+using Microsoft.EntityFrameworkCore;
 using NatcraftStudio.Catalog.Application.__Common.Contexts;
 using NatcraftStudio.Catalog.Domain.Assets.Entities;
 using NatcraftStudio.Catalog.Domain.Definitions.Entities;
@@ -21,6 +22,4 @@ public class CatalogDbContext : CoreContext, ICatalogDbContext
     
     public DbSet<AssetDefinition> AssetDefinitions { get; set; }
     public DbSet<AssetTemplate> AssetTemplates { get; set; }
-
-    public DbSet<PropertyDefinition> PropertyDefinitions { get; set; }
 }

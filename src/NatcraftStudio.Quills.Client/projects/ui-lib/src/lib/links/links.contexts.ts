@@ -3,26 +3,37 @@ import { Group } from "./links.groups";
 import { BaseLinkContext, BaseLinkOptions, NavLinkContext, NavLinkOptions } from "./links.types";
 import { RouteContext } from '@nat/utils';
 
+export interface MemberRole {
+    campaignId: string;
+    role: number
+}
+
 export abstract class BaseNavigationContext {
     protected path: string = "";
     protected groups: Group[];
     protected set: string;
     protected context: RouteContext;
+    protected roles: MemberRole[];
+    protected filters: any[] = [];
 
     constructor(
         groups: Group[],
         set: string,
-        context: RouteContext
+        context: RouteContext,
+        roles: MemberRole[]
     ) {
         this.groups = groups;
         this.set = set;
         this.context = context;
+        this.roles = roles;
         this.setAbsolutePath()
     }
 
     abstract setAbsolutePath(): void;
 
     abstract isActive(): boolean;
+
+    abstract setFilters(): any;
 
     protected getFullPath(): string {
         return this.context.url;
@@ -46,14 +57,18 @@ export abstract class BaseNavigationContext {
     }
     
     getLinksFromGroups(): Group[] {
+        this.setFilters();
+
         return this.groups
         .filter(group => group.groupSet === this.set)
+        .filter(group => this.filters.every(predicate => predicate(group)))
         .map(x => new Group(
             x.id,
             x.groupSet, 
             x.label,
             x.sortId,
-            this.transformLinks(x.links)
+            this.transformLinks(x.links),
+            x.permissions
         ))
     }
 

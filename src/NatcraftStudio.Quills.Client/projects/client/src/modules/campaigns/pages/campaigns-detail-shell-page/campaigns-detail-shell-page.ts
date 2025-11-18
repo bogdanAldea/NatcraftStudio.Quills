@@ -50,7 +50,7 @@ export class CampaignsDetailShellPage {
         this.infobarFacade.setModel({
           widgets: [
             new DropdownWidgetModel(
-              'campaignSelectorChannel',
+              WidgetServiceBus.CAMPAIGN_SELECTOR_CHANNEL,
               this.store.campaignId()!,
               'Select Campaign',
               this.campaigns,
@@ -66,7 +66,8 @@ export class CampaignsDetailShellPage {
         });
       });
 
-    this.dropdownWidgerBus.selected$('campaignSelectorChannel').pipe(
+    this.dropdownWidgerBus.selected$(WidgetServiceBus.CAMPAIGN_SELECTOR_CHANNEL)
+    .pipe(
       filter((i): i is DropdownItem => !!i && !!i.id),
       map(i => i.id),
       distinctUntilChanged()
@@ -94,7 +95,7 @@ export class CampaignsDetailShellPage {
         NavLinkContext.createExploreLinkContext(
           [],
           "Edit",
-          "icon-notifications",
+          "icon-edit",
           { route: "edit" }
         ),
 

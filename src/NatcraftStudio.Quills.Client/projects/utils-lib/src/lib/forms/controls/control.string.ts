@@ -27,3 +27,16 @@ export class StringFormControl extends BaseFormControl<string> {
         });
     }
 }
+
+export class ChipFormControl extends BaseFormControl<string> {
+    public constructor(readonly requirement?: any) {
+        super(requirement)
+
+        this.setRequirementValidations({
+            isApplicable: requirement?.isRequired.value ?? false,
+            validatorFn: Validators.required,
+            error: "required",
+            message: requirement?.isRequired.errorMessage ?? ""
+        });
+    }
+}

@@ -25,6 +25,9 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-edit:before {
+  content: "\e933";
+}
 .icon-add:before {
   content: "\e900";
 }

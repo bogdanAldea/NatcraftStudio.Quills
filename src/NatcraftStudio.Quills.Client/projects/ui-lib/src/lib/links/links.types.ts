@@ -16,7 +16,11 @@ export interface DialogLinkOptions<TData, TComponent> {
   readonly config?: Omit<MatDialogConfig<TData>, 'data'>;
 }
 
-export type BaseLinkOptions = NavLinkOptions | DialogLinkOptions<any, any>
+export interface DelegateLinkOptions {
+  delegate: () => any;
+}
+
+export type BaseLinkOptions = NavLinkOptions | DialogLinkOptions<any, any> | DelegateLinkOptions
 
 export interface Property<T> {
   readonly isRequired: boolean;
@@ -73,6 +77,70 @@ export abstract class BaseLinkContext<Toptions> {
   get options(): Toptions {
     return this._options;
   }
+}
+
+export class DelegateLinkContext extends BaseLinkContext<DelegateLinkOptions> {
+  constructor(link: Link, kind: string, options: DelegateLinkOptions) {
+    super(link, kind, options)
+  }
+
+  static createQuickLink(
+    permissions: any[],
+    label: string,
+    icon: string,
+    description: string,
+    options: DelegateLinkOptions
+  ) {
+    return new DelegateLinkContext({
+      id: crypto.randomUUID(),
+      isScoped: false,
+      permissions: {
+        isRequired: true,
+        value: permissions,
+      },
+      label: {
+        isRequired: true,
+        value: label
+    },
+      description: {
+        isRequired: true,
+        value: description
+    },
+      icon: {
+        isRequired: true,
+        value: icon
+      },
+    },
+    'delegate-link',
+    options)
+  }
+
+  static createTopbarLinkContext(
+    icon: string,
+    options: DelegateLinkOptions
+  ) {
+    return new DelegateLinkContext(
+    {
+        id: crypto.randomUUID(),
+        isScoped: false,
+        permissions: {
+            isRequired: false,
+        },
+        label: {
+            isRequired: false,
+        },
+        description: {
+            isRequired: false,
+        },
+        icon: {
+            isRequired: true,
+            value: icon
+        },
+    },
+    "delegate-link",
+    options
+  )
+}
 }
 
 export class NavLinkContext extends BaseLinkContext<NavLinkOptions> {

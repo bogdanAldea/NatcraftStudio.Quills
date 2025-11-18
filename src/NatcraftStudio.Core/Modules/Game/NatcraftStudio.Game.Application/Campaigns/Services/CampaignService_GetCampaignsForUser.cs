@@ -17,14 +17,15 @@ public partial class CampaignService
     {
         UserIdentityId userIdentityId = new UserIdentityId(_userSessionService.GetLogInIdentity());
 
-        var campaigns = _context.Campaigns
+        var campaigns = _gameDbContext.Campaigns
             .Include(campaign => campaign.Members)
             .Where(campaign => campaign.Members.Any(member => member.UserIdentityId == userIdentityId))
             .Where(campaign =>
                 campaign.Members.Any(m => m.UserIdentityId == userIdentityId && m.Role == MemberRoleCode.GameMaster)
                 || campaign.Publication == PublicationCode.ToPublished
             )
-            .Select(campaign => _campaignConverter.From(campaign, _fileStorageService.GetLocation()));
+            .OrderBy(campaign => campaign.Title)
+            .Select(campaign => _campaignAggregateConverter.From(campaign, _fileStorageService.GetLocation()));
         
         var result = new PagedCampaignResponse
         {

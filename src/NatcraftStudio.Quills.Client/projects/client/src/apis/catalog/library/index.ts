@@ -28,71 +28,6 @@ export class LibraryApiClient {
     /**
      * @return Success
      */
-    addFolderEndpoint(libraryId: string, folderRequest: FolderRequest): Observable<string> {
-        let url_ = this.baseUrl + "/libraries/{libraryId}/folders";
-        if (libraryId === undefined || libraryId === null)
-            throw new globalThis.Error("The parameter 'libraryId' must be defined.");
-        url_ = url_.replace("{libraryId}", encodeURIComponent("" + libraryId));
-        url_ = url_.replace(/[?&]$/, "");
-
-        const content_ = JSON.stringify(folderRequest);
-
-        let options_ : any = {
-            body: content_,
-            observe: "response",
-            responseType: "blob",
-            headers: new HttpHeaders({
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            })
-        };
-
-        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
-            return this.processAddFolderEndpoint(response_);
-        })).pipe(_observableCatch((response_: any) => {
-            if (response_ instanceof HttpResponseBase) {
-                try {
-                    return this.processAddFolderEndpoint(response_ as any);
-                } catch (e) {
-                    return _observableThrow(e) as any as Observable<string>;
-                }
-            } else
-                return _observableThrow(response_) as any as Observable<string>;
-        }));
-    }
-
-    protected processAddFolderEndpoint(response: HttpResponseBase): Observable<string> {
-        const status = response.status;
-        const responseBlob =
-            response instanceof HttpResponse ? response.body :
-            (response as any).error instanceof Blob ? (response as any).error : undefined;
-
-        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
-        if (status === 200) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            let result200: any = null;
-            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as string;
-            return _observableOf(result200);
-            }));
-        } else if (status === 401) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Unauthorized", status, _responseText, _headers);
-            }));
-        } else if (status === 403) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("Forbidden", status, _responseText, _headers);
-            }));
-        } else if (status !== 200 && status !== 204) {
-            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
-            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
-            }));
-        }
-        return _observableOf<string>(null as any);
-    }
-
-    /**
-     * @return Success
-     */
     changeLibraryActivityEndpoint(libraryId: string, libraryActivityRequest: LibraryActivityRequest): Observable<string> {
         let url_ = this.baseUrl + "/libraries/{libraryId}/activity";
         if (libraryId === undefined || libraryId === null)
@@ -281,6 +216,84 @@ export class LibraryApiClient {
     /**
      * @return Success
      */
+    getLibrariesEndpoint(campaignId: string, withPageSize: boolean, pageSize: number, withCurrentPage: boolean, currentPage: number): Observable<PagedLibraryResponse> {
+        let url_ = this.baseUrl + "/libraries?";
+        if (campaignId === undefined || campaignId === null)
+            throw new globalThis.Error("The parameter 'campaignId' must be defined and cannot be null.");
+        else
+            url_ += "campaignId=" + encodeURIComponent("" + campaignId) + "&";
+        if (withPageSize === undefined || withPageSize === null)
+            throw new globalThis.Error("The parameter 'withPageSize' must be defined and cannot be null.");
+        else
+            url_ += "withPageSize=" + encodeURIComponent("" + withPageSize) + "&";
+        if (pageSize === undefined || pageSize === null)
+            throw new globalThis.Error("The parameter 'pageSize' must be defined and cannot be null.");
+        else
+            url_ += "pageSize=" + encodeURIComponent("" + pageSize) + "&";
+        if (withCurrentPage === undefined || withCurrentPage === null)
+            throw new globalThis.Error("The parameter 'withCurrentPage' must be defined and cannot be null.");
+        else
+            url_ += "withCurrentPage=" + encodeURIComponent("" + withCurrentPage) + "&";
+        if (currentPage === undefined || currentPage === null)
+            throw new globalThis.Error("The parameter 'currentPage' must be defined and cannot be null.");
+        else
+            url_ += "currentPage=" + encodeURIComponent("" + currentPage) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetLibrariesEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetLibrariesEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<PagedLibraryResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<PagedLibraryResponse>;
+        }));
+    }
+
+    protected processGetLibrariesEndpoint(response: HttpResponseBase): Observable<PagedLibraryResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as PagedLibraryResponse;
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<PagedLibraryResponse>(null as any);
+    }
+
+    /**
+     * @return Success
+     */
     updateLibraryEndpoint(libraryId: string, libraryRequest: LibraryRequest): Observable<string> {
         let url_ = this.baseUrl + "/libraries/{libraryId}/update";
         if (libraryId === undefined || libraryId === null)
@@ -344,16 +357,6 @@ export class LibraryApiClient {
     }
 }
 
-export interface FolderRequest {
-    name: string;
-    permissions: FolderPermissionRequest[];
-}
-
-export interface FolderPermissionRequest {
-    memberId: string;
-    permissionCode: number;
-}
-
 export interface LibraryActivityRequest {
     activityCode: number;
 }
@@ -363,6 +366,33 @@ export interface LibraryRequest {
     campaignId: string;
     publicationCode: number;
     privacyCode: number;
+}
+
+export interface PagedResultOfLibraryResponse {
+    totalResultCount: number;
+    totalPagesCount: number;
+    pageSize: number;
+    currentPage: number;
+    results: LibraryResponse[];
+}
+
+export interface PagedLibraryResponse extends PagedResultOfLibraryResponse {
+}
+
+export interface LibraryResponse {
+    id: string;
+    campaignId: string;
+    name: string;
+    publication: IntVerbose;
+    activity: IntVerbose;
+}
+
+export interface IntVerbose {
+    name: string;
+    value: number;
+}
+
+export interface PagedLibraryRequest {
 }
 
 export class LibraryApiException extends Error {

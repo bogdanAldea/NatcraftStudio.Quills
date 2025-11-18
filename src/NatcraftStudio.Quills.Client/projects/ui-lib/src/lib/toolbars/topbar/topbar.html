@@ -1,10 +1,18 @@
 @if (viewModel | async; as model) {
   <div class="lib-shared-topbar-container flex as-row to-x-center to-y-between">
     <div class="breadcrumbs-container flex as-row to-y-center to-x-start">
-      @for(path of breadcrumbs; let last = $last; track path) {
-        <span [ngClass]="{'last': last}" class="path">{{path}}</span>
-        @if(!last) {<i [ngClass]="{'last': last}" class="path icon-angle-small-right"></i>}
-      }
+      <!-- <p-breadcrumb
+      *ngIf="items$ | async as items"
+      [model]="items"
+      [home]="home">
+    </p-breadcrumb> -->
+
+    @if(items$ | async; as items) {
+      <p-breadcrumb
+        [model]="items"
+        [home]="home">
+      </p-breadcrumb>
+    }
     </div>
     <div class="links-account-container flex as-row to-y-center to-x-end">
         <div class="links-container flex as-row to-x-center">

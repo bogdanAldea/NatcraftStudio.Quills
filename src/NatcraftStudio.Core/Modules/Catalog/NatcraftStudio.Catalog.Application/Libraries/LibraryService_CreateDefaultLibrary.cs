@@ -17,7 +17,6 @@ public partial class LibraryService
             var definitions = CreateAssetDefinitions(new CampaignId(request.CampaignId));
             
             CreateAssetTemplateForDefinitions(definitions);
-            CreatePropertyDefinitions();
             
             await _unitOfWork.SaveChangesAsync(cancellationToken);
             await _unitOfWork.CommitTransactionAsync(cancellationToken);

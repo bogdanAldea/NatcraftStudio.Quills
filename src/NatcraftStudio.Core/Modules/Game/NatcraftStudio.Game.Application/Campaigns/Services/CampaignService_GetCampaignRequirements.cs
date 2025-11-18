@@ -17,7 +17,7 @@ public partial class CampaignService
     {
         var campaignId = new CampaignId(campaignIdGuid);
         
-        var campaignToEdit = await _context.Campaigns
+        var campaignToEdit = await _gameDbContext.Campaigns
             .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
 
         var requirements = new CampaignRequirementResponse
@@ -70,19 +70,13 @@ public partial class CampaignService
         return synopsisRequirement;
     }
 
-    private StringPropertyRequirement GetTagsRequirement(Campaign? campaign)
+    private ChipPropertyRequirement<string> GetTagsRequirement(Campaign? campaign)
     {
-        var tagsRequirement = new StringPropertyRequirement()
-            .Required(CampaignValidationMessages.Tags.IsRequiredMessage)
-            .WithMinimumLength(
-                CampaignValidationConstants.Tags.MinLength, 
-                CampaignValidationMessages.Tags.MinLengthNotReachedMessage)
-            .WithMaximumLength(
-                CampaignValidationConstants.Tags.MaxLength,
-                CampaignValidationMessages.Tags.MaxLengthExceededMessage);
+        var tagsRequirement = new ChipPropertyRequirement<string>()
+            .Required(CampaignValidationMessages.Tags.IsRequiredMessage);
         
         if (campaign is not null)
-            tagsRequirement.WithValue(string.Join(", ", campaign.Tags.Select(tag => tag.Value)));
+            tagsRequirement.WithValue(campaign.Tags.Select(tag => tag.Value).ToList());
         
         return tagsRequirement;
     }
@@ -102,7 +96,7 @@ public partial class CampaignService
     private CollectionPropertyRequirement<IntVerbose> GetModeRequirement(Campaign? campaign)
     {
         var options = Campaign.ModeCodes
-            .Select(mode => _campaignConverter.FromModeDomain(mode))
+            .Select(mode => _campaignAggregateConverter.From(mode))
             .ToList();
         
         var modeRequirement = new CollectionPropertyRequirement<IntVerbose>()
@@ -114,7 +108,7 @@ public partial class CampaignService
             var mode = Campaign.ModeCodes
                 .Single(mode => mode.Value == campaign.Mode);
             
-            modeRequirement.WithValue(_campaignConverter.FromModeDomain(mode));
+            modeRequirement.WithValue(_campaignAggregateConverter.From(mode));
         }
         
         return modeRequirement;
@@ -123,7 +117,7 @@ public partial class CampaignService
     private CollectionPropertyRequirement<IntVerbose> GetPublicationRequirement(Campaign? campaign)
     {
         var options = Campaign.PublicationCodes
-            .Select(publication => _campaignConverter.FromPublicationDomain(publication))
+            .Select(publication => _campaignAggregateConverter.From(publication))
             .ToList();
         
         var modeRequirement = new CollectionPropertyRequirement<IntVerbose>()
@@ -135,7 +129,7 @@ public partial class CampaignService
             var publication = Campaign.PublicationCodes
                 .Single(code => code.Value == campaign.Publication);
             
-            modeRequirement.WithValue(_campaignConverter.FromPublicationDomain(publication));
+            modeRequirement.WithValue(_campaignAggregateConverter.From(publication));
         }
         
         return modeRequirement;

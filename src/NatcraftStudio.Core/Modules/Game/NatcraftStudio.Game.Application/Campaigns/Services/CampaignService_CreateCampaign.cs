@@ -15,7 +15,7 @@ public partial class CampaignService
         CampaignRequest request, 
         CancellationToken cancellationToken)
     {
-        await _unitOfWork.BeginTransactionAsync(cancellationToken);
+        await _gameUnitOfWork.BeginTransactionAsync(cancellationToken);
         
         try
         {
@@ -27,7 +27,7 @@ public partial class CampaignService
             {
                 Title = request.Title,
                 Synopsis = request.Synopsis,
-                Tags = request.Tags.Split(", "),
+                Tags = request.Tags,
                 Mode = (ModeCode)request.Mode,
                 Publication = (PublicationCode)request.Publication,
                 PictureUrl = blob.Url
@@ -53,7 +53,7 @@ public partial class CampaignService
                     member.UserIdentityId
                 );
 
-                _playerRepository.CreatePlayer(player);
+                _playerAggregateRepository.CreatePlayer(player);
             }
             
             if (buildModel.Mode != ModeCode.CampaignMode)
@@ -74,24 +74,24 @@ public partial class CampaignService
                     member.UserIdentityId
                 );
                 
-                _playerRepository.CreatePlayer(player);
+                _playerAggregateRepository.CreatePlayer(player);
             }
             
-            _campaignRepository.CreateCampaign(campaign);
+            _campaignAggregateRepository.CreateCampaign(campaign);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-            await _unitOfWork.CommitTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.SaveChangesAsync(cancellationToken);
+            await _gameUnitOfWork.CommitTransactionAsync(cancellationToken);
             
             return HandleSuccess(campaign.Id.Value, "Campaign created successfully.");
         }
         catch (DomainInvariantException exception)
         {
-            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.ValidationError(exception.Message, exception));
         }
         catch (Exception exception)
         {
-            await _unitOfWork.RollBackTransactionAsync(cancellationToken);
+            await _gameUnitOfWork.RollBackTransactionAsync(cancellationToken);
             return Result<Guid>.Failure(Error.InternalServerError(exception.Message, exception));
         }
     }

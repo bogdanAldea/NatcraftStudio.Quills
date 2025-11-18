@@ -42,16 +42,16 @@ public partial class CampaignService
             {
                 Title = request.Title,
                 Synopsis = request.Synopsis,
-                Tags = request.Tags.Split(", "),
+                Tags = request.Tags,
                 Mode = (ModeCode)request.Mode,
                 Publication = (PublicationCode)request.Publication,
                 PictureUrl  = newUrl ?? campaignToBeUpdated.PictureUrl,
             };
 
             var campaign = campaignToBeUpdated.Update(buildModel);
-            _campaignRepository.UpdateCampaign(campaign);
+            _campaignAggregateRepository.UpdateCampaign(campaign);
 
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            await _gameUnitOfWork.SaveChangesAsync(cancellationToken);
             
             return HandleSuccess(campaignIdGuid, "Campaign updated successfully.");
         }
