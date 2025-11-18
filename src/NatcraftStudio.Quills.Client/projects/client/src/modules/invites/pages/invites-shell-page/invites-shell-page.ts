@@ -26,8 +26,6 @@ export class InvitesShellPage {
   campaigns: DropdownItem[] = [];
 
   ngOnInit() {
-    console.log(this.route.pathFromRoot)
-
     this.proxy.getCampaigns(100, 1)
       .pipe(map(x => x.results.map(a => ({ id: a.id, value: a.title }))))
       .subscribe(items => {

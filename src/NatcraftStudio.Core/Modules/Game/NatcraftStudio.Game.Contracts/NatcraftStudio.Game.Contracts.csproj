@@ -16,7 +16,6 @@
 
     <ItemGroup>
       <Folder Include="Players\Requests\" />
-      <Folder Include="Players\Responses\" />
       <Folder Include="Stories\Requests\" />
       <Folder Include="Stories\Responses\" />
     </ItemGroup>

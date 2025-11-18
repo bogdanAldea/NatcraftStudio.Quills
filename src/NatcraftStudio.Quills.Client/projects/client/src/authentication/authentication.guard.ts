@@ -10,7 +10,6 @@ export const authenticationGuard: CanActivateFn = () => {
 
     const triggerLoginAction = () =>
     authenticationService.signIn().pipe(
-      tap(() => console.log('asdasd')),
       switchMap(() => authenticationService.isAuthenticated$.pipe(filter(Boolean), take(1)))
     );
 

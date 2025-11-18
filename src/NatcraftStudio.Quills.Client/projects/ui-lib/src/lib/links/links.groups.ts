@@ -14,9 +14,14 @@ export interface BaseLabeledGroup {
     readonly label: string;
 }
 
-export interface IGroup extends BaseIdGroup, BaseLabeledGroup, BaseSortGroup {}
+export interface PermissionGroup {
+    permissions: any[];
+}
+
+export interface IGroup extends BaseIdGroup, BaseLabeledGroup, BaseSortGroup, PermissionGroup {}
 
 export class Group implements IGroup {
+    readonly permissions: any[] = [];
     readonly id: string;
     readonly groupSet: string;
     readonly label: string;
@@ -28,12 +33,14 @@ export class Group implements IGroup {
         groupSet: string,
         label: string,
         sortId: number, 
-        links: BaseLinkContext<BaseLinkOptions>[]) 
+        links: BaseLinkContext<BaseLinkOptions>[],
+        permissions: any[] = []) 
     {
         this.id = id;
         this.links = links;
         this.label = label;
         this.sortId = sortId;
         this.groupSet = groupSet;
+        this.permissions = permissions;
     }
 }

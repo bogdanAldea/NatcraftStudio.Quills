@@ -16,7 +16,6 @@ export class LibrariesListPage implements OnInit {
       true, 4,
       true, 1
     )
-    .subscribe(x => console.log(x))
   }
 
 }
