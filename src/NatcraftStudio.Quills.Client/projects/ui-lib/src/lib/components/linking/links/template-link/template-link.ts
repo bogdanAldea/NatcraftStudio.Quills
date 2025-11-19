@@ -1,8 +1,4 @@
 import { Component, inject, Input } from '@angular/core';
-import { SidebarLink } from '../../../../links/sidebar-link/sidebar-link';
-import { TopbarLink } from '../../../../links/topbar-link/topbar-link';
-import { QuickLink } from '../../../../links/quick-link/quick-link';
-import { ExplorebarLink } from '../../../../links/explorebar-link/explorebar-link';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AbstractLinkContext } from '../../types/abstract-link/abstract-link.type';
@@ -11,7 +7,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { DelegateLinkContext } from '../../types/delegate-link/delegate-link.type';
 import { DialogLinkContext } from '../../types/dialog-link/dialog-link.type';
 import { NavLinkContext } from '../../types/nav-link/nav-link.type';
-
+import { SidebarLink } from '../sidebar-link/sidebar-link';
+import { TopbarLink } from '../topbar-link/topbar-link';
+import { QuickLink } from '../quick-link/quick-link';
+import { ExplorebarLink } from '../explorebar-link/explorebar-link';
 export type LinkAppearance =
   | 'sidebar-link'
   | 'topbar-link'

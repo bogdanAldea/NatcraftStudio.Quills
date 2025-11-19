@@ -17,43 +17,43 @@ export class CampaignsShellPage {
   ngOnInit() {
     this.infobarFacade.setModel({
       widgets: [
-        new QuickLinkWidgetModel(
-          "quickLinksWidgetId",
-          "Campaign",
-          [
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "New Campaign",
-              "icon-add",
-              "Define the core identity of your campaign including its title.",
-              { route: "main/campaigns/new" } 
-            ),
+        // new QuickLinkWidgetModel(
+        //   "quickLinksWidgetId",
+        //   "Campaign",
+        //   [
+        //     NavLinkContext.createQuickLinkContext(
+        //       [],
+        //       "New Campaign",
+        //       "icon-add",
+        //       "Define the core identity of your campaign including its title.",
+        //       { route: "main/campaigns/new" } 
+        //     ),
 
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "Search Campaign",
-              "icon-search",
-              "Define the core identity of your campaign including its title.",
-              { route: "" } 
-            ),
+        //     NavLinkContext.createQuickLinkContext(
+        //       [],
+        //       "Search Campaign",
+        //       "icon-search",
+        //       "Define the core identity of your campaign including its title.",
+        //       { route: "" } 
+        //     ),
 
-            DelegateLinkContext.createQuickLink(
-              [],
-              "Refresh",
-              "icon-refresh",
-              "Define the core identity of your campaign including its title.",
-              { delegate: () => this.proxy.invalidateCampaignsCache() } 
-            ),
+        //     DelegateLinkContext.createQuickLink(
+        //       [],
+        //       "Refresh",
+        //       "icon-refresh",
+        //       "Define the core identity of your campaign including its title.",
+        //       { delegate: () => this.proxy.invalidateCampaignsCache() } 
+        //     ),
 
-            NavLinkContext.createQuickLinkContext(
-              [],
-              "Deleted",
-              "icon-bin",
-              "Define the core identity of your campaign including its title.",
-              { route: "deleted" } 
-            )
-          ]
-        ),
+        //     NavLinkContext.createQuickLinkContext(
+        //       [],
+        //       "Deleted",
+        //       "icon-bin",
+        //       "Define the core identity of your campaign including its title.",
+        //       { route: "deleted" } 
+        //     )
+        //   ]
+        // ),
       ]
     })
 

@@ -9,7 +9,8 @@ export abstract class AbstractNavigationContext {
     protected _routeContext: Readonly<RouteContext>;
     protected _user: Readonly<UserViewModel>;
     protected _transformer: Readonly<LinkTransformer>;
-    protected readonly filters: any[] = [];
+    protected readonly groupFilters: any[] = [];
+    protected readonly linkFilters: any[] = [];
 
     constructor(
         groups: ReadonlyArray<Group>,
@@ -23,19 +24,24 @@ export abstract class AbstractNavigationContext {
         this._user = user;
 
         this.setAbsolutePath();
-        this.setFilters();
+        this.setGroupFilters();
+        this.setLinkFilters();
 
         this._transformer = new LinkTransformer(this._absolutePath);
 
-        this.filters.forEach(filter => this._transformer.setFilter(filter))
+        this.groupFilters.forEach(filter => this._transformer.setFilter(filter));
+        this.linkFilters.forEach(filter => this._transformer.setLinkFilter(filter));
     }
 
     protected abstract setAbsolutePath(): void;
 
-    protected abstract setFilters(): void;
+    protected abstract setGroupFilters(): void;
+
+    protected abstract setLinkFilters(): void
 
     public getGroups() {
-        return this._transformer.fromGroups(this._groups);
+        return this._transformer.fromGroups(this._groups)
+            .filter(group => group.groupSet == this._groupSet)
     }
 }
 

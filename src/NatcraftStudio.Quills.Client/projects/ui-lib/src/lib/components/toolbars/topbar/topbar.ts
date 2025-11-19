@@ -1,19 +1,20 @@
 import { Component, inject } from '@angular/core';
-import { BaseLinkContext, BaseLinkOptions, TopbarLink } from '@nat/ui';
 import { Observable } from 'rxjs';
 import { TOPBAR_FACADE } from '../toolbars.tokens';
 import { IToolbarFacadeService, TopbarViewModel } from '../toolbars.types';
 import { CommonModule } from '@angular/common';
-import { Link } from '../../links/link/link';
 import { BreadcrumbService } from '@nat/utils';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
+import { TemplateLink } from '../../linking/links/template-link/template-link';
+import { AbstractLinkContext } from '../../linking/types/abstract-link/abstract-link.type';
+import { BaseLinkOptions } from '../../linking/groups/types/group.abstract';
 
 @Component({
   selector: 'natlib-topbar',
   imports: [
     CommonModule,
     BreadcrumbModule,
-    Link
+    TemplateLink
   ],
   templateUrl: './topbar.html',
   styleUrl: './topbar.scss',
@@ -30,5 +31,5 @@ export class Topbar {
     this.viewModel = this.facade.getModel()
   }
 
-  trackLink = (link: BaseLinkContext<BaseLinkOptions>) => link.link.id; 
+  trackLink = (link: AbstractLinkContext<BaseLinkOptions>) => link.baseModel.id; 
 }

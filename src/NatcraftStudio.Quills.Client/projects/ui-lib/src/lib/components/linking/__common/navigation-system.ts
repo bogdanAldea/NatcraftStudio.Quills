@@ -1,6 +1,8 @@
+import { Injectable } from "@angular/core";
 import { Group } from "../groups/types/group.type";
 import { AbstractActivatableNavigationContext, AbstractNavigationContext } from "./navigation-context.abstract";
 
+@Injectable()
 export class GlobalNavigationSystemService {
     private _contexts: AbstractActivatableNavigationContext[] = [];
 
@@ -21,10 +23,12 @@ export class GlobalNavigationSystemService {
     }
 
     getNavigationGroups(): ReadonlyArray<Group> {
-        return this._contexts
-            .filter(context => context.isActive())
-            .flatMap(context => context.getGroups())
+        const x = this._contexts
+            .filter(context => { return context.isActive() })
+            .flatMap(context => { return context.getGroups() })
             .filter(group => group !== undefined)
             .sort((current, next) => current.sortId - next.sortId)
+
+        return x;
     }
 }

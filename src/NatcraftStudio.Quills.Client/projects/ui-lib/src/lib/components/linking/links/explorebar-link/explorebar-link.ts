@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
-import { BaseLinkContext, BaseLinkOptions } from '../links.types';
 import { CommonModule } from '@angular/common';
+import { AbstractLinkContext } from '../../types/abstract-link/abstract-link.type';
+import { BaseLinkOptions } from '../../groups/types/group.abstract';
 
 @Component({
   selector: 'natlib-explorebar-link',
@@ -11,5 +12,9 @@ import { CommonModule } from '@angular/common';
   styleUrl: './explorebar-link.scss',
 })
 export class ExplorebarLink {
-  @Input() link!: BaseLinkContext<BaseLinkOptions>;
+  @Input() link!: AbstractLinkContext<BaseLinkOptions>;
+
+  get icon() { return this.link.baseModel.icon.value };
+
+  get label() { return this.link.baseModel.label.value };
 }

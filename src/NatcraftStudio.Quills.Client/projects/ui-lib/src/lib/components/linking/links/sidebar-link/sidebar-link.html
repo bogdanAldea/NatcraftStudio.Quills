@@ -1,11 +1,13 @@
-<div class="link-shared-router-link flex as-column to-x-center">
+@if (link) {
+    <div class="link-shared-router-link flex as-column to-x-center">
     <i 
         class="link-icon" 
-        [ngClass]="link.link.icon.value">
+        [ngClass]="icon">
     </i>
 
     <span 
         class="link-label">
-        {{link.link.label.value}}
+        {{ label }}
     </span>
 </div>
+}

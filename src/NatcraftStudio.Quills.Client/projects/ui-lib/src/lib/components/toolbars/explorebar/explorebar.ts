@@ -1,16 +1,17 @@
 import { Component, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { EXPLOREBAR_FACADE, TOPBAR_FACADE } from '../toolbars.tokens';
-import { ExplorebarViewModel, IToolbarFacadeService, TopbarViewModel } from '../toolbars.types';
-import { BaseLinkContext, BaseLinkOptions } from '@nat/ui';
+import { EXPLOREBAR_FACADE } from '../toolbars.tokens';
+import { ExplorebarViewModel, IToolbarFacadeService } from '../toolbars.types';
 import { CommonModule } from '@angular/common';
-import { Link } from '../../links/link/link';
+import { TemplateLink } from '../../linking/links/template-link/template-link';
+import { AbstractLinkContext } from '../../linking/types/abstract-link/abstract-link.type';
+import { BaseLinkOptions } from '../../linking/groups/types/group.abstract';
 
 @Component({
   selector: 'natlib-explorebar',
   imports: [
     CommonModule,
-    Link
+    TemplateLink
   ],
   templateUrl: './explorebar.html',
   styleUrl: './explorebar.scss',
@@ -23,5 +24,5 @@ export class Explorebar {
       this.viewModel = this.facade.getModel()
     }
   
-  trackLink = (link: BaseLinkContext<BaseLinkOptions>) => link.link.id; 
+  trackLink = (link: AbstractLinkContext<BaseLinkOptions>) => link.baseModel.id; 
 }

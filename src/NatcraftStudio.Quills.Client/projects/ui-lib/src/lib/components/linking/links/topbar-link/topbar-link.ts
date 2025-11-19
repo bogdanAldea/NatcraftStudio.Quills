@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { BaseLinkContext, BaseLinkOptions } from '@nat/ui';
+import { AbstractLinkContext } from '../../types/abstract-link/abstract-link.type';
+import { BaseLinkOptions } from '../../groups/types/group.abstract';
 
 @Component({
   selector: 'natlib-topbar-link',
@@ -11,5 +12,7 @@ import { BaseLinkContext, BaseLinkOptions } from '@nat/ui';
   styleUrl: './topbar-link.scss',
 })
 export class TopbarLink {
-  @Input() link: BaseLinkContext<BaseLinkOptions> | undefined;
+  @Input() link: AbstractLinkContext<BaseLinkOptions> | undefined;
+
+  get icon() { return this.link?.baseModel.icon.value }
 }

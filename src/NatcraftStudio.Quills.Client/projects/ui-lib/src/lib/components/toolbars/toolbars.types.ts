@@ -1,14 +1,15 @@
 import { Injectable } from "@angular/core";
-import { BaseLinkContext, BaseLinkOptions, Group, IGroup, LinkResult, Sidebar, SidebarLink } from "@nat/ui";
 import { BehaviorSubject, filter, Observable } from "rxjs";
 import { Widget } from "../widgets/widgets.types";
+import { BaseLinkOptions, IGroup } from "../linking/groups/types/group.abstract";
+import { AbstractLinkContext } from "../linking/types/abstract-link/abstract-link.type";
 
 export interface SidebarViewModel {
     groups?: IGroup[];
 }
 
 export interface TopbarViewModel {
-    links: BaseLinkContext<BaseLinkOptions>[];
+    links: AbstractLinkContext<BaseLinkOptions>[];
 }
 
 export interface InfobarViewModel<W extends Widget<any, any> = Widget<any, any>> {
@@ -16,7 +17,7 @@ export interface InfobarViewModel<W extends Widget<any, any> = Widget<any, any>>
 }
 
 export interface ExplorebarViewModel {
-    links: BaseLinkContext<BaseLinkOptions>[];
+    links: AbstractLinkContext<BaseLinkOptions>[];
 }
 
 export interface ImagebarViewModel {

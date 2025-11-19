@@ -83,29 +83,29 @@ export class CampaignsDetailShellPage {
       });
     });
 
-    this.explorebarFacade.setModel({
-      links: [
-        NavLinkContext.createExploreLinkContext(
-          [],
-          "Overview",
-          "icon-overview",
-          { route: "overview" }
-        ),
+    // this.explorebarFacade.setModel({
+    //   links: [
+    //     NavLinkContext.createExploreLinkContext(
+    //       [],
+    //       "Overview",
+    //       "icon-overview",
+    //       { route: "overview" }
+    //     ),
 
-        NavLinkContext.createExploreLinkContext(
-          [],
-          "Edit",
-          "icon-edit",
-          { route: "edit" }
-        ),
+    //     NavLinkContext.createExploreLinkContext(
+    //       [],
+    //       "Edit",
+    //       "icon-edit",
+    //       { route: "edit" }
+    //     ),
 
-        NavLinkContext.createExploreLinkContext(
-          [],
-          "Settings",
-          "icon-settings",
-          { route: "delete" }
-        ),
-      ]
-    })
+    //     NavLinkContext.createExploreLinkContext(
+    //       [],
+    //       "Settings",
+    //       "icon-settings",
+    //       { route: "delete" }
+    //     ),
+    //   ]
+    // })
   }
 }

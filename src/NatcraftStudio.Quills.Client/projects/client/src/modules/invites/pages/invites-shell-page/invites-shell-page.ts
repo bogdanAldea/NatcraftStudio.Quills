@@ -39,27 +39,27 @@ export class InvitesShellPage {
               this.campaigns,
             ),
 
-            new QuickLinkWidgetModel(
-              "invitesQuickLinksId",
-              'Invites',
-              [
-                NavLinkContext.createQuickLinkContext(
-                  [],
-                  'New',
-                  'icon-add',
-                  'Send a new invite to user to join your campaign.',
-                  { route: `main/campaigns/${this.store.campaignId()}/invites/new` }
-                ),
+            // new QuickLinkWidgetModel(
+            //   "invitesQuickLinksId",
+            //   'Invites',
+            //   [
+            //     NavLinkContext.createQuickLinkContext(
+            //       [],
+            //       'New',
+            //       'icon-add',
+            //       'Send a new invite to user to join your campaign.',
+            //       { route: `main/campaigns/${this.store.campaignId()}/invites/new` }
+            //     ),
 
-                NavLinkContext.createQuickLinkContext(
-                  [],
-                  'Sent',
-                  'icon-search',
-                  'See all invites sent for this campaign.',
-                  { route: `main/campaigns/${this.store.campaignId()}/invites` }
-                )
-              ]
-            ),
+            //     NavLinkContext.createQuickLinkContext(
+            //       [],
+            //       'Sent',
+            //       'icon-search',
+            //       'See all invites sent for this campaign.',
+            //       { route: `main/campaigns/${this.store.campaignId()}/invites` }
+            //     )
+            //   ]
+            // ),
           ]
         });
       });

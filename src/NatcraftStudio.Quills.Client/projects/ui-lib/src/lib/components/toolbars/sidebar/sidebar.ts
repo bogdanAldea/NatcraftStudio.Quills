@@ -1,10 +1,9 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { SIDEBAR_FACADE } from '../toolbars.tokens';
 import { IToolbarFacadeService, SidebarViewModel } from '../toolbars.types';
 import { CommonModule } from '@angular/common';
 import { IGroup, LinkGroupTemplate } from '@nat/ui';
-import { Link } from '../../links/link/link';
 
 @Component({
   selector: 'natlib-sidebar',

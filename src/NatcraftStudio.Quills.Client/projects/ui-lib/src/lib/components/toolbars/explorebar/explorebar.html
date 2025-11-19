@@ -2,7 +2,7 @@
   <div class="natlib-explorebar-container flex as-row to-x-start to-y-between">
     <div class="links-container flex as-row to-x-start">
             @for (link of model.links; track trackLink(link) ) {
-                <natlib-link [appearance]="'explorebar-link'" [context]="link" />
+                <natlib-template-link [appearance]="'explorebar-link'" [context]="link" />
             }
         </div>
   </div>

@@ -20,138 +20,138 @@ export const globalLinks: ReadonlyArray<IGroup> = [
         [
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "campaigns"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0, 1],
                 label: "Campaigns",
                 icon: "icon-campaigns"
             }),
 
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "my-invites"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0, 1],
                 label: "My Invites",
                 icon: "icon-invites-list"
             }),
         ],
-        []        
+        [0, 1]        
     ),
 
     new Group(
         LinkGroupSet.Campaign,
         LinkGroupLabel.Campaign,
-        0,
+        1,
         [
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "invites"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0, 1],
                 label: "Invites",
                 icon: "icon-invites-list"
             }),
 
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "libraies"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0],
                 label: "Libraries",
                 icon: "icon-cloud-share"
             }),
 
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "stories"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0],
                 label: "Stories",
                 icon: "icon-stories"
             }),
         ],
-        []        
+        [0, 1]          
     ),
 
     new Group(
         LinkGroupSet.Campaign,
         LinkGroupLabel.Library,
-        0,
+        2,
         [
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "characters"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0, 1],
                 label: "Characters",
                 icon: "icon-characters"
             }),
 
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "factions"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0, 1],
                 label: "Factions",
                 icon: "icon-factions"
             }),
 
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "locations"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0, 1],
                 label: "Locations",
                 icon: "icon-locations"
             }),
 
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "artefacts"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0, 1],
                 label: "Artefacts",
                 icon: "icon-artefacts"
             }),
         ],
-        []        
+       [0, 1]         
     ),
 
     new Group(
         LinkGroupSet.Main,
         LinkGroupLabel.Support,
-        0,
+        3,
         [
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "help"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0, 1],
                 label: "Help",
                 icon: "icon-help"
             }),
 
             new NavLinkContext(
                 new Link(),
-                "",
+                "nav-link",
                 {route: "release-notes"}
             ).asSidebarLink({
-                permissions: [],
+                permissions: [0, 1],
                 label: "Releases",
                 icon: "release-notes"
             }),
         ],
-        []        
+        [0, 1]         
     ),
 ]

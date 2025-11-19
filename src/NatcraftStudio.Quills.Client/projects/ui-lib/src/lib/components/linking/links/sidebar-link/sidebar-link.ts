@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { BaseLinkContext, BaseLinkOptions } from '../links.types';
+import { AbstractLinkContext } from '../../types/abstract-link/abstract-link.type';
+import { BaseLinkOptions } from '../../groups/types/group.abstract';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
@@ -13,5 +14,9 @@ import { RouterModule } from '@angular/router';
   styleUrl: './sidebar-link.scss',
 })
 export class SidebarLink {
-  @Input() link!: BaseLinkContext<BaseLinkOptions>;
+  @Input() link: AbstractLinkContext<BaseLinkOptions> |undefined;
+
+  get icon() { return this.link?.baseModel?.icon?.value} 
+
+  get label() { return this.link?.baseModel.label.value }
 }
