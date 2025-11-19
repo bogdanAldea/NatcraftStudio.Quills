@@ -1,0 +1,27 @@
+import { Injectable } from "@angular/core";
+import { BehaviorSubject, distinctUntilChanged, filter, map, Observable } from "rxjs";
+import { DropdownItem } from "./widgets.index";
+
+@Injectable({ providedIn: 'root' })
+export class WidgetServiceBus<T> {
+  public static CAMPAIGN_SELECTOR_CHANNEL = 'd39eccb3-b2d3-457c-8ea3-2326d1adbd96';
+
+  private channels = new Map<string, BehaviorSubject<T | undefined>>();
+
+  select(id: string, value: T | undefined): void {
+    this.subject(id).next(value);
+  }
+
+  selected$(id: string): Observable<T | undefined> {
+    return this.subject(id).asObservable() as Observable<T | undefined>;
+  }
+
+  private subject(id: string): BehaviorSubject<T | undefined> {
+    let s = this.channels.get(id);
+    if (!s) {
+      s = new BehaviorSubject<T | undefined>(undefined);
+      this.channels.set(id, s);
+    }
+    return s;
+  }
+}

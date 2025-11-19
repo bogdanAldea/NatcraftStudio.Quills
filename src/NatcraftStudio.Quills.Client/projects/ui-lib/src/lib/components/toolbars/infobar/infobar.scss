@@ -1,0 +1,11 @@
+.lib-shared-infobar-container {
+    width: 280px;
+    max-height: 100%;
+    display: flow-root;
+    gap:0;
+    overflow-y: auto;
+
+    .widget-divider {
+        border:1px solid #6969691a;
+    }
+}

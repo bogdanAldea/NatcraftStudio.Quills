@@ -1,0 +1,13 @@
+.lib-shared-link-group-template {
+    gap: 8px;
+
+    .group-label {
+        font-size: 10px;
+        font-weight: 500;
+        color: grey;
+    }
+
+    .links-container {
+        gap: 8px;
+    }
+}

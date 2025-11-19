@@ -1,5 +1,3 @@
-// import { Group, IGroup, ILink, LinkResult, NavigationalLink } from "@nat/ui";
-
 import { Group, IGroup, NavLinkContext } from "@nat/ui";
 
 export class LinkGroupSet {
