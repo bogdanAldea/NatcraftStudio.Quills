@@ -1,0 +1,57 @@
+@use '@angular/material' as mat;
+
+.invites-received-page-container {
+    padding: 40px 160px;
+}
+
+button {
+    &.action-button {
+       @include mat.button-overrides((
+            text-label-text-color: #CAA687
+        ));
+    }
+}
+
+mat-chip {
+    &.campaign-role-chip {
+        @include mat.chips-overrides((
+            outline-color: #CAA687,
+            label-text-color: #CAA687
+        ));
+    }
+
+    &.game-master-chip {
+        @include mat.chips-overrides((
+            outline-color: #1289A7,
+            label-text-color: #1289A7
+        ));
+    }
+
+    &.pending-status-chip {
+        @include mat.chips-overrides((
+            outline-color: #82ccdd,
+            label-text-color: #82ccdd
+        ));
+    }
+
+    &.accepted-status-chip {
+        @include mat.chips-overrides((
+            outline-color: #78e08f,
+            label-text-color: #78e08f
+        ));
+    }
+
+    &.retracted-status-chip {
+        @include mat.chips-overrides((
+            outline-color: #b71540,
+            label-text-color: #b71540
+        ));
+    }
+
+    &.declined-status-chip {
+        @include mat.chips-overrides((
+            outline-color: #e55039,
+            label-text-color: #e55039
+        ));
+    }
+}

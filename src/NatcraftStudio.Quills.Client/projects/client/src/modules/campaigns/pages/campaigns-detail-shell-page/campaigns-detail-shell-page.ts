@@ -11,7 +11,8 @@ import {
   Explorebar, 
   ExplorebarViewModel, 
   EXPLOREBAR_FACADE, 
-  IToolbarFacadeService, NavLinkContext, ExplorebarFacadeService } from '@nat/ui';
+  IToolbarFacadeService, NavLinkContext, ExplorebarFacadeService, 
+  Link} from '@nat/ui';
 import { CampaignProxy } from '../../proxies/campaign.proxy';
 import { map, filter, distinctUntilChanged } from 'rxjs';
 import { RouteParamStore, RoutingContextService } from '@nat/utils';
@@ -85,26 +86,26 @@ export class CampaignsDetailShellPage {
 
     this.explorebarFacade.setModel({
       links: [
-        NavLinkContext.createExploreLinkContext(
-          [],
-          "Overview",
-          "icon-overview",
-          { route: "overview" }
-        ),
+        new NavLinkContext(new Link(), "nav-link", { route: "overview" })
+          .asDetailLink({
+            permissions: [0, 1],
+            icon: "icon-overview",
+            label: "Overview"
+          }),
 
-        NavLinkContext.createExploreLinkContext(
-          [],
-          "Edit",
-          "icon-edit",
-          { route: "edit" }
-        ),
+        new NavLinkContext(new Link(), "nav-link", { route: "edit" })
+          .asDetailLink({
+            permissions: [0],
+            icon: "icon-edit",
+            label: "Edit"
+          }),
 
-        NavLinkContext.createExploreLinkContext(
-          [],
-          "Settings",
-          "icon-settings",
-          { route: "delete" }
-        ),
+        new NavLinkContext(new Link(), "nav-link", { route: "delete" })
+          .asDetailLink({
+            permissions: [0, 1],
+            icon: "icon-settings",
+            label: "Settings"
+          })
       ]
     })
   }

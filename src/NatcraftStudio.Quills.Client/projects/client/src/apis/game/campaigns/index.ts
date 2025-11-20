@@ -217,6 +217,72 @@ export class CampaignApiClient {
     /**
      * @return Success
      */
+    getReceivedInvitesEndpoint(pageSize: number, currentPage: number): Observable<PagedReceivedInviteResponse> {
+        let url_ = this.baseUrl + "/campaigns/my-invites?";
+        if (pageSize === undefined || pageSize === null)
+            throw new globalThis.Error("The parameter 'pageSize' must be defined and cannot be null.");
+        else
+            url_ += "pageSize=" + encodeURIComponent("" + pageSize) + "&";
+        if (currentPage === undefined || currentPage === null)
+            throw new globalThis.Error("The parameter 'currentPage' must be defined and cannot be null.");
+        else
+            url_ += "currentPage=" + encodeURIComponent("" + currentPage) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetReceivedInvitesEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetReceivedInvitesEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<PagedReceivedInviteResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<PagedReceivedInviteResponse>;
+        }));
+    }
+
+    protected processGetReceivedInvitesEndpoint(response: HttpResponseBase): Observable<PagedReceivedInviteResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as PagedReceivedInviteResponse;
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @return Success
+     */
     getSendInvitesEndpoint(campaignId: string, pageSize: number, currentPage: number): Observable<PagedSentInviteResponse> {
         let url_ = this.baseUrl + "/campaigns/{campaignId}/invites?";
         if (campaignId === undefined || campaignId === null)
@@ -887,6 +953,29 @@ export interface CollectionPropertyRequirementOfIntVerbose extends AbstractPrope
 export interface IntVerbose {
     name: string;
     value: number;
+}
+
+export interface PagedResultOfReceivedInvitesResponse {
+    totalResultCount: number;
+    totalPagesCount: number;
+    pageSize: number;
+    currentPage: number;
+    results: ReceivedInvitesResponse[];
+}
+
+export interface PagedReceivedInviteResponse extends PagedResultOfReceivedInvitesResponse {
+}
+
+export interface ReceivedInvitesResponse {
+    inviteId: string;
+    campaignId: string;
+    campaignTitle: string;
+    sentByUser: string;
+    status: IntVerbose;
+    campaignRole: IntVerbose;
+}
+
+export interface PagedInviteRequest {
 }
 
 export interface PagedResultOfSentInviteResponse {

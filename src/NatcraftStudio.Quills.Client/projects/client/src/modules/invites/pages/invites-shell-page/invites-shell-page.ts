@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { DropdownWidgetModel, DropdownItem, WidgetServiceBus, INFOBAR_FACADE, InfobarViewModel, IUpdatableToolbarFacadeService, QuickLinkWidgetModel, NavLinkContext } from '@nat/ui';
+import { DropdownWidgetModel, DropdownItem, WidgetServiceBus, INFOBAR_FACADE, InfobarViewModel, IUpdatableToolbarFacadeService, QuickLinkWidgetModel, NavLinkContext, Link } from '@nat/ui';
 import { RoutingContextService, RouteParamStore } from '@nat/utils';
 import { map, filter, distinctUntilChanged } from 'rxjs';
 import { CampaignProxy } from '../../../campaigns/proxies/campaign.proxy';
@@ -41,25 +41,25 @@ export class InvitesShellPage {
 
             new QuickLinkWidgetModel(
               "invitesQuickLinksId",
-              'Invites',
+              "Invites",
               [
-                NavLinkContext.createQuickLinkContext(
-                  [],
-                  'New',
-                  'icon-add',
-                  'Send a new invite to user to join your campaign.',
-                  { route: `main/campaigns/${this.store.campaignId()}/invites/new` }
-                ),
-
-                NavLinkContext.createQuickLinkContext(
-                  [],
-                  'Sent',
-                  'icon-search',
-                  'See all invites sent for this campaign.',
-                  { route: `main/campaigns/${this.store.campaignId()}/invites` }
-                )
+                new NavLinkContext(new Link(), 'nav-link', { route: `main/campaigns/${this.store.campaignId()}/invites/new` })
+                  .asQuickLink({
+                    permissions: [0],
+                    icon: "icon-add",
+                    label: "New Invite",
+                    description: "Send a new invite to user to join your campaign."
+                  }),
+                
+                new NavLinkContext(new Link(), 'nav-link', { route: `main/campaigns/${this.store.campaignId()}/invites` })
+                  .asQuickLink({
+                    permissions: [0],
+                    icon: "icon-search",
+                    label: "Sent Invites",
+                    description: "See all invites sent for this campaign."
+                  })
               ]
-            ),
+            )
           ]
         });
       });

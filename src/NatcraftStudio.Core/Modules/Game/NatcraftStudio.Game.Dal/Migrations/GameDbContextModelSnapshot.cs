@@ -115,7 +115,7 @@ namespace NatcraftStudio.Game.Dal.Migrations
 
                     b.HasIndex("CampaignId");
 
-                    b.HasIndex("InvitedPersonEmail")
+                    b.HasIndex("Id", "CampaignId", "InvitedPersonEmail")
                         .IsUnique();
 
                     b.ToTable("Invites", "GameDomain");

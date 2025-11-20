@@ -2,7 +2,7 @@ import { inject } from "@angular/core";
 import { CanActivateFn } from "@angular/router";
 import { AuthenticationService } from "./authentication.service";
 import { defer, filter, finalize, Observable, of, switchMap, take, tap } from "rxjs";
-import { SpinnerService } from "../../../ui-lib/src/lib/spinners/spinner/spinner.service";
+import { SpinnerService } from "../../../ui-lib/src/lib/components/spinners/spinner/spinner.service";
 
 export const authenticationGuard: CanActivateFn = () => {
     const authenticationService = inject(AuthenticationService);

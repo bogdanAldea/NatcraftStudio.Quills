@@ -1,0 +1,10 @@
+<div class="lib-shared-link-group-template flex as-column to-x-center">
+    <small class="group-label">{{group.label}}</small>    
+
+    <div class="links-container flex as-column ">
+        @for (link of group.links; track link.baseModel.id) {
+            <natlib-template-link [context]="link" />
+        }
+    </div>   
+
+</div>

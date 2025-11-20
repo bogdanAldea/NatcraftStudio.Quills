@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authenticationGuard } from '../authentication/authentication.guard';
+import { hasAccessRoleGuard } from '@nat/ui';
 
 export const routes: Routes = [
     {
@@ -20,64 +21,72 @@ export const routes: Routes = [
 
             {
                 path: 'my-invites',
-                data: { breadcrumb: 'My Invites' },
+                data: { breadcrumb: 'My Invites', accessRole: [0, 1] },
                 loadChildren: () => import('../modules/invites/routes/invites.routes').then(routes => routes.USER_INVITES_ROUTES)
             },
 
             {
                 path: 'campaigns',
-                data: { breadcrumb: 'Campaigns' },
+                data: { breadcrumb: 'Campaigns', accessRole: [0, 1] },
                 loadChildren: () => import('../modules/campaigns/routes/campaigns.routes').then(routes => routes.CAMPAIGN_ROUTES)
             },
 
             {
                 path: 'campaigns/:campaignId',
-                data: { breadcrumb: 'Selected' },
+                data: { breadcrumb: 'Selected', accessRole: [0, 1] },
                 children: [
                     {
                         path: '',
+                        canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../modules/campaigns/routes/campaigns.routes').then(routes => routes.CAMPAIGN_DETAIL_ROUTES)
                     },
 
                     {
                         path: 'invites',
-                        data: { breadcrumb: 'Invites' },
+                        data: { breadcrumb: 'Invites', accessRole: [0] },
+                        canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../modules/invites/routes/invites.routes').then(routes => routes.CAMPAIGN_INVITES_ROUTES)
                     },
 
                     {
                         path: 'stories',
-                        data: { breadcrumb: 'Stories' },
+                        data: { breadcrumb: 'Stories', accessRole: [0] },
+                        canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../modules/stories/routes/stories.routes').then(routes => routes.STORIES_ROUTES)
                     },
 
                     {
                         path: 'libraries',
-                        data: { breadcrumb: 'Libraries' },
+                        data: { breadcrumb: 'Libraries', accessRole: [0, 1] },
+                        canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../modules/libraries/routes/libraries.routes').then(routes => routes.LIBRATIES_ROUTES)
                     },
 
                     {
                         path: 'characters',
-                        data: { breadcrumb: 'Characters' },
+                        data: { breadcrumb: 'Characters', accessRole: [0, 1] },
+                        canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../modules/assets/characters/routes/characters.routes').then(routes => routes.CHARACTERS_ROUTES)
                     },
 
                     {
                         path: 'factions',
-                        data: { breadcrumb: 'Factions' },
+                        data: { breadcrumb: 'Factions', accessRole: [0, 1] },
+                        canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../modules/assets/factions/routes/factions.routes').then(routes => routes.FACTIONS_ROUTES)
                     },
 
                     {
                         path: 'locations',
-                        data: { breadcrumb: 'Locations' },
+                        data: { breadcrumb: 'Locations', accessRole: [0, 1] },
+                        canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../modules/assets/locations/routes/locations.routes').then(routes => routes.LOCATIONS_ROUTES)
                     },
 
                     {
                         path: 'artefacts',
-                        data: { breadcrumb: 'Artefacts' },
+                        data: { breadcrumb: 'Artefacts', accessRole: [0, 1] },
+                        canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../modules/assets/artefacts/routes/artefacts.routes').then(routes => routes.ARTEFACTS_ROUTES)
                     }
                 ]
@@ -85,13 +94,13 @@ export const routes: Routes = [
 
             {
                 path: 'help',
-                data: { breadcrumb: 'Help' },
+                data: { breadcrumb: 'Help', accessRole: [0, 1] },
                 loadChildren: () => import('../modules/help/routes/help.routes').then(routes => routes.HELP_ROUTES)
             },
 
             {
                 path: 'release-notes',
-                data: { breadcrumb: 'Release Notes' },
+                data: { breadcrumb: 'Release Notes', accessRole: [0, 1] },
                 loadChildren: () => import('../modules/release-notes/routes/release-notes.routes').then(routes => routes.RELEASE_NOTES_ROUTES)
             }
         ]

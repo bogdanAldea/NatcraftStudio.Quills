@@ -7,11 +7,19 @@ public class MemberConverter : IMemberConverter
 {
     public IntVerbose From(EnumVerbose<MemberRoleCode> role)
     {
-        throw new NotImplementedException();
+        return new IntVerbose
+        {
+            Name = role.Name,
+            Value = (int)role.Value
+        };
     }
 
     public EnumVerbose<MemberRoleCode> FromMemberRole(IntVerbose role)
     {
-        throw new NotImplementedException();
+        return new EnumVerbose<MemberRoleCode>
+        {
+            Name = role.Name,
+            Value = (MemberRoleCode)role.Value
+        };
     }
 }

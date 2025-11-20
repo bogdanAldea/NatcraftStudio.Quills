@@ -18,7 +18,7 @@ public class InviteConfiguration : IEntityTypeConfiguration<Invite>
             .HasConversion(id => id.Value, id => new CampaignId(id))
             .IsRequired();
 
-        builder.HasIndex(invite => invite.InvitedPersonEmail)
+        builder.HasIndex(invite => new {invite.Id, invite.CampaignId, invite.InvitedPersonEmail})
             .IsUnique();
 
         builder.Property(invite => invite.StatusCode)

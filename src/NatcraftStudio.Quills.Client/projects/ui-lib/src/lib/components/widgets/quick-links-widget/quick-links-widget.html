@@ -1,0 +1,14 @@
+<mat-accordion>
+    <mat-expansion-panel expanded="true">
+        <mat-expansion-panel-header>
+            <mat-panel-title>{{ label }}</mat-panel-title>
+        </mat-expansion-panel-header>
+        <section class="ui-quick-links-widget-container flex as-column">
+            <nav class="quick-links-nav-container flex as-column">
+                @for(link of items; track link) {
+                    <natlib-template-link [appearance]="'quick-link'" [context]="link" />
+                }
+            </nav>
+        </section>
+    </mat-expansion-panel>
+</mat-accordion>
