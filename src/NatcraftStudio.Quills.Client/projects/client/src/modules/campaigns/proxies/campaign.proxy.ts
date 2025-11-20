@@ -8,7 +8,6 @@ import {
   NewInviteRequest,
   PagedCampaignResponse
 } from "../../../apis/game/campaigns";
-import { environment } from "../../../environments/environment.development";
 import { Observable, Subject, of } from "rxjs";
 import { HttpClient } from "@angular/common/http";
 import { shareReplay, startWith, switchMap, tap } from "rxjs/operators";

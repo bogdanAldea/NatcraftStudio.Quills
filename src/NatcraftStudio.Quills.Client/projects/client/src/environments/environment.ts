@@ -2,7 +2,7 @@
 
 export const environment: Environment = {
   production: false,
-  staging: true,
+  staging: false,
   apiUrl: "https://localhost:7106",
   authentication: {
     provider: {

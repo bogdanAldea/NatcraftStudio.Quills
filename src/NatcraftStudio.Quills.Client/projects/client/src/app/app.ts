@@ -6,7 +6,6 @@ import { CommonModule } from '@angular/common';
 import { LinkGroupSet, sidebarLinkGroups } from './app.links';
 import { RouteContext, RoutingContextService, USER_PROXY } from '@nat/utils';
 import { CAMPAIGN_API_BASE_URL } from '../apis/game/campaigns';
-import { environment } from '../environments/environment.development';
 import { LIBRARY_API_BASE_URL } from '../apis/catalog/library';
 import { PLAYER_API_BASE_URL } from '../apis/game/players';
 import { STORY_API_BASE_URL } from '../apis/game/story';
@@ -23,6 +22,7 @@ import { UserContext } from '../authentication/user.context';
 import { CampaignGroupNavigationContext, GlobalGroupNavigationContext } from './global-links/context.global';
 import { globalLinks } from './global-links/link.global';
 import { SpinnerService } from '../../../ui-lib/src/lib/components/spinners/spinner/spinner.service';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'nat-root',
