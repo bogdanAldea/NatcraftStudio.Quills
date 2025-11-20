@@ -8,6 +8,7 @@ using NatcraftStudio.Core.SharedKernel.Core.EventMessageMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Outbox;
 using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Abstractions;
 using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Service;
+using NatcraftStudio.Core.SharedKernel.Core.Services.ImageStorage.Settings;
 using NatcraftStudio.Core.SharedKernel.Core.Services.JsonMapper;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
@@ -19,6 +20,9 @@ public static class InternalServicesRegistrar
 {
     public static WebApplicationBuilder ConfigureInternalServices(this WebApplicationBuilder builder)
     {
+        builder.Services.Configure<StaticImageStorageSettings>(
+            builder.Configuration.GetSection("FileStorageConfig:FileStorageSettings"));
+        
         builder.Services.AddScoped<IOutboxReader, OutboxReader>();
         builder.Services.AddScoped<IOutboxWriter, OutboxWriter>();
         builder.Services.AddScoped<IUserSessionService, UserSessionService>();
