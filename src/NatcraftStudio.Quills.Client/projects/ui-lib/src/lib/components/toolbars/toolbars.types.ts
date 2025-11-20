@@ -32,7 +32,7 @@ export interface IToolbarFacadeService<TViewModel> {
 
 export interface IUpdatableToolbarFacadeService<TViewModel> extends IToolbarFacadeService<TViewModel> {
     patchModel(patch: Partial<InfobarViewModel>): void;
-    updateWidget<T extends Widget<any, any>>(id: string,updater: (w: T) => T): void
+    updateWidget<T extends Widget<any, any>>(id: string, updater: (w: T) => T): void
 }
 
 @Injectable()

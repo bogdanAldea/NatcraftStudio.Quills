@@ -44,7 +44,7 @@ export const routes: Routes = [
                     {
                         path: 'invites',
                         data: { breadcrumb: 'Invites', accessRole: [0] },
-                        canMatch: [hasAccessRoleGuard],
+                        canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../modules/invites/routes/invites.routes').then(routes => routes.CAMPAIGN_INVITES_ROUTES)
                     },
 
