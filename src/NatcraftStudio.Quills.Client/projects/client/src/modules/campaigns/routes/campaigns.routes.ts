@@ -36,13 +36,13 @@ export const CAMPAIGN_DETAIL_ROUTES: Route[] = [
 
             {
                 path: 'overview',
-                data: { breadcrumb: 'Overview' },
+                data: { breadcrumb: 'Overview', accessRole: [0, 1] },
                 loadComponent: () => import('../pages/campaigns-overview-page/campaigns-overview-page').then(component => component.CampaignsOverviewPage)
             },
 
             {
                 path: 'edit',
-                data: {isEditMode: true, breadcrumb: 'Edit'},
+                data: {isEditMode: true, breadcrumb: 'Edit', accessRole: [0, 1]},
                 loadComponent: () => import('../pages/campaigns-form-page/campaigns-form-page').then(component => component.CampaignsFormPage)
             },
 

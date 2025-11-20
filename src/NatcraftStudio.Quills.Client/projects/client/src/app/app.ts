@@ -2,10 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { DelegateLinkContext, Explorebar, EXPLOREBAR_FACADE, ExplorebarFacadeService, GlobalNavigationSystemService, Group, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, IToolbarFacadeService, Link, NavLinkContext, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
 import { combineLatest, filter, map, Observable, tap } from 'rxjs';
-import { SpinnerService } from '../../../ui-lib/src/lib/spinners/spinner/spinner.service';
 import { CommonModule } from '@angular/common';
 import { LinkGroupSet, sidebarLinkGroups } from './app.links';
-import { RouteContext, RoutingContextService } from '@nat/utils';
+import { RouteContext, RoutingContextService, USER_PROXY } from '@nat/utils';
 import { CAMPAIGN_API_BASE_URL } from '../apis/game/campaigns';
 import { environment } from '../environments/environment.development';
 import { LIBRARY_API_BASE_URL } from '../apis/catalog/library';
@@ -23,6 +22,7 @@ import { UserProxy } from '../authentication/user.proxy';
 import { UserContext } from '../authentication/user.context';
 import { CampaignGroupNavigationContext, GlobalGroupNavigationContext } from './global-links/context.global';
 import { globalLinks } from './global-links/link.global';
+import { SpinnerService } from '../../../ui-lib/src/lib/components/spinners/spinner/spinner.service';
 
 @Component({
   selector: 'nat-root',
@@ -55,6 +55,7 @@ import { globalLinks } from './global-links/link.global';
     InfobarFacadeService,
     ImagebarFacadeService,
     GlobalNavigationSystemService,
+    RoutingContextService,
     { provide: SIDEBAR_FACADE, useExisting: SidebarFacadeService },
     { provide: TOPBAR_FACADE, useExisting:  TopbarFacadeService },
     { provide: INFOBAR_FACADE, useExisting: InfobarFacadeService },
@@ -64,7 +65,7 @@ import { globalLinks } from './global-links/link.global';
     { provide: PLAYER_API_BASE_URL, useValue: environment.apiUrl },
     { provide: STORY_API_BASE_URL, useValue: environment.apiUrl },
     { provide: MAP_API_BASE_URL, useValue: environment.apiUrl },
-    { provide: LIBRARY_API_BASE_URL, useValue: environment.apiUrl }
+    { provide: LIBRARY_API_BASE_URL, useValue: environment.apiUrl },
   ]
 })
 export class App {

@@ -51,7 +51,7 @@ export const globalLinks: ReadonlyArray<IGroup> = [
                 "nav-link",
                 {route: "invites"}
             ).asSidebarLink({
-                permissions: [0, 1],
+                permissions: [0],
                 label: "Invites",
                 icon: "icon-invites-list"
             }),
@@ -59,7 +59,7 @@ export const globalLinks: ReadonlyArray<IGroup> = [
             new NavLinkContext(
                 new Link(),
                 "nav-link",
-                {route: "libraies"}
+                {route: "libraries"}
             ).asSidebarLink({
                 permissions: [0],
                 label: "Libraries",
@@ -76,7 +76,7 @@ export const globalLinks: ReadonlyArray<IGroup> = [
                 icon: "icon-stories"
             }),
         ],
-        [0, 1]          
+        [0]          
     ),
 
     new Group(

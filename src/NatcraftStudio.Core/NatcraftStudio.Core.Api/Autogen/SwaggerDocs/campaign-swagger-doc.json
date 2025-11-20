@@ -132,6 +132,52 @@
         }
       }
     },
+    "/campaigns/my-invites": {
+      "get": {
+        "tags": [
+          "Campaigns"
+        ],
+        "operationId": "GetReceivedInvitesEndpoint",
+        "parameters": [
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "currentPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedReceivedInviteResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
     "/campaigns/{campaignId}/invites": {
       "get": {
         "tags": [
@@ -682,6 +728,75 @@
             "$ref": "#/components/schemas/RequirementOfBoolean"
           }
         }
+      },
+      "PagedReceivedInviteResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PagedResultOfReceivedInvitesResponse"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PagedResultOfReceivedInvitesResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "totalResultCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPagesCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceivedInvitesResponse"
+            }
+          }
+        }
+      },
+      "ReceivedInvitesResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "inviteId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "campaignId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "campaignTitle": {
+            "type": "string"
+          },
+          "sentByUser": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/IntVerbose"
+          },
+          "campaignRole": {
+            "$ref": "#/components/schemas/IntVerbose"
+          }
+        }
+      },
+      "PagedInviteRequest": {
+        "type": "object",
+        "additionalProperties": false
       },
       "PagedSentInviteResponse": {
         "allOf": [

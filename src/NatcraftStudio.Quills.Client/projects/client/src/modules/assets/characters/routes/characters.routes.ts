@@ -7,11 +7,13 @@ export const CHARACTERS_ROUTES: Route[] = [
         children: [
             {
                 path: '',
+                data: { breadcrumb: 'All', accessRole: [0, 1] },
                 loadComponent: () => import('../../pages/asset-list-page/asset-list-page').then(component => component.AssetListPage),
             },
 
             {
                 path: 'new',
+                data: { breadcrumb: 'New', accessRole: [0] },
                 loadComponent: () => import('../../pages/asset-form-page/asset-form-page').then(component => component.AssetFormPage),
             },
         ]

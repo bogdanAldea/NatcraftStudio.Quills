@@ -1,1 +1,0 @@
-export * from './dialog-template/dialog-template';

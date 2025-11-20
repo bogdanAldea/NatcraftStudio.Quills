@@ -7,6 +7,10 @@ public class InviteConverter : IInviteConverter
 {
     public IntVerbose From(EnumVerbose<InviteStatusCode> status)
     {
-        throw new NotImplementedException();
+        return new IntVerbose
+        {
+            Name = status.Name,
+            Value = (int)status.Value
+        };
     }
 }

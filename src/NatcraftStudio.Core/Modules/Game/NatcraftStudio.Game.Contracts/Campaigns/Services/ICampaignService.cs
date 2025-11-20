@@ -1,4 +1,5 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
+using NatcraftStudio.Core.SharedKernel.Core.Helpers.Pagination;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
@@ -42,6 +43,10 @@ public interface ICampaignService
 
     Task<Result<InviteRequirementResponse>> GetInviteRequirementsAsync(
         Guid campaignIdGuid,
+        CancellationToken cancellationToken);
+
+    Task<Result<PagedReceivedInviteResponse>> GetReceivedInvitesAsync(
+        PagedInviteRequest request,
         CancellationToken cancellationToken);
     
     Task<Result<PagedSentInviteResponse>> GetSentInvitesAsync(

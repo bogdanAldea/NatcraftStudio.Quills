@@ -31,7 +31,9 @@ public partial class CampaignService
 
             foreach (var campaign in campaigns)
             {
-                foreach (var member in  campaign.Members)
+                var members = campaign.Members.Where(member => member.UserIdentityId == identityId);
+                
+                foreach (var member in  members)
                 {
                     var role = 
                         Member.MemberRoleCodes.Single(role => role.Value == member.Role);

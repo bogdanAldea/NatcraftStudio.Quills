@@ -12,6 +12,7 @@ export const LIBRATIES_ROUTES: Route[] = [
 
             {
                 path: 'new',
+                data: { breadcrumb: 'New', accessRole: [0] },
                 loadComponent: () => import('../pages/libraries-form-page/libraries-form-page').then(component => component.LibrariesFormPage)
             }
         ]
@@ -23,11 +24,13 @@ export const LIBRATIES_ROUTES: Route[] = [
         children: [
             {
                 path: 'edit',
+                data: { breadcrumb: 'Edit', accessRole: [0] },
                 loadComponent: () => import('../pages/libraries-form-page/libraries-form-page').then(component => component.LibrariesFormPage),
             },
 
             {
                 path: 'delete',
+                data: { breadcrumb: 'Delete', accessRole: [0] },
                 loadComponent: () => import('../pages/libraries-delete-page/libraries-delete-page').then(component => component.LibrariesDeletePage),
             }
         ]
