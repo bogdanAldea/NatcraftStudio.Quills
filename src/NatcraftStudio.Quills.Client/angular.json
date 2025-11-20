@@ -57,6 +57,11 @@
                 "glob": "**/*",
                 "input": "projects/ui-lib/src/lib/assets",
                 "output": "assets/ui-lib"
+              },
+              {
+                "glob": "web.config",
+                "input": "projects/client",
+                "output": "."
               }
             ],
             "styles": [

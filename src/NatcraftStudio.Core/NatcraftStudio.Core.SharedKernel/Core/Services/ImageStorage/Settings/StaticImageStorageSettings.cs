@@ -2,8 +2,8 @@
 
 public class StaticImageStorageSettings
 {
-    public string RootPath { get; set; } = "wwwroot/uploads"; 
-    public string BaseUrl { get; set; } = "/uploads";
+    public string RootPath { get; set; } = null!;
+    public string BaseUrl { get; set; } = null!;
 
-    public string Location { get; set; } = "https://localhost:7294";
+    public string Location { get; set; } = null!;
 }
