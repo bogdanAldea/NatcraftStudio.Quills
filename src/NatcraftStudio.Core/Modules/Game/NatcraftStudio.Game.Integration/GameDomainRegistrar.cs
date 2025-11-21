@@ -21,6 +21,7 @@ using NatcraftStudio.Game.Application.Campaigns.Validators;
 using NatcraftStudio.Game.Application.Campaigns.Validators.Composite;
 using NatcraftStudio.Game.Application.Players.Services;
 using NatcraftStudio.Game.Application.Stories.Services;
+using NatcraftStudio.Game.Contracts.__Common;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Contracts.Players.Services;
@@ -31,6 +32,7 @@ using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.Repositories;
 using NatcraftStudio.Game.Domain.Players.Repositories;
 using NatcraftStudio.Game.Domain.Stories.Repositories;
+using NatcraftStudio.Game.Endpoints.__Common;
 using NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 
 namespace NatcraftStudio.Game.Integration;
@@ -56,6 +58,7 @@ public static class GameDomainRegistrar
         services.AddScoped<IPlayerService, PlayerService>();
         services.AddScoped<IStoryService, StoryService>();
         services.AddScoped<IEventMapperRegistrar, GameEventMapperRegistrar>();
+        services.AddScoped<IInviteNotificationPublisher, InviteNotificationPublisher>();
         
         return services;
     } 

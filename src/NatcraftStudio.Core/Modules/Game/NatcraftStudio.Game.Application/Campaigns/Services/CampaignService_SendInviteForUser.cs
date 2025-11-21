@@ -26,6 +26,9 @@ public partial class CampaignService
             
             var model = CreateInvite(request, campaignId);
             var invite = campaign.SendInviteForUser(model);
+
+            var notification = _campaignAggregateConverter.From(invite);
+            await _inviteNotificationPublisher.NotifyInviteSentAsync(notification, cancellationToken);
             
             await _gameUnitOfWork.SaveChangesAsync(cancellationToken);
             await _gameUnitOfWork.CommitTransactionAsync(cancellationToken);

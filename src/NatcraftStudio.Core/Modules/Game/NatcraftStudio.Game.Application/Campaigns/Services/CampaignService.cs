@@ -7,6 +7,7 @@ using NatcraftStudio.Game.Application.__Common.Contexts;
 using NatcraftStudio.Game.Application.Campaigns.Converters;
 using NatcraftStudio.Game.Application.Campaigns.Converters.GameDomainConverter;
 using NatcraftStudio.Game.Application.Campaigns.Validators.Composite;
+using NatcraftStudio.Game.Contracts.__Common;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
 using NatcraftStudio.Game.Domain.Campaigns.Entities;
@@ -25,6 +26,7 @@ public partial class CampaignService : ICampaignService
     private readonly IGameDbContext _gameDbContext;
     private readonly IUserSessionService _userSessionService;
     private readonly IFileStorageService _fileStorageService;
+    private readonly IInviteNotificationPublisher _inviteNotificationPublisher;
 
     public CampaignService(
         ICampaignAggregateConverter campaignAggregateConverter,
@@ -34,7 +36,8 @@ public partial class CampaignService : ICampaignService
         IGameDbContext gameDbContext, 
         IUserSessionService userSessionService, 
         ICampaignAggregateValidator aggregateValidator,
-        IFileStorageService fileStorageService)
+        IFileStorageService fileStorageService, 
+        IInviteNotificationPublisher inviteNotificationPublisher)
     {
         _campaignAggregateRepository = campaignAggregateRepository;
         _playerAggregateRepository = playerAggregateRepository;
@@ -43,6 +46,7 @@ public partial class CampaignService : ICampaignService
         _userSessionService = userSessionService;
         _aggregateValidator = aggregateValidator;
         _fileStorageService = fileStorageService;
+        _inviteNotificationPublisher = inviteNotificationPublisher;
         _campaignAggregateConverter = campaignAggregateConverter;
     }
 

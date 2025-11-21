@@ -51,6 +51,9 @@ public class CampaignAggregateConverter : ICampaignAggregateConverter
     public IntVerbose From(EnumVerbose<MemberRoleCode> role)
         => _memberConverter.From(role);
 
+    public SentInviteResponse From(Invite invite)
+        => _inviteConverter.From(invite);
+
     public EnumVerbose<MemberRoleCode> FromMemberRole(IntVerbose role)
         => _memberConverter.FromMemberRole(role);
 }

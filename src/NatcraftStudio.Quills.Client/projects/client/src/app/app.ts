@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { DelegateLinkContext, Explorebar, EXPLOREBAR_FACADE, ExplorebarFacadeService, GlobalNavigationSystemService, Group, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, IToolbarFacadeService, Link, NavLinkContext, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
+import { DelegateLinkContext, Explorebar, EXPLOREBAR_FACADE, ExplorebarFacadeService, GlobalNavigationSystemService, Group, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, IToolbarFacadeService, Link, NavLinkContext, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, SnackbarService, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
 import { combineLatest, filter, map, Observable, tap } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { LinkGroupSet, sidebarLinkGroups } from './app.links';
 import { RouteContext, RoutingContextService, USER_PROXY } from '@nat/utils';
-import { CAMPAIGN_API_BASE_URL } from '../apis/game/campaigns';
+import { CAMPAIGN_API_BASE_URL, SentInviteResponse } from '../apis/game/campaigns';
 import { LIBRARY_API_BASE_URL } from '../apis/catalog/library';
 import { PLAYER_API_BASE_URL } from '../apis/game/players';
 import { STORY_API_BASE_URL } from '../apis/game/story';
@@ -23,6 +23,8 @@ import { CampaignGroupNavigationContext, GlobalGroupNavigationContext } from './
 import { globalLinks } from './global-links/link.global';
 import { SpinnerService } from '../../../ui-lib/src/lib/components/spinners/spinner/spinner.service';
 import { environment } from '../environments/environment';
+import { NotificationHubService } from '../authentication/notification-hub';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'nat-root',
@@ -71,10 +73,13 @@ import { environment } from '../environments/environment';
 export class App {
   protected readonly title = signal('client');
   protected spinnerService = inject(SpinnerService);
+  private snackbar = inject(SnackbarService)
 
   public readonly authManagement = inject(AuthenticationService);
   public readonly userProxy = inject(UserProxy);
   public readonly userContext = inject(UserContext);
+
+  private notificationHub = inject(NotificationHubService);
 
   private inconRegistry = inject(MatIconRegistry);
 
@@ -99,6 +104,7 @@ export class App {
   ) {}
 
   ngOnInit() {
+    this.notificationHub.start();
     this.inconRegistry.registerFontClassAlias('icomoon')
 
     this.handleRouteChange();
@@ -106,6 +112,17 @@ export class App {
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe(() => this.handleRouteChange());
+
+    this.notificationHub.sentInvites$
+      .pipe()
+      .subscribe((notification: SentInviteResponse) => {
+        this.snackbar.notify("New Invite received.")
+        // here you can:
+        // - show a snackbar
+        // - refresh a list
+        // - increment a badge
+        console.log('New invite (real-time) in InvitesShellPage:', notification);
+      });
   }
 
   private handleRouteChange() {

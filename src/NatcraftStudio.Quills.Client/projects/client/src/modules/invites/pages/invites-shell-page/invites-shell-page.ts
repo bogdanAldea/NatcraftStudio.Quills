@@ -1,11 +1,12 @@
 import { Component, DestroyRef, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { DropdownWidgetModel, DropdownItem, WidgetServiceBus, INFOBAR_FACADE, InfobarViewModel, IUpdatableToolbarFacadeService, QuickLinkWidgetModel, NavLinkContext, Link } from '@nat/ui';
+import { DropdownWidgetModel, DropdownItem, WidgetServiceBus, INFOBAR_FACADE, InfobarViewModel, IUpdatableToolbarFacadeService, QuickLinkWidgetModel, NavLinkContext, Link, SnackbarService } from '@nat/ui';
 import { RoutingContextService, RouteParamStore } from '@nat/utils';
 import { map, filter, distinctUntilChanged } from 'rxjs';
 import { CampaignProxy } from '../../../campaigns/proxies/campaign.proxy';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CampaignResponse } from '../../../../apis/game/campaigns';
+import { CampaignResponse, SentInviteResponse } from '../../../../apis/game/campaigns';
+import { NotificationHubService } from '../../../../authentication/notification-hub';
 
 @Component({
   selector: 'nat-invites-shell-page',
@@ -24,6 +25,8 @@ export class InvitesShellPage {
   readonly route = inject(ActivatedRoute);
   readonly routing = inject(RoutingContextService);
   readonly store = inject(RouteParamStore);
+  readonly notificationHub = inject(NotificationHubService);
+  readonly snackbar = inject(SnackbarService);
 
   ngOnInit() {
     this.proxy.getAllCampaigns()

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Extensions.FileProviders;
 using NatcraftStudio.Catalog.Integration;
 using NatcraftStudio.Core.Api.Registrars;
+using NatcraftStudio.Game.Endpoints.__Common;
 using NatcraftStudio.Game.Integration;
 using NatcraftStudio.System.Integration;
 
@@ -21,6 +22,8 @@ builder.Services
     .AddSystemDomain(builder.Configuration)
     .AddGameDomain(builder.Configuration)
     .AddCatalogDomain(builder.Configuration);
+
+builder.Services.AddSignalR();
 
 builder.Services.Configure<FormOptions>(config =>
 {
@@ -59,6 +62,8 @@ app.UseStaticFiles(new StaticFileOptions
 });
 
 app.UseRouting();
+
+app.MapHub<NotificationsHub>("/hubs/notifications");
 
 app.UseAuthentication();
 
