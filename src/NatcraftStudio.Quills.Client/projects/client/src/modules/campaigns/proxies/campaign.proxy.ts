@@ -4,8 +4,6 @@ import {
   CampaignApiClient,
   CampaignRequirementResponse,
   CampaignResponse,
-  InviteRequirementResponse,
-  NewInviteRequest,
   PagedCampaignResponse
 } from "../../../apis/game/campaigns";
 import { Observable, Subject, of } from "rxjs";
@@ -21,6 +19,7 @@ export class CampaignProxy {
   private apiUrl = inject(CAMPAIGN_API_BASE_URL);
   
   private camapaignCache = new LocalCache<string, CampaignResponse>();
+  private allCampaigns = new LocalCache<string, PagedCampaignResponse>();
   private pagedCache = new LocalCache<string, PagedCampaignResponse>();
   private requirementsCache = new LocalCache<string, CampaignRequirementResponse>();
 
@@ -31,6 +30,11 @@ export class CampaignProxy {
   getCampaigns(pageSize: number, currentPage: number): Observable<PagedCampaignResponse> {
     const key = `${pageSize}_${currentPage}`;
     return this.pagedCache.get(key, () => this.client.getCampaignsEndpoint(pageSize, currentPage))
+  }
+
+  getAllCampaigns(pageSize: number = 100, currentPage: number = 1): Observable<PagedCampaignResponse> {
+     const key = `${pageSize}_${currentPage}`
+     return this.allCampaigns.get(key, () => this.client.getCampaignsEndpoint(pageSize, currentPage))
   }
 
   getCampaignById(id: string): Observable<CampaignResponse> {
@@ -66,11 +70,16 @@ export class CampaignProxy {
     return this.httpClient
       .patch<string>(`${this.apiUrl}/campaigns/${campaignId}/update`, formData)
       .pipe(
-        tap(() => this.pagedCache.invalidate()),
+        tap(() =>{
+           this.pagedCache.invalidate()
+           this.allCampaigns.invalidate()
+           this.requirementsCache.invalidate()
+        }),
     );
   }
 
   invalidateCampaignsCache(): void {
     this.pagedCache.invalidate()
+    this.allCampaigns.invalidate()
   }
 }

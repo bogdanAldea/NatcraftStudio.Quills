@@ -1,6 +1,6 @@
 import { inject, Injectable } from "@angular/core";
 import { DelegateLinkContext, Group, IGroup, Link, NavLinkContext } from "@nat/ui";
-import { CampaignProxy } from "../proxies/campaign.proxy";
+import { CampaignProxy } from "../../proxies/campaign.proxy";
 
 @Injectable()
 export class CampaignListLinkGroup {

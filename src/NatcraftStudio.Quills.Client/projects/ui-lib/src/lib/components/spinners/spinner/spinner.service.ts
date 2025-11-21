@@ -3,6 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class SpinnerService {
+  private counts = new Map<string, number>();
   private states = new Map<string, BehaviorSubject<boolean>>();
 
   private subject(key: string): BehaviorSubject<boolean> {
@@ -14,28 +15,33 @@ export class SpinnerService {
     return s;
   }
 
-  visible$(id: string) {
-    return this.state$(id)
-  }
-
-  state$(key: string): Observable<boolean> {
+  visible$(key: string): Observable<boolean> {
     return this.subject(key).asObservable();
   }
 
   show(key: string): void {
-    this.subject(key).next(true);
+    const current = this.counts.get(key) ?? 0;
+    const next = current + 1;
+    this.counts.set(key, next);
+
+    // If this is the first active request -> show spinner
+    if (next === 1) {
+      this.subject(key).next(true);
+    }
   }
 
   hide(key: string): void {
-    this.subject(key).next(false);
-  }
+    const current = this.counts.get(key) ?? 0;
+    const next = Math.max(0, current - 1);
+    this.counts.set(key, next);
 
-  toggle(key: string): void {
-    const s = this.subject(key);
-    s.next(!s.value);
+    if (next === 0) {
+      this.subject(key).next(false);
+    }
   }
 
   remove(key: string): void {
+    this.counts.delete(key);
     this.states.get(key)?.complete();
     this.states.delete(key);
   }
