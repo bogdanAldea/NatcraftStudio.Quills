@@ -84,6 +84,7 @@ public class AccountService : IAccountService
             var response = account != null ? new AccountResponse
             {
                 Id = account.Id.Value,
+                UserIdentityId = account.UserIdentityId.Value,
                 FirstName = account.FirstName,
                 LastName = account.LastName,
                 Email = account.Email,
@@ -96,6 +97,36 @@ public class AccountService : IAccountService
         catch (Exception e)
         {
             return Result<AccountResponse?>.Failure(Error.InternalServerError(e.Message));
+        }
+    }
+
+    public async Task<Result<IReadOnlyCollection<AccountResponse>>> GetAccountsByIdentityIdsAsync(AccountsRequest request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var identityIds = request.IdentityIds
+                .Select(id => new UserIdentityId(id))
+                .ToList();
+
+            var accounts = await _systemDbContext.Accounts
+                .Where(account => identityIds.Contains(account.UserIdentityId))
+                .Select(account => new AccountResponse
+                {
+                    Id = account.Id.Value,
+                    UserIdentityId = account.UserIdentityId.Value,
+                    FirstName = account.FirstName,
+                    LastName = account.LastName,
+                    Email = account.Email,
+                    Initials = account.Initials,
+                }).ToListAsync(cancellationToken);
+            
+            return Result<IReadOnlyCollection<AccountResponse>>.Success(
+                Payload<IReadOnlyCollection<AccountResponse>>.Create(accounts, ""));
+        }
+        catch (Exception e)
+        {
+            return Result<IReadOnlyCollection<AccountResponse>>.Failure(
+                Error.InternalServerError(e.Message));
         }
     }
 
@@ -116,6 +147,7 @@ public class AccountService : IAccountService
             var response = new AccountResponse
             {
                 Id = account.Id.Value,
+                UserIdentityId = account.UserIdentityId.Value,
                 FirstName = account.FirstName,
                 LastName = account.LastName,
                 Email = account.Email,
