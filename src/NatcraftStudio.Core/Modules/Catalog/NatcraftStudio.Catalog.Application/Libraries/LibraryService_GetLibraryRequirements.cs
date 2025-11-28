@@ -54,9 +54,14 @@ public partial class LibraryService
         return publicationRequirement;
     }
 
-    private CollectionPropertyRequirement<LibraryPermissionResponse> GetPermissionRequirement(Library? library)
+    private CollectionPropertyRequirement<IntVerbose> GetPermissionRequirement(Library? library)
     {
-        var permissionRequirement = new CollectionPropertyRequirement<LibraryPermissionResponse>();
+        var options = Library.PermissionCodes
+            .Select(code => new IntVerbose { Name = code.Name, Value = (int)code.Value })
+            .ToList();
+        
+        var permissionRequirement = new CollectionPropertyRequirement<IntVerbose>()
+            .WithOptions(options);
         
         return permissionRequirement;
     }

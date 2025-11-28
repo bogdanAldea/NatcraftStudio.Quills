@@ -14,6 +14,8 @@ export class LibraryForm extends FormGroup {
     public readonly privacy: SelectionFormControl<IntVerbose>;
     public readonly permissions: SelectionFormControl<any>;
 
+    private setPermissions: any[] = []
+
     constructor(requirements: LibraryRequirementsResponse, formBuilder: FormBuilder = new FormBuilder()) {
         super(formBuilder.group({
             name: new StringFormControl(requirements.nameRequirement),
@@ -26,5 +28,21 @@ export class LibraryForm extends FormGroup {
         this.publication = this.get(LibraryForm.PUBLICATION) as SelectionFormControl<IntVerbose>;
         this.privacy = this.get(LibraryForm.PRIVACY) as SelectionFormControl<IntVerbose>;
         this.permissions = this.get(LibraryForm.PERMISSIONS) as SelectionFormControl<any>; 
+    }
+
+    onPermissionChange(checked: boolean,  memberId: string, permission: IntVerbose) {
+        // this.setPermissions.push({memberId: memberId, permission: permission});
+
+        if (checked) {
+            this.setPermissions.push({memberId: memberId, permission: permission});
+        }
+
+        else if (this.setPermissions.map(x => x.permission.value).includes(permission.value)) {
+            this.setPermissions = this.setPermissions.filter(x => x.permission.value !== permission.value)
+        }
+
+        this.permissions.setValue(this.setPermissions)
+        this.permissions.markAsDirty();
+        this.permissions.updateValueAndValidity()
     }
 }

@@ -56,7 +56,7 @@ export class CampaignProxy {
     formData.append("Mode", String(model.mode.value));
     formData.append("Publication", String(model.publication.value));
 
-    return this.httpClient.post<string>(`${this.apiUrl}/campaigns`, formData).pipe(
+    return this._sendCeateCampaignRequest(formData).pipe(
       tap(() => this.pagedCache.invalidate())
     );
   }
@@ -73,19 +73,25 @@ export class CampaignProxy {
       formData.append("PictureFile", model.pictureFile);
     }
 
-    return this.httpClient
-      .patch<string>(`${this.apiUrl}/campaigns/${campaignId}/update`, formData)
-      .pipe(
-        tap(() =>{
-           this.pagedCache.invalidate()
-           this.allCampaigns.invalidate()
-           this.requirementsCache.invalidate()
-        }),
+    return this._sendUpdateCampaignRequest(campaignId, formData).pipe(
+      tap(() =>{
+          this.pagedCache.invalidate()
+          this.allCampaigns.invalidate()
+          this.requirementsCache.invalidate()
+      }),
     );
   }
 
   invalidateCampaignsCache(): void {
     this.pagedCache.invalidate()
     this.allCampaigns.invalidate()
+  }
+
+  private _sendCeateCampaignRequest(request: FormData): Observable<string> {
+    return this.httpClient.post<string>(`${this.apiUrl}/campaigns`, request);
+  }
+
+  private _sendUpdateCampaignRequest(campaignId: string, request: FormData): Observable<string> {
+    return this.httpClient.patch<string>(`${this.apiUrl}/campaigns/${campaignId}/update`, request);
   }
 }

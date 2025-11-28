@@ -419,7 +419,7 @@
             "$ref": "#/components/schemas/CollectionPropertyRequirementOfIntVerbose"
           },
           "permissionsRequirement": {
-            "$ref": "#/components/schemas/CollectionPropertyRequirementOfLibraryPermissionResponse"
+            "$ref": "#/components/schemas/CollectionPropertyRequirementOfIntVerbose"
           }
         }
       },
@@ -527,62 +527,6 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/IntVerbose"
-              }
-            ]
-          },
-          "isRequired": {
-            "$ref": "#/components/schemas/RequirementOfBoolean"
-          },
-          "isDisabled": {
-            "$ref": "#/components/schemas/RequirementOfBoolean"
-          }
-        }
-      },
-      "CollectionPropertyRequirementOfLibraryPermissionResponse": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/AbstractPropertyRequirementOfCollectionPropertyRequirementOfLibraryPermissionResponseAndLibraryPermissionResponse"
-          },
-          {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "options": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/LibraryPermissionResponse"
-                }
-              }
-            }
-          }
-        ]
-      },
-      "LibraryPermissionResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "libraryId": {
-            "type": "string",
-            "format": "guid"
-          },
-          "memberId": {
-            "type": "string",
-            "format": "guid"
-          },
-          "permissionCode": {
-            "$ref": "#/components/schemas/IntVerbose"
-          }
-        }
-      },
-      "AbstractPropertyRequirementOfCollectionPropertyRequirementOfLibraryPermissionResponseAndLibraryPermissionResponse": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "value": {
-            "nullable": true,
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/LibraryPermissionResponse"
               }
             ]
           },

@@ -20,13 +20,13 @@ public partial class CampaignService
             
             var campaign = await _gameDbContext.Campaigns
                 .Include(campaign => campaign.Members)
-                .Where(campaign => campaign.Members.Any(member => member.UserIdentityId != currentUserId))
                 .SingleOrDefaultAsync(campaign => campaign.Id == campaignId, cancellationToken);
             
             if (campaign is null)
                 return HandleNotFoundFailure<IReadOnlyCollection<MemberResponse>>("Campaign not found");
 
             var result = campaign.Members
+                .Where(member => member.UserIdentityId != currentUserId)
                 .Select(member =>
                 {
                     var role = Member.MemberRoleCodes

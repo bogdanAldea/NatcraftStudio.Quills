@@ -152,7 +152,7 @@ export class CampaignsDetailShellPage {
             ),
 
             new DropdownWidgetModel(
-              'librarySelectorChannel',
+              WidgetServiceBus.LIBRARY_SELECTOR_CHANNEL,
               this.store.campaignId()!,
               'Select Library',
               [],

@@ -461,7 +461,7 @@ export interface LibraryRequirementsResponse {
     nameRequirement: StringPropertyRequirement;
     privacyRequirement: CollectionPropertyRequirementOfIntVerbose;
     publicationRequirement: CollectionPropertyRequirementOfIntVerbose;
-    permissionsRequirement: CollectionPropertyRequirementOfLibraryPermissionResponse;
+    permissionsRequirement: CollectionPropertyRequirementOfIntVerbose;
 }
 
 export interface AbstractPropertyRequirementOfStringPropertyRequirementAndString {
@@ -499,22 +499,6 @@ export interface AbstractPropertyRequirementOfCollectionPropertyRequirementOfInt
 
 export interface CollectionPropertyRequirementOfIntVerbose extends AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
     options: IntVerbose[];
-}
-
-export interface AbstractPropertyRequirementOfCollectionPropertyRequirementOfLibraryPermissionResponseAndLibraryPermissionResponse {
-    value: LibraryPermissionResponse | undefined;
-    isRequired: RequirementOfBoolean;
-    isDisabled: RequirementOfBoolean;
-}
-
-export interface CollectionPropertyRequirementOfLibraryPermissionResponse extends AbstractPropertyRequirementOfCollectionPropertyRequirementOfLibraryPermissionResponseAndLibraryPermissionResponse {
-    options: LibraryPermissionResponse[];
-}
-
-export interface LibraryPermissionResponse {
-    libraryId: string;
-    memberId: string;
-    permissionCode: IntVerbose;
 }
 
 export class LibraryApiException extends Error {
