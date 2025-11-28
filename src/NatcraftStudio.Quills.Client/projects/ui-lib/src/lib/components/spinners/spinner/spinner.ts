@@ -18,6 +18,6 @@ export class Spinner implements OnInit {
   constructor(public service: SpinnerService) {}
 
   ngOnInit(): void {
-    this.visible$ = this.service.state$(this.spinnerId);
+    this.visible$ = this.service.visible$(this.spinnerId);
   }
 }

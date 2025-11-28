@@ -17,4 +17,12 @@ public static class ResultExtensions
             ? onSuccess(result.Payload)
             : onFailure(result.Error);
     }
+
+    public static TOut ToResponse<TIn, TOut>(this Result<TIn> result, Func<TIn, TOut> onSuccess,
+        Func<Error, TOut> onFailure)
+    {
+        return result.IsSuccess
+            ? onSuccess(result.Payload.Value!)
+            : onFailure(result.Error);
+    }
 }

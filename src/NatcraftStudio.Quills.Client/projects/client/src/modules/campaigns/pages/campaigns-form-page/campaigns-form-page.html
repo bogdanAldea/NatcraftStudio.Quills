@@ -4,9 +4,9 @@
     <form class="form-container flex as-column to-x-center" [formGroup]="form">
 
         <natlib-form-field-template 
-            label="Campaign Synopsis"
-            description="Define the core identity of your campaign — including its title,
-                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
+            label="Campaign Title"
+            description="The name of your campaign with a clear, memorable title 
+            that captures its essence and draws players into your world.">
 
             <div class="mat-form-field-background">
                 <mat-form-field appearance="outline">
@@ -19,8 +19,8 @@
 
         <natlib-form-field-template 
             label="Campaign Synopsis"
-            description="Define the core identity of your campaign — including its title,
-                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
+            description="A brief overview of your campaign’s premise that 
+            highlights the central conflict, themes, or mysteries to set the tone and spark curiosity.">
 
             <div class="mat-form-field-background as-textarea">
                 <mat-form-field appearance="outline">
@@ -34,8 +34,8 @@
 
         <natlib-form-field-template 
             label="Campaign Tags"
-            description="Define the core identity of your campaign — including its title,
-                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
+            description="Identify the key themes and tones that define your 
+            campaign from genres like dark fantasy or political intrigue to moods like heroic, gritty, or whimsical.">
 
             <div class="mat-form-field-background">
                 <mat-form-field appearance="outline">
@@ -60,8 +60,8 @@
 
         <natlib-form-field-template 
             label="Campaign Picture"
-            description="Define the core identity of your campaign — including its title,
-                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
+            description="Choose a visual that represents your campaign’s 
+            atmosphere through an image that helps players instantly understand the world they’re entering.">
 
             <div class="picture-field flex as-column">
                 <natlib-picture-field [file]="form.pictureFile" [previewUrl]="previewUrl" />
@@ -71,8 +71,8 @@
 
         <natlib-form-field-template 
             label="Select Campaign Mode"
-            description="Define the core identity of your campaign — including its title,
-                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
+            description="Select how your campaign will be experienced. 
+            Determine whether it’s private, public, solo, collaborative, or tailored to a specific gameplay style.">
 
             <div class="mat-form-field-background">
                 <mat-form-field appearance="outline">
@@ -92,8 +92,8 @@
 
         <natlib-form-field-template 
             label="Campaign Publication"
-            description="Define the core identity of your campaign — including its title,
-                synopsis, and thematic direction. This is the foundation that shapes the world your players will explore.">
+            description="Control who can discover and join your campaign. 
+            Decide whether it stays private, shared within a group, or published for wider visibility.">
 
             <div class="checkbox-container flex as-column">
                 @for (publication of publications; track publication.value) {

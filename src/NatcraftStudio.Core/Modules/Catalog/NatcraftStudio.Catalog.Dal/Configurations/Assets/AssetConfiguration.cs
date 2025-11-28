@@ -25,5 +25,12 @@ public class AssetConfiguration : IEntityTypeConfiguration<Asset>
         builder.Property(asset => asset.AssetTemplateId)
             .HasConversion(id => id.Value, id => new AssetTemplateId(id))
             .IsRequired();
+        
+        builder.OwnsMany(asset => asset.Tags, config =>
+        {
+            config.ToTable("AssetTags");
+            config.Property(tag => tag.OwnerId).HasConversion(id => id.Value, id => new AssetId { Value = id });
+            config.WithOwner().HasForeignKey(x => x.OwnerId);
+        });
     }
 }

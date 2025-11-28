@@ -2,10 +2,9 @@
 
 public record LibraryRequest
 {
-    public string Name { get; init; } = "Untitled Library";
-    public Guid CampaignId { get; init; }
-
+    public required string Name { get; init; }
+    public required Guid CampaignId { get; init; }
+    public required string CreatedByUser { get; init; }
     public int PublicationCode { get; init; }
-
     public int PrivacyCode { get; init; }
 }

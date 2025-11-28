@@ -12,7 +12,7 @@ export class LocalCache<TKey, TValue> {
     const stream$ = this.refresh$.pipe(
       startWith(void 0),
       switchMap(() => delegate()),
-      shareReplay({ bufferSize: 1, refCount: true })
+      shareReplay(1)
     );
 
     this.store.set(key, stream$);

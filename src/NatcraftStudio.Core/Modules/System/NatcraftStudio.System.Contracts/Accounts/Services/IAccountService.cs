@@ -15,6 +15,10 @@ public interface IAccountService
     Task<Result<AccountResponse?>> GetAccountAsync(
         CancellationToken cancellationToken);
     
+    Task<Result<IReadOnlyCollection<AccountResponse>>> GetAccountsByIdentityIdsAsync(
+        AccountsRequest request, 
+        CancellationToken cancellationToken);
+    
     Task<Result<AccountResponse>> CreateAccountAsync(
         AccountRequest accountRequest,
         CancellationToken cancellationToken);

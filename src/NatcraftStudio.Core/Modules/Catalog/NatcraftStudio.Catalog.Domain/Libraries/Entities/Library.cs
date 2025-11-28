@@ -40,6 +40,8 @@ public class Library : AggregateRoot, IEntity<LibraryId>
 
     public CampaignId CampaignId { get; init; }
 
+    public UserIdentityId CreatedByUser { get; init; }
+
     public LibraryPrivacyCode LibraryPrivacyCode { get; private set; }
 
     public LibraryPublicationCode LibraryPublicationCode { get; private set; }
@@ -56,6 +58,7 @@ public class Library : AggregateRoot, IEntity<LibraryId>
         {
             Id = new LibraryId(Guid.NewGuid()),
             CampaignId = model.CampaignId,
+            CreatedByUser = model.CreatedByUser,
             Name = model.Name,
             LibraryPrivacyCode = model.LibraryPrivacyCode,
             LibraryPublicationCode = model.LibraryPublicationCode,

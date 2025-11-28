@@ -17,6 +17,10 @@ public class LibraryConfiguration : IEntityTypeConfiguration<Library>
         builder.Property(library => library.CampaignId)
             .HasConversion(id => id.Value, id => new CampaignId(id))
             .IsRequired();
+        
+        builder.Property(library => library.CreatedByUser)
+            .HasConversion(id => id.Value, id => new UserIdentityId(id))
+            .IsRequired();
 
         builder.OwnsMany(library => library.Permissions, config =>
         {

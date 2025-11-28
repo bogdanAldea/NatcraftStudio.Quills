@@ -42,8 +42,13 @@
                     <th mat-header-cell *matHeaderCellDef>Action</th>
                     <td mat-cell *matCellDef="let element">
                         <div class="actions-container flex as-row to-y-center">
-                            <button class="action-button" matButton (click)="changeInviteStatus(0, element.inviteId, element.campaignId)">Accept</button>
-                            <button class="action-button" matButton (click)="changeInviteStatus(1, element.inviteId, element.campaignId)">Decline</button>
+                            @if (element.status.value === 0) {
+                                <button class="action-button" matButton (click)="changeInviteStatus(0, element.inviteId, element.campaignId)">Accept</button>
+                                <button class="action-button" matButton (click)="changeInviteStatus(1, element.inviteId, element.campaignId)">Decline</button>
+                            }
+                            @else {
+                                <p>--</p>
+                            }
                         </div>
                     </td>
                 </ng-container>

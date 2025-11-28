@@ -1,0 +1,17 @@
+.library-form-page-container {
+    padding: 40px 160px;
+    color: #ACA7A9;
+
+    .form-container {
+        gap: 80px;
+
+        natlib-form-field-template {
+            width: 100%;
+        }
+    }
+}
+
+mat-form-field, 
+.checkbox-container {
+    width: 100%;
+}

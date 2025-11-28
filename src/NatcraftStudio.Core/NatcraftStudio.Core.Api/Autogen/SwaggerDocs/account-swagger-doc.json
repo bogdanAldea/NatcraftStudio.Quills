@@ -120,6 +120,53 @@
           }
         }
       }
+    },
+    "/accounts/identities": {
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "operationId": "GetAccountsByIdentityIdsEndpoint",
+        "parameters": [
+          {
+            "name": "identityIds",
+            "in": "query",
+            "style": "form",
+            "explode": true,
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              ""
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccountResponse"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -131,6 +178,9 @@
           "id": {
             "type": "string",
             "format": "guid"
+          },
+          "userIdentityId": {
+            "type": "string"
           },
           "firstName": {
             "type": "string"
@@ -245,6 +295,10 @@
             "type": "string"
           }
         }
+      },
+      "AccountsRequest": {
+        "type": "object",
+        "additionalProperties": false
       }
     },
     "securitySchemes": {

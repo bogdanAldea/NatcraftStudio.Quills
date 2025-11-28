@@ -8,6 +8,7 @@ import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignResponse, PagedCampaignResponse } from '../../../../apis/game/campaigns';
+import { UserProxy } from '../../../../authentication/user.proxy';
 
 @Component({
   selector: 'nat-campaigns-list-page',
@@ -27,6 +28,7 @@ import { CampaignResponse, PagedCampaignResponse } from '../../../../apis/game/c
 })
 export class CampaignsListPage {
   private readonly proxy = inject(CampaignProxy);
+  private readonly userProxy = inject(UserProxy);
   private readonly snackbar = inject(SnackbarService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);

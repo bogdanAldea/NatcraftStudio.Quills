@@ -30,6 +30,10 @@ export class UserProxy {
 
         return this.userContext.get(key, () => request$)
     }
+
+    getAccountsByIdentityIds(ids: string[]) {
+        return this.accountClient.getAccountsByIdentityIdsEndpoint(ids);
+    }
 }
 
 export interface UserViewModel {

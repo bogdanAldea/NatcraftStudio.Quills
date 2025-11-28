@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NatcraftStudio.Core.SharedKernel.DataAccess.Contexts;
 using NatcraftStudio.System.Application.__Common;
+using NatcraftStudio.System.Application.Accounts.Converters;
 using NatcraftStudio.System.Application.Accounts.Services;
 using NatcraftStudio.System.Contracts.Accounts.Services;
 using NatcraftStudio.System.Dal.Contexts;
@@ -44,6 +45,8 @@ public static class SystemDomainRegistrar
 
     private static IServiceCollection AddConverters(this IServiceCollection services)
     {
+        services.AddScoped<IAccountConverter, AccountConverter>();
+        
         return services;
     }
     

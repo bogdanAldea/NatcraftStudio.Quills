@@ -2,8 +2,8 @@ import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { IToolbarFacadeService, InfobarViewModel, INFOBAR_FACADE, DropdownWidgetModel, QuickLinkWidgetModel, WidgetServiceBus, NavLinkContext, DialogLinkContext, DialogTemplate, DelegateLinkContext, IGroup, Group } from '@nat/ui';
 import { CampaignProxy } from '../../proxies/campaign.proxy';
-import { CampaignListLinkGroup } from '../../links/campaign-list.links';
-import { CampaignListLinkNavigationContext } from '../../links/campaign-list.context';
+import { CampaignListLinkGroup } from '../../links/campaign-list/campaign-list.links';
+import { CampaignListLinkNavigationContext } from '../../links/campaign-list/campaign-list.context';
 import { UserProxy } from '../../../../authentication/user.proxy';
 import { Observable, tap } from 'rxjs';
 import { RoutingContextService, UserViewModel } from '@nat/utils';
@@ -58,52 +58,5 @@ export class CampaignsShellPage {
          })
         })
       )
-
-    
-
-    this.infobarFacade.setModel({
-      widgets: [
-        // new QuickLinkWidgetModel(
-        //   "quickLinksWidgetId",
-        //   "Campaign",
-        //   [
-        //     NavLinkContext.createQuickLinkContext(
-        //       [],
-        //       "New Campaign",
-        //       "icon-add",
-        //       "Define the core identity of your campaign including its title.",
-        //       { route: "main/campaigns/new" } 
-        //     ),
-
-        //     NavLinkContext.createQuickLinkContext(
-        //       [],
-        //       "Search Campaign",
-        //       "icon-search",
-        //       "Define the core identity of your campaign including its title.",
-        //       { route: "" } 
-        //     ),
-
-        //     DelegateLinkContext.createQuickLink(
-        //       [],
-        //       "Refresh",
-        //       "icon-refresh",
-        //       "Define the core identity of your campaign including its title.",
-        //       { delegate: () => this.proxy.invalidateCampaignsCache() } 
-        //     ),
-
-        //     NavLinkContext.createQuickLinkContext(
-        //       [],
-        //       "Deleted",
-        //       "icon-bin",
-        //       "Define the core identity of your campaign including its title.",
-        //       { route: "deleted" } 
-        //     )
-        //   ]
-        // ),
-      ]
-    })
-
-    this.dropdownWidgerBus.selected$('dialogChannel').subscribe(x => {
-    })
   }
 }

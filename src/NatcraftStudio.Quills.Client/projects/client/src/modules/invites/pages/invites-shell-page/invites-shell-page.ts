@@ -1,9 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { DropdownWidgetModel, DropdownItem, WidgetServiceBus, INFOBAR_FACADE, InfobarViewModel, IUpdatableToolbarFacadeService, QuickLinkWidgetModel, NavLinkContext, Link } from '@nat/ui';
 import { RoutingContextService, RouteParamStore } from '@nat/utils';
 import { map, filter, distinctUntilChanged } from 'rxjs';
 import { CampaignProxy } from '../../../campaigns/proxies/campaign.proxy';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { CampaignResponse } from '../../../../apis/game/campaigns';
 
 @Component({
   selector: 'nat-invites-shell-page',
@@ -14,8 +16,8 @@ import { CampaignProxy } from '../../../campaigns/proxies/campaign.proxy';
   styleUrl: './invites-shell-page.scss',
 })
 export class InvitesShellPage {
+  private destroy = inject(DestroyRef);
   private readonly infobarFacade = inject<IUpdatableToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
-
   readonly proxy = inject(CampaignProxy);
   readonly dropdownWidgerBus = inject(WidgetServiceBus<DropdownItem>);
   readonly router = inject(Router);
@@ -23,20 +25,21 @@ export class InvitesShellPage {
   readonly routing = inject(RoutingContextService);
   readonly store = inject(RouteParamStore);
 
-  campaigns: DropdownItem[] = [];
-
   ngOnInit() {
-    this.proxy.getCampaigns(100, 1)
-      .pipe(map(x => x.results.map(a => ({ id: a.id, value: a.title }))))
+    this.proxy.getAllCampaigns()
+
+      .pipe(
+        takeUntilDestroyed(this.destroy),
+        map(response => this._matToDropdownItems(response.results))
+      )
       .subscribe(items => {
-        this.campaigns = items;
         this.infobarFacade.setModel({
           widgets: [
             new DropdownWidgetModel(
               WidgetServiceBus.CAMPAIGN_SELECTOR_CHANNEL,
               this.store.campaignId()!,
               'Select Campaign',
-              this.campaigns,
+              items as []
             ),
 
             new QuickLinkWidgetModel(
@@ -50,7 +53,7 @@ export class InvitesShellPage {
                     label: "New Invite",
                     description: "Send a new invite to user to join your campaign."
                   }),
-                
+
                 new NavLinkContext(new Link(), 'nav-link', { route: `main/campaigns/${this.store.campaignId()}/invites` })
                   .asQuickLink({
                     permissions: [0],
@@ -66,10 +69,12 @@ export class InvitesShellPage {
 
     this.dropdownWidgerBus.selected$(WidgetServiceBus.CAMPAIGN_SELECTOR_CHANNEL)
       .pipe(
-        filter((i): i is DropdownItem => !!i && !!i.id),
-        map(i => i.id),
+        takeUntilDestroyed(this.destroy),
+        filter((dropdownItem): dropdownItem is DropdownItem => !!dropdownItem && !!dropdownItem.id),
+        map(dropdownItem => dropdownItem.id),
         distinctUntilChanged()
-      ).subscribe(newId => {
+      )
+      .subscribe(_ => {
         const childSegment =
           this.route.firstChild?.snapshot.url[0]?.path
           ?? this.route.snapshot.firstChild?.routeConfig?.path
@@ -80,5 +85,9 @@ export class InvitesShellPage {
           replaceUrl: true
         });
       });
+  }
+
+  private _matToDropdownItems(campaigns: ReadonlyArray<CampaignResponse>): ReadonlyArray<DropdownItem> {
+    return campaigns.map(campaign => ({ id: campaign.id, value: campaign.title }))
   }
 }
