@@ -1,31 +1,42 @@
 ﻿using NatcraftStudio.Catalog.Domain.__Common;
 using NatcraftStudio.Catalog.Domain.Assets.Enums;
 using NatcraftStudio.Catalog.Domain.Assets.Events;
+using NatcraftStudio.Catalog.Domain.Assets.ValueObjects;
 using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
 
 namespace NatcraftStudio.Catalog.Domain.Assets.Entities;
 
 public class Asset : AggregateRoot, IEntity<AssetId>
 {
-    public AssetId Id { get; init; }
-
-    public string Name { get; private set; } = null!;
+    private readonly List<AssetTag> _tags = new();
     
-    public string PictureUrl { get; private set; } = null!;
-
-    public AssetPublicationCode PublicationCode { get; private set; }
+    public static EnumVerbose<AssetPublicationCode>[] PublicationCodes =>
+    [
+        new EnumVerbose<AssetPublicationCode>() { Name = "To Draft", Value = AssetPublicationCode.ToDraft },
+        new EnumVerbose<AssetPublicationCode>() { Name = "To Published", Value = AssetPublicationCode.ToPublished}
+    ];
+    
+    public IReadOnlyCollection<AssetTag> Tags => _tags;
+    
+    public AssetId Id { get; init; }
     
     public LibraryId LibraryId { get; private set; }
     
     public AssetDefinitionId AssetDefinitionId { get; private set; }
 
     public AssetTemplateId AssetTemplateId { get; private set; }
+    
+    public AssetPublicationCode PublicationCode { get; private set; }
+
+    public string Name { get; private set; } = null!;
+    
+    public string PictureUrl { get; private set; } = null!;
 
     public static Asset CreateCharacter(
         LibraryId libraryId,
         AssetDefinitionId assetDefinitionId,
-        string creatorId,
-        CancellationToken cancellationToken)
+        string creatorId)
     {
         var character = CreateAsync(
             libraryId,

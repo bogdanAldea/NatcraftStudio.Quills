@@ -6,6 +6,10 @@ namespace NatcraftStudio.Catalog.Contracts.Libraries.Services;
 
 public interface ILibraryService
 {
+    Task<Result<LibraryRequirementsResponse>> GetLibraryRequirementsAsync(
+        Guid libraryIdGuid,
+        CancellationToken cancellationToken);
+    
     Task<Result<PagedLibraryResponse>> GetLibrariesAsync(
         PagedLibraryRequest request,
         CancellationToken cancellationToken);

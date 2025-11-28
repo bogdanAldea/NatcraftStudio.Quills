@@ -10,3 +10,10 @@ public record LibraryResponse
     public required IntVerbose Publication { get; init; }
     public required IntVerbose Activity { get; init; }
 }
+
+public record LibraryPermissionResponse
+{
+    public required Guid LibraryId { get; init; }
+    public required Guid MemberId { get; init; }
+    public required IntVerbose PermissionCode { get; init; }
+}

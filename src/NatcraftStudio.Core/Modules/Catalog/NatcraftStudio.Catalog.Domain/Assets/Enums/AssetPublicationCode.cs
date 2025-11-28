@@ -2,5 +2,6 @@
 
 public enum AssetPublicationCode
 {
-    
+    ToDraft,
+    ToPublished
 }

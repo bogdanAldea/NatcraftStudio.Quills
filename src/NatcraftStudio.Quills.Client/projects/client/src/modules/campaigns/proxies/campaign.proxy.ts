@@ -4,6 +4,7 @@ import {
   CampaignApiClient,
   CampaignRequirementResponse,
   CampaignResponse,
+  MemberResponse,
   PagedCampaignResponse
 } from "../../../apis/game/campaigns";
 import { Observable, Subject, of } from "rxjs";
@@ -22,6 +23,7 @@ export class CampaignProxy {
   private allCampaigns = new LocalCache<string, PagedCampaignResponse>();
   private pagedCache = new LocalCache<string, PagedCampaignResponse>();
   private requirementsCache = new LocalCache<string, CampaignRequirementResponse>();
+  private membersCache = new LocalCache<string, ReadonlyArray<MemberResponse>>();
 
   getCampaignRequirements(id: string): Observable<CampaignRequirementResponse> {
     return this.requirementsCache.get(id, () => this.client.getCampaignRequirementsEndpoint(id))
@@ -39,6 +41,10 @@ export class CampaignProxy {
 
   getCampaignById(id: string): Observable<CampaignResponse> {
     return this.camapaignCache.get(id, () => this.client.getCampaignByIdEndpoint(id))
+  }
+
+  getCampaignMembers(id: string): Observable<ReadonlyArray<MemberResponse>> {
+    return this.membersCache.get(id, () => this.client.getCampaignMembersEndpoint(id));
   }
 
   createCampaign(model: CampaignRequestModel): Observable<string> {

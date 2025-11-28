@@ -12,8 +12,4 @@
       <ProjectReference Include="..\NatcraftStudio.System.Domain\NatcraftStudio.System.Domain.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Accounts\Converters\" />
-    </ItemGroup>
-
 </Project>

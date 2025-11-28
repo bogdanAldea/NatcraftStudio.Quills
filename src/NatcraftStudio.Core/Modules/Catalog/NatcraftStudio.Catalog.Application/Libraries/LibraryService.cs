@@ -15,6 +15,7 @@ using NatcraftStudio.Catalog.Domain.Templates.Repositories;
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
 using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UnitOfWork;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 
 namespace NatcraftStudio.Catalog.Application.Libraries;
 
@@ -26,6 +27,7 @@ public partial class LibraryService : ILibraryService
     private readonly ICatalogUnitOfWork _unitOfWork;
     private readonly ICatalogDbContext _context;
     private readonly ILibraryConverter _libraryConverter;
+    private readonly IUserSessionService _userSessionService;
 
     public LibraryService(
         ILibraryRepository libraryRepository, 
@@ -33,7 +35,8 @@ public partial class LibraryService : ILibraryService
         IAssetDefinitionRepository assetDefinitionRepository, 
         IAssetTemplateRepository assetTemplateRepository, 
         ICatalogDbContext context, 
-        ILibraryConverter libraryConverter)
+        ILibraryConverter libraryConverter, 
+        IUserSessionService userSessionService)
     {
         _libraryRepository = libraryRepository;
         _unitOfWork = unitOfWork;
@@ -41,13 +44,17 @@ public partial class LibraryService : ILibraryService
         _assetTemplateRepository = assetTemplateRepository;
         _context = context;
         _libraryConverter = libraryConverter;
+        _userSessionService = userSessionService;
     }
 
     private Library CreateLibrary(LibraryRequest request)
     {
+        var userIdentity = new UserIdentityId(_userSessionService.GetLogInIdentity());
+        
         var model = new LibraryBuildModel
         {
             CampaignId = new CampaignId(request.CampaignId),
+            CreatedByUser = userIdentity,
             Name = request.Name,
             LibraryPublicationCode = (LibraryPublicationCode)request.PublicationCode,
             LibraryPrivacyCode = (LibraryPrivacyCode)request.PrivacyCode,

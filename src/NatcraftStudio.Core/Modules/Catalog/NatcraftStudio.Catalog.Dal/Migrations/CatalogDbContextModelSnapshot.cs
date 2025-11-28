@@ -84,6 +84,10 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.Property<Guid>("CampaignId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("CreatedByUser")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("LibraryPrivacyCode")
                         .HasColumnType("int");
 
@@ -148,6 +152,34 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                         {
                             t.ExcludeFromMigrations();
                         });
+                });
+
+            modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Assets.Entities.Asset", b =>
+                {
+                    b.OwnsMany("NatcraftStudio.Catalog.Domain.Assets.ValueObjects.AssetTag", "Tags", b1 =>
+                        {
+                            b1.Property<Guid>("OwnerId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int");
+
+                            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<int>("Id"));
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("OwnerId", "Id");
+
+                            b1.ToTable("AssetTags", "CatalogDomain");
+
+                            b1.WithOwner()
+                                .HasForeignKey("OwnerId");
+                        });
+
+                    b.Navigation("Tags");
                 });
 
             modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Libraries.Entities.Library", b =>

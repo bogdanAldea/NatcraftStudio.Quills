@@ -294,6 +294,67 @@ export class LibraryApiClient {
     /**
      * @return Success
      */
+    getLibraryRequirementsEndpoint(libraryId: string): Observable<LibraryRequirementsResponse> {
+        let url_ = this.baseUrl + "/libraries/requirements/{libraryId}";
+        if (libraryId === undefined || libraryId === null)
+            throw new globalThis.Error("The parameter 'libraryId' must be defined.");
+        url_ = url_.replace("{libraryId}", encodeURIComponent("" + libraryId));
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetLibraryRequirementsEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetLibraryRequirementsEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<LibraryRequirementsResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<LibraryRequirementsResponse>;
+        }));
+    }
+
+    protected processGetLibraryRequirementsEndpoint(response: HttpResponseBase): Observable<LibraryRequirementsResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as LibraryRequirementsResponse;
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @return Success
+     */
     updateLibraryEndpoint(libraryId: string, libraryRequest: LibraryRequest): Observable<string> {
         let url_ = this.baseUrl + "/libraries/{libraryId}/update";
         if (libraryId === undefined || libraryId === null)
@@ -364,6 +425,7 @@ export interface LibraryActivityRequest {
 export interface LibraryRequest {
     name: string;
     campaignId: string;
+    createdByUser: string;
     publicationCode: number;
     privacyCode: number;
 }
@@ -393,6 +455,66 @@ export interface IntVerbose {
 }
 
 export interface PagedLibraryRequest {
+}
+
+export interface LibraryRequirementsResponse {
+    nameRequirement: StringPropertyRequirement;
+    privacyRequirement: CollectionPropertyRequirementOfIntVerbose;
+    publicationRequirement: CollectionPropertyRequirementOfIntVerbose;
+    permissionsRequirement: CollectionPropertyRequirementOfLibraryPermissionResponse;
+}
+
+export interface AbstractPropertyRequirementOfStringPropertyRequirementAndString {
+    value: string | undefined;
+    isRequired: RequirementOfBoolean;
+    isDisabled: RequirementOfBoolean;
+}
+
+export interface StringPropertyRequirement extends AbstractPropertyRequirementOfStringPropertyRequirementAndString {
+    minimumLength: RequirementOfInt32;
+    maximumLength: RequirementOfInt32;
+    emailAddress: RequirementOfString;
+}
+
+export interface RequirementOfInt32 {
+    value: number;
+    errorMessage: string;
+}
+
+export interface RequirementOfString {
+    value: string | undefined;
+    errorMessage: string;
+}
+
+export interface RequirementOfBoolean {
+    value: boolean;
+    errorMessage: string;
+}
+
+export interface AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
+    value: IntVerbose | undefined;
+    isRequired: RequirementOfBoolean;
+    isDisabled: RequirementOfBoolean;
+}
+
+export interface CollectionPropertyRequirementOfIntVerbose extends AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose {
+    options: IntVerbose[];
+}
+
+export interface AbstractPropertyRequirementOfCollectionPropertyRequirementOfLibraryPermissionResponseAndLibraryPermissionResponse {
+    value: LibraryPermissionResponse | undefined;
+    isRequired: RequirementOfBoolean;
+    isDisabled: RequirementOfBoolean;
+}
+
+export interface CollectionPropertyRequirementOfLibraryPermissionResponse extends AbstractPropertyRequirementOfCollectionPropertyRequirementOfLibraryPermissionResponseAndLibraryPermissionResponse {
+    options: LibraryPermissionResponse[];
+}
+
+export interface LibraryPermissionResponse {
+    libraryId: string;
+    memberId: string;
+    permissionCode: IntVerbose;
 }
 
 export class LibraryApiException extends Error {

@@ -28,9 +28,12 @@ public partial class LibraryService
                 return Result<Guid>.Failure(
                     Error.NotFoundError("Library was not found."));
 
+            var userIdentity = new UserIdentityId(_userSessionService.GetLogInIdentity());
+            
             var buildModel = new LibraryBuildModel
             {
                 Name = request.Name,
+                CreatedByUser = userIdentity,
                 CampaignId = new CampaignId(request.CampaignId),
                 LibraryPublicationCode = (LibraryPublicationCode)request.PublicationCode,
                 LibraryPrivacyCode = (LibraryPrivacyCode)request.PrivacyCode,

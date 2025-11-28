@@ -1,0 +1,66 @@
+<div class="library-form-page-container flex as-column">
+    @let _ = data | async;
+    @if(_ && form) {
+        <form class="form-container flex as-column to-x-center" [formGroup]="form">
+
+            <natlib-form-field-template 
+                label="Library Name"
+                description="The name of your campaign with a clear, memorable title 
+                that captures its essence and draws players into your world.">
+
+                <div class="mat-form-field-background">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Library Name</mat-label>
+                        <input class="input-test" matInput placeholder="Library Name" formControlName="name">
+                        <mat-error>{{form.name.error}}</mat-error>
+                    </mat-form-field>
+                </div>
+            </natlib-form-field-template>
+
+            <natlib-form-field-template 
+                label="Select Library Publication"
+                description="Select how your campaign will be experienced. 
+                Determine whether it’s private, public, solo, collaborative, or tailored to a specific gameplay style.">
+
+                <div class="mat-form-field-background">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Select Mode</mat-label>
+                        <mat-select formControlName="publication" [compareWith]="dropdownHelper.compare">
+                            <mat-select-trigger>
+                                {{form.publication.value ? form.publication.value.name : 'Select'}}
+                            </mat-select-trigger>
+                            @for (option of publicationOptions; track option.value) {
+                            <mat-option [value]="option">{{option.name}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>{{form.publication.error}}</mat-error>
+                    </mat-form-field>
+                </div>
+            </natlib-form-field-template>
+
+            <natlib-form-field-template 
+                label="Select Library Privacy"
+                description="Select how your campaign will be experienced. 
+                Determine whether it’s private, public, solo, collaborative, or tailored to a specific gameplay style.">
+
+                <div class="mat-form-field-background">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Select Mode</mat-label>
+                        <mat-select formControlName="privacy" [compareWith]="dropdownHelper.compare">
+                            <mat-select-trigger>
+                                {{form.privacy.value ? form.privacy.value.name : 'Select'}}
+                            </mat-select-trigger>
+                            @for (option of privacyOptions; track option.value) {
+                            <mat-option [value]="option">{{option.name}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>{{form.privacy.error}}</mat-error>
+                    </mat-form-field>
+                </div>
+            </natlib-form-field-template>
+
+
+            <button matButton="tonal" [disabled]="!form.valid">Create</button>
+        </form>
+    }
+</div>

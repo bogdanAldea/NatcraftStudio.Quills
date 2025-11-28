@@ -22,10 +22,16 @@ public abstract class BaseLibraryEndpoint<TRequest, TResponse>
     }
     
     protected abstract void Method();
-    
-    protected Guid GetCampaignIdFromRoute() => Route<Guid>("campaignId");
-    
-    protected Guid GetLibraryIdFromRoute() => Route<Guid>("libraryId");
-    
-    protected Guid GetFolderIdFromRoute()   => Route<Guid>("folderId");
+
+    protected Guid GetLibraryIdFromRoute()
+    {
+        try
+        {
+            return Route<Guid>("libraryId");
+        }
+        catch (Exception e)
+        {
+            return Guid.Empty;
+        }
+    }
 }

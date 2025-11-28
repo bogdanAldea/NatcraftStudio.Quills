@@ -1,6 +1,7 @@
 ﻿using FastEndpoints;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
+using NatcraftStudio.Core.SharedKernel.Core.Results;
 using NatcraftStudio.System.Contracts.Accounts.Services;
 using NatcraftStudio.System.Endpoints.Accounts.BaseEndpoints;
 
@@ -28,11 +29,12 @@ public class CheckAccountFirstLoginEndpoint
         {
             return TypedResults.Ok(result.Payload.Value);
         }
-        
+
         var problem = TypedResults.Problem(
-            statusCode: StatusCodes.Status400BadRequest, 
+            statusCode: StatusCodes.Status400BadRequest,
             detail: result.Error.Message);
 
         return problem;
     }
 }
+

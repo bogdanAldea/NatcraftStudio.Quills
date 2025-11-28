@@ -24,7 +24,7 @@ export const LIBRATIES_ROUTES: Route[] = [
         children: [
             {
                 path: 'edit',
-                data: { breadcrumb: 'Edit', accessRole: [0] },
+                data: { breadcrumb: 'Edit', accessRole: [0], isEditMode: true },
                 loadComponent: () => import('../pages/libraries-form-page/libraries-form-page').then(component => component.LibrariesFormPage),
             },
 

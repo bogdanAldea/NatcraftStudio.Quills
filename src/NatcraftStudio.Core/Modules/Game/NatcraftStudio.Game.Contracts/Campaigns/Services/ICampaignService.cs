@@ -40,6 +40,10 @@ public interface ICampaignService
     
     Task<Result<IReadOnlyCollection<MemberResponse>>> GetUserMemberProfilesAsync(
         CancellationToken cancellationToken);
+    
+    Task<Result<IReadOnlyCollection<MemberResponse>>> GetCampaignMembersAsync(
+        Guid campaignIdGuid,
+        CancellationToken cancellationToken);
 
     Task<Result<InviteRequirementResponse>> GetInviteRequirementsAsync(
         Guid campaignIdGuid,
