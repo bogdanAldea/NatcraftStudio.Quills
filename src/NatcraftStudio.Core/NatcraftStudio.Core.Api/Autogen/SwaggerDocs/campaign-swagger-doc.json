@@ -954,10 +954,10 @@
           "activity": {
             "$ref": "#/components/schemas/IntVerbose"
           },
-          "players": {
+          "members": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/MemberResponse"
             }
           }
         }

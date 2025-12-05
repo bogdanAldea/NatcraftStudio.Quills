@@ -86,7 +86,7 @@ export class CampaignsListPage {
       mode: campaign.mode.name[0],
       tags: campaign.tags,
       picture: campaign.pictureUrl,
-      players: campaign.players,
+      players: [],
       route: campaign.id
     }));
   }

@@ -20,7 +20,7 @@
 
                 <div class="players-container flex as-row">
                     @for (player of model.players; track player) {
-                        <div class="player-avatar flex as-row to-x-center to-y-center">BA</div>
+                        <div class="player-avatar flex as-row to-x-center to-y-center">{{ player.toLocaleUpperCase() }}</div>
                     }
                 </div>
 

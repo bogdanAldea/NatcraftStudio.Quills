@@ -1079,7 +1079,7 @@ export interface CampaignResponse {
     mode: IntVerbose;
     publication: IntVerbose;
     activity: IntVerbose;
-    players: string[];
+    members: MemberResponse[];
 }
 
 export interface MemberResponse {

@@ -9,6 +9,9 @@ import { CampaignResponse, PagedCampaignResponse } from '../../../apis/game/camp
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { USER_FACADE } from '../../../core/auth/facades/user.facade.token';
+import { ACCOUNT_PROXY } from '../../../core/proxies/account-proxy/account-proxy.token';
+import { AccountResponse } from '../../../apis/system/accounts';
 
 @Component({
   selector: 'nat-campaign-browser',
@@ -28,6 +31,7 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class CampaignBrowser {
   private readonly campaignProxy = inject<ICampaignProxy>(CAMPAIGN_PROXY);
+  private readonly accountProxy = inject(ACCOUNT_PROXY);
   private readonly snackbar = inject(SnackbarService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -45,7 +49,7 @@ export class CampaignBrowser {
   ngOnInit() {
     this.campaigns = this._onPagedChanged$().pipe(
       this._getCampaigns(),
-      this._mapCampaignsToResourceModel(),
+      this._mapToResourceModel(),
       this._handleError()
     )
   }
@@ -66,18 +70,28 @@ export class CampaignBrowser {
     )
   }
 
-  private _getCampaigns(): OperatorFunction<{ pageIndex: number; pageSize: number }, PagedCampaignResponse> {
+  private _getCampaigns() {
     return switchMap(({ pageIndex, pageSize }: { pageIndex: number; pageSize: number }) =>
-      this.campaignProxy.getCampaigns(pageSize, pageIndex + 1)
+      this.campaignProxy.getCampaigns(pageSize, pageIndex + 1).pipe(
+        switchMap((paged: PagedCampaignResponse) => {
+          const userIdentityIds = paged.results.flatMap(campaign => campaign.members.map(member => member.userIdentityId));
+          return this.accountProxy.getAccountsByIdentityIds(userIdentityIds).pipe(
+            map(accounts => ({paged, accounts}))
+          )
+        })
+      )
     );
   }
 
-  private _mapCampaignsToResourceModel(): OperatorFunction<PagedCampaignResponse, ReadonlyArray<ResourceCardViewModel>> {
-    return map((paged: PagedCampaignResponse) => {
+  private _mapToResourceModel(): OperatorFunction<{ paged: PagedCampaignResponse; accounts: ReadonlyArray<AccountResponse> },ReadonlyArray<ResourceCardViewModel>> {
+
+    return map(({paged, accounts}) => {
       this.pageSize = paged.pageSize;
       this.resultsCount = paged.totalResultCount;
-      return this._toResourceModel(paged.results);
-    });
+
+      const accountsByIdentityId = new Map(accounts.map(account => [account.userIdentityId, account]));
+      return this._toResourceModel(paged.results, accountsByIdentityId);
+    })
   }
 
   private _handleError(): OperatorFunction<ReadonlyArray<ResourceCardViewModel>, ReadonlyArray<ResourceCardViewModel>> {
@@ -87,17 +101,21 @@ export class CampaignBrowser {
     });
   }
 
-  private _toResourceModel(campaigns: ReadonlyArray<CampaignResponse>): ReadonlyArray<ResourceCardViewModel> {
-    return campaigns.map(campaign => ({
-      id: campaign.id,
-      name: campaign.title,
-      synopsis: campaign.synopsis,
-      activity: campaign.activity.name,
-      mode: campaign.mode.name[0],
-      tags: campaign.tags,
-      picture: campaign.pictureUrl,
-      players: campaign.players,
-      route: campaign.id
-    }));
+  private _toResourceModel(campaigns: ReadonlyArray<CampaignResponse>, accounts: Map<string, AccountResponse>): ReadonlyArray<ResourceCardViewModel> {
+    return campaigns.map(campaign => {
+      const acts = campaign.members.map(x => accounts.get(x.userIdentityId));
+
+      return {
+        id: campaign.id,
+        name: campaign.title,
+        synopsis: campaign.synopsis,
+        activity: campaign.activity.name,
+        mode: campaign.mode.name[0],
+        tags: campaign.tags,
+        picture: campaign.pictureUrl,
+        players: acts.map(a => a!.initials),
+        route: campaign.id
+      }
+    })
   }
 }
