@@ -1,0 +1,23 @@
+.invites-form-page-container {
+    padding: 0 160px;
+    padding-top: 80px;
+    gap: 40px;
+    color: white;
+
+    .form-container {
+        gap: 80px;
+        // width: 50%;
+        .form-controls-container {
+                width: 100%;
+                gap: 40px;
+
+                .control-container {
+                gap: 8px;
+            }
+        }
+    }
+}
+
+mat-form-field {
+    width: 100%;
+}

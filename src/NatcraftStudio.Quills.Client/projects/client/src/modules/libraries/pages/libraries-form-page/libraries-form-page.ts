@@ -139,6 +139,5 @@ export class LibrariesFormPage {
   }
 
   submit(form: LibraryForm) {
-    console.log('form data', form.value)
   }
 }

@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
 })
 export class CampaignsShellPage {
   readonly infobarFacade = inject<IToolbarFacadeService<InfobarViewModel>>(INFOBAR_FACADE);
-  readonly dropdownWidgerBus = inject(WidgetServiceBus);
+  // readonly dropdownWidgerBus = inject(WidgetServiceBus);
   readonly proxy = inject(CampaignProxy);
   readonly userProxy = inject(UserProxy);
   readonly campaignListGroup = inject(CampaignListLinkGroup);

@@ -47,7 +47,7 @@ export class InvitesFormPage implements OnInit {
   readonly params = inject(RouteParamStore);
   // readonly dataStore = inject(RouteDataStore);
 
-  routeContext!: RouteContext;
+  // routeContext!: RouteContext;
   form: InviteForm | undefined;
   data: Observable<InviteRequirementResponse> | undefined;
   roles: IntVerbose[] = []

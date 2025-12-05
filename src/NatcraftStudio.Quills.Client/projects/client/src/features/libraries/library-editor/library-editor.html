@@ -1,0 +1,89 @@
+<div class="library-form-page-container flex as-column">
+    @let model = viewModel$ | async;
+    @if(model) {
+        <form class="form-container flex as-column to-x-center" [formGroup]="model.form">
+
+            <natlib-form-field-template 
+                label="Library Name"
+                description="The name of your campaign with a clear, memorable title 
+                that captures its essence and draws players into your world.">
+
+                <div class="mat-form-field-background">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Library Name</mat-label>
+                        <input class="input-test" matInput placeholder="Library Name" formControlName="name">
+                        <mat-error>{{model.form.name.error}}</mat-error>
+                    </mat-form-field>
+                </div>
+            </natlib-form-field-template>
+
+            <natlib-form-field-template 
+                label="Select Library Publication"
+                description="Select how your campaign will be experienced. 
+                Determine whether it’s private, public, solo, collaborative, or tailored to a specific gameplay style.">
+
+                <div class="mat-form-field-background">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Select Mode</mat-label>
+                        <mat-select formControlName="publication" [compareWith]="dropdownHelper.compare">
+                            <mat-select-trigger>
+                                {{model.form.publication.value ? model.form.publication.value.name : 'Select'}}
+                            </mat-select-trigger>
+                            @for (option of model.requirements.publicationRequirement.options; track option.value) {
+                            <mat-option [value]="option">{{option.name}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>{{model.form.publication.error}}</mat-error>
+                    </mat-form-field>
+                </div>
+            </natlib-form-field-template>
+
+            <natlib-form-field-template 
+                label="Select Library Privacy"
+                description="Select how your campaign will be experienced. 
+                Determine whether it’s private, public, solo, collaborative, or tailored to a specific gameplay style.">
+
+                <div class="mat-form-field-background">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Select Mode</mat-label>
+                        <mat-select formControlName="privacy" [compareWith]="dropdownHelper.compare">
+                            <mat-select-trigger>
+                                {{model.form.privacy.value ? model.form.privacy.value.name : 'Select'}}
+                            </mat-select-trigger>
+                            @for (option of model.requirements.privacyRequirement.options; track option.value) {
+                            <mat-option [value]="option">{{option.name}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>{{model.form.privacy.error}}</mat-error>
+                    </mat-form-field>
+                </div>
+            </natlib-form-field-template>
+
+            <natlib-form-field-template
+                label="Member Permissions"
+                description="Select how your campaign will be experienced. 
+                Determine whether it’s private, public, solo, collaborative, or tailored to a specific gameplay style.">
+
+                <div class="checkbox-container flex as-column">
+                    @for (member of model.members; track member) {
+                        <div class="member-container flex as-column to-y-center">
+                            <div class="member-name-container">{{member.account.firstName}} {{member.account.lastName}}</div>
+                            <div class="permission-options-container flex as-row">
+                                @for (permission of model.requirements.permissionsRequirement.options; track permission.value) {
+                                    <mat-checkbox class="checkbox-label"
+                                         [checked]="model.form.permissions.value?.value === permission.value"
+                                         (change)="model.form.onPermissionChange($event.checked, member.member.memberId, permission)">
+                                        {{permission.name}}
+                                    </mat-checkbox>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            </natlib-form-field-template>
+
+            <button matButton="tonal" [disabled]="!model.form.valid">Create</button>
+        </form>
+    }
+</div>

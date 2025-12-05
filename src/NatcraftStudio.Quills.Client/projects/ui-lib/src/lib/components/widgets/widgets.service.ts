@@ -14,7 +14,12 @@ export class WidgetServiceBus<T> {
   }
 
   selected$(id: string): Observable<T | undefined> {
-    return this.subject(id).asObservable() as Observable<T | undefined>;
+    return this.subject(id)
+    .pipe(
+        filter((item: any) => !!item && !!item.id),
+        map((item: any) => item),
+        distinctUntilChanged()
+      )
   }
 
   private subject(id: string): BehaviorSubject<T | undefined> {

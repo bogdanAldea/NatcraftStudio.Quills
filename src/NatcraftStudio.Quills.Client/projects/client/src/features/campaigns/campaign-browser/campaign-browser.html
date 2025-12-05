@@ -1,0 +1,26 @@
+@if (campaigns | async; as campaigns) {
+    <div class="cards-container flex as-row to-x-center to-y-center">
+        @if(resultsCount > 0) {
+            @for(campaign of campaigns; track campaign.id) {
+                <natlib-resource-card [model]="campaign"/>
+            }
+        }
+
+        @else {
+            <div class="no-results-container flex as-column to-x-center">
+                <p class="no-results-message">Currently, there aren't any campaigns to show.</p>
+
+                <button matButton="filled" class="flex as-row to-x-center to-y-center" (click)="goToCreate()">
+                    <mat-icon fontSet="icomoon" fontIcon="icon-add"></mat-icon>
+                    Create Campaign
+                </button>
+            </div>
+        }
+    </div>
+
+    @if(resultsCount > pageSize) {
+        <div class="card-paginator-container">
+            <mat-paginator showFirstLastButtons [pageSize]="pageSize" [length]="resultsCount" (page)="changePage($event)"/>
+        </div>
+    }
+}

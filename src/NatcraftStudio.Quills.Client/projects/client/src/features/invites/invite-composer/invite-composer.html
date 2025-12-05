@@ -1,0 +1,88 @@
+<div class="invites-form-page-container flex as-column to-x-center">
+    @let requirements = data | async;
+    @if(requirements && form) {
+    <form class="form-container flex as-column" [formGroup]="form">
+        <natlib-form-field-template
+            label="User Email Address"
+            description="Enter the player’s email address — this identifies who
+             will receive the invite and gain access to the campaign.">
+
+            <div class="mat-form-field-background">
+                <mat-form-field appearance="outline">
+                    <mat-label>Email Address</mat-label>
+                    <input class="input-test" matInput placeholder="Email Address" formControlName="emailAddress">
+                    <mat-error>{{form.emailAddress.error}}</mat-error>
+                </mat-form-field>
+            </div>
+        </natlib-form-field-template>
+
+        <natlib-form-field-template
+            label="User Role In Campaign"
+            description="Choose the role this user will hold within the campaign 
+            — determining their permissions, responsibilities, and level of participation.">
+
+            <div class="mat-form-field-background">
+                <mat-form-field appearance="outline">
+                    <mat-label>Select Mode</mat-label>
+                    <mat-select formControlName="campaignRole" [compareWith]="dropdownHelper.compare">
+                        <mat-select-trigger>
+                            {{form.campaignRole.value ? form.campaignRole.value.name : 'Select'}}
+                        </mat-select-trigger>
+                        @for (role of requirements.campaignRoleRequirement.options; track role.value) {
+                        <mat-option [value]="role">{{role.name}}</mat-option>
+                        }
+                    </mat-select>
+                    <mat-error>{{form.campaignRole.error}}</mat-error>
+                </mat-form-field>
+            </div>
+        </natlib-form-field-template>
+
+        <!-- <div class="form-controls-container flex as-column">
+            <div class="control-container flex as-column">
+                <h4 class="heading default-heading">
+                    User Email Address
+                </h4>
+                <p class="paragraph default-paragraph medium-size">
+                    Enter the player’s email address — this identifies who will receive the invite and gain access to the campaign.
+                </p>
+                <div class="mat-form-field-background">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Email Address</mat-label>
+                        <input class="input-test" matInput placeholder="Email Address" formControlName="emailAddress">
+                        <mat-error>{{form.emailAddress.error}}</mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="control-container flex as-column">
+                <h4 class="heading default-heading">
+                    User Role In Campaign
+                    <i class="icon-help"></i>
+                </h4>
+                <p class="paragraph default-paragraph medium-size">
+                    Choose the role this user will hold within the campaign — determining their permissions, responsibilities, and level of participation.
+                </p>
+                <div class="mat-form-field-background">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Select Mode</mat-label>
+                        <mat-select formControlName="campaignRole" [compareWith]="dropdownHelper.compare">
+                            <mat-select-trigger>
+                                {{form.campaignRole.value ? form.campaignRole.value.name : 'Select'}}
+                            </mat-select-trigger>
+                            @for (role of requirements.campaignRoleRequirement.options; track role.value) {
+                            <mat-option [value]="role">{{role.name}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error>{{form.campaignRole.error}}</mat-error>
+                    </mat-form-field>
+                </div>
+
+            </div>
+
+        </div> -->
+    </form>
+
+    <button matButton="tonal" [disabled]="!form.valid" (click)="submit()">Send Invite</button>
+    }
+
+</div>

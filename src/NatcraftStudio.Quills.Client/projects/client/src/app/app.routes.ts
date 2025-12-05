@@ -22,13 +22,13 @@ export const routes: Routes = [
             {
                 path: 'my-invites',
                 data: { breadcrumb: 'My Invites', accessRole: [0, 1] },
-                loadChildren: () => import('../modules/invites/routes/invites.routes').then(routes => routes.USER_INVITES_ROUTES)
+                loadChildren: () => import('../features/invites/__common/invites-inbox.routes').then(routes => routes.INVITES_INBOC_ROUTES)
             },
 
             {
                 path: 'campaigns',
                 data: { breadcrumb: 'Campaigns', accessRole: [0, 1] },
-                loadChildren: () => import('../modules/campaigns/routes/campaigns.routes').then(routes => routes.CAMPAIGN_ROUTES)
+                loadChildren: () => import('../features/campaigns/__common/campaign.routes').then(routes => routes.CAMPAIGN_ROUTES)
             },
 
             {
@@ -38,14 +38,14 @@ export const routes: Routes = [
                     {
                         path: '',
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/campaigns/routes/campaigns.routes').then(routes => routes.CAMPAIGN_DETAIL_ROUTES)
+                        loadChildren: () => import('../features/campaigns/__common/campaign-detail.routes').then(routes => routes.CAMPAIGN_DETAIL_ROUTES)
                     },
 
                     {
                         path: 'invites',
                         data: { breadcrumb: 'Invites', accessRole: [0] },
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/invites/routes/invites.routes').then(routes => routes.CAMPAIGN_INVITES_ROUTES)
+                        loadChildren: () => import('../features/invites/__common/invites-outbox.routes').then(routes => routes.INVITES_OUTBOX__ROUTES)
                     },
 
                     {

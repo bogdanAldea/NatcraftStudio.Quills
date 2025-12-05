@@ -1,0 +1,112 @@
+<div class="campaigns-form-page-container flex as-column">
+    @let data = data$ | async;
+    @if (data && form) {
+    <form class="form-container flex as-column to-x-center" [formGroup]="form">
+
+        <natlib-form-field-template 
+            label="Campaign Title"
+            description="The name of your campaign with a clear, memorable title 
+            that captures its essence and draws players into your world.">
+
+            <div class="mat-form-field-background">
+                <mat-form-field appearance="outline">
+                    <mat-label>Campaign Title</mat-label>
+                    <input class="input-test" matInput placeholder="Campaign Title" formControlName="title">
+                    <mat-error>{{form.title.error}}</mat-error>
+                </mat-form-field>
+            </div>
+        </natlib-form-field-template>
+
+        <natlib-form-field-template 
+            label="Campaign Synopsis"
+            description="A brief overview of your campaign’s premise that 
+            highlights the central conflict, themes, or mysteries to set the tone and spark curiosity.">
+
+            <div class="mat-form-field-background as-textarea">
+                <mat-form-field appearance="outline">
+                    <mat-label>Campaign Synopsis</mat-label>
+                    <textarea class="input-test" matInput placeholder="Your synopsis here..."
+                        formControlName="synopsis"></textarea>
+                    <mat-error>{{form.synopsis.error}}</mat-error>
+                </mat-form-field>
+            </div>
+        </natlib-form-field-template>
+
+        <natlib-form-field-template 
+            label="Campaign Tags"
+            description="Identify the key themes and tones that define your 
+            campaign from genres like dark fantasy or political intrigue to moods like heroic, gritty, or whimsical.">
+
+            <div class="mat-form-field-background">
+                <mat-form-field appearance="outline">
+                    <mat-label>Campaign Tags</mat-label>
+                    <mat-chip-grid #reactiveChipGrid aria-label="Enter reactive form keywords" formControlName="tags">
+                        @for (tag of chipHelper?.items; track tag) {
+                        <mat-chip-row (removed)="chipHelper?.removeChipItem(tag)">
+                            {{tag}}
+                            <button matChipRemove>
+                                <mat-icon>cancel</mat-icon>
+                            </button>
+                        </mat-chip-row>
+                        }
+                    </mat-chip-grid>
+                    <input placeholder="New tag..." [matChipInputFor]="reactiveChipGrid"
+                        (matChipInputTokenEnd)="chipHelper?.addChipItem($event)" />
+                    <mat-error>{{form.tags.error}}</mat-error>
+                </mat-form-field>
+            </div>
+            
+        </natlib-form-field-template>
+
+        <natlib-form-field-template 
+            label="Campaign Picture"
+            description="Choose a visual that represents your campaign’s 
+            atmosphere through an image that helps players instantly understand the world they’re entering.">
+
+            <div class="picture-field flex as-column">
+                <natlib-picture-field [file]="form.pictureFile" [previewUrl]="picturePreviewUrl" />
+                <mat-error>{{form.pictureFile.error}}</mat-error>
+            </div>
+        </natlib-form-field-template>
+
+        <natlib-form-field-template 
+            label="Select Campaign Mode"
+            description="Select how your campaign will be experienced. 
+            Determine whether it’s private, public, solo, collaborative, or tailored to a specific gameplay style.">
+
+            <div class="mat-form-field-background">
+                <mat-form-field appearance="outline">
+                    <mat-label>Select Mode</mat-label>
+                    <mat-select formControlName="mode" [compareWith]="dropdownHelper.compare">
+                        <mat-select-trigger>
+                            {{form.mode.value ? form.mode.value.name : 'Select'}}
+                        </mat-select-trigger>
+                        @for (mode of data.modeRequirement.options; track mode.value) {
+                        <mat-option [value]="mode">{{mode.name}}</mat-option>
+                        }
+                    </mat-select>
+                    <mat-error>{{form.mode.error}}</mat-error>
+                </mat-form-field>
+            </div>
+        </natlib-form-field-template>
+
+        <natlib-form-field-template 
+            label="Campaign Publication"
+            description="Control who can discover and join your campaign. 
+            Decide whether it stays private, shared within a group, or published for wider visibility.">
+
+            <div class="checkbox-container flex as-column">
+                @for (publication of data.publicationRequirement.options; track publication.value) {
+                <mat-checkbox class="checkbox-label" [checked]="form.publication.value?.value === publication.value"
+                    (change)="form.onPublicationChange($event.checked, publication)">{{publication.name}}</mat-checkbox>
+                }
+
+                <mat-error>{{form.publication.error}}</mat-error>
+            </div>
+        </natlib-form-field-template>
+
+
+        <button matButton="tonal" [disabled]="!form.valid" (click)="submit()">Create</button>
+    </form>
+    }
+</div>
