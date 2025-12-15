@@ -1,6 +1,0 @@
-﻿namespace NatcraftStudio.Game.Contracts.Stories.Services;
-
-public interface IStoryService
-{
-    
-}

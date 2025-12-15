@@ -14,4 +14,8 @@
       <PackageReference Include="FastEndpoints" Version="7.1.0" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Assets\Responses\" />
+    </ItemGroup>
+
 </Project>

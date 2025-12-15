@@ -10,9 +10,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 public class DeclineInviteForCampaignEndpoint 
     : BaseCampaignEndpointWithoutRequest<Guid>
 {
-    public DeclineInviteForCampaignEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public DeclineInviteForCampaignEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
     
     protected override void Method()
     {
@@ -30,7 +31,7 @@ public class DeclineInviteForCampaignEndpoint
             InviteId = inviteId
         };
         
-        var result = await _service.DeclineInviteAsync(request, ct);
+        var result = await _writeService.DeclineInviteAsync(request, ct);
 
         if (result.IsSuccess)
         {

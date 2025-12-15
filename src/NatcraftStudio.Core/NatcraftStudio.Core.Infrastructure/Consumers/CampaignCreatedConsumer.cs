@@ -1,6 +1,7 @@
 ﻿using MassTransit;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.WriteService;
 using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Game.Contracts.Campaigns.Messages;
 
@@ -8,13 +9,13 @@ namespace NatcraftStudio.Core.Infrastructure.Consumers;
 
 public class CampaignCreatedConsumer : IConsumer<CampaignCreatedEventMessage>
 {
-    private readonly ILibraryService _libraryService;
+    private readonly ILibraryWriteService _libraryWriteService;
     private readonly IUserSessionService _userSessionService;
 
-    public CampaignCreatedConsumer(ILibraryService libraryService, 
+    public CampaignCreatedConsumer(ILibraryWriteService libraryWriteService, 
         IUserSessionService userSessionService)
     {
-        _libraryService = libraryService;
+        _libraryWriteService = libraryWriteService;
         _userSessionService = userSessionService;
     }
 
@@ -27,6 +28,6 @@ public class CampaignCreatedConsumer : IConsumer<CampaignCreatedEventMessage>
             CreatedByUser = _userSessionService.GetLogInIdentity(),
         };
 
-        await _libraryService.CreateDefaultLibrary(request, CancellationToken.None);
+        await _libraryWriteService.CreateDefaultLibrary(request, CancellationToken.None);
     }
 }

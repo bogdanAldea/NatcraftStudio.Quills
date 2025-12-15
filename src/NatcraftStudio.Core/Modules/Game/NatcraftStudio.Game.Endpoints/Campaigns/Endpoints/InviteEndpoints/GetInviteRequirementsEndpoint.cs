@@ -10,9 +10,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 public class GetInviteRequirementsEndpoint
     : BaseCampaignEndpointWithoutRequest<InviteRequirementResponse>
 {
-    public GetInviteRequirementsEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public GetInviteRequirementsEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
 
     protected override void Method()
     {
@@ -25,7 +26,7 @@ public class GetInviteRequirementsEndpoint
     {
         var campaignId = GetCampaignIdFromRoute();
         
-        var result = await _service.GetInviteRequirementsAsync(campaignId, ct);
+        var result = await _readService.GetInviteRequirementsAsync(campaignId, ct);
         
         if (result.IsSuccess)
             return TypedResults.Ok(result.Payload.Value);

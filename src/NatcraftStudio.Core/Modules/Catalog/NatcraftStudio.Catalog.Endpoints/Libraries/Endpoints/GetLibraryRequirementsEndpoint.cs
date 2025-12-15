@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Catalog.Contracts.Libraries.Responses;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.ReadService;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.WriteService;
 using NatcraftStudio.Catalog.Endpoints.Libraries.BaseEndpoints;
 
 namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
@@ -10,7 +12,10 @@ namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
 public class GetLibraryRequirementsEndpoint
     : BaseLibraryEndpointWithoutRequest<LibraryRequirementsResponse>
 {
-    public GetLibraryRequirementsEndpoint(ILibraryService service) : base(service)
+    public GetLibraryRequirementsEndpoint(
+        ILibraryWriteService writeService,
+        ILibraryReadService readService) 
+        : base(writeService, readService)
     {
     }
 
@@ -25,7 +30,7 @@ public class GetLibraryRequirementsEndpoint
     {
         var libraryId = GetLibraryIdFromRoute();
         
-        var result = await _service.GetLibraryRequirementsAsync(libraryId, ct);
+        var result = await _readService.GetLibraryRequirementsAsync(libraryId, ct);
         
         if (result.IsSuccess)
             return TypedResults.Ok(result.Payload.Value);

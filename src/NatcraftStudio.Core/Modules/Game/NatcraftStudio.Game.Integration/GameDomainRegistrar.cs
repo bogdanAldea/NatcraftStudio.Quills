@@ -17,10 +17,16 @@ using NatcraftStudio.Game.Application.Campaigns.Converters.GameDomainConverter;
 using NatcraftStudio.Game.Application.Campaigns.Converters.InviteConverter;
 using NatcraftStudio.Game.Application.Campaigns.Converters.MemberConverter;
 using NatcraftStudio.Game.Application.Campaigns.Services;
+using NatcraftStudio.Game.Application.Campaigns.Services.ReadService;
+using NatcraftStudio.Game.Application.Campaigns.Services.WriteService;
 using NatcraftStudio.Game.Application.Campaigns.Validators;
 using NatcraftStudio.Game.Application.Campaigns.Validators.Composite;
 using NatcraftStudio.Game.Application.Players.Services;
+using NatcraftStudio.Game.Application.Players.Services.ReadService;
+using NatcraftStudio.Game.Application.Players.Services.WriteService;
 using NatcraftStudio.Game.Application.Stories.Services;
+using NatcraftStudio.Game.Application.Stories.Services.ReadService;
+using NatcraftStudio.Game.Application.Stories.Services.WriteService;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Contracts.Players.Services;
@@ -52,9 +58,15 @@ public static class GameDomainRegistrar
 
     private static IServiceCollection AddServices(this IServiceCollection services)
     {
-        services.AddScoped<ICampaignService, CampaignService>();
-        services.AddScoped<IPlayerService, PlayerService>();
-        services.AddScoped<IStoryService, StoryService>();
+        services.AddScoped<ICampaignWriteService, CampaignWriteService>();
+        services.AddScoped<ICampaignReadService, CampaignReadService>();
+
+        services.AddScoped<IPlayerWriteService, PlayerWriteService>();
+        services.AddScoped<IPlayerReadService, PlayerReadService>();
+
+        services.AddScoped<IStoryWriteService, StoryWriteService>();
+        services.AddScoped<IStoryReadService, StoryReadService>();
+        
         services.AddScoped<IEventMapperRegistrar, GameEventMapperRegistrar>();
         
         return services;

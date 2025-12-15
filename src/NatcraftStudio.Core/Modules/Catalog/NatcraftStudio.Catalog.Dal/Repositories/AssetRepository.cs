@@ -18,4 +18,10 @@ public class AssetRepository : IAssetRepository
         var result = _context.Assets.Add(asset);
         return result.Entity;
     }
+
+    public Asset UpdateAsset(Asset asset)
+    {
+        var result = _context.Assets.Update(asset);
+        return result.Entity;
+    }
 }

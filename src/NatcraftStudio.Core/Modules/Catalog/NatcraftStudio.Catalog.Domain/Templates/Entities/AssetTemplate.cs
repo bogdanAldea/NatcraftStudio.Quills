@@ -6,9 +6,10 @@ namespace NatcraftStudio.Catalog.Domain.Templates.Entities;
 
 public class AssetTemplate : AggregateRoot, IEntity<AssetTemplateId>
 {
-    private static readonly Source _system = new Source(
+    private static readonly Source _system = new(
         Guid.Parse("61e1452e-6af5-42e1-b8cd-c77eccc88396"), 
-        "System");
+        "System"
+        );
     
     public AssetTemplateId Id { get; init; }
     public AssetDefinitionId AssetDefinitionId { get; private set; }

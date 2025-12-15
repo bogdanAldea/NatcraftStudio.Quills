@@ -10,9 +10,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.CampaignEndpoints;
 public class GetUserMemberProfiles
     : BaseCampaignEndpointWithoutRequest<IReadOnlyCollection<MemberResponse>>
 {
-    public GetUserMemberProfiles(ICampaignService service) : base(service)
-    {
-    }
+    public GetUserMemberProfiles(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
 
     protected override void Method()
     {
@@ -23,7 +24,7 @@ public class GetUserMemberProfiles
         EmptyRequest req, 
         CancellationToken ct)
     {
-        var result = await _service.GetUserMemberProfilesAsync(ct);
+        var result = await _readService.GetUserMemberProfilesAsync(ct);
         
         if (result.IsSuccess)
         {

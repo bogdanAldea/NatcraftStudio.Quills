@@ -9,6 +9,8 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 public abstract class BaseCampaignEndpointWithoutRequest<TResponse>
     : BaseCampaignEndpoint<EmptyRequest, TResponse>
 {
-    protected BaseCampaignEndpointWithoutRequest(ICampaignService service) 
-        : base(service) { }
+    protected BaseCampaignEndpointWithoutRequest(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
 }

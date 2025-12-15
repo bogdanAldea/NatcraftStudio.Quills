@@ -10,7 +10,10 @@ namespace NatcraftStudio.Game.Endpoints.Players.Endpoints;
 public class GetPlayerProfilesForUserEndpoint
     : BasePlayerEndpointWithoutRequest<IReadOnlyCollection<PlayerResponse>>
 {
-    public GetPlayerProfilesForUserEndpoint(IPlayerService service) : base(service)
+    public GetPlayerProfilesForUserEndpoint(
+        IPlayerReadService readService,
+        IPlayerWriteService writeService) 
+        : base(readService, writeService)
     {
     }
 
@@ -23,7 +26,7 @@ public class GetPlayerProfilesForUserEndpoint
         EmptyRequest req, 
         CancellationToken ct)
     {
-        var result = await _service.GetPlayerProfilesForUserAsync(ct);
+        var result = await _readService.GetPlayerProfilesForUserAsync(ct);
         
         if (result.IsSuccess)
         {

@@ -12,4 +12,8 @@
       <ProjectReference Include="..\NatcraftStudio.Catalog.Endpoints\NatcraftStudio.Catalog.Endpoints.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.0.0" />
+    </ItemGroup>
+
 </Project>

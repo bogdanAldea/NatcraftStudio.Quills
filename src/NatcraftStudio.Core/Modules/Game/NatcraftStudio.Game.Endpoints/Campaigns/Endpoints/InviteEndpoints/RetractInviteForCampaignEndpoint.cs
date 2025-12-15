@@ -10,9 +10,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 public class RetractInviteForCampaignEndpoint 
     : BaseCampaignEndpointWithoutRequest<Guid>
 {
-    public RetractInviteForCampaignEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public RetractInviteForCampaignEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
 
     protected override void Method()
     {
@@ -30,7 +31,7 @@ public class RetractInviteForCampaignEndpoint
             InviteId = inviteId
         };
         
-        var result = await _service.RetractInviteAsync(request, ct);
+        var result = await _writeService.RetractInviteAsync(request, ct);
 
         if (result.IsSuccess)
         {

@@ -10,9 +10,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.CampaignEndpoints;
 public class GetCampaignsEndpoint 
     : BaseCampaignEndpointsWithRequest<PagedCampaignRequest, PagedCampaignResponse> 
 {
-    public GetCampaignsEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public GetCampaignsEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
     
     protected override void Method()
     {
@@ -23,7 +24,7 @@ public class GetCampaignsEndpoint
         PagedCampaignRequest req, 
         CancellationToken ct)
     {
-        var result = await _service.GetCampaignsForUserAsync(req, ct);
+        var result = await _readService.GetCampaignsForUserAsync(req, ct);
 
         if (result.IsSuccess)
         {

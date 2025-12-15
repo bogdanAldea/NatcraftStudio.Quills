@@ -8,11 +8,15 @@ namespace NatcraftStudio.Game.Endpoints.Players.BaseEndpoints;
 public abstract class BasePlayerEndpoint<TRequest, TResponse>
     : Endpoint<TRequest, Results<Ok<TResponse>, ProblemHttpResult>> where TRequest : notnull
 {
-    protected readonly IPlayerService _service;
+    protected readonly IPlayerReadService _readService;
+    protected readonly IPlayerWriteService _writeService;
 
-    protected BasePlayerEndpoint(IPlayerService service)
+    protected BasePlayerEndpoint(
+        IPlayerReadService readService, 
+        IPlayerWriteService writeService)
     {
-        _service = service;
+        _readService = readService;
+        _writeService = writeService;
     }
     
     public override void Configure()

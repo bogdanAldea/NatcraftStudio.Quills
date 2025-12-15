@@ -11,7 +11,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.CampaignEndpoints;
 public class CreateCampaignEndpoint
     : BaseCampaignEndpointsWithRequest<CampaignApiRequest, Guid>
 {
-    public CreateCampaignEndpoint(ICampaignService service) : base(service)
+    public CreateCampaignEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) 
     {
         UploadFiles = true;
     }
@@ -42,7 +45,7 @@ public class CreateCampaignEndpoint
                 : null,
         };
         
-        var result = await _service.CreateCampaignAsync(request, ct);
+        var result = await _writeService.CreateCampaignAsync(request, ct);
         
         if (result.IsSuccess)
         {

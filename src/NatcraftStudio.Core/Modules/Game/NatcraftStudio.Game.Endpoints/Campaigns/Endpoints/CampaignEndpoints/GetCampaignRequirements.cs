@@ -10,9 +10,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.CampaignEndpoints;
 public class GetCampaignRequirementsEndpoint
     : BaseCampaignEndpointWithoutRequest<CampaignRequirementResponse>
 {
-    public GetCampaignRequirementsEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public GetCampaignRequirementsEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
 
     protected override void Method()
     {
@@ -25,7 +26,7 @@ public class GetCampaignRequirementsEndpoint
         
         var campaignId = GetCampaignIdFromRoute();
         
-        var result = await _service.GetCampaignRequirementsAsync(campaignId, ct);
+        var result = await _readService.GetCampaignRequirementsAsync(campaignId, ct);
         
         if (result.IsSuccess)
             return TypedResults.Ok(result.Payload.Value);

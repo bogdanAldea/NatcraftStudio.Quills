@@ -34,6 +34,9 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.Property<Guid>("AssetTemplateId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
                     b.Property<Guid>("LibraryId")
                         .HasColumnType("uniqueidentifier");
 

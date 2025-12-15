@@ -8,11 +8,15 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 public abstract class BaseCampaignEndpoint<TRequest, TResponse>
     : Endpoint<TRequest, Results<Ok<TResponse>, ProblemHttpResult>> where TRequest : notnull
 {
-    protected readonly ICampaignService _service;
+    protected readonly ICampaignWriteService _writeService;
+    protected readonly ICampaignReadService _readService;
 
-    protected BaseCampaignEndpoint(ICampaignService service)
+    protected BaseCampaignEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService)
     {
-        _service = service;
+        _writeService = writeService;
+        _readService = readService;
     }
     
     public override void Configure()

@@ -9,9 +9,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.CampaignEndpoints;
 public class ChangeCampaignActivityEndpoint 
     : BaseCampaignEndpointsWithRequest<CampaignActivityRequest, Guid>
 {
-    public ChangeCampaignActivityEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public ChangeCampaignActivityEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
 
     protected override void Method()
     {
@@ -22,7 +23,7 @@ public class ChangeCampaignActivityEndpoint
     {
         var campaignId = GetCampaignIdFromRoute();
 
-        var result = await _service.ChangeCampaignActivityAsync(campaignId, req, ct);
+        var result = await _writeService.ChangeCampaignActivityAsync(campaignId, req, ct);
         
         if (result.IsSuccess)
         {

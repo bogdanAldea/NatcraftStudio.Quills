@@ -10,9 +10,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 public class ResendInviteForCampaignEndpoint 
     : BaseCampaignEndpointWithoutRequest<Guid>
 {
-    public ResendInviteForCampaignEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public ResendInviteForCampaignEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
 
     protected override void Method()
     {
@@ -30,7 +31,7 @@ public class ResendInviteForCampaignEndpoint
             InviteId = inviteId
         };
         
-        var result = await _service.ResendInviteAsync(request, ct);
+        var result = await _writeService.ResendInviteAsync(request, ct);
 
         if (result.IsSuccess)
         {

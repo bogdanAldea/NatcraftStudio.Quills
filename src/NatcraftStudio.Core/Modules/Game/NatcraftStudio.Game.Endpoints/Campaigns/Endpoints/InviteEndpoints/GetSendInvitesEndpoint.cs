@@ -11,9 +11,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 public class GetSendInvitesEndpoint
     : BaseCampaignEndpointsWithRequest<PagedCampaignRequest, PagedSentInviteResponse>
 {
-    public GetSendInvitesEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public GetSendInvitesEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
 
     protected override void Method()
     {
@@ -26,7 +27,7 @@ public class GetSendInvitesEndpoint
     {
         var campaignId = GetCampaignIdFromRoute();
         
-        var result = await _service.GetSentInvitesAsync(campaignId, req, ct);
+        var result = await _readService.GetSentInvitesAsync(campaignId, req, ct);
         
         if (result.IsSuccess)
             return TypedResults.Ok(result.Payload.Value);

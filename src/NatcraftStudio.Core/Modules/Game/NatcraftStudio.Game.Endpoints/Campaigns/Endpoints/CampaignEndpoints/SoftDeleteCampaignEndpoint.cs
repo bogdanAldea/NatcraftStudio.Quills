@@ -9,9 +9,10 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.CampaignEndpoints;
 public class SoftDeleteCampaignEndpoint
     : BaseCampaignEndpointWithoutRequest<bool>
 {
-    public SoftDeleteCampaignEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public SoftDeleteCampaignEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService) 
+        : base(writeService, readService) { }
 
     protected override void Method()
     {
@@ -22,7 +23,7 @@ public class SoftDeleteCampaignEndpoint
     {
         var campaignId = GetCampaignIdFromRoute();
 
-        var result = await _service.DeleteCampaignAsync(campaignId, ct);
+        var result = await _writeService.DeleteCampaignAsync(campaignId, ct);
         
         if (result.IsSuccess)
         {
