@@ -7,6 +7,7 @@ public static class SwaggerConfiguration
     public static WebApplicationBuilder ConfigureSwagger(this WebApplicationBuilder builder)
     {
         builder.Services
+            .SwaggerDocument(SetAssetDocument)
             .SwaggerDocument(SetCampaignDocument)
             .SwaggerDocument(SetLibraryDocument)
             .SwaggerDocument(SetMapDocument)
@@ -15,6 +16,22 @@ public static class SwaggerConfiguration
             .SwaggerDocument(SetAccountDocument);
         
         return builder;
+    }
+    
+    private static void SetAssetDocument(DocumentOptions options)
+    {
+        options.ShortSchemaNames = true;
+        
+        options.DocumentSettings = s =>
+        {
+            s.DocumentName = "Asset Api";
+            s.Title = "Asset API";
+            s.Version = "v1";
+        };
+        
+        options.EndpointFilter = ep =>
+            ep.EndpointTags?.Contains("Assets") == true &&
+            ep.EndpointTags?.Contains("Ignore") != true;
     }
 
     private static void SetStoryDocument(DocumentOptions options)

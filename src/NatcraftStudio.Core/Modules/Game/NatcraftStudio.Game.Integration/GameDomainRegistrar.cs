@@ -27,6 +27,7 @@ using NatcraftStudio.Game.Application.Players.Services.WriteService;
 using NatcraftStudio.Game.Application.Stories.Services;
 using NatcraftStudio.Game.Application.Stories.Services.ReadService;
 using NatcraftStudio.Game.Application.Stories.Services.WriteService;
+using NatcraftStudio.Game.Contracts.Campaigns.Dtos;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Contracts.Players.Services;
@@ -99,14 +100,19 @@ public static class GameDomainRegistrar
         
         services.AddScoped<BaseValidator<CampaignId>>(sp =>
             (BaseValidator<CampaignId>)sp.GetRequiredService<IValidator<CampaignId>>());
+        
         services.AddScoped<BaseValidator<InviteId>>(sp =>
             (BaseValidator<InviteId>)sp.GetRequiredService<IValidator<InviteId>>());
+        
         services.AddScoped<BaseValidator<InviteStatusRequest>>(sp =>
             (BaseValidator<InviteStatusRequest>)sp.GetRequiredService<IValidator<InviteStatusRequest>>());
+        
         services.AddScoped<BaseValidator<NewInviteRequest>>(sp =>
             (BaseValidator<NewInviteRequest>)sp.GetRequiredService<IValidator<NewInviteRequest>>());
+        
         services.AddScoped<BaseValidator<CampaignActivityRequest>>(sp =>
             (BaseValidator<CampaignActivityRequest>)sp.GetRequiredService<IValidator<CampaignActivityRequest>>());
+        
         services.AddScoped<BaseValidator<CampaignRequest>>(sp =>
             (BaseValidator<CampaignRequest>)sp.GetRequiredService<IValidator<CampaignRequest>>());
         

@@ -1,6 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
+using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
 using NatcraftStudio.Core.SharedKernel.Core.Services.FileProcessor;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
+using NatcraftStudio.Game.Contracts.Campaigns.Dtos;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
@@ -13,8 +16,9 @@ public class UpdateCampaignEndpoint
 {
     public UpdateCampaignEndpoint(
         ICampaignWriteService writeService, 
-        ICampaignReadService readService) 
-        : base(writeService, readService)
+        ICampaignReadService readService, 
+        IUserSessionService userSessionService) 
+        : base(writeService, readService, userSessionService) 
     {
         UploadFiles = true;
     }
@@ -28,22 +32,10 @@ public class UpdateCampaignEndpoint
     {
         var campaignId = GetCampaignIdFromRoute();
         
-        var request = new CampaignRequest
+        var request = new CampaignAddEditRequest
         {
-            Title = req.Title,
-            Synopsis = req.Synopsis,
-            Tags = req.Tags,
-            Mode = req.Mode,
-            Publication = req.Publication,
-            PictureFile = req.PictureFile is not null
-                ? new FormFileAdapter
-                {
-                    FileName = req.PictureFile.FileName,
-                    ContentType = req.PictureFile.ContentType,
-                    Length = req.PictureFile.Length,
-                    Stream = req.PictureFile.OpenReadStream(),
-                }
-                : null,
+            BaseRequest = MapFromSession(),
+            Campaign = MapFromRequest(req)
         };
         
         var result = await _writeService.UpdateCampaignAsync(campaignId, request, ct);
@@ -58,5 +50,26 @@ public class UpdateCampaignEndpoint
             detail: result.Error.Message);
 
         return problem;
+    }
+    
+    private CampaignRequest MapFromRequest(CampaignApiRequest request)
+    {
+        return new CampaignRequest
+        {
+            Title = request.Title,
+            Synopsis = request.Synopsis,
+            Tags = request.Tags,
+            Mode = request.Mode,
+            Publication = request.Publication,
+            PictureFile = request.PictureFile is not null
+                ? new FormFileAdapter
+                {
+                    FileName = request.PictureFile.FileName,
+                    ContentType = request.PictureFile.ContentType,
+                    Length = request.PictureFile.Length,
+                    Stream = request.PictureFile.OpenReadStream(),
+                }
+                : null,
+        };
     }
 }

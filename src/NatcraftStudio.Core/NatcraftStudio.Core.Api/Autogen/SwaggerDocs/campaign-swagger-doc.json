@@ -389,12 +389,12 @@
           }
         ],
         "requestBody": {
-          "x-name": "CampaignActivityRequest",
+          "x-name": "IntVerbose",
           "description": "",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CampaignActivityRequest"
+                "$ref": "#/components/schemas/IntVerbose"
               }
             }
           },
@@ -913,15 +913,6 @@
           },
           "invitedPersonEmail": {
             "type": "string"
-          }
-        }
-      },
-      "CampaignActivityRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "activity": {
-            "$ref": "#/components/schemas/IntVerbose"
           }
         }
       },

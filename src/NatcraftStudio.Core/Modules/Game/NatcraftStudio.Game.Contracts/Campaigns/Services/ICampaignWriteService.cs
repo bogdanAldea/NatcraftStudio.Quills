@@ -6,12 +6,12 @@ namespace NatcraftStudio.Game.Contracts.Campaigns.Services;
 public interface ICampaignWriteService
 {
     Task<Result<Guid>> CreateCampaignAsync(
-        CampaignRequest request,
+        CampaignAddEditRequest addEditRequest,
         CancellationToken cancellationToken);
     
     Task<Result<Guid>> UpdateCampaignAsync(
         Guid campaignIdGuid,
-        CampaignRequest request,
+        CampaignAddEditRequest addEditRequest,
         CancellationToken cancellationToken);
     
     Task<Result<bool>> DeleteCampaignAsync(

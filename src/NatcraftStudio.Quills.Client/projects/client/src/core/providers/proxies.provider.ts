@@ -11,6 +11,8 @@ import { PLAYER_PROXY } from "../proxies/player-proxy/player-proxy.token";
 import { PlayerProxy } from "../../features/campaigns/__shared/proxies/player.proxy";
 import { INVITE_PROXY } from "../proxies/invite-proxy/invite-proxy.token";
 import { InviteProxy } from "../../features/invites/__shared/proxies/invite-proxy";
+import { ASSET_PROXY } from "../proxies/asset-proxy/asset-proxy.token";
+import { AssetProxy } from "../../features/assets/__shared/proxies/asset.proxy";
 
 export class ProxyProvider {
     static provideCampaignProxy(): Provider {
@@ -35,5 +37,9 @@ export class ProxyProvider {
 
     static provideInviteProxy(): Provider {
         return { provide: INVITE_PROXY, useClass: InviteProxy }
+    }
+
+    static provideAssetProxy(): Provider {
+        return { provide: ASSET_PROXY, useClass: AssetProxy }
     }
 }

@@ -545,14 +545,14 @@ export class CampaignApiClient {
     /**
      * @return Success
      */
-    changeCampaignActivityEndpoint(campaignId: string, campaignActivityRequest: CampaignActivityRequest): Observable<string> {
+    changeCampaignActivityEndpoint(campaignId: string, intVerbose: IntVerbose): Observable<string> {
         let url_ = this.baseUrl + "/campaigns/{campaignId}/activity";
         if (campaignId === undefined || campaignId === null)
             throw new globalThis.Error("The parameter 'campaignId' must be defined.");
         url_ = url_.replace("{campaignId}", encodeURIComponent("" + campaignId));
         url_ = url_.replace(/[?&]$/, "");
 
-        const content_ = JSON.stringify(campaignActivityRequest);
+        const content_ = JSON.stringify(intVerbose);
 
         let options_ : any = {
             body: content_,
@@ -1064,10 +1064,6 @@ export interface PagedCampaignRequest {
 export interface NewInviteRequest {
     memberRoleCode: number;
     invitedPersonEmail: string;
-}
-
-export interface CampaignActivityRequest {
-    activity: IntVerbose;
 }
 
 export interface CampaignResponse {

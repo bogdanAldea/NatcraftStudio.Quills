@@ -1,7 +1,6 @@
-﻿using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
-using NatcraftStudio.Core.SharedKernel.Core.Services.FileProcessor;
+﻿using NatcraftStudio.Core.SharedKernel.Core.Services.FileProcessor;
 
-namespace NatcraftStudio.Game.Contracts.Campaigns.Requests;
+namespace NatcraftStudio.Game.Contracts.Campaigns.Dtos;
 
 public record CampaignRequest
 {

@@ -1,4 +1,5 @@
-﻿using NatcraftStudio.Game.Contracts.Campaigns.Services;
+﻿using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
+using NatcraftStudio.Game.Contracts.Campaigns.Services;
 
 namespace NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 
@@ -7,6 +8,7 @@ public abstract class BaseCampaignEndpointsWithRequest<TRequest, TResponse>
 {
     protected BaseCampaignEndpointsWithRequest(
         ICampaignWriteService writeService, 
-        ICampaignReadService readService) 
-        : base(writeService, readService) { }
+        ICampaignReadService readService, 
+        IUserSessionService userSessionService) 
+        : base(writeService, readService, userSessionService) { }
 }

@@ -11,23 +11,26 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services.WriteService;
 
 public partial class CampaignWriteService
 {
-    public async Task<Result<Guid>> CreateCampaignAsync(CampaignRequest request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> CreateCampaignAsync(CampaignAddEditRequest addEditRequest, CancellationToken cancellationToken)
     {
         await _gameUnitOfWork.BeginTransactionAsync(cancellationToken);
         
         try
         {
-            await _aggregateValidator.ValidateCampaignRequest(request);
+            await _aggregateValidator.ValidateCampaignRequest(addEditRequest.Campaign);
             
-            var blob = await _fileStorageService.PrepareBlob(request.PictureFile!, cancellationToken);
+            var blob = await _fileStorageService.PrepareBlob(addEditRequest.Campaign.PictureFile!, cancellationToken);
+
+            var creatorId = _userSessionService.GetLogInIdentity();
 
             var buildModel = new CampaignBuildModel
             {
-                Title = request.Title,
-                Synopsis = request.Synopsis,
-                Tags = request.Tags,
-                Mode = (ModeCode)request.Mode,
-                Publication = (PublicationCode)request.Publication,
+                CreatorId = creatorId,
+                Title = addEditRequest.Campaign.Title,
+                Synopsis = addEditRequest.Campaign.Synopsis,
+                Tags = addEditRequest.Campaign.Tags,
+                Mode = (ModeCode)addEditRequest.Campaign.Mode,
+                Publication = (PublicationCode)addEditRequest.Campaign.Publication,
                 PictureUrl = blob.Url
             };
 

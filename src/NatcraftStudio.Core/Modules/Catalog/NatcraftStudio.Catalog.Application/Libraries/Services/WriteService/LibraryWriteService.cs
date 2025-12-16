@@ -47,12 +47,12 @@ public partial class LibraryWriteService : ILibraryWriteService
 
     private Library CreateLibrary(LibraryRequest request)
     {
-        var userIdentity = new UserIdentityId(_userSessionService.GetLogInIdentity());
+        var creatorId = new UserIdentityId(request.CreatedByUser);
         
         var model = new LibraryBuildModel
         {
             CampaignId = new CampaignId(request.CampaignId),
-            CreatedByUser = userIdentity,
+            CreatedByUser = creatorId,
             Name = request.Name,
             LibraryPublicationCode = (LibraryPublicationCode)request.PublicationCode,
             LibraryPrivacyCode = (LibraryPrivacyCode)request.PrivacyCode,

@@ -7,5 +7,6 @@ public record CampaignCreatedEvent : IDomainEvent
 {
     public CampaignId CampaignId { get; init; }
     public required Guid EventId { get; init; }
+    public required string CreatorId { get; init; }
     public required DateTime OccurredOn { get; init; }
 }

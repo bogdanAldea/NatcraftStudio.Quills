@@ -17,6 +17,8 @@ var builder = WebApplication
     .ConfigureSwagger()
     .ConfigureMassTransit();
 
+builder.Services.AddHttpContextAccessor();
+
 builder.Services
     .AddSystemDomain(builder.Configuration)
     .AddGameDomain(builder.Configuration)
@@ -44,16 +46,16 @@ app.UseCors("CorsPolicy");
 
 var uploadsPath = Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "uploads");
 
-app.UseStaticFiles(); // for normal wwwroot
+app.UseStaticFiles(); 
 
 app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(uploadsPath),
-    RequestPath = "/uploads",               // maps /uploads/* to wwwroot/uploads/*
-    ServeUnknownFileTypes = false,          // keep this false for safety
+    RequestPath = "/uploads",              
+    ServeUnknownFileTypes = false,        
     OnPrepareResponse = ctx =>
     {
-        // Optional: cache 7 days
+
         ctx.Context.Response.Headers.CacheControl = "public,max-age=604800,immutable";
     }
 });

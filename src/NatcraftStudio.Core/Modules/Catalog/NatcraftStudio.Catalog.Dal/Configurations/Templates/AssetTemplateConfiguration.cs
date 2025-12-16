@@ -21,6 +21,7 @@ public class AssetTemplateConfiguration : IEntityTypeConfiguration<AssetTemplate
         builder.OwnsOne(template => template.Source, config =>
         {
             config.ToTable("TemplateSources");
+            config.WithOwner().HasForeignKey(source => source.TemplateId);
         });
     }
 }

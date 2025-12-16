@@ -219,7 +219,7 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                 {
                     b.OwnsOne("NatcraftStudio.Catalog.Domain.Templates.Entities.Source", "Source", b1 =>
                         {
-                            b1.Property<Guid>("AssetTemplateId")
+                            b1.Property<Guid>("TemplateId")
                                 .HasColumnType("uniqueidentifier");
 
                             b1.Property<Guid>("CreatedById")
@@ -229,12 +229,12 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
-                            b1.HasKey("AssetTemplateId");
+                            b1.HasKey("TemplateId");
 
                             b1.ToTable("TemplateSources", "CatalogDomain");
 
                             b1.WithOwner()
-                                .HasForeignKey("AssetTemplateId");
+                                .HasForeignKey("TemplateId");
                         });
 
                     b.Navigation("Source")

@@ -6,6 +6,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NatcraftStudio.Catalog.Application.__Common.Contexts;
 using NatcraftStudio.Catalog.Application.Assets.Converters;
+using NatcraftStudio.Catalog.Application.Assets.Converters.Assets;
 using NatcraftStudio.Catalog.Application.Assets.Converters.Composite;
 using NatcraftStudio.Catalog.Application.Assets.Services.ReadService;
 using NatcraftStudio.Catalog.Application.Assets.Services.WriteService;

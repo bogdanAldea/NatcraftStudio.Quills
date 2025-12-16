@@ -40,11 +40,11 @@ public abstract class BaseAssetEndpoint<TRequest, TResponse>
     
     protected bool UploadFiles { get; set; } = false;
 
-    protected Guid GetAssetIdFromRoute()
+    protected Guid GetIdFromRoute(string param)
     {
         try
         {
-            return Route<Guid>("assetId");
+            return Route<Guid>(param);
         }
         catch (Exception)
         {

@@ -9,14 +9,15 @@ namespace NatcraftStudio.Game.Application.Campaigns.Services.WriteService;
 
 public partial class CampaignWriteService
 {
-    public async Task<Result<Guid>> UpdateCampaignAsync(Guid campaignIdGuid, CampaignRequest request, CancellationToken cancellationToken)
+    public async Task<Result<Guid>> UpdateCampaignAsync(Guid campaignIdGuid, CampaignAddEditRequest addEditRequest, CancellationToken cancellationToken)
     {
         try
         {
+            var userId = _userSessionService.GetLogInIdentity();
             var campaignId = new CampaignId(campaignIdGuid);
             
             await _aggregateValidator.ValidateCampaignId(campaignId);
-            await _aggregateValidator.ValidateCampaignRequest(request);
+            await _aggregateValidator.ValidateCampaignRequest(addEditRequest.Campaign);
             
             var campaignToBeUpdated = await GetCampaignById(campaignId, cancellationToken);
 
@@ -25,19 +26,20 @@ public partial class CampaignWriteService
                 
             string? newUrl = null;
 
-            if (request.PictureFile is not null)
+            if (addEditRequest.Campaign.PictureFile is not null)
             {
-                var blob = await _fileStorageService.PrepareBlob(request.PictureFile, cancellationToken);
+                var blob = await _fileStorageService.PrepareBlob(addEditRequest.Campaign.PictureFile, cancellationToken);
                 newUrl = blob.Url;
             }
 
             var buildModel = new CampaignBuildModel
             {
-                Title = request.Title,
-                Synopsis = request.Synopsis,
-                Tags = request.Tags,
-                Mode = (ModeCode)request.Mode,
-                Publication = (PublicationCode)request.Publication,
+                CreatorId = userId,
+                Title = addEditRequest.Campaign.Title,
+                Synopsis = addEditRequest.Campaign.Synopsis,
+                Tags = addEditRequest.Campaign.Tags,
+                Mode = (ModeCode)addEditRequest.Campaign.Mode,
+                Publication = (PublicationCode)addEditRequest.Campaign.Publication,
                 PictureUrl  = newUrl ?? campaignToBeUpdated.PictureUrl,
             };
 

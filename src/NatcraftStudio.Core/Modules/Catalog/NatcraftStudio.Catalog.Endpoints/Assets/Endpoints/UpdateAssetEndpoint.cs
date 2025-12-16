@@ -28,7 +28,7 @@ public class UpdateAssetEndpoint
         AssetApiRequest req, 
         CancellationToken ct)
     {
-        var assetId = GetAssetIdFromRoute();
+        var assetId = GetIdFromRoute("assetId");
         
         var request = new AssetRequest
         {

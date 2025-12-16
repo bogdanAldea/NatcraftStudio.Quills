@@ -66,28 +66,28 @@ export const routes: Routes = [
                         path: 'characters',
                         data: { breadcrumb: 'Characters', accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/assets/characters/routes/characters.routes').then(routes => routes.CHARACTERS_ROUTES)
+                        loadChildren: () => import('../features/assets/__common/routes/characters/characters.routes').then(routes => routes.CHARACTERS_ROUTES)
                     },
 
                     {
                         path: 'factions',
                         data: { breadcrumb: 'Factions', accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/assets/factions/routes/factions.routes').then(routes => routes.FACTIONS_ROUTES)
+                        loadChildren: () => import('../features/assets/__common/routes/factions/factions.routes').then(routes => routes.FACTIONS_ROUTES)
                     },
 
                     {
                         path: 'locations',
                         data: { breadcrumb: 'Locations', accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/assets/locations/routes/locations.routes').then(routes => routes.LOCATIONS_ROUTES)
+                        loadChildren: () => import('../features/assets/__common/routes/locations/locations.routes').then(routes => routes.LOCATIONS_ROUTES)
                     },
 
                     {
                         path: 'artefacts',
                         data: { breadcrumb: 'Artefacts', accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/assets/artefacts/routes/artefacts.routes').then(routes => routes.ARTEFACTS_ROUTES)
+                        loadChildren: () => import('../features/assets/__common/routes/artefacts/artefacts.routes').then(routes => routes.ARTEFACTS_ROUTES)
                     }
                 ]
             },

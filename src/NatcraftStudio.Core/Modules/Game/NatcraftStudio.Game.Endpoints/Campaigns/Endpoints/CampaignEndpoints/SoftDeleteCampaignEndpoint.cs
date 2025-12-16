@@ -1,6 +1,7 @@
 ﻿using FastEndpoints;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
 
@@ -11,8 +12,9 @@ public class SoftDeleteCampaignEndpoint
 {
     public SoftDeleteCampaignEndpoint(
         ICampaignWriteService writeService, 
-        ICampaignReadService readService) 
-        : base(writeService, readService) { }
+        ICampaignReadService readService, 
+        IUserSessionService userSessionService) 
+        : base(writeService, readService, userSessionService)  { }
 
     protected override void Method()
     {

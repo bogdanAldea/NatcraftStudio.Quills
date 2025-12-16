@@ -51,12 +51,14 @@ export const appConfig: ApplicationConfig = {
     ProxyProvider.provideAccountProxy(),
     ProxyProvider.providePlayerProxy(),
     ProxyProvider.provideInviteProxy(),
+    ProxyProvider.provideAssetProxy(),
 
     FacadeProvider.provideUserContextFacade(),
 
     ApiClientProvider.provideCampaignApiClient(),
     ApiClientProvider.providePlayerApiClient(),
     ApiClientProvider.provideLibraryApiClient(),
-    ApiClientProvider.provideAccountApiClient()
+    ApiClientProvider.provideAccountApiClient(),
+    ApiClientProvider.provideAssetApiClient()
   ],
 };

@@ -58,6 +58,7 @@
         <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/player-client-gen.nswag /variables:Configuration=$(Configuration)" />
         <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/story-client-gen.nswag /variables:Configuration=$(Configuration)" />
         <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/account-client-gen.nswag /variables:Configuration=$(Configuration)" />
+        <Exec Command="$(NSwagExe_Net90) run Autogen/NswagConfigs/asset-client-gen.nswag /variables:Configuration=$(Configuration)" />
     </Target>
 
 </Project>
