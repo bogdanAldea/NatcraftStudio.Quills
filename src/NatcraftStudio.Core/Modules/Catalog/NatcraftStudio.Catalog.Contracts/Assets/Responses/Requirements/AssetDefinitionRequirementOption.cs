@@ -8,4 +8,5 @@ public record AssetDefinitionOption
 {
     public required Guid DefinitionId { get; init; }
     public required string Name { get; init; }
+    public required int AssetCode { get; set; }
 }

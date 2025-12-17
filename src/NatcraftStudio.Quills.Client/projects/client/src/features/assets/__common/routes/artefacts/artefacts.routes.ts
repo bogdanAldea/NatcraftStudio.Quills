@@ -7,6 +7,7 @@ export const ARTEFACTS_ROUTES: Route[] = [
         children: [
             {
                 path: '',
+                data: {},
                 loadComponent: () => import('../../../asset-vault/asset-vault').then(component => component.AssetVault)
             },
 

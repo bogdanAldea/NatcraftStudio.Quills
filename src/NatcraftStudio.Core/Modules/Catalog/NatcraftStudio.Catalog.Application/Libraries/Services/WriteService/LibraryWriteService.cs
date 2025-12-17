@@ -4,6 +4,7 @@ using NatcraftStudio.Catalog.Application.Libraries.Converters;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services.WriteService;
 using NatcraftStudio.Catalog.Domain.__Common;
+using NatcraftStudio.Catalog.Domain.Assets.Enums;
 using NatcraftStudio.Catalog.Domain.Definitions.Entities;
 using NatcraftStudio.Catalog.Domain.Definitions.Repositories;
 using NatcraftStudio.Catalog.Domain.Libraries.BuildModels;
@@ -56,6 +57,11 @@ public partial class LibraryWriteService : ILibraryWriteService
             Name = request.Name,
             LibraryPublicationCode = (LibraryPublicationCode)request.PublicationCode,
             LibraryPrivacyCode = (LibraryPrivacyCode)request.PrivacyCode,
+            AllowedAssets = request.AllowedAssets.Select(asset => new AllowedAssetBuildModel
+            {
+                AssetCode = (AssetCode)asset.AssetCode.Value,
+            })
+                .ToList()
         };
         
         var library = Library.Create(model);

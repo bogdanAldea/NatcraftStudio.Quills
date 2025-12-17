@@ -1,7 +1,11 @@
 <div class="campaign-detail-shell-page flex as-column">
+    @let initVm = init();
+    @let selectedItem = selected();
     <div class="campaign-detail-inner-content-container">
         <div class="scrollable-container">
-            <router-outlet />
+            @if (initVm && selectedItem) {
+                <router-outlet />
+            }
         </div>
     </div>
 </div>

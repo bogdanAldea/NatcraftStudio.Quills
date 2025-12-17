@@ -428,6 +428,16 @@ export interface LibraryRequest {
     createdByUser: string;
     publicationCode: number;
     privacyCode: number;
+    allowedAssets: AllowedAssetRequest[];
+}
+
+export interface AllowedAssetRequest {
+    assetCode: IntVerbose;
+}
+
+export interface IntVerbose {
+    name: string;
+    value: number;
 }
 
 export interface PagedResultOfLibraryResponse {
@@ -447,11 +457,6 @@ export interface LibraryResponse {
     name: string;
     publication: IntVerbose;
     activity: IntVerbose;
-}
-
-export interface IntVerbose {
-    name: string;
-    value: number;
 }
 
 export interface PagedLibraryRequest {

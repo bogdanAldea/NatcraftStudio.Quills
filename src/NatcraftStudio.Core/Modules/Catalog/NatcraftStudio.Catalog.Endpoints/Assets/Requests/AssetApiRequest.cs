@@ -10,6 +10,8 @@ public record AssetApiRequest
     
     public required int Publication { get; init; }
     
+    public required int AssetCode { get; init; }
+    
     public required Guid LibraryId { get; init; }
     
     public required Guid AssetDefinitionId { get; init; }

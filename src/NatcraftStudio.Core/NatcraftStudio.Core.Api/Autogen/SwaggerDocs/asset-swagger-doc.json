@@ -51,6 +51,70 @@
           }
         }
       }
+    },
+    "/assets": {
+      "get": {
+        "tags": [
+          "Assets"
+        ],
+        "operationId": "GetAssetsEndpoint",
+        "parameters": [
+          {
+            "name": "libraryId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "guid"
+            }
+          },
+          {
+            "name": "assetCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "currentPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedAssetResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -411,6 +475,10 @@
           },
           "name": {
             "type": "string"
+          },
+          "assetCode": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -520,6 +588,83 @@
         }
       },
       "AssetRequirementRequest": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "PagedAssetResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PagedResultOfAssetResponse"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PagedResultOfAssetResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "totalResultCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPagesCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssetResponse"
+            }
+          }
+        }
+      },
+      "AssetResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "guid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "pictureUrl": {
+            "type": "string"
+          },
+          "publication": {
+            "$ref": "#/components/schemas/IntVerbose"
+          },
+          "library": {
+            "type": "string",
+            "format": "guid"
+          },
+          "definition": {
+            "type": "string",
+            "format": "guid"
+          },
+          "template": {
+            "type": "string",
+            "format": "guid"
+          }
+        }
+      },
+      "PagedAssetRequest": {
         "type": "object",
         "additionalProperties": false
       }

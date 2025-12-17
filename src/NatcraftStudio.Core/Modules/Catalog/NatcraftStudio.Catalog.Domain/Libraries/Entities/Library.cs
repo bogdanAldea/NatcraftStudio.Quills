@@ -10,6 +10,7 @@ namespace NatcraftStudio.Catalog.Domain.Libraries.Entities;
 public class Library : AggregateRoot, IEntity<LibraryId>
 {
     private readonly List<LibraryPermission> _permissions = new();
+    private readonly List<AllowedAsset> _allowedAssets = new();
     
     public static EnumVerbose<LibraryPrivacyCode>[] PrivacyCodes =>
     [
@@ -52,6 +53,8 @@ public class Library : AggregateRoot, IEntity<LibraryId>
 
     public IReadOnlyCollection<LibraryPermission> Permissions => _permissions;
 
+    public IReadOnlyCollection<AllowedAsset> AllowedAssets => _allowedAssets;
+
     public static Library Create(LibraryBuildModel model)
     {
         var library = new Library
@@ -63,6 +66,16 @@ public class Library : AggregateRoot, IEntity<LibraryId>
             LibraryPrivacyCode = model.LibraryPrivacyCode,
             LibraryPublicationCode = model.LibraryPublicationCode,
         };
+
+        var allowedAssets = model.AllowedAssets
+            .Select(allowed => new AllowedAsset
+            {
+                LibraryId = library.Id,
+                AssetCode = allowed.AssetCode,
+            });
+        
+        library._allowedAssets.Clear();
+        library._allowedAssets.AddRange(allowedAssets);
         
         return library;
     }
@@ -78,6 +91,16 @@ public class Library : AggregateRoot, IEntity<LibraryId>
         Name = model.Name;
         LibraryPrivacyCode = model.LibraryPrivacyCode;
         LibraryPublicationCode = model.LibraryPublicationCode;
+        
+        var allowedAssets = model.AllowedAssets
+            .Select(allowed => new AllowedAsset
+            {
+                LibraryId = Id,
+                AssetCode = allowed.AssetCode,
+            });
+        
+        _allowedAssets.Clear();
+        _allowedAssets.AddRange(allowedAssets);
         
         return this;
     }

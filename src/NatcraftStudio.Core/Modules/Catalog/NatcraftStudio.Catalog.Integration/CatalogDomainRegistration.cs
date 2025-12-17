@@ -14,6 +14,7 @@ using NatcraftStudio.Catalog.Application.Assets.Validators;
 using NatcraftStudio.Catalog.Application.Assets.Validators.Composite;
 using NatcraftStudio.Catalog.Application.Libraries;
 using NatcraftStudio.Catalog.Application.Libraries.Converters;
+using NatcraftStudio.Catalog.Application.Libraries.Converters.Composite;
 using NatcraftStudio.Catalog.Application.Libraries.Services.ReadService;
 using NatcraftStudio.Catalog.Contracts.Assets.Requests;
 using NatcraftStudio.Catalog.Contracts.Assets.Services;
@@ -67,6 +68,7 @@ public static class CatalogDomainRegistration
         services.AddScoped<IAssetConverter, AssetConverter>();
 
         services.AddScoped<IAssetAggregateConverter, AssetAggregateConverter>();
+        services.AddScoped<ILibraryAggregateConverter, LibraryAggregateConverter>();
         
         return services;
     }

@@ -52,6 +52,7 @@ export const appConfig: ApplicationConfig = {
     ProxyProvider.providePlayerProxy(),
     ProxyProvider.provideInviteProxy(),
     ProxyProvider.provideAssetProxy(),
+    ProxyProvider.provideCampaignLibraryProxy(),
 
     FacadeProvider.provideUserContextFacade(),
 

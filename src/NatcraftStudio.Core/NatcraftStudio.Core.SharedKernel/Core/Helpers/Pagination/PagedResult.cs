@@ -6,7 +6,7 @@ public record PagedResult<T>
 
     public int TotalPagesCount => TotalResultCount / PageSize + (TotalResultCount % PageSize > 0 ? 1 : 0);
 
-    public int PageSize { get; set; }
+    public int PageSize { get; set; } = 1000;
 
     public int CurrentPage { get; set; }
 

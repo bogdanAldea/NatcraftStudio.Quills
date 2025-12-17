@@ -1,6 +1,5 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject, distinctUntilChanged, filter, map, Observable } from "rxjs";
-import { DropdownItem } from "./widgets.index";
 
 @Injectable({ providedIn: 'root' })
 export class WidgetServiceBus<T> {
@@ -19,7 +18,7 @@ export class WidgetServiceBus<T> {
     .pipe(
         filter((item: any) => !!item && !!item.id),
         map((item: any) => item),
-        distinctUntilChanged()
+        distinctUntilChanged((a: any, b: any) => a.id === b.id)
       )
   }
 

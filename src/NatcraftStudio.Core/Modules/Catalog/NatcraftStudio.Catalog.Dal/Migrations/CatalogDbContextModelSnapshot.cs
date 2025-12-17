@@ -28,6 +28,9 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("AssetCode")
+                        .HasColumnType("int");
+
                     b.Property<Guid>("AssetDefinitionId")
                         .HasColumnType("uniqueidentifier");
 
@@ -187,6 +190,28 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
 
             modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Libraries.Entities.Library", b =>
                 {
+                    b.OwnsMany("NatcraftStudio.Catalog.Domain.Libraries.Entities.AllowedAsset", "AllowedAssets", b1 =>
+                        {
+                            b1.Property<Guid>("LibraryId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int");
+
+                            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<int>("Id"));
+
+                            b1.Property<int>("AssetCode")
+                                .HasColumnType("int");
+
+                            b1.HasKey("LibraryId", "Id");
+
+                            b1.ToTable("LibraryCategories", "CatalogDomain");
+
+                            b1.WithOwner()
+                                .HasForeignKey("LibraryId");
+                        });
+
                     b.OwnsMany("NatcraftStudio.Catalog.Domain.Libraries.Entities.LibraryPermission", "Permissions", b1 =>
                         {
                             b1.Property<Guid>("LibraryId")
@@ -211,6 +236,8 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                             b1.WithOwner()
                                 .HasForeignKey("LibraryId");
                         });
+
+                    b.Navigation("AllowedAssets");
 
                     b.Navigation("Permissions");
                 });

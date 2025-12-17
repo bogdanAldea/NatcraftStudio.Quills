@@ -176,7 +176,8 @@ public partial class AssetReadService
                 Data = new AssetDefinitionOption
                 {
                     DefinitionId = definition.Id.Value,
-                    Name = definition.Name
+                    Name = definition.Name,
+                    AssetCode = (int)definition.AssetCode
                 }
             })
             .ToList();
@@ -196,7 +197,8 @@ public partial class AssetReadService
                 Data = new AssetDefinitionOption
                 {
                     DefinitionId = selectedOption.Id.Value,
-                    Name = selectedOption.Name
+                    Name = selectedOption.Name,
+                    AssetCode = (int)selectedOption.AssetCode
                 }
             });
         }

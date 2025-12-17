@@ -2,7 +2,7 @@ import { Provider } from "@angular/core";
 import { CampaignProxy } from "../../features/campaigns/__shared/proxies/campaign.proxy";
 import { LibraryProxy } from "../../features/libraries/__shared/proxies/library.proxy";
 import { CAMPAIGN_PROXY } from "../proxies/campaign-proxy/campaign-proxy.token";
-import { LIBRARY_PROXY } from "../proxies/library-proxy/library-proxy.token";
+import { LIBRARY_CAMPAIGN_PROXY, LIBRARY_PROXY } from "../proxies/library-proxy/library-proxy.token";
 import { MEMBER_PROXY } from "../proxies/member-proxy/member-proxy.token";
 import { MemberProxy } from "../../features/campaigns/__shared/proxies/member.proxy";
 import { ACCOUNT_PROXY } from "../proxies/account-proxy/account-proxy.token";
@@ -13,6 +13,7 @@ import { INVITE_PROXY } from "../proxies/invite-proxy/invite-proxy.token";
 import { InviteProxy } from "../../features/invites/__shared/proxies/invite-proxy";
 import { ASSET_PROXY } from "../proxies/asset-proxy/asset-proxy.token";
 import { AssetProxy } from "../../features/assets/__shared/proxies/asset.proxy";
+import { CampaignLibraryProxy } from "../../features/campaigns/__shared/proxies/library.proxy";
 
 export class ProxyProvider {
     static provideCampaignProxy(): Provider {
@@ -41,5 +42,9 @@ export class ProxyProvider {
 
     static provideAssetProxy(): Provider {
         return { provide: ASSET_PROXY, useClass: AssetProxy }
+    }
+
+    static provideCampaignLibraryProxy(): Provider {
+        return { provide: LIBRARY_CAMPAIGN_PROXY, useClass: CampaignLibraryProxy }
     }
 }

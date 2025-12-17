@@ -69,6 +69,7 @@ export class AssetForm extends FormGroup {
             name: this.name.value,
             tags: this.tags.value,
             pictureFile: this.picture.value,
+            assetCode: this.definition.value.data.assetCode,
             publication: this.publication.value,
             library: this.library.value.id,
             definition: this.definition.value.id,

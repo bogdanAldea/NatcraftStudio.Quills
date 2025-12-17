@@ -21,6 +21,7 @@ public class CampaignCreatedConsumer : IConsumer<CampaignCreatedEventMessage>
             Name = "Untitled Library",
             CampaignId = context.Message.CampaignId,
             CreatedByUser = context.Message.CreatorId,
+            AllowedAssets = new List<AllowedAssetRequest>()
         };
 
         await _libraryWriteService.CreateDefaultLibrary(request, CancellationToken.None);

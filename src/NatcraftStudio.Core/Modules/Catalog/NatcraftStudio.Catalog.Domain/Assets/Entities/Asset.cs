@@ -22,6 +22,8 @@ public class Asset : AggregateRoot, IEntity<AssetId>
     public AssetId Id { get; init; }
     
     public LibraryId LibraryId { get; private set; }
+
+    public AssetCode AssetCode { get; private set; }
     
     public AssetDefinitionId AssetDefinitionId { get; private set; }
 
@@ -44,6 +46,7 @@ public class Asset : AggregateRoot, IEntity<AssetId>
             Id = new AssetId(Guid.NewGuid()),
             Name = model.Name,
             PictureUrl = model.PictureUrl,
+            AssetCode = model.AssetCode,
             PublicationCode = model.Publication,
             LibraryId = model.LibraryId,
             AssetDefinitionId = model.AssetDefinitionId,

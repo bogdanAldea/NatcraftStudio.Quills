@@ -89,6 +89,80 @@ export class AssetApiClient {
         }
         return _observableOf(null as any);
     }
+
+    /**
+     * @return Success
+     */
+    getAssetsEndpoint(libraryId: string, assetCode: number, pageSize: number, currentPage: number): Observable<PagedAssetResponse> {
+        let url_ = this.baseUrl + "/assets?";
+        if (libraryId === undefined || libraryId === null)
+            throw new globalThis.Error("The parameter 'libraryId' must be defined and cannot be null.");
+        else
+            url_ += "libraryId=" + encodeURIComponent("" + libraryId) + "&";
+        if (assetCode === undefined || assetCode === null)
+            throw new globalThis.Error("The parameter 'assetCode' must be defined and cannot be null.");
+        else
+            url_ += "assetCode=" + encodeURIComponent("" + assetCode) + "&";
+        if (pageSize === undefined || pageSize === null)
+            throw new globalThis.Error("The parameter 'pageSize' must be defined and cannot be null.");
+        else
+            url_ += "pageSize=" + encodeURIComponent("" + pageSize) + "&";
+        if (currentPage === undefined || currentPage === null)
+            throw new globalThis.Error("The parameter 'currentPage' must be defined and cannot be null.");
+        else
+            url_ += "currentPage=" + encodeURIComponent("" + currentPage) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAssetsEndpoint(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAssetsEndpoint(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<PagedAssetResponse>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<PagedAssetResponse>;
+        }));
+    }
+
+    protected processGetAssetsEndpoint(response: HttpResponseBase): Observable<PagedAssetResponse> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            result200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver) as PagedAssetResponse;
+            return _observableOf(result200);
+            }));
+        } else if (status === 401) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("Unauthorized", status, _responseText, _headers);
+            }));
+        } else if (status === 403) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("Forbidden", status, _responseText, _headers);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
 }
 
 export interface AssetRequirementResponse {
@@ -206,6 +280,7 @@ export interface AssetDefinitionRequirementOption extends RequirementOptionOfAss
 export interface AssetDefinitionOption {
     definitionId: string;
     name: string;
+    assetCode: number;
 }
 
 export interface AbstractPropertyRequirementOfCollectionPropertyRequirementOfAssetTemplateRequirementOptionAndAssetTemplateRequirementOption {
@@ -233,6 +308,31 @@ export interface AssetTemplateOption {
 }
 
 export interface AssetRequirementRequest {
+}
+
+export interface PagedResultOfAssetResponse {
+    totalResultCount: number;
+    totalPagesCount: number;
+    pageSize: number;
+    currentPage: number;
+    results: AssetResponse[];
+}
+
+export interface PagedAssetResponse extends PagedResultOfAssetResponse {
+}
+
+export interface AssetResponse {
+    id: string;
+    name: string;
+    tags: string;
+    pictureUrl: string;
+    publication: IntVerbose;
+    library: string;
+    definition: string;
+    template: string;
+}
+
+export interface PagedAssetRequest {
 }
 
 export class AssetApiException extends Error {

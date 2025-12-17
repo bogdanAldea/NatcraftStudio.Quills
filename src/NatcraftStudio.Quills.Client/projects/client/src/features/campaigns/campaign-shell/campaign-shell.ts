@@ -6,13 +6,14 @@ import { IUserFacade } from '../../../core/auth/facades/user.facade.abstract';
 import { USER_FACADE } from '../../../core/auth/facades/user.facade.token';
 import { RouteParamStore, RoutingContextService, UserViewModel } from '@nat/utils';
 import { UserContextModel } from '../../../core/auth/facades/user.facade.model';
-import { combineLatest, distinctUntilChanged, filter, map, Observable, take, tap } from 'rxjs';
+import { combineLatest, distinctUntilChanged, filter, map, Observable, switchMap, take, tap } from 'rxjs';
 import { CampaignListGroupNavigationContext } from '../__shared/links/campaigns-shell/campaign-list.context';
 import { CampaignListLinkGroup } from '../__shared/links/campaigns-shell/campaign-list.links';
 import { CAMPAIGN_PROXY } from '../../../core/proxies/campaign-proxy/campaign-proxy.token';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { LIBRARY_CAMPAIGN_PROXY } from '../../../core/proxies/library-proxy/library-proxy.token';
 
-type InitVm = { campaigns: DropdownItem[]; user: UserContextModel };
+type InitVm = { campaigns: DropdownItem[]; libraries: DropdownItem[], user: UserContextModel };
 
 @Component({
   selector: 'nat-campaign-shell',
@@ -34,6 +35,7 @@ export class CampaignShell {
   private readonly explorebarFacade = inject<IToolbarFacadeService<ExplorebarViewModel>>(EXPLOREBAR_FACADE);
   private readonly widgetServiceBus = inject(WidgetServiceBus<DropdownItem>);
   private readonly campaignProxy = inject(CAMPAIGN_PROXY);
+  private readonly campaignLibraryProxy = inject(LIBRARY_CAMPAIGN_PROXY);
   private readonly userFacade = inject<IUserFacade>(USER_FACADE);
   private readonly store = inject(RouteParamStore);
   readonly router = inject(Router);
@@ -48,7 +50,7 @@ export class CampaignShell {
       const vm = this.init();
       if (!vm) return;
 
-      this._setInforbarFacade(vm.campaigns);
+      this._setInforbarFacade(vm.campaigns, vm.libraries);
       this._setDetailLinks(vm.user);
     });
 
@@ -87,17 +89,28 @@ export class CampaignShell {
     { initialValue: null }
   );
 
+  private readonly campaignId$ = this.route.paramMap.pipe(
+    map(p => p.get('campaignId')),
+    filter((id): id is string => !!id),
+    distinctUntilChanged()
+  );
+
   private readonly campaigns$ = this.campaignProxy.getAllCampaigns().pipe(
       map(response => response.results.map(c => ({ id: c.id, value: c.title } as DropdownItem)))
     );
+
+  private readonly libraries$ = this.campaignId$.pipe(
+    switchMap(campaignId => this.campaignLibraryProxy.getLibraries(campaignId, 0, 0)),
+    map(r => r.results.map(x => ({ id: x.id, value: x.name } as DropdownItem)))
+  );
 
   private readonly user$ = this.userFacade.getUserContext().pipe(
     take(1)
   );
 
   readonly init = toSignal<InitVm | null>(
-    combineLatest([this.campaigns$, this.user$]).pipe(
-      map(([campaigns, user]) => ({ campaigns, user }))
+    combineLatest([this.campaigns$, this.libraries$, this.user$]).pipe(
+      map(([campaigns, libraries, user]) => ({ campaigns, libraries, user }))
     ),
     { initialValue: null }
   );
@@ -116,7 +129,7 @@ export class CampaignShell {
     )
   }
 
-  private _setInforbarFacade(campaigns: DropdownItem[]) {
+  private _setInforbarFacade(campaigns: DropdownItem[], libraries: DropdownItem[]) {
     this.infobarFacade.setModel({
       widgets: [
         new DropdownWidgetModel(
@@ -124,6 +137,13 @@ export class CampaignShell {
           this.store.campaignId()!,
           'Select Campaign',
           campaigns
+        ),
+
+        new DropdownWidgetModel(
+          WidgetServiceBus.LIBRARY_SELECTOR_CHANNEL,
+          libraries[0].id,
+          'Select Library',
+          libraries
         ),
       ]
     });

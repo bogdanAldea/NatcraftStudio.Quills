@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 using NatcraftStudio.Catalog.Domain.__Common;
+using NatcraftStudio.Catalog.Domain.Assets.Enums;
 using NatcraftStudio.Catalog.Domain.Libraries.BuildModels;
 using NatcraftStudio.Catalog.Domain.Libraries.Enums;
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
@@ -37,6 +38,12 @@ public partial class LibraryWriteService
                 CampaignId = new CampaignId(request.CampaignId),
                 LibraryPublicationCode = (LibraryPublicationCode)request.PublicationCode,
                 LibraryPrivacyCode = (LibraryPrivacyCode)request.PrivacyCode,
+                AllowedAssets = request.AllowedAssets
+                    .Select(asset => new AllowedAssetBuildModel
+                    {
+                        AssetCode = (AssetCode)asset.AssetCode.Value,
+                    })
+                    .ToList()
             };
 
             library.Update(buildModel);

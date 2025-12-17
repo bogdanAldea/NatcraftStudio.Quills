@@ -1,4 +1,5 @@
 import { Route } from '@angular/router';
+import { AssetCode } from '../../../__shared/models/asset.enum';
 
 export const CHARACTERS_ROUTES: Route[] = [
     {
@@ -7,6 +8,7 @@ export const CHARACTERS_ROUTES: Route[] = [
         children: [
             {
                 path: '',
+                data: {assetCode: AssetCode.Character},
                 loadComponent: () => import('../../../asset-vault/asset-vault').then(component => component.AssetVault)
             },
 
