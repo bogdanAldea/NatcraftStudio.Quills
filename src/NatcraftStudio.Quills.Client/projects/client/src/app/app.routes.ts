@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authenticationGuard } from '../authentication/authentication.guard';
 import { hasAccessRoleGuard } from '@nat/ui';
+import { AssetCode } from '../features/assets/__shared/models/asset.enum';
 
 export const routes: Routes = [
     {
@@ -22,13 +23,13 @@ export const routes: Routes = [
             {
                 path: 'my-invites',
                 data: { breadcrumb: 'My Invites', accessRole: [0, 1] },
-                loadChildren: () => import('../modules/invites/routes/invites.routes').then(routes => routes.USER_INVITES_ROUTES)
+                loadChildren: () => import('../features/invites/__common/invites-inbox.routes').then(routes => routes.INVITES_INBOC_ROUTES)
             },
 
             {
                 path: 'campaigns',
                 data: { breadcrumb: 'Campaigns', accessRole: [0, 1] },
-                loadChildren: () => import('../modules/campaigns/routes/campaigns.routes').then(routes => routes.CAMPAIGN_ROUTES)
+                loadChildren: () => import('../features/campaigns/__common/campaign.routes').then(routes => routes.CAMPAIGN_ROUTES)
             },
 
             {
@@ -38,14 +39,14 @@ export const routes: Routes = [
                     {
                         path: '',
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/campaigns/routes/campaigns.routes').then(routes => routes.CAMPAIGN_DETAIL_ROUTES)
+                        loadChildren: () => import('../features/campaigns/__common/campaign-detail.routes').then(routes => routes.CAMPAIGN_DETAIL_ROUTES)
                     },
 
                     {
                         path: 'invites',
                         data: { breadcrumb: 'Invites', accessRole: [0] },
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/invites/routes/invites.routes').then(routes => routes.CAMPAIGN_INVITES_ROUTES)
+                        loadChildren: () => import('../features/invites/__common/invites-outbox.routes').then(routes => routes.INVITES_OUTBOX__ROUTES)
                     },
 
                     {
@@ -64,30 +65,30 @@ export const routes: Routes = [
 
                     {
                         path: 'characters',
-                        data: { breadcrumb: 'Characters', accessRole: [0, 1] },
+                        data: { breadcrumb: 'Characters', assetCode: AssetCode.Character, accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/assets/characters/routes/characters.routes').then(routes => routes.CHARACTERS_ROUTES)
+                        loadChildren: () => import('../features/assets/__common/routes/characters/characters.routes').then(routes => routes.CHARACTERS_ROUTES)
                     },
 
                     {
                         path: 'factions',
-                        data: { breadcrumb: 'Factions', accessRole: [0, 1] },
+                        data: { breadcrumb: 'Factions', assetCode: AssetCode.Faction, accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/assets/factions/routes/factions.routes').then(routes => routes.FACTIONS_ROUTES)
+                        loadChildren: () => import('../features/assets/__common/routes/factions/factions.routes').then(routes => routes.FACTIONS_ROUTES)
                     },
 
                     {
                         path: 'locations',
-                        data: { breadcrumb: 'Locations', accessRole: [0, 1] },
+                        data: { breadcrumb: 'Locations', assetCode: AssetCode.Location, accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/assets/locations/routes/locations.routes').then(routes => routes.LOCATIONS_ROUTES)
+                        loadChildren: () => import('../features/assets/__common/routes/locations/locations.routes').then(routes => routes.LOCATIONS_ROUTES)
                     },
 
                     {
                         path: 'artefacts',
-                        data: { breadcrumb: 'Artefacts', accessRole: [0, 1] },
+                        data: { breadcrumb: 'Artefacts', assetCode: AssetCode.Artefact, accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
-                        loadChildren: () => import('../modules/assets/artefacts/routes/artefacts.routes').then(routes => routes.ARTEFACTS_ROUTES)
+                        loadChildren: () => import('../features/assets/__common/routes/artefacts/artefacts.routes').then(routes => routes.ARTEFACTS_ROUTES)
                     }
                 ]
             },

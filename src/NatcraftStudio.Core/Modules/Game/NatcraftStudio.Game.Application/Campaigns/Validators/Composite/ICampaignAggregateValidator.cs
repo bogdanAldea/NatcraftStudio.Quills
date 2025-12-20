@@ -1,4 +1,5 @@
-﻿using NatcraftStudio.Game.Contracts.Campaigns.Requests;
+﻿using NatcraftStudio.Game.Contracts.Campaigns.Dtos;
+using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Validators.Composite;

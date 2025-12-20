@@ -1,0 +1,18 @@
+<div class="campaign-detail-shell-page flex as-column">
+  @let initVm = init();
+  @let selectedItem = selected();
+
+  @if (initVm && selectedItem) {
+    <div class="explore-bar-container">
+      <natlib-explorebar />
+    </div>  
+  }
+
+  <div class="campaign-detail-inner-content-container">
+    <div class="scrollable-container">
+      @if (initVm && selectedItem) {
+        <router-outlet />
+      }
+    </div>
+  </div>
+</div>

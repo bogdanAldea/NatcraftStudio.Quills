@@ -5,7 +5,7 @@
         </mat-expansion-panel-header>
         <section class="ui-quick-links-widget-container flex as-column">
             <nav class="quick-links-nav-container flex as-column">
-                @for(link of items; track link) {
+                @for(link of items; track link.baseModel.id) {
                     <natlib-template-link [appearance]="'quick-link'" [context]="link" />
                 }
             </nav>

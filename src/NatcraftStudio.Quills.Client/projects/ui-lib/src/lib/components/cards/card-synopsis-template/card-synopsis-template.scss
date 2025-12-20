@@ -1,0 +1,10 @@
+.synopsis-container {
+    p {
+        font-size: 14px;
+        color: #938D97;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;   
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}

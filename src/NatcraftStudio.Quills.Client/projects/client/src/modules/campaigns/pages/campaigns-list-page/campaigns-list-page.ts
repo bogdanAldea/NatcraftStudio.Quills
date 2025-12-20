@@ -2,13 +2,14 @@ import { Component, inject } from '@angular/core';
 import { CampaignProxy } from '../../proxies/campaign.proxy';
 import { BehaviorSubject, catchError, distinctUntilChanged, map, Observable, of, OperatorFunction, switchMap } from 'rxjs';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-import { ResourceCard, ResourceCardViewModel, SnackbarService } from '@nat/ui';
+import { CampaignCardViewModel, ResourceCard, ResourceCardViewModel, SnackbarService } from '@nat/ui';
 import { CommonModule } from '@angular/common';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignResponse, PagedCampaignResponse } from '../../../../apis/game/campaigns';
 import { UserProxy } from '../../../../authentication/user.proxy';
+import { ResourceCardKind } from '../../../../../../ui-lib/src/lib/components/cards/resource-card/resource-card.enums';
 
 @Component({
   selector: 'nat-campaigns-list-page',
@@ -41,7 +42,7 @@ export class CampaignsListPage {
 
   pageSize = 3;
   resultsCount = 0;
-  campaigns: Observable<ReadonlyArray<ResourceCardViewModel>> | undefined;
+  campaigns: Observable<ReadonlyArray<CampaignCardViewModel>> | undefined;
 
   ngOnInit() {
     this.campaigns = this._pagedChanged().pipe(
@@ -57,7 +58,7 @@ export class CampaignsListPage {
     );
   }
 
-  private _mapPagedResults(): OperatorFunction<PagedCampaignResponse, ReadonlyArray<ResourceCardViewModel>> {
+  private _mapPagedResults(): OperatorFunction<PagedCampaignResponse, ReadonlyArray<CampaignCardViewModel>> {
     return map((paged: PagedCampaignResponse) => {
       this.pageSize = paged.pageSize;
       this.resultsCount = paged.totalResultCount;
@@ -65,10 +66,10 @@ export class CampaignsListPage {
     });
   }
 
-  private _handlePagedError(): OperatorFunction<ReadonlyArray<ResourceCardViewModel>, ReadonlyArray<ResourceCardViewModel>> {
+  private _handlePagedError(): OperatorFunction<ReadonlyArray<CampaignCardViewModel>, ReadonlyArray<CampaignCardViewModel>> {
     return catchError(() => {
       this.snackbar.notify("Something went wrong.");
-      return of([] as ReadonlyArray<ResourceCardViewModel>);
+      return of([] as ReadonlyArray<CampaignCardViewModel>);
     });
   }
 
@@ -77,7 +78,7 @@ export class CampaignsListPage {
       distinctUntilChanged((a, b) => a.pageIndex === b.pageIndex && a.pageSize === b.pageSize))
   }
 
-  private _toResourceModel(campaigns: ReadonlyArray<CampaignResponse>): ReadonlyArray<ResourceCardViewModel> {
+  private _toResourceModel(campaigns: ReadonlyArray<CampaignResponse>): ReadonlyArray<CampaignCardViewModel> {
     return campaigns.map(campaign => ({
       id: campaign.id,
       name: campaign.title,
@@ -86,8 +87,9 @@ export class CampaignsListPage {
       mode: campaign.mode.name[0],
       tags: campaign.tags,
       picture: campaign.pictureUrl,
-      players: campaign.players,
-      route: campaign.id
+      players: [],
+      route: campaign.id,
+      kind: ResourceCardKind.Campaign
     }));
   }
 

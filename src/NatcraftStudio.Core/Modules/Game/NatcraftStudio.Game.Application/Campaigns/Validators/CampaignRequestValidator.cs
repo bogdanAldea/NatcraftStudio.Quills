@@ -1,7 +1,9 @@
 ﻿using FluentValidation;
 using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
+using NatcraftStudio.Game.Contracts.Campaigns.Dtos;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Domain.Campaigns.Validations;
+using NatcraftStudio.Game.Domain.Campaigns.Validations.Campaigns;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Validators;
 

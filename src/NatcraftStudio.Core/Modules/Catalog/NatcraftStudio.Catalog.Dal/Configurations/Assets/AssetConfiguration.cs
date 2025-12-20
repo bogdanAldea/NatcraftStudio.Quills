@@ -30,7 +30,7 @@ public class AssetConfiguration : IEntityTypeConfiguration<Asset>
         {
             config.ToTable("AssetTags");
             config.Property(tag => tag.OwnerId).HasConversion(id => id.Value, id => new AssetId { Value = id });
-            config.WithOwner().HasForeignKey(x => x.OwnerId);
+            config.WithOwner().HasForeignKey(tag => tag.OwnerId);
         });
     }
 }

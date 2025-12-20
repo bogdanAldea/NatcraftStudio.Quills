@@ -8,6 +8,14 @@ export class RoutingContextService {
     private _route: ActivatedRoute = inject(ActivatedRoute);
     private _paramStore: RouteParamStore = inject(RouteParamStore);
     private _dataStore: RouteDataStore = inject(RouteDataStore);
+    private _params: Record<string, any>;
+
+    constructor() {
+        this.deepestRoute();
+        this._params = this.collectParams();
+        this.setParamsToStore(this._params);
+        this.setDataToStore();
+    }
 
     deepestRoute(route: ActivatedRoute = this._route): ActivatedRoute {
         let current = route;
@@ -45,7 +53,7 @@ export class RoutingContextService {
     }
 
     getRouteContext(
-        params: any,
+        params: Record<string, any> = this._params,
         route: ActivatedRoute = this._route, 
         router: Router = this._router): RouteContext {
         return {

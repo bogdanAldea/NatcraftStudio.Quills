@@ -14,7 +14,7 @@
         var command = new CreateCharacterForPlayerCommand
         {
             CharacterId = new CharacterId(context.Message.AssetId),
-            UserIdentity = context.Message.UserId,
+            UserIdentity = context.Message.CreatorId,
         };
         
         await _mediator.Send(command);

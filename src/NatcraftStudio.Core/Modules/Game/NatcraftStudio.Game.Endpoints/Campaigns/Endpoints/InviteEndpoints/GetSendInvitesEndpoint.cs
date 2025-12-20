@@ -1,6 +1,7 @@
 ﻿using FastEndpoints;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
@@ -11,9 +12,11 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 public class GetSendInvitesEndpoint
     : BaseCampaignEndpointsWithRequest<PagedCampaignRequest, PagedSentInviteResponse>
 {
-    public GetSendInvitesEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public GetSendInvitesEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService, 
+        IUserSessionService userSessionService) 
+        : base(writeService, readService, userSessionService)  { }
 
     protected override void Method()
     {
@@ -26,7 +29,7 @@ public class GetSendInvitesEndpoint
     {
         var campaignId = GetCampaignIdFromRoute();
         
-        var result = await _service.GetSentInvitesAsync(campaignId, req, ct);
+        var result = await _readService.GetSentInvitesAsync(campaignId, req, ct);
         
         if (result.IsSuccess)
             return TypedResults.Ok(result.Payload.Value);

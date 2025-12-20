@@ -1,21 +1,17 @@
 ﻿using MassTransit;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
-using NatcraftStudio.Catalog.Contracts.Libraries.Services;
-using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.WriteService;
 using NatcraftStudio.Game.Contracts.Campaigns.Messages;
 
 namespace NatcraftStudio.Core.Infrastructure.Consumers;
 
 public class CampaignCreatedConsumer : IConsumer<CampaignCreatedEventMessage>
 {
-    private readonly ILibraryService _libraryService;
-    private readonly IUserSessionService _userSessionService;
+    private readonly ILibraryWriteService _libraryWriteService;
 
-    public CampaignCreatedConsumer(ILibraryService libraryService, 
-        IUserSessionService userSessionService)
+    public CampaignCreatedConsumer(ILibraryWriteService libraryWriteService)
     {
-        _libraryService = libraryService;
-        _userSessionService = userSessionService;
+        _libraryWriteService = libraryWriteService;
     }
 
     public async Task Consume(ConsumeContext<CampaignCreatedEventMessage> context)
@@ -24,9 +20,10 @@ public class CampaignCreatedConsumer : IConsumer<CampaignCreatedEventMessage>
         {
             Name = "Untitled Library",
             CampaignId = context.Message.CampaignId,
-            CreatedByUser = _userSessionService.GetLogInIdentity(),
+            CreatedByUser = context.Message.CreatorId,
+            AllowedAssets = new List<AllowedAssetRequest>()
         };
 
-        await _libraryService.CreateDefaultLibrary(request, CancellationToken.None);
+        await _libraryWriteService.CreateDefaultLibrary(request, CancellationToken.None);
     }
 }

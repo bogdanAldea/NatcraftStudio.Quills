@@ -5,28 +5,19 @@
 
         <div class="resource-card-data-container">
             <div class="circle-container flex as-row to-x-center to-y-center">
-                {{ model.mode }}
+                  <i class="icon-characters"></i>
             </div>
 
             <div class="resource-data flex as-column to-y-between">
-                <div class="title-container flex as-row to-y-center">
-                    <h2>{{ model.name }}</h2>
-                    <mat-chip>{{ model.activity }}</mat-chip>
-                </div>
+                <!-- <natlib-card-name-template [value]="model.name" />
+                <natlib-card-tags-template [value]="model.tags" /> -->
 
-                <div class="tags-container">
-                    <small>{{ model.tags }}</small>
-                </div>
-
-                <div class="players-container flex as-row">
-                    @for (player of model.players; track player) {
-                        <div class="player-avatar flex as-row to-x-center to-y-center">BA</div>
-                    }
-                </div>
-
-                <div class="synopsis-container">
-                    <p>{{ model.synopsis }}</p>
-                </div>
+                @if (detailsTemplate) {
+                    <ng-container
+                        [ngTemplateOutlet]="detailsTemplate"
+                        [ngTemplateOutletContext]="{ $implicit: model }">
+                    </ng-container>
+                }
 
                 <button matButton="filled" (click)="read()">Read</button>
             </div>

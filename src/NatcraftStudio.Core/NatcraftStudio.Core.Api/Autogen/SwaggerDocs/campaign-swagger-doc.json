@@ -389,12 +389,12 @@
           }
         ],
         "requestBody": {
-          "x-name": "CampaignActivityRequest",
+          "x-name": "IntVerbose",
           "description": "",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CampaignActivityRequest"
+                "$ref": "#/components/schemas/IntVerbose"
               }
             }
           },
@@ -916,15 +916,6 @@
           }
         }
       },
-      "CampaignActivityRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "activity": {
-            "$ref": "#/components/schemas/IntVerbose"
-          }
-        }
-      },
       "CampaignResponse": {
         "type": "object",
         "additionalProperties": false,
@@ -954,10 +945,10 @@
           "activity": {
             "$ref": "#/components/schemas/IntVerbose"
           },
-          "players": {
+          "members": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/MemberResponse"
             }
           }
         }

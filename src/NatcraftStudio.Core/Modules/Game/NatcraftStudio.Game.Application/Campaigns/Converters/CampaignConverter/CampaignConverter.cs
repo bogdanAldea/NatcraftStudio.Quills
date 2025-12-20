@@ -118,7 +118,14 @@ public class CampaignConverter : ICampaignConverter
             Publication = From(publication),
             Mode = From(mode),
             Activity = From(activity),
-            Players = campaign.Members.Select(member => member.Id.Value.ToString()).ToList()
+            Members = campaign.Members.Select(member => new MemberResponse
+                {
+                    MemberId = member.Id.Value,
+                    CampaignId = member.CampaignId.Value,
+                    MemberRole = From(Member.MemberRoleCodes.Single(role => role.Value == member.Role)),
+                    UserIdentityId = member.UserIdentityId.Value,
+                })
+                .ToList()
         };
     }
 }

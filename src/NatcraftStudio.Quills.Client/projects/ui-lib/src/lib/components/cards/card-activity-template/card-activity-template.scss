@@ -1,0 +1,11 @@
+@use '@angular/material' as mat;
+
+mat-chip {
+    @include mat.chips-overrides((
+        outline-width: 1px,
+        outline-color: #CAA687,
+        label-text-color: #CAA687,
+        label-text-size: 11px,
+        container-height: 22px
+    ));
+}

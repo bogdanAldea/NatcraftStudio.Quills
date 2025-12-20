@@ -16,6 +16,7 @@ public class GameEventMapperRegistrar : IEventMapperRegistrar
                 EventId = @event.EventId,
                 OccurredOn = @event.OccurredOn,
                 CampaignId = @event.CampaignId.Value,
+                CreatorId = @event.CreatorId
             });
     }
     

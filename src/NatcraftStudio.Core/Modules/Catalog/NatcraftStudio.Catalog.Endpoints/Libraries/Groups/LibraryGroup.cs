@@ -1,6 +1,6 @@
 ﻿using FastEndpoints;
 
-namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
+namespace NatcraftStudio.Catalog.Endpoints.Libraries.Groups;
 
 public sealed class LibraryGroup : Group
 {

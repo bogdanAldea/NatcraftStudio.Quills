@@ -48,7 +48,7 @@ export class CampaignsFormPage {
   readonly routing = inject(RoutingContextService)
   readonly dropdownWidgerBus = inject(WidgetServiceBus)
   readonly params = inject(RouteParamStore);
-  readonly dataStore = inject(RouteDataStore);
+  // readonly dataStore = inject(RouteDataStore);
 
   readonly dropdownHelper = DropdownHelper;
   chipHelper!: ChipHelper;

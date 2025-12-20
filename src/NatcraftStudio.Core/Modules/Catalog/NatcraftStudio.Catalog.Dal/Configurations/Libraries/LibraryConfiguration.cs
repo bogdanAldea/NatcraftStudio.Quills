@@ -31,5 +31,13 @@ public class LibraryConfiguration : IEntityTypeConfiguration<Library>
             config.Property(permission => permission.MemberId)
                 .HasConversion(id => id.Value, id => new MemberId(id));
         });
+
+        builder.OwnsMany(library => library.AllowedAssets, config =>
+        {
+            config.ToTable("LibraryCategories");
+            config.WithOwner().HasForeignKey(category => category.LibraryId);
+            config.Property(category => category.LibraryId)
+                .HasConversion(id => id.Value, id => new LibraryId(id));
+        });
     }
 }

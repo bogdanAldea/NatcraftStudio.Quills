@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.ReadService;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.WriteService;
 using NatcraftStudio.Catalog.Endpoints.Libraries.BaseEndpoints;
 
 namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
@@ -9,7 +11,10 @@ namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
 public class UpdateLibraryEndpoint
     : BaseLibraryEndpointWithRequest<LibraryRequest, Guid>
 {
-    public UpdateLibraryEndpoint(ILibraryService service) : base(service)
+    public UpdateLibraryEndpoint(
+        ILibraryWriteService writeService,
+        ILibraryReadService readService) 
+        : base(writeService, readService)
     {
     }
 
@@ -21,7 +26,7 @@ public class UpdateLibraryEndpoint
     public override async Task<Results<Ok<Guid>, ProblemHttpResult>> ExecuteAsync(LibraryRequest req, CancellationToken ct)
     {
         var libraryId = GetLibraryIdFromRoute();
-        var result = await _service.UpdateLibrary(libraryId, req, ct);
+        var result = await _writeService.UpdateLibrary(libraryId, req, ct);
         
         if (result.IsSuccess)
         {

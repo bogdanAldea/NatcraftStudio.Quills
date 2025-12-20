@@ -1,0 +1,9 @@
+.campaign-detail-shell-page {
+    height: 100%;
+
+    .campaign-detail-inner-content-container {
+        height: 100%;
+        overflow-y: auto;
+        padding: 40px 24px;
+    }
+}

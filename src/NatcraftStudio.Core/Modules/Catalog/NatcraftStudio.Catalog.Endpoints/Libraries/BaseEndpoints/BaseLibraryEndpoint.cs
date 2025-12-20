@@ -1,18 +1,25 @@
 ﻿using FastEndpoints;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.ReadService;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.WriteService;
 using NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
+using NatcraftStudio.Catalog.Endpoints.Libraries.Groups;
 
 namespace NatcraftStudio.Catalog.Endpoints.Libraries.BaseEndpoints;
 
 public abstract class BaseLibraryEndpoint<TRequest, TResponse>
     : Endpoint<TRequest, Results<Ok<TResponse>, ProblemHttpResult>> where TRequest : notnull
 {
-    protected readonly ILibraryService _service;
+    protected readonly ILibraryWriteService _writeService;
+    protected readonly ILibraryReadService _readService;
 
-    protected BaseLibraryEndpoint(ILibraryService service)
+    protected BaseLibraryEndpoint(
+        ILibraryWriteService writeService, 
+        ILibraryReadService readService)
     {
-        _service = service;
+        _writeService = writeService;
+        _readService = readService;
     }
     
     public override void Configure()

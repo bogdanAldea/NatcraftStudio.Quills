@@ -86,7 +86,8 @@ public class Campaign : AggregateRoot, IEntity<CampaignId>
         {
             EventId = DomainEventIds.CampaignCreatedId,
             OccurredOn = DateTime.Now,
-            CampaignId = newCampaign.Id
+            CampaignId = newCampaign.Id,
+            CreatorId = model.CreatorId
         });
         
         return newCampaign;

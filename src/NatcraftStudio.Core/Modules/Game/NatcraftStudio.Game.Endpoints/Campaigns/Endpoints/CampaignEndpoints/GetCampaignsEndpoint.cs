@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Responses;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
@@ -10,9 +11,11 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.CampaignEndpoints;
 public class GetCampaignsEndpoint 
     : BaseCampaignEndpointsWithRequest<PagedCampaignRequest, PagedCampaignResponse> 
 {
-    public GetCampaignsEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public GetCampaignsEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService, 
+        IUserSessionService userSessionService) 
+        : base(writeService, readService, userSessionService)  { }
     
     protected override void Method()
     {
@@ -23,7 +26,7 @@ public class GetCampaignsEndpoint
         PagedCampaignRequest req, 
         CancellationToken ct)
     {
-        var result = await _service.GetCampaignsForUserAsync(req, ct);
+        var result = await _readService.GetCampaignsForUserAsync(req, ct);
 
         if (result.IsSuccess)
         {

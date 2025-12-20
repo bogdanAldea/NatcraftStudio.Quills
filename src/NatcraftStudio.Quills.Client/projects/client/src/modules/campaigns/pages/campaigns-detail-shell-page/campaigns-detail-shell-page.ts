@@ -162,7 +162,7 @@ export class CampaignsDetailShellPage {
   }
 
   readonly selected = toSignal<DropdownItem | null>(
-  this.selected$,
-  { initialValue: null }
-);
+    this.selected$,
+    { initialValue: null }
+  );
 }

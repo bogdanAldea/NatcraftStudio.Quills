@@ -6,10 +6,6 @@ namespace NatcraftStudio.Catalog.Domain.Templates.Entities;
 
 public class AssetTemplate : AggregateRoot, IEntity<AssetTemplateId>
 {
-    private static readonly Source _system = new Source(
-        Guid.Parse("61e1452e-6af5-42e1-b8cd-c77eccc88396"), 
-        "System");
-    
     public AssetTemplateId Id { get; init; }
     public AssetDefinitionId AssetDefinitionId { get; private set; }
     public string Name { get; init; } = null!;
@@ -17,9 +13,24 @@ public class AssetTemplate : AggregateRoot, IEntity<AssetTemplateId>
     public Source Source { get; init; } = null!;
 
     public static AssetTemplate CreateSystemAssetTemplate(
-        AssetDefinitionId assetDefinitionId, 
+        AssetDefinitionId assetDefinitionId,
         string name)
-        => Create(assetDefinitionId, name, _system);
+    {
+        var templateId = new AssetTemplateId(Guid.NewGuid());
+        var sourceId = Guid.Parse("61e1452e-6af5-42e1-b8cd-c77eccc88396");
+        
+        return new AssetTemplate
+        {
+            Id = templateId,
+            AssetDefinitionId = assetDefinitionId,
+            Name = name,
+            Source = new Source(
+                templateId,
+                sourceId,
+                "System"
+            )
+        };
+    }
 
     public static AssetTemplate Create(
         AssetDefinitionId assetDefinitionId, 

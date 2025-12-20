@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 using NatcraftStudio.Catalog.Contracts.Libraries.Responses;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.ReadService;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.WriteService;
 using NatcraftStudio.Catalog.Endpoints.Libraries.BaseEndpoints;
 
 namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
@@ -10,7 +12,10 @@ namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
 public class GetLibrariesEndpoint
     : BaseLibraryEndpoint<PagedLibraryRequest, PagedLibraryResponse> 
 {
-    public GetLibrariesEndpoint(ILibraryService service) : base(service)
+    public GetLibrariesEndpoint(
+        ILibraryWriteService writeService,
+        ILibraryReadService readService) 
+        : base(writeService, readService)
     {
     }
 
@@ -24,7 +29,7 @@ public class GetLibrariesEndpoint
         CancellationToken ct)
     {
         
-        var result = await _service.GetLibrariesAsync(req, ct);
+        var result = await _readService.GetLibrariesAsync(req, ct);
 
         if (result.IsSuccess)
         {

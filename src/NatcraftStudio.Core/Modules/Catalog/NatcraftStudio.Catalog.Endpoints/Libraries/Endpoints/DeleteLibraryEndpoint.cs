@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.ReadService;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.WriteService;
 using NatcraftStudio.Catalog.Endpoints.Libraries.BaseEndpoints;
 
 namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
@@ -10,7 +12,10 @@ public class DeleteLibraryEndpoint
     : BaseLibraryEndpointWithoutRequest<bool>
 
 {
-    public DeleteLibraryEndpoint(ILibraryService service) : base(service)
+    public DeleteLibraryEndpoint(
+        ILibraryWriteService writeService,
+        ILibraryReadService readService) 
+        : base(writeService, readService)
     {
     }
 
@@ -23,7 +28,7 @@ public class DeleteLibraryEndpoint
     {
         var libraryId = GetLibraryIdFromRoute();
         
-        var result = await _service.DeleteLibrary(libraryId, ct);
+        var result = await _writeService.DeleteLibrary(libraryId, ct);
         
         if (result.IsSuccess)
         {

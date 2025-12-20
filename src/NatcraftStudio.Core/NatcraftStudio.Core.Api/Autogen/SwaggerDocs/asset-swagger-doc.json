@@ -1,0 +1,681 @@
+{
+  "x-generator": "NSwag v14.6.2.0 (NJsonSchema v11.5.2.0 (Newtonsoft.Json v13.0.0.0))",
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Asset API",
+    "version": "v1"
+  },
+  "paths": {
+    "/assets/requirements": {
+      "get": {
+        "tags": [
+          "Assets"
+        ],
+        "operationId": "GetAssetRequirementEndpoint",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "guid",
+              "nullable": true
+            }
+          },
+          {
+            "name": "campaignId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "guid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetRequirementResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/assets": {
+      "get": {
+        "tags": [
+          "Assets"
+        ],
+        "operationId": "GetAssetsEndpoint",
+        "parameters": [
+          {
+            "name": "libraryId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "guid"
+            }
+          },
+          {
+            "name": "assetCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "currentPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedAssetResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssetRequirementResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "nameRequirement": {
+            "$ref": "#/components/schemas/StringPropertyRequirement"
+          },
+          "tagsRequirement": {
+            "$ref": "#/components/schemas/ChipPropertyRequirementOfString"
+          },
+          "pictureRequirement": {
+            "$ref": "#/components/schemas/FilePropertyRequirement"
+          },
+          "publicationRequirement": {
+            "$ref": "#/components/schemas/CollectionPropertyRequirementOfIntVerbose"
+          },
+          "libraryRequirement": {
+            "$ref": "#/components/schemas/CollectionPropertyRequirementOfLibraryRequirementOption"
+          },
+          "assetDefinitionRequirement": {
+            "$ref": "#/components/schemas/CollectionPropertyRequirementOfAssetDefinitionRequirementOption"
+          },
+          "assetTemplateRequirement": {
+            "$ref": "#/components/schemas/CollectionPropertyRequirementOfAssetTemplateRequirementOption"
+          }
+        }
+      },
+      "StringPropertyRequirement": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfStringPropertyRequirementAndString"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "minimumLength": {
+                "$ref": "#/components/schemas/RequirementOfInt32"
+              },
+              "maximumLength": {
+                "$ref": "#/components/schemas/RequirementOfInt32"
+              },
+              "emailAddress": {
+                "$ref": "#/components/schemas/RequirementOfString"
+              }
+            }
+          }
+        ]
+      },
+      "RequirementOfInt32": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "errorMessage": {
+            "type": "string"
+          }
+        }
+      },
+      "RequirementOfString": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "errorMessage": {
+            "type": "string"
+          }
+        }
+      },
+      "AbstractPropertyRequirementOfStringPropertyRequirementAndString": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "RequirementOfBoolean": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "boolean"
+          },
+          "errorMessage": {
+            "type": "string"
+          }
+        }
+      },
+      "ChipPropertyRequirementOfString": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfChipPropertyRequirementOfStringAndListOfString"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "AbstractPropertyRequirementOfChipPropertyRequirementOfStringAndListOfString": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "FilePropertyRequirement": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfFilePropertyRequirementAndString"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "AbstractPropertyRequirementOfFilePropertyRequirementAndString": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "CollectionPropertyRequirementOfIntVerbose": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "options": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/IntVerbose"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "IntVerbose": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AbstractPropertyRequirementOfCollectionPropertyRequirementOfIntVerboseAndIntVerbose": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/IntVerbose"
+              }
+            ]
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "CollectionPropertyRequirementOfLibraryRequirementOption": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfCollectionPropertyRequirementOfLibraryRequirementOptionAndLibraryRequirementOption"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "options": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/LibraryRequirementOption"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "LibraryRequirementOption": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RequirementOptionOfLibraryOption"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "RequirementOptionOfLibraryOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "guid"
+          },
+          "data": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LibraryOption"
+              }
+            ]
+          }
+        }
+      },
+      "LibraryOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "libraryId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "AbstractPropertyRequirementOfCollectionPropertyRequirementOfLibraryRequirementOptionAndLibraryRequirementOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LibraryRequirementOption"
+              }
+            ]
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "CollectionPropertyRequirementOfAssetDefinitionRequirementOption": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfCollectionPropertyRequirementOfAssetDefinitionRequirementOptionAndAssetDefinitionRequirementOption"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "options": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AssetDefinitionRequirementOption"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AssetDefinitionRequirementOption": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RequirementOptionOfAssetDefinitionOption"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "RequirementOptionOfAssetDefinitionOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "guid"
+          },
+          "data": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AssetDefinitionOption"
+              }
+            ]
+          }
+        }
+      },
+      "AssetDefinitionOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "definitionId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "assetCode": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AbstractPropertyRequirementOfCollectionPropertyRequirementOfAssetDefinitionRequirementOptionAndAssetDefinitionRequirementOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AssetDefinitionRequirementOption"
+              }
+            ]
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "CollectionPropertyRequirementOfAssetTemplateRequirementOption": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AbstractPropertyRequirementOfCollectionPropertyRequirementOfAssetTemplateRequirementOptionAndAssetTemplateRequirementOption"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "options": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AssetTemplateRequirementOption"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AssetTemplateRequirementOption": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RequirementOptionOfAssetTemplateOption"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "RequirementOptionOfAssetTemplateOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "guid"
+          },
+          "data": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AssetTemplateOption"
+              }
+            ]
+          }
+        }
+      },
+      "AssetTemplateOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "definitionId": {
+            "type": "string",
+            "format": "guid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "AbstractPropertyRequirementOfCollectionPropertyRequirementOfAssetTemplateRequirementOptionAndAssetTemplateRequirementOption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AssetTemplateRequirementOption"
+              }
+            ]
+          },
+          "isRequired": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          },
+          "isDisabled": {
+            "$ref": "#/components/schemas/RequirementOfBoolean"
+          }
+        }
+      },
+      "AssetRequirementRequest": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "PagedAssetResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PagedResultOfAssetResponse"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false
+          }
+        ]
+      },
+      "PagedResultOfAssetResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "totalResultCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPagesCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssetResponse"
+            }
+          }
+        }
+      },
+      "AssetResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "guid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "string"
+          },
+          "pictureUrl": {
+            "type": "string"
+          },
+          "publication": {
+            "$ref": "#/components/schemas/IntVerbose"
+          },
+          "library": {
+            "type": "string",
+            "format": "guid"
+          },
+          "definition": {
+            "type": "string",
+            "format": "guid"
+          },
+          "template": {
+            "type": "string",
+            "format": "guid"
+          }
+        }
+      },
+      "PagedAssetRequest": {
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "JWTBearerAuth": {
+        "type": "http",
+        "description": "Enter a JWT token to authorize the requests...",
+        "scheme": "Bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

@@ -1,9 +1,12 @@
-﻿using NatcraftStudio.Game.Domain.Campaigns.Enums;
+﻿using NatcraftStudio.Core.SharedKernel.Core.BaseEntities;
+using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
 namespace NatcraftStudio.Game.Domain.Campaigns.BuildModels;
 
 public sealed record CampaignBuildModel
 {
+    public required string CreatorId { get; init; }
+    
     public required string Title { get; init; }
 
     public string? Synopsis { get; init; }

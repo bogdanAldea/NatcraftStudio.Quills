@@ -1,4 +1,6 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.EnumMapping;
+using NatcraftStudio.Game.Contracts.Campaigns.Responses;
+using NatcraftStudio.Game.Domain.Campaigns.Entities;
 using NatcraftStudio.Game.Domain.Campaigns.Enums;
 
 namespace NatcraftStudio.Game.Application.Campaigns.Converters.MemberConverter;
@@ -20,6 +22,20 @@ public class MemberConverter : IMemberConverter
         {
             Name = role.Name,
             Value = (MemberRoleCode)role.Value
+        };
+    }
+
+    public MemberResponse From(Member member)
+    {
+        var role = Member.MemberRoleCodes
+            .Single(role => role.Value == member.Role);
+        
+        return new MemberResponse
+        {
+            MemberId = member.Id.Value,
+            UserIdentityId = member.UserIdentityId.Value,
+            CampaignId = member.CampaignId.Value,
+            MemberRole = From(role)
         };
     }
 }

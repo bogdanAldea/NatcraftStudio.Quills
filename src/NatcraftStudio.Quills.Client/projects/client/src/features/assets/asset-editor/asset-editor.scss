@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+
+.asset-form-page-container {
+    padding: 40px 160px;
+    color: #ACA7A9;
+
+    .form-container {
+        gap: 80px;
+
+        natlib-form-field-template {
+            width: 100%;
+        }
+    }
+}
+
+mat-form-field, 
+natlib-picture-field, 
+.picture-field,
+.checkbox-container {
+    width: 100%;
+}
+
+mat-chip-row {
+    @include mat.chips-overrides((
+        outline-width: 1px,
+        outline-color: #CAA687,
+        label-text-color: #CAA687
+    ));
+}

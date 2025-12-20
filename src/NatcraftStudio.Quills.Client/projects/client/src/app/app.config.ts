@@ -13,6 +13,9 @@ import { PLAYER_API_BASE_URL, PlayerApiClient } from '../apis/game/players';
 import { RoutingContextService, USER_PROXY } from '@nat/utils';
 import { UserProxy } from '../authentication/user.proxy';
 import { environment } from '../environments/environment';
+import { ProxyProvider } from '../core/providers/proxies.provider';
+import { ApiClientProvider } from '../core/providers/api-client.provider';
+import { FacadeProvider } from '../core/providers/facades.provider';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -30,16 +33,11 @@ export const appConfig: ApplicationConfig = {
       },
       cacheLocation: 'localstorage',
     }),
-    RoutingContextService,
-    CampaignApiClient,
-    LibraryApiClient,
-    AccountApiClient,
-    PlayerApiClient,
-    UserProxy,
-    { provide: CAMPAIGN_API_BASE_URL, useValue: environment.apiUrl },
-    { provide: LIBRARY_API_BASE_URL, useValue: environment.apiUrl },
-    { provide: ACCOUNT_API_BASE_URL, useValue: environment.apiUrl },
-    { provide: PLAYER_API_BASE_URL, useValue: environment.apiUrl },
-    { provide: USER_PROXY, useClass: UserProxy}
-  ]
+    // RoutingContextService,
+    // UserProxy,
+
+    ProxyProvider.provideServices(),
+    FacadeProvider.provideServices(),
+    ApiClientProvider.provideServices(),
+  ],
 };

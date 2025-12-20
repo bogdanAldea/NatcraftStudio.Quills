@@ -1,0 +1,12 @@
+.cards-container {
+    gap: 16px;
+    height: calc(100% - 60px);
+
+    .no-results-container {
+        gap: 24px;
+
+        .no-results-message {
+            color: white;
+        }
+    }
+}

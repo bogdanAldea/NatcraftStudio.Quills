@@ -1,0 +1,12 @@
+.players-container {
+    gap: 6px;
+
+    .player-avatar {
+        height: 22px;
+        width: 22px;
+        border: 1px solid #C9A992;
+        border-radius: 100%;
+        font-size: 10px;
+        color: white;
+    }
+}

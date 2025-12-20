@@ -323,6 +323,34 @@
           "privacyCode": {
             "type": "integer",
             "format": "int32"
+          },
+          "allowedAssets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AllowedAssetRequest"
+            }
+          }
+        }
+      },
+      "AllowedAssetRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assetCode": {
+            "$ref": "#/components/schemas/IntVerbose"
+          }
+        }
+      },
+      "IntVerbose": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -385,19 +413,6 @@
           },
           "activity": {
             "$ref": "#/components/schemas/IntVerbose"
-          }
-        }
-      },
-      "IntVerbose": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "integer",
-            "format": "int32"
           }
         }
       },

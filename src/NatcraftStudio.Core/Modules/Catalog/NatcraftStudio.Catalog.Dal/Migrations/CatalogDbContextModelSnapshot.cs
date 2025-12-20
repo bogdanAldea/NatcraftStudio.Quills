@@ -28,11 +28,17 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("AssetCode")
+                        .HasColumnType("int");
+
                     b.Property<Guid>("AssetDefinitionId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("AssetTemplateId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
 
                     b.Property<Guid>("LibraryId")
                         .HasColumnType("uniqueidentifier");
@@ -184,6 +190,28 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
 
             modelBuilder.Entity("NatcraftStudio.Catalog.Domain.Libraries.Entities.Library", b =>
                 {
+                    b.OwnsMany("NatcraftStudio.Catalog.Domain.Libraries.Entities.AllowedAsset", "AllowedAssets", b1 =>
+                        {
+                            b1.Property<Guid>("LibraryId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int");
+
+                            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<int>("Id"));
+
+                            b1.Property<int>("AssetCode")
+                                .HasColumnType("int");
+
+                            b1.HasKey("LibraryId", "Id");
+
+                            b1.ToTable("LibraryCategories", "CatalogDomain");
+
+                            b1.WithOwner()
+                                .HasForeignKey("LibraryId");
+                        });
+
                     b.OwnsMany("NatcraftStudio.Catalog.Domain.Libraries.Entities.LibraryPermission", "Permissions", b1 =>
                         {
                             b1.Property<Guid>("LibraryId")
@@ -209,6 +237,8 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                                 .HasForeignKey("LibraryId");
                         });
 
+                    b.Navigation("AllowedAssets");
+
                     b.Navigation("Permissions");
                 });
 
@@ -216,7 +246,7 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                 {
                     b.OwnsOne("NatcraftStudio.Catalog.Domain.Templates.Entities.Source", "Source", b1 =>
                         {
-                            b1.Property<Guid>("AssetTemplateId")
+                            b1.Property<Guid>("TemplateId")
                                 .HasColumnType("uniqueidentifier");
 
                             b1.Property<Guid>("CreatedById")
@@ -226,12 +256,12 @@ namespace NatcraftStudio.Catalog.Dal.Migrations
                                 .IsRequired()
                                 .HasColumnType("nvarchar(max)");
 
-                            b1.HasKey("AssetTemplateId");
+                            b1.HasKey("TemplateId");
 
                             b1.ToTable("TemplateSources", "CatalogDomain");
 
                             b1.WithOwner()
-                                .HasForeignKey("AssetTemplateId");
+                                .HasForeignKey("TemplateId");
                         });
 
                     b.Navigation("Source")

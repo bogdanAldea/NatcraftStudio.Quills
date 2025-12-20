@@ -1,6 +1,7 @@
 ﻿using FastEndpoints;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
+using NatcraftStudio.Core.SharedKernel.Core.Services.UserSession;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Contracts.Campaigns.Services;
 using NatcraftStudio.Game.Endpoints.Campaigns.BaseEndpoints;
@@ -10,9 +11,11 @@ namespace NatcraftStudio.Game.Endpoints.Campaigns.Endpoints.InviteEndpoints;
 public class RetractInviteForCampaignEndpoint 
     : BaseCampaignEndpointWithoutRequest<Guid>
 {
-    public RetractInviteForCampaignEndpoint(ICampaignService service) : base(service)
-    {
-    }
+    public RetractInviteForCampaignEndpoint(
+        ICampaignWriteService writeService, 
+        ICampaignReadService readService, 
+        IUserSessionService userSessionService) 
+        : base(writeService, readService, userSessionService)  { }
 
     protected override void Method()
     {
@@ -30,7 +33,7 @@ public class RetractInviteForCampaignEndpoint
             InviteId = inviteId
         };
         
-        var result = await _service.RetractInviteAsync(request, ct);
+        var result = await _writeService.RetractInviteAsync(request, ct);
 
         if (result.IsSuccess)
         {

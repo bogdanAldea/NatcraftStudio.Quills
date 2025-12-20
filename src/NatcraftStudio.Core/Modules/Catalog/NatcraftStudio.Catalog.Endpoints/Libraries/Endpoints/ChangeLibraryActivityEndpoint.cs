@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using NatcraftStudio.Catalog.Contracts.Libraries.Requests;
 using NatcraftStudio.Catalog.Contracts.Libraries.Services;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.ReadService;
+using NatcraftStudio.Catalog.Contracts.Libraries.Services.WriteService;
 using NatcraftStudio.Catalog.Endpoints.Libraries.BaseEndpoints;
 
 namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
@@ -9,7 +11,10 @@ namespace NatcraftStudio.Catalog.Endpoints.Libraries.Endpoints;
 public class ChangeLibraryActivityEndpoint
     : BaseLibraryEndpointWithRequest<LibraryActivityRequest, Guid>
 {
-    public ChangeLibraryActivityEndpoint(ILibraryService service) : base(service)
+    public ChangeLibraryActivityEndpoint(
+        ILibraryWriteService writeService,
+        ILibraryReadService readService) 
+        : base(writeService, readService)
     {
     }
 
@@ -24,7 +29,7 @@ public class ChangeLibraryActivityEndpoint
     {
         var libraryId = GetLibraryIdFromRoute();
 
-        var result = await _service.ChangeActivityCode(libraryId, req, ct);
+        var result = await _writeService.ChangeActivityCode(libraryId, req, ct);
         
         if (result.IsSuccess)
         {

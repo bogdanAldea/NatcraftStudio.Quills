@@ -1,4 +1,4 @@
-﻿namespace NatcraftStudio.Game.Domain.Campaigns.Validations;
+﻿namespace NatcraftStudio.Game.Domain.Campaigns.Validations.Campaigns;
 
 public class CampaignValidationMessages
 {

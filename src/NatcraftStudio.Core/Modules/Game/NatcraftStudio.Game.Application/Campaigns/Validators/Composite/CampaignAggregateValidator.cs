@@ -1,4 +1,5 @@
 ﻿using NatcraftStudio.Core.SharedKernel.Core.DomainValidation;
+using NatcraftStudio.Game.Contracts.Campaigns.Dtos;
 using NatcraftStudio.Game.Contracts.Campaigns.Requests;
 using NatcraftStudio.Game.Domain.__Common.Identifiers;
 
