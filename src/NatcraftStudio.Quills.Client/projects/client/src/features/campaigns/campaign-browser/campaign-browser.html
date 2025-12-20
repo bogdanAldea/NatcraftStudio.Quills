@@ -2,7 +2,18 @@
     <div class="cards-container flex as-row to-x-center to-y-center">
         @if(resultsCount > 0) {
             @for(campaign of campaigns; track campaign.id) {
-                <natlib-resource-card [model]="campaign"/>
+                <natlib-resource-card [model]="campaign">
+                    <ng-template [natlibCardKind]="kind" let-m>
+                        <div class="flex as-row to-y-center" style="gap: 16px;">
+                            <natlib-card-name-template [value]="campaign.name" />
+                            <natlib-card-activity-template [value]="campaign.activity"/>
+                        </div>
+
+                        <natlib-card-tags-template [value]="campaign.tags" />
+                        <natlib-card-synopsis-template [value]="campaign.synopsis" />
+                        <natlib-card-players-template [value]="campaign.players"/>
+                    </ng-template>
+                </natlib-resource-card>
             }
         }
 

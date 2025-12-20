@@ -165,7 +165,7 @@ export class CampaignShell {
           label: "Edit"
         }),
 
-      new NavLinkContext(new Link(), "nav-link", { route: "delete" })
+      new NavLinkContext(new Link(), "nav-link", { route: "settings" })
         .asDetailLink({
           permissions: [0],
           icon: "icon-settings",

@@ -14,37 +14,57 @@ import { InviteProxy } from "../../features/invites/__shared/proxies/invite-prox
 import { ASSET_PROXY } from "../proxies/asset-proxy/asset-proxy.token";
 import { AssetProxy } from "../../features/assets/__shared/proxies/asset.proxy";
 import { CampaignLibraryProxy } from "../../features/campaigns/__shared/proxies/library.proxy";
+import { USER_PROXY } from "@nat/utils";
+import { UserProxy } from "../../authentication/user.proxy";
 
 export class ProxyProvider {
-    static provideCampaignProxy(): Provider {
+    public static provideServices(): Provider[] {
+        return [
+            this.provideUserProxy(),
+            this.provideCampaignProxy(),
+            this.provideMemberProxy(),
+            this.provideLibraryProxy(),
+            this.provideAccountProxy(),
+            this.providePlayerProxy(),
+            this.provideInviteProxy(),
+            this.provideAssetProxy(),
+            this.provideCampaignLibraryProxy(),
+        ]
+    }
+
+    private static provideUserProxy(): Provider {
+        return { provide: USER_PROXY, useClass: UserProxy}
+    }
+
+    private static provideCampaignProxy(): Provider {
         return { provide: CAMPAIGN_PROXY, useClass: CampaignProxy }
     }
 
-    static provideMemberProxy(): Provider {
+    private static provideMemberProxy(): Provider {
         return { provide: MEMBER_PROXY, useClass: MemberProxy }
     }
 
-    static provideLibraryProxy(): Provider {
+    private static provideLibraryProxy(): Provider {
         return { provide: LIBRARY_PROXY, useClass: LibraryProxy }
     }
 
-    static provideAccountProxy(): Provider {
+    private static provideAccountProxy(): Provider {
         return { provide: ACCOUNT_PROXY, useClass: AccountProxy }
     }
 
-    static providePlayerProxy(): Provider {
+    private static providePlayerProxy(): Provider {
         return { provide: PLAYER_PROXY, useClass: PlayerProxy }
     }
 
-    static provideInviteProxy(): Provider {
+    private static provideInviteProxy(): Provider {
         return { provide: INVITE_PROXY, useClass: InviteProxy }
     }
 
-    static provideAssetProxy(): Provider {
+    private static provideAssetProxy(): Provider {
         return { provide: ASSET_PROXY, useClass: AssetProxy }
     }
 
-    static provideCampaignLibraryProxy(): Provider {
+    private static provideCampaignLibraryProxy(): Provider {
         return { provide: LIBRARY_CAMPAIGN_PROXY, useClass: CampaignLibraryProxy }
     }
 }

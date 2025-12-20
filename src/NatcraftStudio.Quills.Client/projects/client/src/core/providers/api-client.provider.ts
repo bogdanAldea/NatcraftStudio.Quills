@@ -7,35 +7,45 @@ import { PLAYER_API_BASE_URL, PlayerApiClient } from "../../apis/game/players";
 import { ASSET_API_BASE_URL, AssetApiClient } from "../../apis/catalog/assets";
 
 export class ApiClientProvider {
-    static provideCampaignApiClient(): Provider[] {
+    public static provideServices(): Provider[] {
+        return [
+            this.provideCampaignApiClient(),
+            this.provideLibraryApiClient(),
+            this.provideAccountApiClient(),
+            this.providePlayerApiClient(),
+            this.provideAssetApiClient(),
+        ]
+    }
+
+    private static provideCampaignApiClient(): Provider[] {
         return [
             CampaignApiClient,
             { provide: CAMPAIGN_API_BASE_URL, useValue: environment.apiUrl },
         ]
     }
 
-    static provideLibraryApiClient(): Provider[] {
+    private static provideLibraryApiClient(): Provider[] {
         return [
             LibraryApiClient,
             { provide: LIBRARY_API_BASE_URL, useValue: environment.apiUrl },
         ]
     }
 
-    static provideAccountApiClient(): Provider[] {
+    private static provideAccountApiClient(): Provider[] {
         return [
             AccountApiClient,
             { provide: ACCOUNT_API_BASE_URL, useValue: environment.apiUrl },
         ]
     }
 
-    static providePlayerApiClient(): Provider[] {
+    private static providePlayerApiClient(): Provider[] {
         return [
             PlayerApiClient,
             { provide: PLAYER_API_BASE_URL, useValue: environment.apiUrl },
         ]
     }
 
-    static provideAssetApiClient(): Provider[] {
+    private static provideAssetApiClient(): Provider[] {
         return [
             AssetApiClient,
             { provide: ASSET_API_BASE_URL, useValue: environment.apiUrl },

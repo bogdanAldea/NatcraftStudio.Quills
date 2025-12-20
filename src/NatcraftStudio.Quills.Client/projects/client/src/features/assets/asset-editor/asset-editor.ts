@@ -8,7 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { ChipHelper, DropdownHelper, FormFieldTemplate, PictureField, SnackbarService, WidgetServiceBus } from '@nat/ui';
+import { ChipHelper, DropdownHelper, DropdownItem, FormFieldTemplate, PictureField, SnackbarService, WidgetServiceBus } from '@nat/ui';
 import { ASSET_PROXY } from '../../../core/proxies/asset-proxy/asset-proxy.token';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AssetForm } from './asset-editor.form';
@@ -16,6 +16,8 @@ import { AssetDefinitionOption, AssetDefinitionRequirementOption, AssetRequireme
 import { distinctUntilChanged, EMPTY, map, MonoTypeOperatorFunction, Observable, OperatorFunction, switchMap, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouteParamStore } from '@nat/utils';
+import { EditorPage } from '../../../shared/pages/editor.page';
+import { AssetRequestModel } from '../__shared/models/asset.model';
 
 @Component({
   selector: 'nat-asset-editor',
@@ -38,73 +40,56 @@ import { RouteParamStore } from '@nat/utils';
   templateUrl: './asset-editor.html',
   styleUrl: './asset-editor.scss',
 })
-export class AssetEditor {
+export class AssetEditor extends EditorPage<AssetForm, AssetRequestModel, AssetRequirementResponse> {
   private readonly assetProxy = inject(ASSET_PROXY);
-  private readonly snackbarService = inject(SnackbarService);
-  private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
   private readonly widgetServiceBus = inject(WidgetServiceBus);
   private readonly params = inject(RouteParamStore);
-  public readonly dropdownHelper = DropdownHelper;
 
-  public selectedAssetId: string | undefined;
-  public form: AssetForm | undefined;
   public chipHelper: ChipHelper | undefined;
   public picturePreviewUrl: string | null | undefined;
-  public data$: Observable<AssetRequirementResponse> = EMPTY;
 
   public requirement: AssetRequirementResponse | undefined; 
   public definitions: AssetDefinitionRequirementOption[] = [];
   public tamplates: AssetTemplateRequirementOption[] = [];
   public libraries: LibraryRequirementOption[] = [];
 
-  ngOnInit() {
-    const isEditMode = this.route.snapshot.data["isEditMode"];
-
-    this.data$ = this._getRequirementsForMode(isEditMode).pipe(
-      this._setProperties(),
-    )
+  ngOnInit(): void {
+    this.initializePage()
   }
 
-  submit() {
-    if (this.form) {
-      const request = this.form.toRequest();
-      let delegate$: Observable<string>;
-      const isEditMode = this.route.snapshot.data["isEditMode"];
-
-      isEditMode
-        ? delegate$ = this.assetProxy.editAsset(this.selectedAssetId!, request)
-        : delegate$ = this.assetProxy.createAsset(request);
-
-      delegate$.subscribe({
-        next: () => this._onSuccessSubmit(),
-        error: (response: HttpErrorResponse) => this._onFailureSubmit(response)
-      })
-    }
+  protected override create(request: AssetRequestModel): Observable<string> {
+    return this.assetProxy.createAsset(request);
   }
 
-  private _getRequirementsForMode(isEditMode: boolean): Observable<AssetRequirementResponse> {
-    return isEditMode
-      ? this._selectedAssetId$().pipe(
-          this._getCampaignRequirementsForUpdate$())
-      : this.assetProxy.getAssetRequirements('', this.params.campaignId()!)
+  protected override update(id: string, request: AssetRequestModel): Observable<string> {
+    return this.assetProxy.editAsset(id, request)
   }
 
-  private _selectedAssetId$(): Observable<string> {
+  protected override getCreateRequirements(): Observable<AssetRequirementResponse> {
+    if (this.params.campaignId() !== null)
+      return this.assetProxy.getAssetRequirements('', this.params.campaignId()!)
+
+    throw new Error(`Asset id does not exists. Id = ${this.selectedResourceId}`)
+  }
+
+  protected override getUpdateRequirements(): OperatorFunction<string, AssetRequirementResponse> {
+    if (this.params.campaignId() !== null)
+      return switchMap((assetId: string) => this.assetProxy.getAssetRequirements(assetId, this.params.campaignId()!))
+    
+    throw new Error(`Asset id does not exists. Id = ${this.selectedResourceId}`)
+  }
+
+  protected override selectedResourceId$(): Observable<string> {
     return this.widgetServiceBus
       .selected$(WidgetServiceBus.ASSET_SELECTOR_CHANNEL)
       .pipe(
-        tap(a => this.selectedAssetId = a.id),
-        map(item => item.id),
+        tap((item: DropdownItem) => this.selectedResourceId = item.id),
+        map((item: DropdownItem) => item.id),
         distinctUntilChanged()
       );
   }
 
-  private _getCampaignRequirementsForUpdate$(): OperatorFunction<string, AssetRequirementResponse> {
-    return switchMap((assetId: string) => this.assetProxy.getAssetRequirements(assetId, this.params.campaignId()!))
-  }
-
-  private _setProperties(): MonoTypeOperatorFunction<AssetRequirementResponse> {
+  protected override setProperties(): MonoTypeOperatorFunction<AssetRequirementResponse> {
     return tap(requirements => {
       this.definitions = requirements.assetDefinitionRequirement.options,
       this.tamplates = requirements.assetTemplateRequirement.options,
@@ -115,15 +100,6 @@ export class AssetEditor {
       
       this._onDefinitionSelectionSetTemplates(requirements)
     })
-  }
-
-  private _onSuccessSubmit() {
-    this.snackbarService.notify("Asset saved successfully");
-    this.router.navigate(['../'], { relativeTo: this.route });
-  }
-
-  private _onFailureSubmit(response: HttpErrorResponse) {
-    this.snackbarService.notify(`Error: ${response.error.detail}`)
   }
 
   private _onDefinitionSelectionSetTemplates(requirements: AssetRequirementResponse) {

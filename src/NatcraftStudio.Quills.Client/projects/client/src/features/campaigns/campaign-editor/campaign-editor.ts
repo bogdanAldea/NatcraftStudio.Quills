@@ -17,6 +17,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { EditorPage } from '../../../shared/pages/editor.page';
+import { CampaignRequestModel } from '../__shared/models/campaign.model';
 
 @Component({
   selector: 'nat-campaign-editor',
@@ -39,80 +41,49 @@ import { MatInputModule } from '@angular/material/input';
   templateUrl: './campaign-editor.html',
   styleUrl: './campaign-editor.scss',
 })
-export class CampaignEditor {
+export class CampaignEditor extends EditorPage<CampaignForm, CampaignRequestModel, CampaignRequirementResponse> {
   private readonly campaignProxy = inject(CAMPAIGN_PROXY);
-  private readonly snackbarService = inject(SnackbarService);
-  private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
   private readonly widgetServiceBus = inject(WidgetServiceBus);
-  public readonly dropdownHelper = DropdownHelper;
 
-  public selectedCampaignId: string | undefined;
-  public form: CampaignForm | undefined;
   public chipHelper: ChipHelper | undefined;
   public picturePreviewUrl: string | null | undefined;
-  public data$: Observable<CampaignRequirementResponse> | undefined;
 
-  ngOnInit() {
-    const isEditMode = this.route.snapshot.data["isEditMode"];
 
-    this.data$ = this._getRequirementsForMode(isEditMode).pipe(
-      this._setProperties()
-    )
+  ngOnInit(): void {
+    this.initializePage()
   }
 
-  submit() {
-    if (this.form) {
-      const request = this.form.toRequest();
-      let delegate$: Observable<string>;
-      const isEditMode = this.route.snapshot.data["isEditMode"];
-
-      isEditMode
-        ? delegate$ = this.campaignProxy.editCampaign(this.selectedCampaignId!, request)
-        : delegate$ = this.campaignProxy.createCampaign(request);
-
-      delegate$.subscribe({
-        next: () => this._onSuccessSubmit(),
-        error: (response: HttpErrorResponse) => this._onFailureSubmit(response)
-      })
-    }
+  protected override create(request: CampaignRequestModel): Observable<string> {
+    return this.campaignProxy.createCampaign(request)
   }
 
-  private _getRequirementsForMode(isEditMode: boolean): Observable<CampaignRequirementResponse> {
-    return isEditMode
-      ? this._selectedCampaignId$().pipe(
-          this._getCampaignRequirementsForUpdate$())
-      : this.campaignProxy.getCampaignRequirements('')
+  protected override update(id: string, request: CampaignRequestModel): Observable<string> {
+    return this.campaignProxy.editCampaign(id, request)
   }
 
-  private _selectedCampaignId$(): Observable<string> {
+  protected override getCreateRequirements(): Observable<CampaignRequirementResponse> {
+    return this.campaignProxy.getCampaignRequirements('')
+  }
+
+  protected override getUpdateRequirements(): OperatorFunction<string, CampaignRequirementResponse> {
+    return switchMap((campaignId: string) => this.campaignProxy.getCampaignRequirements(campaignId))
+  }
+
+  protected override selectedResourceId$(): Observable<string> {
     return this.widgetServiceBus
       .selected$(WidgetServiceBus.CAMPAIGN_SELECTOR_CHANNEL)
       .pipe(
-        tap(a => this.selectedCampaignId = a.id),
+        tap(a => this.selectedResourceId = a.id),
         map(item => item.id),
         distinctUntilChanged()
       );
   }
 
-  private _getCampaignRequirementsForUpdate$(): OperatorFunction<string, CampaignRequirementResponse> {
-    return switchMap((campaignId: string) => this.campaignProxy.getCampaignRequirements(campaignId))
-  }
-
-  private _setProperties(): MonoTypeOperatorFunction<CampaignRequirementResponse> {
+  protected override setProperties(): MonoTypeOperatorFunction<CampaignRequirementResponse> {
     return tap(requirements => {
       this.form = new CampaignForm(requirements);
       this.chipHelper = new ChipHelper(this.form.tags, requirements.tagsRequirement.value ?? []);
       this.picturePreviewUrl = requirements.pictureRequirement.url;
     })
-  }
-
-  private _onSuccessSubmit() {
-    this.snackbarService.notify("Campaign saved successfully");
-    this.router.navigate(['../'], { relativeTo: this.route });
-  }
-
-  private _onFailureSubmit(response: HttpErrorResponse) {
-    this.snackbarService.notify(`Error: ${response.error.detail}`)
   }
 }

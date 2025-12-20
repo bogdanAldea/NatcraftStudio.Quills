@@ -47,11 +47,13 @@ export class AssetVault {
 
   ngOnInit() {
 
+    const assetCode = this.route.snapshot.data['assetCode']
+
     const x = combineLatest([this._onPagedChanged$(), this._onSelectedLibrary$()])
       .pipe(
-        switchMap(([a, b]) => this.assetProxy.getAssets(b, AssetCode.Character, a.pageSize, a.pageIndex + 1))
+        switchMap(([a, b]) => this.assetProxy.getAssets(b, assetCode, a.pageSize, a.pageIndex + 1))
       )
-      .subscribe(x => console.log("asdasd", x))
+      .subscribe()
   }
 
   changePage(event: PageEvent):void {

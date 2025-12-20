@@ -28,7 +28,7 @@ export class CampaignGroupNavigationContext extends AbstractActivatableNavigatio
 
     protected override setAbsolutePath(): void {
         const campaignId = this._routeContext.params['campaignId'];
-        this._absolutePath = `main/campaigns/${campaignId}`;
+        this._absolutePath = `/main/campaigns/${campaignId}`;
     }
 
     protected override setGroupFilters(): void {

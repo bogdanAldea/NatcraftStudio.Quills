@@ -38,6 +38,10 @@ export class InviteOutbox {
   resultsCount = 0;
   invites: Observable<PagedSentInviteResponse> | undefined;
 
+  get hasInvites(): boolean {
+    return this.resultsCount > 0;
+  }
+
   ngOnInit(): void {
     this.invites = combineLatest([this._selectedCampaignId$(), this._pageChanged$()])
       .pipe(

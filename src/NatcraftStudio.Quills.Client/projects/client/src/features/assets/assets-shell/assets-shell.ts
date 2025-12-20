@@ -49,17 +49,7 @@ export class AssetsShell {
   }
 
   private _updateSelectedUrl(selected: DropdownItem) {
-    const selectedId = selected.id;
 
-    const childSegment =
-        this.route.firstChild?.snapshot.url[0]?.path
-        ?? this.route.snapshot.firstChild?.routeConfig?.path
-        ?? 'overview';
-
-      this.router.navigate(['../', selectedId, childSegment], {
-        relativeTo: this.route.parent,   
-        replaceUrl: true                 
-      });
   }
 
   private readonly selected$ = this.widgetServiceBus

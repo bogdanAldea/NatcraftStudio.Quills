@@ -2,6 +2,7 @@
 
 .invites-sent-page-container {
     padding: 40px 160px;
+    height: 100%;
 }
 
 button {
@@ -54,4 +55,9 @@ mat-chip {
             label-text-color: #e55039
         ));
     }
+}
+
+.no-invites-container {
+    color: white;
+    height: 100%;
 }

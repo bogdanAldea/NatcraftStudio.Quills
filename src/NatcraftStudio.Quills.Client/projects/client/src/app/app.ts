@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, NavigationError, Router, RouterOutlet } from '@angular/router';
 import { DelegateLinkContext, Explorebar, EXPLOREBAR_FACADE, ExplorebarFacadeService, GlobalNavigationSystemService, Group, Imagebar, IMAGEBAR_FACADE, ImagebarFacadeService, ImagebarViewModel, Infobar, INFOBAR_FACADE, InfobarFacadeService, IToolbarFacadeService, Link, NavLinkContext, Sidebar, SIDEBAR_FACADE, SidebarFacadeService, SidebarViewModel, Spinner, Topbar, TOPBAR_FACADE, TopbarFacadeService, TopbarViewModel } from '@nat/ui';
 import { combineLatest, filter, map, Observable, tap } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -97,6 +97,17 @@ export class App {
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe(() => this.handleRouteChange());
+
+      this.router.events
+      .pipe(filter(e => e instanceof NavigationError))
+      .subscribe(e => {
+        const ev = e as NavigationError;
+        console.group('NAV_ERROR');
+        console.log('url:', ev.url);
+        console.log('error:', ev.error);
+        console.trace('NAV_ERROR trace'); // <-- shows who triggered it (often enough)
+        console.groupEnd();
+      });
   }
 
   private handleRouteChange() {

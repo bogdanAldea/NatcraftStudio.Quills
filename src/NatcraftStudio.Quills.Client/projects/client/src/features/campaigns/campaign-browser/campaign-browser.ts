@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ICampaignProxy } from '../../../core/proxies/campaign-proxy/campaign-proxy.abstract';
 import { CAMPAIGN_PROXY } from '../../../core/proxies/campaign-proxy/campaign-proxy.token';
-import { ResourceCard, ResourceCardViewModel, SnackbarService } from '@nat/ui';
+import { CampaignCardViewModel, CardActivityTemplate, CardNameTemplate, CardSynopsisTemplate, ResourceCard, ResourceCardViewModel, SnackbarService, CardTagsTemplate, CardPlayersTemplate } from '@nat/ui';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BehaviorSubject, catchError, distinctUntilChanged, map, Observable, of, OperatorFunction, switchMap } from 'rxjs';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
@@ -9,23 +9,30 @@ import { CampaignResponse, PagedCampaignResponse } from '../../../apis/game/camp
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { USER_FACADE } from '../../../core/auth/facades/user.facade.token';
 import { ACCOUNT_PROXY } from '../../../core/proxies/account-proxy/account-proxy.token';
 import { AccountResponse } from '../../../apis/system/accounts';
+import { ResourceCardKind } from '../../../../../ui-lib/src/lib/components/cards/resource-card/resource-card.enums';
+import { CardKindTemplateDirective } from '../../../../../ui-lib/src/lib/components/cards/resource-card/resource-card.directive';
 
 @Component({
   selector: 'nat-campaign-browser',
   imports: [
     CommonModule,
-
     // UI Custom Components
     ResourceCard,
-
+    CardKindTemplateDirective,
+    CardNameTemplate,
+    CardActivityTemplate,
+    CardSynopsisTemplate,
+    CardTagsTemplate,
+    CardPlayersTemplate,
+    
     // MUI Component
     MatButtonModule,
     MatIconModule,
-    MatPaginatorModule
-  ],
+    MatPaginatorModule,
+    CardTagsTemplate
+],
   templateUrl: './campaign-browser.html',
   styleUrl: './campaign-browser.scss',
 })
@@ -35,6 +42,7 @@ export class CampaignBrowser {
   private readonly snackbar = inject(SnackbarService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  public readonly kind = ResourceCardKind.Campaign;
 
   pageChange = new BehaviorSubject<PageEvent>({
     pageIndex: 0,
@@ -44,7 +52,7 @@ export class CampaignBrowser {
 
   pageSize = 3;
   resultsCount = 0;
-  campaigns: Observable<ReadonlyArray<ResourceCardViewModel>> | undefined;
+  campaigns: Observable<ReadonlyArray<CampaignCardViewModel>> | undefined;
 
   ngOnInit() {
     this.campaigns = this._onPagedChanged$().pipe(
@@ -83,7 +91,7 @@ export class CampaignBrowser {
     );
   }
 
-  private _mapToResourceModel(): OperatorFunction<{ paged: PagedCampaignResponse; accounts: ReadonlyArray<AccountResponse> },ReadonlyArray<ResourceCardViewModel>> {
+  private _mapToResourceModel(): OperatorFunction<{ paged: PagedCampaignResponse; accounts: ReadonlyArray<AccountResponse> },ReadonlyArray<CampaignCardViewModel>> {
 
     return map(({paged, accounts}) => {
       this.pageSize = paged.pageSize;
@@ -94,14 +102,14 @@ export class CampaignBrowser {
     })
   }
 
-  private _handleError(): OperatorFunction<ReadonlyArray<ResourceCardViewModel>, ReadonlyArray<ResourceCardViewModel>> {
+  private _handleError(): OperatorFunction<ReadonlyArray<CampaignCardViewModel>, ReadonlyArray<CampaignCardViewModel>> {
     return catchError(() => {
       this.snackbar.notify("Something went wrong.");
-      return of([] as ReadonlyArray<ResourceCardViewModel>);
+      return of([] as ReadonlyArray<CampaignCardViewModel>);
     });
   }
 
-  private _toResourceModel(campaigns: ReadonlyArray<CampaignResponse>, accounts: Map<string, AccountResponse>): ReadonlyArray<ResourceCardViewModel> {
+  private _toResourceModel(campaigns: ReadonlyArray<CampaignResponse>, accounts: Map<string, AccountResponse>): ReadonlyArray<CampaignCardViewModel> {
     return campaigns.map(campaign => {
       const acts = campaign.members.map(x => accounts.get(x.userIdentityId));
 
@@ -114,7 +122,8 @@ export class CampaignBrowser {
         tags: campaign.tags,
         picture: campaign.pictureUrl,
         players: acts.map(a => a!.initials),
-        route: campaign.id
+        route: campaign.id,
+        kind: ResourceCardKind.Campaign
       }
     })
   }

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authenticationGuard } from '../authentication/authentication.guard';
 import { hasAccessRoleGuard } from '@nat/ui';
+import { AssetCode } from '../features/assets/__shared/models/asset.enum';
 
 export const routes: Routes = [
     {
@@ -64,28 +65,28 @@ export const routes: Routes = [
 
                     {
                         path: 'characters',
-                        data: { breadcrumb: 'Characters', accessRole: [0, 1] },
+                        data: { breadcrumb: 'Characters', assetCode: AssetCode.Character, accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../features/assets/__common/routes/characters/characters.routes').then(routes => routes.CHARACTERS_ROUTES)
                     },
 
                     {
                         path: 'factions',
-                        data: { breadcrumb: 'Factions', accessRole: [0, 1] },
+                        data: { breadcrumb: 'Factions', assetCode: AssetCode.Faction, accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../features/assets/__common/routes/factions/factions.routes').then(routes => routes.FACTIONS_ROUTES)
                     },
 
                     {
                         path: 'locations',
-                        data: { breadcrumb: 'Locations', accessRole: [0, 1] },
+                        data: { breadcrumb: 'Locations', assetCode: AssetCode.Location, accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../features/assets/__common/routes/locations/locations.routes').then(routes => routes.LOCATIONS_ROUTES)
                     },
 
                     {
                         path: 'artefacts',
-                        data: { breadcrumb: 'Artefacts', accessRole: [0, 1] },
+                        data: { breadcrumb: 'Artefacts', assetCode: AssetCode.Artefact, accessRole: [0, 1] },
                         canActivate: [hasAccessRoleGuard],
                         loadChildren: () => import('../features/assets/__common/routes/artefacts/artefacts.routes').then(routes => routes.ARTEFACTS_ROUTES)
                     }
